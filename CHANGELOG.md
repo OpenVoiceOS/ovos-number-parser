@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.31.7a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.7a2) (2026-11-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.7a1...0.31.7a2)
+
+**Merged pull requests:**
+
+- test\(da\): drop two xfails that numtag fixes \("tre en halv"\) [\#617](https://github.com/OpenVoiceOS/ovos-number-parser/pull/617) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.31.7a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.7a1) (2026-11-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.6a3...0.31.7a1)
@@ -385,10 +393,6 @@
 ## [0.24.62a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.24.62a1) (2026-11-15)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.24.61a1...0.24.62a1)
-
-**Merged pull requests:**
-
-- fix\(pt\): the ellipsis character ends a sentence before a half [\#508](https://github.com/OpenVoiceOS/ovos-number-parser/pull/508) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.24.61a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.24.61a1) (2026-11-15)
 
