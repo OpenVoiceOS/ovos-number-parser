@@ -5065,8 +5065,6 @@
   "case='is_fractional(\"negyed\", \"hu\")'": "https://github.com/TigreGotico/numtag/issues/262"
  },
  "tests/test_number_parser_kab.py::TestIsFractionalKab::test_amazigh_fractions": {
-  "spoken='afkṛad', expected=0.3333333333333333": "https://github.com/TigreGotico/numtag/issues/262",
-  "spoken='afkuẓ', expected=0.25": "https://github.com/TigreGotico/numtag/issues/262",
   "spoken='afsemmus', expected=0.2": "https://github.com/TigreGotico/numtag/issues/262",
   "spoken='afesmus', expected=0.2": "https://github.com/TigreGotico/numtag/issues/262",
   "spoken='afsḍis', expected=0.16666666666666666": "https://github.com/TigreGotico/numtag/issues/262",
