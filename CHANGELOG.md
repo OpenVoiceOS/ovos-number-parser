@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.31.8a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.8a1) (2026-11-30)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.7a3...0.31.8a1)
+
+**Closed issues:**
+
+- Bosnian 11 and 16 are spelled "jedenaest" and "šestnaest"; the words are "jedanaest" and "šesnaest" [\#589](https://github.com/OpenVoiceOS/ovos-number-parser/issues/589)
+
+**Merged pull requests:**
+
+- fix\(bs\): spell 11 and 16 as jedanaest and šesnaest [\#621](https://github.com/OpenVoiceOS/ovos-number-parser/pull/621) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.31.7a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.7a3) (2026-11-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.7a2...0.31.7a3)
@@ -382,17 +394,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.24.63a1...0.24.64a1)
 
-**Merged pull requests:**
-
-- fix\(it\): centesimo decimo and pronounce\_ordinal from a million up [\#513](https://github.com/OpenVoiceOS/ovos-number-parser/pull/513) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.24.63a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.24.63a1) (2026-11-16)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.24.62a4...0.24.63a1)
-
-**Merged pull requests:**
-
-- fix\(it\): feminine una, centootto and the ordinals after millesimo [\#511](https://github.com/OpenVoiceOS/ovos-number-parser/pull/511) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.24.62a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.24.62a4) (2026-11-15)
 
