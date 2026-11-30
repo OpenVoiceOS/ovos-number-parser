@@ -100,6 +100,15 @@ class TestRbnfFallbackGender(unittest.TestCase):
         self.assertEqual(pronounce_ordinal(1, "lb", gender=N), "éischt")
         self.assertEqual(pronounce_ordinal(1, "lb", gender=M), "éischten")
 
+    def test_bosnian_teens(self):
+        # Wiktionary "jedanaest" (jedànaēst) and "šesnaest" (šèsnaēst),
+        # Serbo-Croatian; the CLDR data spells them "jedenaest", "šestnaest"
+        cases = {11: "jedanaest", 16: "šesnaest", 111: "sto jedanaest",
+                 116: "sto šesnaest", 12: "dvanaest", 15: "petnaest"}
+        for number, expected in cases.items():
+            with self.subTest(number=number):
+                self.assertEqual(pronounce_number(number, "bs"), expected)
+
     def test_belarusian_ordinals(self):
         # en.wiktionary "Module:number list/data/be" and the declension
         # tables of "першы", "другі", "трэці", "чацвёрты", "пяты",

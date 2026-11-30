@@ -818,13 +818,15 @@ _RBNF_WORD_SWAP_ONLY = {
     ("mt", "spellout-cardinal-feminine"): ("wieħed", "waħda"),
 }
 
-#: words the CLDR data misspells, with the Wiktionary form. Belarusian: the
+#: words the CLDR data misspells, with the Wiktionary form. Bosnian:
+#: Serbo-Croatian "jedanaest" (jedànaēst) and "šesnaest" (šèsnaēst). Belarusian: the
 #: ordinals of en.wiktionary "Module:number list/data/be" ("трэці",
 #: "чацвёрты", "пяцідзясяты", "шасцідзесяты", "сямідзясяты", "двухсоты",
 #: "шасцісоты"); the feminine in -ая and the neuter in -ае follow the
 #: Wiktionary declension tables of "трэці", "чацвёрты", "пяцідзясяты",
 #: "двухсоты" and "шасцісоты"
 _RBNF_WORD_FIXES = {
+    "bs": {"jedenaest": "jedanaest", "šestnaest": "šesnaest"},
     "be": {
         "трэйці": "трэці", "трэццяя": "трэцяя", "трэццяе": "трэцяе",
         "чацьверты": "чацвёрты", "чацьвертая": "чацвёртая",
