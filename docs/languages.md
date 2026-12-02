@@ -1,7 +1,7 @@
 # Language notes
 
 <!-- agent-hint
-covers: the 40 languages, the 11 languages that only read, how their codes read through numtag, and the rules of single languages
+covers: the 40 languages, the 11 languages with no writer module, how their codes read through numtag, and the rules of single languages
 source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py
 generated: no
 verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin
@@ -30,9 +30,9 @@ sv Swedish, tr Turkish, uk Ukrainian, fy West Frisian
 A code with a region (`pt-BR`, `fr-BE`) uses the language of its first
 subtag. `no` reads as `nb`, `azj` as `az`, `ekk` as `et` and `pes` as `fa`.
 
-## Languages that only read
+## Languages with no writer module
 
-numtag reads 11 more languages. They have no writer in this repository.
+numtag reads 11 more languages. This package has no `numbers_<code>` writer module for them.
 
 ```text
 bn Bengali, eo Esperanto, hi Hindi, ja Japanese, lt Lithuanian, mt Maltese
@@ -59,10 +59,18 @@ and `is_ordinal` read these languages.
 
 ```
 
-The `pronounce_*` functions have no writer for these languages.
+unicode-rbnf answers `pronounce_number` for nine of these languages.
 `pronounce_number` raises `NotImplementedError` for Bengali and Marwari.
-unicode-rbnf answers for the other nine where it has rules, and the
-[full function parity](#full-function-parity) does not cover them.
+unicode-rbnf answers `pronounce_ordinal` for `eo`, `hi`, `ja`, `ne`, `sr` and
+`zh` only. The [full function parity](#full-function-parity) does not cover
+the 11 languages.
+
+```python
+>>> from ovos_number_parser import pronounce_number, pronounce_ordinal
+>>> pronounce_number(21, "eo"), pronounce_ordinal(21, "eo")
+('dudek unu', 'dudek unua')
+
+```
 
 ## Germanic compound numbers (de, nl, da, sv, fy)
 

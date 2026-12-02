@@ -17,7 +17,7 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 40 supported languages and the 11 [languages that only read](languages.md#languages-that-only-read) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 40 supported languages and the 11 [languages with no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
 All 40 supported languages provide every public function. Where a language has
@@ -231,7 +231,7 @@ an ar ast az bg bn ca cs da de el en eo es et eu fa fi fr fy gl he hi hr hu id i
 ```
 
 The codes `bn`, `eo`, `hi`, `ja`, `lt`, `mt`, `mwr`, `ne`, `sq`, `sr` and `zh`
-are [languages that only read](languages.md#languages-that-only-read).
+are [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 The ISO 639-3 codes of the Arabic varieties (`arb`, `arz`, `apc`, `ary` and the
 others in `AR_DIALECT_DEFAULT_CASE`) read as `ar`, and `zsm` reads as `ms`.

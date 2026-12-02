@@ -14,7 +14,7 @@ This page lists every page under `docs/` in reading order. Start with the
 | Page | What you get there |
 |------|--------------------|
 | [API reference](api.md) | Every public function with its parameters, defaults and an example, the engine that answers it and the deprecated reader names |
-| [Language notes](languages.md) | The 40 languages, the 11 languages that only read, the rules of single languages and the known gaps with their issues |
+| [Language notes](languages.md) | The 40 languages, the 11 languages with no writer module, the rules of single languages and the known gaps |
 | [Adding a language](adding-a-language.md) | The steps to add reading and speaking for another language |
 
 Runnable scripts are in [`examples/`](../examples/). The differential

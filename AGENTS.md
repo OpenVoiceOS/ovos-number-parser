@@ -14,7 +14,7 @@ documentation index is [docs/index.md](docs/index.md).
 `ovos-number-parser` reads spoken numbers as digits and speaks digits as
 words, in 40 languages. All 40 languages read through numtag. The
 `pronounce_*` writers live here. numtag also reads 11 languages that have
-no writer here.
+no `numbers_<code>` writer module here.
 
 ## Repository map
 
