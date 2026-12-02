@@ -16,8 +16,8 @@ It then gives the rules of single languages and the known gaps.
 are in `NUMTAG_LANGS` in `ovos_number_parser/numtag_readers.py`. The functions
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`
 and `is_ordinal` follow this route. Writers speak numbers: 40 languages have a
-`numbers_<code>` module in this package, and unicode-rbnf speaks nine of the
-other 11. English ordinals also come from unicode-rbnf.
+writer in this package (a `numbers_<code>` module, or `numbers_id` for Malay),
+and unicode-rbnf speaks nine of the other 11. English ordinals also come from unicode-rbnf.
 
 `docs/support_table.py` builds the table below by calling the library. A `yes`
 in a speaking column means the call returns words and no digit for 21, for the
@@ -90,8 +90,8 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no `numbers_<code>` writer module for 11 of the 51 languages.
-The command prints them.
+This package has no writer for 11 of the 51 languages. The command prints
+them. It skips Malay, which `numbers_id` writes.
 
 ```python
 >>> from importlib.util import find_spec
@@ -332,7 +332,8 @@ tracks it. The examples that follow show the real output.
   reads as 1000
   ([numtag#157](https://github.com/TigreGotico/numtag/issues/157)).
 
-- Kabyle `mraw u yiwen` reads as 10, not 11
+- Kabyle `mraw u yiwen` reads as 10, not 11. The issue lists the same joiner
+  problem for the form with `d`
   ([numtag#168](https://github.com/TigreGotico/numtag/issues/168)).
 
 - A denominator word without a count is no fraction. `is_fractional("quarter", "en")`
@@ -354,7 +355,7 @@ tracks it. The examples that follow show the real output.
 
 The writing gaps are:
 
-- `pronounce_ordinal` gives a cardinal for the Slovenian and Turkish hundreds 200 to 900 and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
+- `pronounce_ordinal` gives a cardinal for the Slovenian hundreds 200 to 900, Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 - A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
 

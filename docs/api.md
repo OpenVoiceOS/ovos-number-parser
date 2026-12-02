@@ -25,8 +25,10 @@ language has no hand-written writer, a generic fallback fills in, as
 [support table](languages.md#support-table) lists each language.
 
 A `lang` that numtag does not read raises `NotImplementedError` in
-`extract_number`, `extract_number_spans` and `is_fractional`. The other
-functions answer through unicode-rbnf or return the text unchanged.
+`extract_number`, `extract_number_spans` and `is_fractional`. `is_ordinal`
+returns `False` and `numbers_to_digits` returns the text unchanged. The
+`pronounce_*` functions answer through unicode-rbnf when it has the language,
+and raise `NotImplementedError` when it does not.
 
 ```python
 >>> from ovos_number_parser import pronounce_number, pronounce_ordinal, is_fractional
@@ -120,7 +122,7 @@ NotImplementedError: 'es' has no spoken ordinal for 1000000000000000000000000
 ```
 
 For some values the writer gives the cardinal word and not the ordinal. These
-are the Slovenian and Turkish hundreds 200 to 900 and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
+are the Slovenian hundreds 200 to 900, Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
 
 ## `pronounce_fraction(fraction_word, lang, scale=None)`
 
