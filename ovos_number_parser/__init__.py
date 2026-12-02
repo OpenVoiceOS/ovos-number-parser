@@ -576,7 +576,7 @@ def pronounce_number(number: Union[int, float], lang: str,
                      scientific: bool = False,
                      ordinals: bool = False,
                      digits: Optional[DigitPronunciation] = None,
-                     gender: GrammaticalGender = GrammaticalGender.MASCULINE,
+                     gender: Optional[GrammaticalGender] = None,
                      scale: Optional[Scale] = None,
                      case: Optional[str] = None) -> str:
     """Return the spoken form of a number in ``lang``.
@@ -585,7 +585,8 @@ def pronounce_number(number: Union[int, float], lang: str,
     ``scientific`` reads a scientific form where the language has one, and
     ``ordinals`` reads an ordinal. ``scale`` overrides the language's short or long
     scale (``short_scale`` is deprecated). ``digits`` defaults to the language's
-    way of reading decimals. ``case`` applies to Arabic only.
+    way of reading decimals. ``gender`` defaults to the language's own form:
+    feminine in Hebrew, masculine elsewhere. ``case`` applies to Arabic only.
 
     A Decimal, Fraction or other ``numbers.Real`` reads as the value it writes. A
     number of more than 4300 integer digits reads in scientific form in every
@@ -598,6 +599,8 @@ def pronounce_number(number: Union[int, float], lang: str,
     scale = _resolve_scale(lang, scale, short_scale)
     short_scale = scale == Scale.SHORT
     lang2 = _base_lang(lang)
+    if gender is None:
+        gender = GrammaticalGender.FEMININE if lang2 == "he" else GrammaticalGender.MASCULINE
     if isinstance(number, complex):
         return _pronounce_complex(number, lang, places, scale, digits, gender)
     number = _from_other_real(number)
@@ -726,7 +729,8 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return engine.pronounce_number(number, places, scale, ordinals,
                                        digits, gender)
     if lang2 == "he":
-        return pronounce_number_he(number, places, scientific, ordinals)
+        return pronounce_number_he(number, places, scientific, ordinals,
+                                   feminine=gender is GrammaticalGender.FEMININE)
     if lang2 == "hr":
         return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
     if lang2 == "hu":
