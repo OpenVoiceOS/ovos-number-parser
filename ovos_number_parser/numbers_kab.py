@@ -54,12 +54,6 @@ _THOUSANDS_LOAN = {1000: "alef", 2000: "juǧ alaf", 3000: "telt-alaf",
                    7000: "sebɛ-alaf", 8000: "temn-alaf", 9000: "tesɛ-alaf"}
 
 
-def _normalize(token: str) -> str:
-    """Diacritic-tolerant lookup key (ṛ→r, ṭ→t, ḍ→d, ẓ→z, ḥ→h, ǧ→g)."""
-    table = str.maketrans("ṛṭḍẓḥǧṣč", "rtdzhgsc")
-    return token.lower().translate(table)
-
-
 def pronounce_number_kab(number: Union[int, float], places: int = 3,
                          ordinals: bool = False,
                          gender: GrammaticalGender = GrammaticalGender.MASCULINE) -> str:

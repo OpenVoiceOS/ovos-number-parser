@@ -11,9 +11,6 @@ points and cantillation marks) is stripped before matching.
 
 from ovos_number_parser.util import convert_to_mixed_fraction, scientific_parts
 
-# niqqud and cantillation marks are stripped so vocalized text matches
-_NORM_TABLE = {c: None for c in range(0x0591, 0x05C8)}
-
 
 # masculine citation forms used for pronunciation
 _ONES_HE = ["אפס", "אחד", "שניים", "שלושה", "ארבעה", "חמישה",
@@ -280,32 +277,6 @@ def nice_number_he(number, speech=True, denominators=range(1, 11)):
 # ---------------------------------------------------------------------------
 # extraction
 # ---------------------------------------------------------------------------
-
-def _build_lookup():
-    units = {}
-    for i, w in enumerate(_ONES_HE):
-        units[w] = i
-    for i, w in enumerate(_ONES_FEM_HE):
-        if w:
-            units[w] = i
-    for value, word in _ONES_CONSTRUCT_HE.items():
-        units[word] = value
-    units["שתי"] = 2
-    units["שנים"] = 2  # reduced form used in שנים עשר
-    units["שתים"] = 2  # reduced form used in שתים עשרה
-    tens = dict((w, v) for v, w in _TENS_HE.items())
-    scales = {_THOUSAND_HE: 1000, _THOUSANDS_PLURAL_HE: 1000}
-    scale_duals = {_THOUSAND_DUAL_HE: 2000, _HUNDRED_DUAL_HE: 200}
-    for value, singular, plural in _SCALES_HE:
-        scales[singular] = value
-        scales[plural] = value
-    # unambiguous fraction words usable inside a number ("חמישה וחצי")
-    fractions = {"חצי": 0.5, "שליש": 1 / 3, "רבע": 0.25}
-    return units, tens, scales, scale_duals, fractions
-
-
-(_UNITS_LOOKUP, _TENS_LOOKUP, _SCALES_LOOKUP, _SCALE_DUALS_LOOKUP,
- _FRACTIONS_LOOKUP) = _build_lookup()
 
 
 _ORDINAL_UNITS_LOOKUP = {w: v for v, w in _ORDINALS_HE.items()}

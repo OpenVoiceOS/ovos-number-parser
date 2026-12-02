@@ -19,9 +19,11 @@ import itertools
 import unittest
 
 import ovos_number_parser
-from ovos_number_parser.numbers_ar import _NUMBER_WORDS
-
 TOKENS = 16
+
+#: distinct Arabic number words
+ARABIC_WORDS = ["واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة", "عشرة",
+                "عشرين", "ثلاثين", "أربعين", "خمسين", "ستين", "سبعين"]
 
 
 def _arabic_run(n=TOKENS):
@@ -30,13 +32,7 @@ def _arabic_run(n=TOKENS):
     Distinct on purpose: a run of one repeated word would let a cache look
     good by collapsing repetitions rather than by removing the second walk.
     """
-    # sorted(), not list(): _NUMBER_WORDS is a set, so list() iterates it in
-    # hash order and the run of words changes with PYTHONHASHSEED. The call
-    # count changed with it, and the bound below was exceeded at seed 78 (50
-    # calls against 48) while passing at seed 0. A benchmark whose INPUT moves
-    # measures the seed.
-    words = sorted(w for w in _NUMBER_WORDS if w)
-    return " ".join(itertools.islice(itertools.cycle(words), n))
+    return " ".join(itertools.islice(itertools.cycle(ARABIC_WORDS), n))
 
 
 def _spanish_run(n=TOKENS):

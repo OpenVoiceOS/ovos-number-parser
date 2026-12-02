@@ -2,8 +2,7 @@ import math
 from decimal import Decimal
 from enum import IntEnum
 
-from ovos_number_parser.util import convert_to_mixed_fraction, is_numeric, numeric_value, scientific_parts, \
-    round_half_up
+from ovos_number_parser.util import convert_to_mixed_fraction, scientific_parts, round_half_up
 
 _FRACTION_STRING_FA = {
     2: 'دوم',
@@ -85,16 +84,6 @@ _FARSI_BIG = [
     "تریلیارد",
 ]
 
-# accept the Tehrani colloquial spellings on input and normalise them to the
-# standard written forms used for output (پانزده, شانزده, هفده, هجده). Standard
-# forms per Persian dictionaries; see ویراستاران "عددنویسی", archived under
-# papers/linguistics/fa/.
-_COLLOQUIAL_VARIANT = {
-    'هیفده': 'هفده',
-    'هیجده': 'هجده',
-    'شونزده': 'شانزده',
-    'پونزده': 'پانزده',
-}
 
 _FARSI_FRAC = ["", "ده", "صد"]
 _FARSI_FRAC_BIG = ["", "هزار", "میلیونی", "میلیاردی"]
@@ -104,86 +93,6 @@ _FARSI_SEPERATOR = ' و '
 class NumberVariantFA(IntEnum):
     CONVERSATIONAL = 0
     FORMAL = 1
-
-
-def _parse_sentence(text):
-    for key, value in _COLLOQUIAL_VARIANT.items():
-        text = text.replace(key, value)
-    ar = text.split()
-    result = []
-    current_number = 0
-    current_words = []
-    s = 0
-    mode = 'init'
-
-    def finish_num():
-        nonlocal current_number
-        nonlocal s
-        nonlocal result
-        nonlocal mode
-        nonlocal current_words
-        current_number += s
-        if current_number != 0:
-            result.append((current_number, current_words))
-        s = 0
-        current_number = 0
-        current_words = []
-        mode = 'init'
-
-    for x in ar:
-        if x == "و":
-            if mode == 'num_ten' or mode == 'num_hundred' or mode == 'num_one':
-                mode += '_va'
-                current_words.append(x)
-            elif mode == 'num':
-                current_words.append(x)
-            else:
-                finish_num()
-                result.append(x)
-        elif x == "نیم":
-            current_words.append(x)
-            current_number += 0.5
-            finish_num()
-        elif x in _FARSI_ONES:
-            t = _FARSI_ONES.index(x)
-            if mode != 'init' and mode != 'num_hundred_va' and mode != 'num':
-                if not (t < 10 and mode == 'num_ten_va'):
-                    finish_num()
-            current_words.append(x)
-            s += t
-            mode = 'num_one'
-        elif x in _FARSI_TENS:
-            if mode != 'init' and mode != 'num_hundred_va' and mode != 'num':
-                finish_num()
-            current_words.append(x)
-            s += _FARSI_TENS.index(x) * 10
-            mode = 'num_ten'
-        elif x in _FARSI_HUNDREDS:
-            if mode != 'init' and mode != 'num':
-                finish_num()
-            current_words.append(x)
-            s += _FARSI_HUNDREDS.index(x) * 100
-            mode = 'num_hundred'
-        elif x in _FARSI_BIG:
-            current_words.append(x)
-            d = _FARSI_BIG.index(x)
-            if s == 0:
-                # a bare scale word ("... و هزار") means one of that scale
-                s = 1
-            s *= 10 ** (3 * d)
-            current_number += s
-            s = 0
-            mode = 'num'
-        elif is_numeric(x):
-            current_words.append(x)
-            current_number = numeric_value(x)
-            finish_num()
-        else:
-            finish_num()
-            result.append(x)
-    if mode[:3] == 'num':
-        finish_num()
-    return result
 
 
 def nice_number_fa(number, speech=True, denominators=range(1, 21),
