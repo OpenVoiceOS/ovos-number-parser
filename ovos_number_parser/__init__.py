@@ -486,6 +486,11 @@ def _has_padded_scale_words(spoken: str, lang: str) -> bool:
     return bool(repeated) and not repeated <= {pronounce_number(digit, lang) for digit in range(10)}
 
 
+def _has_unread_digits(spoken: str) -> bool:
+    """Whether a backend returned the numeral instead of reading it."""
+    return bool(_DIGIT_RUN.search(spoken))
+
+
 def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
                                lang: str, places: int) -> str:
     """Spoken scientific reading of a finite number that the tables of ``lang``
@@ -672,7 +677,7 @@ def pronounce_number(number: Union[int, float], lang: str,
             return _pronounce_bignum_fallback(number, lang, places)
         # a bare numeral is a legitimate fallback the TTS can read; only
         # improve on it where the scientific reading is fully localized
-        if _DIGIT_RUN.search(spoken) and lang2 in _SCIENTIFIC_WORDS:
+        if _has_unread_digits(spoken) and lang2 in _SCIENTIFIC_WORDS:
             return _pronounce_bignum_fallback(number, lang, places)
     return spoken
 
