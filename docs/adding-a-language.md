@@ -1,5 +1,4 @@
 # Adding a language
-
 <!-- agent-hint
 covers: the steps to add reading (words to digits) and speaking (digits to words) for a language
 source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/util.py:NumberVocabulary, tests/test_numtag_routed_languages.py, tests/test_lang_parity.py
@@ -85,7 +84,8 @@ Run the parity test. It calls every public function for every language in its
 .venv/bin/python -m pytest tests/test_lang_parity.py tests/test_numtag_routed_languages.py
 ```
 
-Add a row to the [language table](languages.md#language-table).
+Print the support table with `python docs/support_table.py`, and replace the
+table in [Language notes](languages.md#support-table) with its output.
 
 ---
-[Index](index.md) · [← Language notes](languages.md) · [Home →](../README.md)
+[← Language notes](languages.md) · [Home](index.md)
