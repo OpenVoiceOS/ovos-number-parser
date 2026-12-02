@@ -40,11 +40,12 @@ class TestShippedRoutes(unittest.TestCase):
 
     def test_the_routed_languages(self):
         self.assertEqual(numtag_readers.NUMTAG_LANGS, frozenset({
-            "an", "ar", "ast", "az", "bg", "ca", "cs", "da",
-            "de", "el", "en", "es", "et", "eu", "fa", "fi",
-            "fr", "fy", "gl", "he", "hr", "hu", "id", "it",
-            "kab", "ms", "mwl", "nb", "nl", "nn", "oc", "pl", "pt",
-            "ro", "ru", "sk", "sl", "sv", "tr", "uk"}))
+            "an", "ar", "ast", "az", "bg", "bn", "ca", "cs", "da",
+            "de", "el", "en", "eo", "es", "et", "eu", "fa", "fi",
+            "fr", "fy", "gl", "he", "hi", "hr", "hu", "id", "it",
+            "ja", "kab", "lt", "ms", "mt", "mwl", "mwr", "nb", "ne",
+            "nl", "nn", "oc", "pl", "pt", "ro", "ru", "sk", "sl",
+            "sq", "sr", "sv", "tr", "uk", "zh"}))
 
     def test_extract_number_reads_through_numtag(self):
         for lang, text, value in CASES:
@@ -66,7 +67,7 @@ class TestShippedRoutes(unittest.TestCase):
                          "Bilo jih je okoli 2.")
 
     def test_a_language_numtag_does_not_read_is_not_routed(self):
-        for lang in ("ja", "lv"):
+        for lang in ("ko", "lv"):
             with self.subTest(lang=lang):
                 self.assertFalse(numtag_readers.routed(lang))
 

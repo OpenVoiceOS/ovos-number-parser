@@ -20,13 +20,15 @@ from numtag import Scale as NumtagScale
 from ovos_number_parser.util import Scale
 
 #: languages whose readers are numtag: every language numtag reads. The
-#: numbers_xx.py modules hold the writers only
+#: numbers_xx.py modules hold the writers only, and a language with no such
+#: module has no writer here
 NUMTAG_LANGS = frozenset({
-    "an", "ar", "ast", "az", "bg", "ca", "cs", "da",
-    "de", "el", "en", "es", "et", "eu", "fa", "fi",
-    "fr", "fy", "gl", "he", "hr", "hu", "id", "it",
-    "kab", "ms", "mwl", "nb", "nl", "nn", "oc", "pl", "pt",
-    "ro", "ru", "sk", "sl", "sv", "tr", "uk"})
+    "an", "ar", "ast", "az", "bg", "bn", "ca", "cs", "da",
+    "de", "el", "en", "eo", "es", "et", "eu", "fa", "fi",
+    "fr", "fy", "gl", "he", "hi", "hr", "hu", "id", "it",
+    "ja", "kab", "lt", "ms", "mt", "mwl", "mwr", "nb", "ne",
+    "nl", "nn", "oc", "pl", "pt", "ro", "ru", "sk", "sl",
+    "sq", "sr", "sv", "tr", "uk", "zh"})
 
 #: languages whose numbers_to_digits writes the cardinal words of a fraction
 #: in digits and keeps the fraction words ("dois e meio" is "2 e meio"); the

@@ -17,29 +17,29 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 40 supported languages |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 40 supported languages and the 11 [languages that only read](languages.md#languages-that-only-read) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
 All 40 supported languages provide every public function. Where a language has
 no hand-written writer, a generic fallback fills in, as
 [Full function parity](languages.md#full-function-parity) describes.
 
-A `lang` outside the supported set raises `NotImplementedError` in
+A `lang` that numtag does not read raises `NotImplementedError` in
 `extract_number`, `extract_number_spans` and `is_fractional`. The other
 functions answer through unicode-rbnf or return the text unchanged.
 
 ```python
 >>> from ovos_number_parser import pronounce_number, pronounce_ordinal, is_fractional
->>> pronounce_number(5, "ja")
-'五'
+>>> pronounce_number(5, "ko")
+'오'
 
->>> pronounce_ordinal(5, "ja")
-'第五'
+>>> pronounce_ordinal(5, "ko")
+'다섯째'
 
->>> is_fractional("half", "ja")
+>>> is_fractional("half", "ko")
 Traceback (most recent call last):
     ...
-NotImplementedError: Unsupported language: 'ja'
+NotImplementedError: Unsupported language: 'ko'
 
 ```
 
@@ -227,8 +227,11 @@ the text intact.
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads:
 
 ```text
-an ar ast az bg ca cs da de el en es et eu fa fi fr fy gl he hr hu id it kab ms mwl nb nl nn oc pl pt ro ru sk sl sv tr uk
+an ar ast az bg bn ca cs da de el en eo es et eu fa fi fr fy gl he hi hr hu id it ja kab lt ms mt mwl mwr nb ne nl nn oc pl pt ro ru sk sl sq sr sv tr uk zh
 ```
+
+The codes `bn`, `eo`, `hi`, `ja`, `lt`, `mt`, `mwr`, `ne`, `sq`, `sr` and `zh`
+are [languages that only read](languages.md#languages-that-only-read).
 
 The ISO 639-3 codes of the Arabic varieties (`arb`, `arz`, `apc`, `ary` and the
 others in `AR_DIALECT_DEFAULT_CASE`) read as `ar`, and `zsm` reads as `ms`.

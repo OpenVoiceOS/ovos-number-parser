@@ -36,13 +36,13 @@ class TestRouting(unittest.TestCase):
                              "Compraram 1000 2400 de ovos.")
 
     def test_a_language_numtag_does_not_read_raises(self):
-        self.assertFalse(numtag_readers.routed("ja"))
+        self.assertFalse(numtag_readers.routed("ko"))
         with self.assertRaises(NotImplementedError):
-            extract_number("one", "ja")
+            extract_number("one", "ko")
         with self.assertRaises(NotImplementedError):
-            extract_number_spans("one", "ja")
+            extract_number_spans("one", "ko")
         with self.assertRaises(NotImplementedError):
-            is_fractional("one half", "ja")
+            is_fractional("one half", "ko")
 
     def test_the_arabic_lect_codes_and_zsm_read_as_their_language(self):
         # واحد وعشرون: 1 and 20; dua puluh satu: 2 x 10 + 1
@@ -157,8 +157,8 @@ class TestIsOrdinalAndIsFractional(unittest.TestCase):
         self.assertEqual(is_fractional("tiga perempat", "ms"), 0.75)
 
     def test_a_language_numtag_does_not_read_keeps_the_ordinal_lookup(self):
-        self.assertEqual(is_ordinal(pronounce_ordinal(3, "ja"), "ja"), 3)
-        self.assertIs(is_ordinal("third", "ja"), False)
+        self.assertEqual(is_ordinal(pronounce_ordinal(3, "ko"), "ko"), 3)
+        self.assertIs(is_ordinal("third", "ko"), False)
 
 
 class TestNumbersToDigits(unittest.TestCase):
