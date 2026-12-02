@@ -137,6 +137,14 @@ an ar ast az bg ca cs da de el en es et eu fa fi fr fy gl he hr hu id it kab ms 
 
 Every language supports every public function (see [Full function parity](docs/languages.md#full-function-parity)). numtag reads all of them. The [language table](docs/languages.md#language-table) lists the codes and the rules of single languages.
 
+numtag also reads 11 languages that have no `numbers_<code>` writer module in this package:
+
+```text
+bn eo hi ja lt mt mwr ne sq sr zh
+```
+
+The reading functions accept these codes. unicode-rbnf answers `pronounce_number` for nine of them, and `pronounce_number` raises `NotImplementedError` for `bn` and `mwr` (see [Languages with no writer module](docs/languages.md#languages-with-no-writer-module)).
+
 ## Grammatical gender
 
 A language whose numerals inflect accepts a `gender` argument.

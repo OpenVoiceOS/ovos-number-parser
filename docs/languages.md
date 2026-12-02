@@ -1,7 +1,7 @@
 # Language notes
 
 <!-- agent-hint
-covers: the 40 languages, how their codes read through numtag, and the rules of single languages
+covers: the 40 languages, the 11 languages with no writer module, how their codes read through numtag, and the rules of single languages
 source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py
 generated: no
 verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin
@@ -15,7 +15,7 @@ spoken. It then gives the rules of single languages and the known gaps.
 
 All 40 languages read words through [numtag](https://github.com/TigreGotico/numtag). Their codes are in `NUMTAG_LANGS` in `ovos_number_parser/numtag_readers.py`. Every tag for which linguatag's `is_arabic_variety` is true (`arb`, `ars`, `acw`, `afb`, `arz`, `apc`, `ajp`, `acm`, `ary`, `aeb`, `ayl`, `acy`, `pga` and the other Arabic varieties) reads as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names. The functions `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` follow this route.
 
-Every language speaks numbers with a writer in this repository. Most have a `pronounce_number_<code>` function. Aragonese, Asturian, Occitan and Romanian speak through the `AN`, `AST`, `OC` and `RO` engine objects. English ordinals come from unicode-rbnf.
+Each of the 40 languages speaks numbers with a writer in this repository. Most have a `pronounce_number_<code>` function. Aragonese, Asturian, Occitan and Romanian speak through the `AN`, `AST`, `OC` and `RO` engine objects. English ordinals come from unicode-rbnf.
 
 ```text
 ar Arabic, an Aragonese, ast Asturian, az Azerbaijani, eu Basque, bg Bulgarian
@@ -27,16 +27,50 @@ pt Portuguese, ro Romanian, ru Russian, sk Slovak, sl Slovenian, es Spanish
 sv Swedish, tr Turkish, uk Ukrainian, fy West Frisian
 ```
 
-The set has 40 codes.
+A code with a region (`pt-BR`, `fr-BE`) uses the language of its first
+subtag. `no` reads as `nb`, `azj` as `az`, `ekk` as `et` and `pes` as `fa`.
+
+## Languages with no writer module
+
+numtag reads 11 more languages. This package has no `numbers_<code>` writer module for them.
+
+```text
+bn Bengali, eo Esperanto, hi Hindi, ja Japanese, lt Lithuanian, mt Maltese
+mwr Marwari, ne Nepali, sq Albanian, sr Serbian, zh Chinese
+```
+
+`NUMTAG_LANGS` holds the 40 codes of the table and these 11 codes.
 
 ```python
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> len(NUMTAG_LANGS)
-40
+51
 ```
 
-A code with a region (`pt-BR`, `fr-BE`) uses the language of its first
-subtag. `no` reads as `nb`, `azj` as `az`, `ekk` as `et` and `pes` as `fa`.
+`extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`
+and `is_ordinal` read these languages.
+
+```python
+>>> from ovos_number_parser import extract_number, numbers_to_digits
+>>> extract_number("En la urbo loĝas tridek homoj.", "eo")
+30
+>>> numbers_to_digits("今年公司卖出二百四十七台电脑。", "zh")
+'今年公司卖出247台电脑。'
+
+```
+
+unicode-rbnf answers `pronounce_number` for nine of these languages.
+`pronounce_number` raises `NotImplementedError` for Bengali and Marwari.
+unicode-rbnf answers `pronounce_ordinal` for `eo`, `hi`, `ja`, `ne`, `sr` and
+`zh` only. The [full function parity](#full-function-parity) does not cover
+the 11 languages.
+
+```python
+>>> from ovos_number_parser import pronounce_number, pronounce_ordinal
+>>> pronounce_number(21, "eo"), pronounce_ordinal(21, "eo")
+('dudek unu', 'dudek unua')
+
+```
 
 ## Germanic compound numbers (de, nl, da, sv, fy)
 
@@ -294,7 +328,7 @@ The writing gaps are:
 
 ## Full function parity
 
-Every supported language provides every public function. Where a language
+Each of the 40 languages provides every public function. Where a language
 has no hand-written implementation, a generic fallback fills in:
 
 - `pronounce_fraction` reuses the language's `nice_number` fraction wording (which carries its plural/declension rules) and spells out any digits. The Slavic languages use feminine numerators (`dvě třetiny`, `две трети`) and Hungarian its `két` allomorph. Denominators outside the language's fraction vocabulary fall back to "cardinal numerator + ordinal denominator".
@@ -307,7 +341,7 @@ has no hand-written implementation, a generic fallback fills in:
   `'eins mal zehn hoch einhundert'`.
 
 The parity guarantee is enforced by `tests/test_lang_parity.py`, which runs
-every public function against every supported language.
+every public function against each of the 40 languages.
 
 ---
 [Index](index.md) · [← API reference](api.md) · [Adding a language →](adding-a-language.md)

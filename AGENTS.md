@@ -13,7 +13,8 @@ documentation index is [docs/index.md](docs/index.md).
 
 `ovos-number-parser` reads spoken numbers as digits and speaks digits as
 words, in 40 languages. All 40 languages read through numtag. The
-`pronounce_*` writers live here.
+`pronounce_*` writers live here. numtag also reads 11 languages that have
+no `numbers_<code>` writer module here.
 
 ## Repository map
 
@@ -65,7 +66,7 @@ the [numtag](https://github.com/TigreGotico/numtag) repository.
    its issue
    ([api.md](docs/api.md#readers-backed-by-numtag)).
 
-3. Every language provides every public function. `tests/test_lang_parity.py`
+3. Every language with a writer provides every public function. `tests/test_lang_parity.py`
    enforces this ([languages.md](docs/languages.md#full-function-parity)).
 
 4. Take each expected form in a test from reference material or native usage,
