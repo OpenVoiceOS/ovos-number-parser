@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.32.0a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.0a4) (2026-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.0a3...0.32.0a4)
+
+**Merged pull requests:**
+
+- fix\(he\): pronounce\_number honours the gender argument [\#633](https://github.com/OpenVoiceOS/ovos-number-parser/pull/633) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.32.0a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.0a3) (2026-12-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.0a2...0.32.0a3)
@@ -302,10 +310,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.30.3a1...0.31.0a1)
 
-**Merged pull requests:**
-
-- feat: route every numtag language through numtag [\#521](https://github.com/OpenVoiceOS/ovos-number-parser/pull/521) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.30.3a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.3a1) (2026-11-21)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.30.2a1...0.30.3a1)
@@ -361,10 +365,6 @@
 ## [0.27.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.27.0a1) (2026-11-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.26.1a1...0.27.0a1)
-
-**Merged pull requests:**
-
-- feat: add Levantine Arabic \(apc\) cardinals [\#522](https://github.com/OpenVoiceOS/ovos-number-parser/pull/522) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.26.1a1) (2026-11-17)
 
