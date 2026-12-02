@@ -8,6 +8,7 @@ Every expected string is a cell of a published table, copied from its raw wikite
 """
 import unittest
 
+from ovos_number_parser.numbers_ar import _tokenize_ar
 from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number, resolve_ar_lect
 
 # number -> the Arabic cell, with the table it comes from
@@ -151,6 +152,8 @@ class TestLevantineCardinals(unittest.TestCase):
             self.assertEqual(extract_number("عندي تنين ريال", lang="apc"), 2)
         with self.subTest(case='numbers_to_digits("عندي تنين ريال", lang="apc")'):
             self.assertEqual(numbers_to_digits("عندي تنين ريال", lang="apc"), "عندي 2 ريال")
+        with self.subTest(case='_tokenize_ar("تنين")'):
+            self.assertEqual(_tokenize_ar("تنين"), ["تنين"])
         with self.subTest(case='extract_number("عندي تنين ريال", lang="ar")'):
             self.assertIs(extract_number("عندي تنين ريال", lang="ar"), False)
         with self.subTest(case='numbers_to_digits("عندي تنين ريال", lang="ar")'):

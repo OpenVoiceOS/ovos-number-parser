@@ -2,10 +2,15 @@ import unittest
 
 from ovos_number_parser import extract_number, is_fractional
 
-from ovos_number_parser.numbers_fr import pronounce_number_fr, nice_number_fr
+from ovos_number_parser.numbers_fr import (_get_ordinal_fr, pronounce_number_fr, nice_number_fr, normalize_fr)
 
 
 class TestNumberParserFr(unittest.TestCase):
+    def test_extract_numeric_ordinals(self):
+        self.assertEqual(_get_ordinal_fr("2nde"), 2)
+        self.assertEqual(_get_ordinal_fr("5ième"), 5)
+        self.assertEqual(_get_ordinal_fr("21ème"), 21)
+
     def test_extract_number_from_ordinal_phrase(self):
         self.assertEqual(extract_number("la 2nde place", ordinals=True, lang="fr"), 2)
 
@@ -144,6 +149,17 @@ class TestNumberParserFr(unittest.TestCase):
         self.assertEqual(nice_number_fr(4.5, speech=False), "4 1/2")
         self.assertEqual(nice_number_fr(6.75, speech=False), "6 3/4")
 
+    def test_normalize_numbers_to_digits(self):
+        self.assertEqual(normalize_fr("j'ai vingt et un ans"), "j'ai 21 ans")
+        self.assertEqual(normalize_fr("quatre-vingt-dix euros"), "90 euros")
+        self.assertEqual(normalize_fr("trois cents personnes"),
+                         "300 personnes")
+
+    def test_normalize_articles(self):
+        self.assertEqual(normalize_fr("le chat"), "chat")
+        self.assertEqual(normalize_fr("le chat", remove_articles=False),
+                         "le chat")
+
     def test_long_scale_billion_words(self):
         # French is long scale: milliard = 10^9, billion = 10^12.
         self.assertEqual(pronounce_number_fr(10 ** 6), "un million")
@@ -194,7 +210,11 @@ class TestNumberParserFr(unittest.TestCase):
         # pseudo-ordinal built from them must not raise ValueError.
         for text in ("¹er", "²e", "½e"):
             with self.subTest(text=text):
+                self.assertIsNone(_get_ordinal_fr(text))
                 self.assertFalse(extract_number(text, lang="fr"))
+
+    def test_arabic_indic_digit_ordinal_still_works(self):
+        self.assertEqual(_get_ordinal_fr("١er"), 1)
 
 
 if __name__ == "__main__":

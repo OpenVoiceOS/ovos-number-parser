@@ -451,6 +451,13 @@ class TestArabicColloquialExtract(unittest.TestCase):
         self.assertEqual(numbers_to_digits("عمره ثمنطعش سنة", lang="ar"),
                          "عمره 18 سنة")
 
+    def test_a_fused_teen_spelling_is_no_other_number_word(self):
+        from ovos_number_parser import numbers_ar
+        others = (set(numbers_ar._UNITS_LOOKUP) | set(numbers_ar._TENS_LOOKUP)
+                  | set(numbers_ar._HUNDREDS_LOOKUP)
+                  | set(numbers_ar._SCALES_LOOKUP))
+        self.assertFalse(set(numbers_ar._FUSED_TEENS_LOOKUP) & others)
+
     def test_naqis_is_the_sign_of_the_number_after_it(self):
         # ناقص opens a number as a minus sign; between two numbers it is the
         # word of a subtraction ("ten minus two"), so the 2 keeps no sign
