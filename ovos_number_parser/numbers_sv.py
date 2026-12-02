@@ -393,31 +393,3 @@ def _find_numbers_in_text(tokens):
     return parts
 
 
-def _combine_adjacent_numbers(number_map):
-    """Combine adjacent numbers through multiplication.
-
-    Walks through a number map and joins adjasent numbers to handle cases
-    such as "en halvtimme" (one half hour).
-
-    Returns:
-        (list): simplified number_map
-    """
-    simplified = []
-    skip = False
-    for i in range(len(number_map) - 1):
-        if skip:
-            skip = False
-            continue
-        if number_map[i][0] and number_map[i + 1][0]:
-            combined_number = number_map[i][0] * number_map[i + 1][0]
-            combined_tokens = (number_map[i][1], number_map[i + 1][1])
-            simplified.append((combined_number, combined_tokens))
-            skip = True
-        else:
-            simplified.append((number_map[i][0], (number_map[i][1],)))
-
-    if not skip:
-        simplified.append((number_map[-1][0], (number_map[-1][1],)))
-    return simplified
-
-

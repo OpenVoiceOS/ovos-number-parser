@@ -478,40 +478,24 @@ _DIGIT_RUN = re.compile(r"\d{7,}")
 
 
 def _has_padded_scale_words(spoken: str, lang: str) -> bool:
-    """Whether a backend padded a magnitude by repeating its largest scale word.
-
-    Some backends repeat the biggest scale word they know instead of raising
-    ("trilioi trilioi trilioi"). No numeral repeats a scale word back to back.
-    Digit words repeat legitimately in a scientific mantissa or a digit-by-digit
-    decimal, so they do not count.
-    """
-    digit_words = {pronounce_number(digit, lang) for digit in range(10)}
+    """Whether a backend repeated its largest scale word instead of raising
+    ("trilioi trilioi trilioi"). Digit words may repeat in a scientific
+    mantissa or a digit-by-digit decimal, so they do not count."""
     words = spoken.split()
-    return any(a == b and a not in digit_words
-               for a, b in zip(words, words[1:]))
-
-
-def _has_unread_digits(spoken: str) -> bool:
-    """Whether a backend gave up and returned the numeral instead of reading it."""
-    return bool(_DIGIT_RUN.search(spoken))
+    repeated = {a for a, b in zip(words, words[1:]) if a == b}
+    return bool(repeated) and not repeated <= {pronounce_number(digit, lang) for digit in range(10)}
 
 
 def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
                                lang: str, places: int) -> str:
-    """
-    Spoken scientific reading for finite numbers a language's tables cannot
-    name, computed from the decimal digits so it never leaves the float range.
+    """Spoken scientific reading of a finite number that the tables of ``lang``
+    cannot name, built from the leading decimal digits so a value past
+    ``_READ_LIMIT`` never goes through ``str()``.
 
-    A language whose backend has a scientific mode reads the value in that
-    mode, so the scientific form of one language has one wording. For any
-    other language, mantissa, sign and exponent are pronounced by the target
-    language. Only the connective joining them is looked up, and falls back
-    to English for languages missing from _SCIENTIFIC_WORDS. Hungarian reads
-    a negative exponent with its own words.
-
-    Only the leading digits a rounding at ``places`` reads are computed, so
-    a value past ``_READ_LIMIT`` never goes through ``str()`` of the whole
-    number.
+    A language with a scientific mode reads it in that mode. Any other language
+    pronounces mantissa, sign and exponent itself and joins them with
+    ``_SCIENTIFIC_WORDS`` (English for a language missing there). Hungarian
+    reads a negative exponent with its own words.
     """
     if not isinstance(number, Decimal):
         magnitude = abs(int(number))
@@ -688,7 +672,7 @@ def pronounce_number(number: Union[int, float], lang: str,
             return _pronounce_bignum_fallback(number, lang, places)
         # a bare numeral is a legitimate fallback the TTS can read; only
         # improve on it where the scientific reading is fully localized
-        if _has_unread_digits(spoken) and lang2 in _SCIENTIFIC_WORDS:
+        if _DIGIT_RUN.search(spoken) and lang2 in _SCIENTIFIC_WORDS:
             return _pronounce_bignum_fallback(number, lang, places)
     return spoken
 
@@ -907,35 +891,19 @@ def _rbnf_locale(lang: str) -> str:
 def _pronounce_rbnf(number, lang, ordinals, gender):
     """Speak ``number`` with the Unicode RBNF rule set for ``gender``.
 
-    ``FormatResult.text`` is the output of the shortest rule set name
-    (``unicode_rbnf.engine.FormatResult``), so the gender is selected by name.
-    A language with no rule set for the gender keeps the engine default. A
-    masculine cardinal also keeps it: the default ``spellout-numbering`` is the
-    counting form, and the Maltese and Venetian masculine sets are the forms
-    before a noun ("żewġ", "du") and not the bare number ("tnejn", "do").
-    Where the engine cannot read a fraction with ``spellout-numbering``,
-    ``_RBNF_COUNTING`` names the rule set it reads through.
+    The gender selects the rule set by name; a language with no rule set for
+    it, and the masculine cardinal, keep the engine default (``spellout-numbering``
+    is the counting form; the mt and vec masculine sets are the forms before a
+    noun). ``_RBNF_COUNTING`` names the rule set for a fraction that
+    ``spellout-numbering`` cannot read.
 
-    A negative cardinal with a fraction is read as its magnitude with the
-    minus word of the same rule set. The minus word is the reading of -1
-    less the reading of 1, so it keeps the side and the spacing the rule set
-    gives it. A language whose reading of -1 does not hold the reading of 1
-    keeps the engine reading.
-
-    A positive fraction in a language of ``_RBNF_FRACTIONS`` is read as the
-    whole part, the decimal-point word, and the fraction digits as one number
-    after the word for their power of ten. That word is the reading of the
-    power of ten in the fraction rule set less the reading of 1. The fraction
-    is first rounded half up to the longest power of ten the rule set has a
-    word for; a fraction that rounds to zero reads as its whole part.
-
-    A positive fraction in a language of ``_RBNF_COUNTING`` is read as the
-    whole part for ``gender``, then the rest of the counting reading.
-
-    The engine splits a fraction from ``str(Decimal)``, which writes a value
-    below 1e-6 as "1E-7" and has no "." to split on. Such a value is read with
-    five zeros after the point, and the zero that the reading with four zeros
-    lacks is repeated for every further zero.
+    A negative fraction is its magnitude with the minus word of the rule set,
+    taken as the reading of -1 less the reading of 1. A positive fraction in
+    ``_RBNF_FRACTIONS`` is the whole part, the decimal-point word, and the
+    fraction digits after the word for their power of ten, rounded half up to
+    the longest power the rule set names. A value below 1e-6 has no "." in
+    ``str(Decimal)``: it is read with five zeros after the point and one more
+    zero for each further zero.
     """
     if (not ordinals and math.isfinite(number) and number < 0
             and number != int(number)):
@@ -1195,9 +1163,8 @@ def extract_number_spans(text: str, lang: str,
     ``scale``.
     """
     if numtag_readers.routed(lang):
-        return [NumberSpan(start, end, text[start:end], numtag_readers.number(m.value, m.kind))
-                for m in numtag_readers.mentions(text, lang, short_scale, ordinals, scale)
-                for start, end in [m.char_span]]
+        return [NumberSpan(*mention.char_span, text[slice(*mention.char_span)], value)
+                for mention, value in numtag_readers.mentions(text, lang, short_scale, ordinals, scale)]
     raise NotImplementedError(f"Unsupported language: '{lang}'")
 
 

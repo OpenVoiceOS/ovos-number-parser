@@ -11,7 +11,7 @@ import re
 import sys
 from fractions import Fraction
 from functools import lru_cache
-from typing import List, Optional, Union
+from typing import List, Optional, Tuple, Union
 
 from linguatag import closest_lang, is_arabic_variety, standardize_lang
 from numtag import Form, Kind, NumberMention, tag_numbers
@@ -118,14 +118,19 @@ def number(value: str, kind: Kind = Kind.DECIMAL) -> Optional[Union[int, float]]
     return approx
 
 
-def mentions(text: str, lang: str, short_scale: Optional[bool] = None,
-             ordinals: bool = False, scale: Optional[Scale] = None) -> List[NumberMention]:
-    """The numbers in ``text`` that the API reads: no ordinal unless asked
-    for, and no value that ``str`` cannot write."""
+def mentions(text: str, lang: str, short_scale: Optional[bool] = None, ordinals: bool = False,
+             scale: Optional[Scale] = None) -> List[Tuple[NumberMention, Union[int, float]]]:
+    """Each number in ``text`` that the API reads, with its value: no ordinal
+    unless asked for, and no value that ``str`` cannot write."""
     if not isinstance(text, str):
         return []
-    return [m for m in tag_numbers(_prepare(text), _numtag_lang(lang), scale=_scale(scale, short_scale))
-            if (ordinals or m.kind is not Kind.ORDINAL) and number(m.value) is not None]
+    found = []
+    for mention in tag_numbers(_prepare(text), _numtag_lang(lang), scale=_scale(scale, short_scale)):
+        if ordinals or mention.kind is not Kind.ORDINAL:
+            value = number(mention.value, mention.kind)
+            if value is not None:
+                found.append((mention, value))
+    return found
 
 
 def extract_number(text: str, lang: str, short_scale: Optional[bool] = None,
@@ -133,7 +138,7 @@ def extract_number(text: str, lang: str, short_scale: Optional[bool] = None,
                    scale: Optional[Scale] = None) -> Union[int, float, bool]:
     """The value of the first number in ``text``, or False."""
     found = mentions(text, lang, short_scale, ordinals, scale)
-    return number(found[0].value, found[0].kind) if found else False
+    return found[0][1] if found else False
 
 
 def _one(text: str, lang: str, scale: Optional[Scale], kind: Kind,
@@ -187,15 +192,6 @@ def _fraction_words(text: str, lang: str, scale: Optional[Scale]) -> str:
     return " ".join(out)
 
 
-def _digits(mention: NumberMention, words: str, lang: str, scale: Optional[Scale]) -> str:
-    """How numbers_to_digits writes one number, written as ``words``."""
-    value = number(mention.value, mention.kind)
-    if mention.kind is Kind.FRACTION and _base(lang) in _FRACTION_WORDS_KEPT \
-            and Fraction(mention.value).denominator != 1:
-        return _fraction_words(words, lang, scale)
-    return str(value)
-
-
 def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
                       ordinals: bool = False) -> str:
     """``utterance`` with each number written in words put in digits.
@@ -209,19 +205,24 @@ def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
     ("um 13.30 Uhr" is "um 13:30 Uhr").
     """
     out, at = [], 0
-    for mention in mentions(utterance, lang, ordinals=True, scale=scale):
+    found = mentions(utterance, lang, ordinals=True, scale=scale)
+    base = _base(lang)
+    for mention, value in found:
         start, end = mention.char_span
         words = utterance[start:end]
         if mention.form is Form.DIGITS and not any(char.isalpha() for char in words):
             written = words.translate(_WRITTEN_DIGITS)
         elif mention.kind is Kind.ORDINAL and not ordinals:
             continue
+        elif mention.kind is Kind.FRACTION and base in _FRACTION_WORDS_KEPT \
+                and Fraction(mention.value).denominator != 1:
+            written = _fraction_words(words, lang, scale)
         else:
-            written = _digits(mention, words, lang, scale)
+            written = str(value)
         out += [utterance[at:start], written]
         at = end
     out.append(utterance[at:])
     text = "".join(out)
-    if _base(lang) == "de":
+    if base == "de":
         text = _DE_CLOCK.sub(lambda m: f"{m[1]}:{m[2].ljust(2, '0')}", text)
     return text

@@ -76,9 +76,6 @@ _STRING_NUM.update({
     'einen': 1
 })
 
-_MONTHS = ['januar', 'februar', 'märz', 'april', 'mai', 'juni',
-           'juli', 'august', 'september', 'oktober', 'november',
-           'dezember']
 
 # German uses "long scale" https://en.wikipedia.org/wiki/Long_and_short_scales
 # Currently, numbers are limited to 1000000000000000000000000,
@@ -451,17 +448,6 @@ def _ungroup_digits_de(word: str) -> str:
     if _GROUPED_DIGITS_DE.fullmatch(word):
         return word.replace(_DIGIT_GROUP_MARK_DE, "").replace(",", ".")
     return word
-
-
-def is_number_de(word: str):
-    if is_numeric_de(word):
-        return numeric_value(_ungroup_digits_de(word))
-    elif word in _STRING_NUM:
-        return _STRING_NUM.get(word)
-    elif word in _STRING_LONG_SCALE:
-        return _STRING_LONG_SCALE.get(word)
-
-    return None
 
 
 def is_numeric_de(input_str):
