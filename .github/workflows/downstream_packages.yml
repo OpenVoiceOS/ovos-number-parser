@@ -32,10 +32,10 @@ jobs:
           
       - name: Install dependencies
         run: |
-          python -m venv venv
+          python -m pip install uv
+          uv venv venv
           source venv/bin/activate
-          pip install -r constraints-alpha.txt
-          pip install pipdeptree
+          uv pip install --prerelease=allow -r constraints-alpha.txt pipdeptree
 
       - name: Find downstream dependencies
         run: |
