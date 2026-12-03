@@ -492,8 +492,14 @@ def _has_unread_digits(spoken: str) -> bool:
     return bool(_DIGIT_RUN.search(spoken))
 
 
+def _default_gender(lang: str) -> GrammaticalGender:
+    """Gender of a bare number: feminine in Hebrew, masculine elsewhere."""
+    return GrammaticalGender.FEMININE if _base_lang(lang) == "he" else GrammaticalGender.MASCULINE
+
+
 def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
-                               lang: str, places: int) -> str:
+                               lang: str, places: int,
+                               gender: Optional[GrammaticalGender] = None) -> str:
     """Spoken scientific reading of a finite number that the tables of ``lang``
     cannot name, built from the leading decimal digits so a value past
     ``_READ_LIMIT`` never goes through ``str()``.
@@ -502,7 +508,11 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
     pronounces mantissa, sign and exponent itself and joins them with
     ``_SCIENTIFIC_WORDS`` (English for a language missing there). Hungarian
     reads a negative exponent with its own words.
+
+    ``gender`` is the caller's, or the default of ``lang`` when ``None``.
     """
+    if gender is None:
+        gender = _default_gender(lang)
     if not isinstance(number, Decimal):
         magnitude = abs(int(number))
         # bit_length() * log10(2) is the digit count to within one, so at
@@ -516,7 +526,7 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
         return _pronounce_number_dispatch(
             number, lang, places, scale == Scale.SHORT, True, False,
             _DEFAULT_DIGIT_PRONUNCIATION.get(_base_lang(lang), DigitPronunciation.FULL_NUMBER),
-            GrammaticalGender.MASCULINE, scale)
+            gender, scale)
     # the sign rides on the mantissa so each language speaks its own minus
     # word ("menos dois...") instead of an English prefix
     mantissa, exponent = scientific_parts(number, places)
@@ -602,7 +612,7 @@ def pronounce_number(number: Union[int, float], lang: str,
     short_scale = scale == Scale.SHORT
     lang2 = _base_lang(lang)
     if gender is None:
-        gender = GrammaticalGender.FEMININE if lang2 == "he" else GrammaticalGender.MASCULINE
+        gender = _default_gender(lang)
     if isinstance(number, complex):
         return _pronounce_complex(number, lang, places, scale, digits, gender)
     number = _from_other_real(number)
@@ -621,7 +631,7 @@ def pronounce_number(number: Union[int, float], lang: str,
 
     if _past_read_limit(number):
         if lang2 != "kab":
-            return _pronounce_bignum_fallback(number, lang, places)
+            return _pronounce_bignum_fallback(number, lang, places, gender)
         # Kabyle reads up to 9999, and its backend raises for any int this
         # large without the cost of converting this one
         number = _READ_LIMIT if number > 0 else -_READ_LIMIT
@@ -643,7 +653,7 @@ def pronounce_number(number: Union[int, float], lang: str,
                 # significant digit, rounded half away from zero on the digits
                 # after it
                 if lead < -_MOST_PLACES:
-                    return _pronounce_bignum_fallback(exact, lang, 0)
+                    return _pronounce_bignum_fallback(exact, lang, 0, gender)
                 exact = exact.quantize(Decimal(1).scaleb(lead), ROUND_HALF_UP)
                 number, places = float(exact), -exact.adjusted()
         # Round to the spoken precision before dispatch so every backend
@@ -670,7 +680,7 @@ def pronounce_number(number: Union[int, float], lang: str,
                 or (isinstance(error, OverflowError)
                     and abs(number) >= 10 ** 12
                     and lang2 in _SCIENTIFIC_WORDS)):
-            return _pronounce_bignum_fallback(number, lang, places)
+            return _pronounce_bignum_fallback(number, lang, places, gender)
         raise
     # Past its scale table a backend can return padded or unread output.
     # Digit-by-digit readings repeat words legitimately, so only composed
@@ -679,11 +689,11 @@ def pronounce_number(number: Union[int, float], lang: str,
         # padded scale words are never a reading, so always replace them
         if (isinstance(number, int) or float(number).is_integer()) \
                 and _has_padded_scale_words(spoken, lang):
-            return _pronounce_bignum_fallback(number, lang, places)
+            return _pronounce_bignum_fallback(number, lang, places, gender)
         # a bare numeral is a legitimate fallback the TTS can read; only
         # improve on it where the scientific reading is fully localized
         if _has_unread_digits(spoken) and lang2 in _SCIENTIFIC_WORDS:
-            return _pronounce_bignum_fallback(number, lang, places)
+            return _pronounce_bignum_fallback(number, lang, places, gender)
     return spoken
 
 

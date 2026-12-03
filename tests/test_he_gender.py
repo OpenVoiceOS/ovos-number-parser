@@ -34,3 +34,9 @@ def test_feminine(number, expected):
 @pytest.mark.parametrize("number,expected", FEMININE)
 def test_default_is_feminine(number, expected):
     assert pronounce_number(number, "he") == expected
+
+
+def test_large_number_fallback_keeps_the_gender():
+    assert pronounce_number(10 ** 25, "he", gender=GrammaticalGender.MASCULINE) \
+        == "אחד כפול עשר בחזקת עשרים וחמישה"
+    assert pronounce_number(10 ** 25, "he") == "אחת כפול עשר בחזקת עשרים וחמש"
