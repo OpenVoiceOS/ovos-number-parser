@@ -56,7 +56,7 @@ the dispatcher. `nice_number_<code>` formats a `float` as a mixed fraction with
 a spoken denominator. `nice_number_de(5.5)` is `"5 und ein halb"`. It has no
 top-level dispatcher, so you reach it per language.
 
-## `pronounce_number(number, lang, places=3, short_scale=None, scientific=False, ordinals=False, digits=None, gender=GrammaticalGender.MASCULINE, scale=None, case=None)`
+## `pronounce_number(number, lang, places=3, short_scale=None, scientific=False, ordinals=False, digits=None, gender=None, scale=None, case=None)`
 
 Convert a numeric value to its spoken form.
 
@@ -93,8 +93,24 @@ Convert a numeric value to its spoken form.
 
 - `digits`: `DigitPronunciation` enum for digit-by-digit reading styles.
 
-- `gender`: `GrammaticalGender` enum for languages whose numerals inflect
-  (e.g. Portuguese `"uma hora"` vs `"um minuto"`).
+- `gender`: `GrammaticalGender` value for numerals that inflect, such as
+  Portuguese `"uma hora"` vs `"um minuto"`. `None` gives the form of the
+  language: `GrammaticalGender.FEMININE` for Hebrew and
+  `GrammaticalGender.MASCULINE` for every other language.
+
+  The dispatcher passes `gender` to the writers of these languages: Arabic
+  (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Hebrew (`he`), Italian
+  (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese
+  (`pt`), Russian (`ru`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
+  with its Belgian and Swiss variants). The engines of `an`, `ast`, `ca`, `es`,
+  `gl`, `mwl`, `oc` and `ro` receive it too. For Hebrew, `FEMININE` selects the
+  feminine form and every other value selects the masculine form.
+
+  The writers of Azerbaijani, Bulgarian, Greek, English, Basque, Estonian,
+  Persian, Finnish, Frisian, Croatian, Hungarian, Indonesian, Dutch, Nynorsk,
+  Slovak, Slovenian, Turkish and Malay take no `gender`. A language with no
+  writer module passes `gender` to the Unicode RBNF rule set for that gender.
+  A language with no such rule set uses its default form.
 
 Some values reach unicode-rbnf and come back as digits, such as
 `pronounce_number(10**24, "am")`
