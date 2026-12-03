@@ -43,7 +43,8 @@ not "one two three four dot five six"
 
 ```
 
-A language whose numerals inflect accepts a `gender` argument.
+Pass `gender` for a numeral whose form changes with grammatical gender. The
+[API reference](api.md) lists the languages that use it and their default.
 
 ```python
 >>> from ovos_number_parser import pronounce_number
