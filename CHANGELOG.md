@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.32.1a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a2) (2026-12-03)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a1...0.32.1a2)
+
+**Merged pull requests:**
+
+- docs: pronounce\_number gender default and the languages that use it [\#637](https://github.com/OpenVoiceOS/ovos-number-parser/pull/637) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.32.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a1) (2026-12-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.0a4...0.32.1a1)
@@ -358,10 +366,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.28.0a1...0.29.0a1)
 
-**Merged pull requests:**
-
-- feat: add Tunisian Arabic \(aeb\) cardinals [\#525](https://github.com/OpenVoiceOS/ovos-number-parser/pull/525) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.28.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.28.0a1) (2026-11-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.27.0a1...0.28.0a1)
@@ -385,10 +389,6 @@
 ## [0.25.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.25.1a1) (2026-11-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.25.0a1...0.25.1a1)
-
-**Merged pull requests:**
-
-- fix: serve every member of the Arabic macrolanguage ara [\#526](https://github.com/OpenVoiceOS/ovos-number-parser/pull/526) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.25.0a1) (2026-11-17)
 
