@@ -124,7 +124,7 @@ _STRING_FRACTION.update({
 
 # Numbers below 1 million are written in one word in German, yielding very
 # long words
-# In some circumstances it may better to seperate individual words
+# In some circumstances it may better to separate individual words
 # Set _EXTRA_SPACE_DA=" " for separating numbers below 1 million (
 # orthographically incorrect)
 # Set _EXTRA_SPACE_DA="" for correct spelling, this is standard
