@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.32.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a1) (2026-12-03)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.0a4...0.32.1a1)
+
+**Merged pull requests:**
+
+- fix\(he\): the large-number fallback keeps the gender [\#636](https://github.com/OpenVoiceOS/ovos-number-parser/pull/636) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.32.0a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.0a4) (2026-12-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.0a3...0.32.0a4)
@@ -358,10 +366,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.27.0a1...0.28.0a1)
 
-**Merged pull requests:**
-
-- feat: add Moroccan Arabic \(ary\) cardinals [\#524](https://github.com/OpenVoiceOS/ovos-number-parser/pull/524) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.27.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.27.0a1) (2026-11-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.26.1a1...0.27.0a1)
@@ -369,10 +373,6 @@
 ## [0.26.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.26.1a1) (2026-11-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.26.0a1...0.26.1a1)
-
-**Merged pull requests:**
-
-- fix: Danish, Slovenian and Slovak number writers follow the cited rules [\#523](https://github.com/OpenVoiceOS/ovos-number-parser/pull/523) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.26.0a1) (2026-11-17)
 
