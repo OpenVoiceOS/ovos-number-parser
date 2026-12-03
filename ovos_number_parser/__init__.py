@@ -469,6 +469,7 @@ _DEFAULT_DIGIT_PRONUNCIATION = {
     "es": DigitPronunciation.DIGIT_BY_DIGIT,
     "ca": DigitPronunciation.DIGIT_BY_DIGIT,
     "fr": DigitPronunciation.DIGIT_BY_DIGIT,
+    "id": DigitPronunciation.DIGIT_BY_DIGIT,
 }
 
 
@@ -514,7 +515,8 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
         scale = _resolve_scale(lang, None, None)
         return _pronounce_number_dispatch(
             number, lang, places, scale == Scale.SHORT, True, False,
-            DigitPronunciation.FULL_NUMBER, GrammaticalGender.MASCULINE, scale)
+            _DEFAULT_DIGIT_PRONUNCIATION.get(_base_lang(lang), DigitPronunciation.FULL_NUMBER),
+            GrammaticalGender.MASCULINE, scale)
     # the sign rides on the mantissa so each language speaks its own minus
     # word ("menos dois...") instead of an English prefix
     mantissa, exponent = scientific_parts(number, places)
@@ -736,7 +738,8 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
     if lang2 == "hu":
         return pronounce_number_hu(number, places, short_scale, scientific, ordinals)
     if lang2 == "id":
-        return pronounce_number_id(number, places, short_scale, scientific, ordinals)
+        return pronounce_number_id(number, places, short_scale, scientific, ordinals,
+                                   digits, scale)
     if lang2 == "ms":
         return pronounce_number_ms(number, places, short_scale, scientific, ordinals)
     if lang2 == "tr":

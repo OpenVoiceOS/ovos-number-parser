@@ -22,7 +22,7 @@ classifiers = [
 ]
 dependencies = [
     "unicode-rbnf>=2.5.0",
-    "numtag>=0.53.0a1",
+    "numtag>=0.60.0a4",
     "linguatag>=0.4.2a4",
 ]
 dynamic = ["version"]
