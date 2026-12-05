@@ -51,7 +51,8 @@ _TENS_RE_CA = re.compile(
 
 def _hyphenate_ca(text: str) -> str:
     """Join spoken tens-units compounds with the normative guionet.
-    "vint i tres" -> "vint-i-tres"; idempotent, so it may run at every recursion level."""
+    "vint i tres" -> "vint-i-tres", "quaranta dos" -> "quaranta-dos": only the twenties
+    keep the fused "-i-". Idempotent, so it may run at every recursion level."""
     text = _TWENTY_RE_CA.sub(r"vint-i-\1", text)
     text = _TENS_RE_CA.sub(r"\1-\2", text)
     return text

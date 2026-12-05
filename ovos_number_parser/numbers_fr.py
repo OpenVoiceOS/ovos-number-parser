@@ -349,9 +349,18 @@ class FrenchNumberExtractor(RomanceNumberExtractor):
     def pronounce_ordinal(self, number, gender=GrammaticalGender.MASCULINE,
                           scale=None):
         """The ordinal is the cardinal with the suffix -ième on its last word.
-        TLFi "-ième", "cinquième", "neuvième", "quatre-vingtième", "unième", "millionième":
-        mute e drops, cinq -> cinqu-, neuf -> neuv-, plural -s drops, final "un" -> "unième";
-        rank 1 is "premier"/"première"; a round million or milliard takes no "un"."""
+
+        TLFi "-ième": "-ième sert à former des adjectifs numéraux ordinaux
+        [...] : deuxième, troisième, centième, cent unième, deux cent
+        troisième". The final mute e drops ("quatre" -> "quatrième"), "cinq"
+        takes a u and "neuf" a v (TLFi "cinquième", "neuvième"), the plural -s
+        of "quatre-vingts", "cents" and "millions" drops (TLFi
+        "quatre-vingtième", "Qui occupe le rang marqué par le nombre
+        quatre-vingts"), and a final "un" gives "unième" (TLFi "unième":
+        "vingt et unième, quatre vingt-unième, cent unième"). Rank 1 is
+        "premier"/"première", and a round million or milliard takes no "un"
+        (TLFi "millionième": "Qui occupe le rang marqué par le nombre d'un
+        million")."""
         if not isinstance(number, (int, float)) or int(number) == 0:
             return super().pronounce_ordinal(number, gender, scale)
         if number < 0:

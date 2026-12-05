@@ -46,8 +46,12 @@ def swap_gender_oc(word: str, gender: GrammaticalGender) -> str:
 
 def pluralize_oc(word: str) -> str:
     """Pluralize an Occitan word.
-    Noun classes after the Ubaud Diccionari ortografic gramatical e morfologic de
-    l'occitan: -tz -> -ses ("votz" -> "voses"), -ç -> -ces ("tèrç" -> "tèrces")."""
+
+    Noun classes after the Diccionari ortografic gramatical e morfologic de
+    l'occitan (Ubaud): consonant+vowel plus -is/-f/-g/-ns/-st/-sc/-xt finals
+    take -es; -tz loses the z and takes -ses ("votz" -> "voses"); -ç becomes
+    -ces ("tèrç" -> "tèrces"); everything else takes -s.
+    """
     if word.endswith("tz"):
         return word[:-2] + "ses"  # votz -> voses
     if word.endswith("ç"):
