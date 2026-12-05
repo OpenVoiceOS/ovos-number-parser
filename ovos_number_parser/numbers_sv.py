@@ -16,8 +16,7 @@
 from decimal import Decimal
 from math import floor
 
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import (convert_to_mixed_fraction, Token, GrammaticalGender, warn_reader_removed)
+from ovos_number_parser.util import (convert_to_mixed_fraction, GrammaticalGender)
 
 _NUM_STRING_SV = {
     0: 'noll',
@@ -358,38 +357,3 @@ def pronounce_ordinal_sv(number):
     # magnitude word stays cardinal; only the remainder is the ordinal
     return pronounce_number_sv(number - rem).strip() + ' ' \
         + pronounce_ordinal_sv(rem)
-
-
-def _find_numbers_in_text(tokens):
-    """Finds duration related numbers in texts and makes a list of mappings.
-
-    The mapping will be for number to token that created it, if no number was
-    created from the token the mapping will be from None to the token.
-
-    The function is optimized to generate data that can be parsed to a duration
-    so it returns the list in reverse order to make the "size" (minutes/hours/
-    etc.) come first and the related numbers afterwards.
-
-    Args:
-        tokens: Tokens to parse
-
-    Returns:
-        list of (number, token) tuples
-    """
-    warn_reader_removed("_find_numbers_in_text", 'ovos_number_parser.extract_number_spans(text, "sv")')
-    parts = []
-    for tok in tokens:
-        res = 0.25 if tok.word == 'kvart' else numtag_readers.extract_number(tok.word, "sv")
-        if res:
-            parts.insert(0, (res, tok))
-            # Special case for quarter of an hour
-            if tok.word == 'kvart':
-                parts.insert(0, (None, Token('timmar', index=-1)))
-        elif tok.word in ['halvtimme', 'halvtimma']:
-            parts.insert(0, (30, tok))
-            parts.insert(0, (None, Token('minuter', index=-1)))
-        else:
-            parts.insert(0, (None, tok))
-    return parts
-
-

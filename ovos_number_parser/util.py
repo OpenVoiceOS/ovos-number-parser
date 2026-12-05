@@ -1,19 +1,9 @@
 import math
-import warnings
 from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 from enum import Enum
 from typing import List, Dict, NamedTuple, Union, Any, Tuple, Optional, Callable
 import re
-
-from ovos_number_parser.version import VERSION_MAJOR
-
-
-def warn_reader_removed(name: str, use: str) -> None:
-    """Warn that the reader ``name`` is removed in the next major release."""
-    warnings.warn(f"{name} is deprecated and is removed in {VERSION_MAJOR + 1}.0.0; use {use}",
-                  DeprecationWarning, stacklevel=3)
-
 
 class Token(NamedTuple):
     word: str
@@ -311,12 +301,6 @@ class RomanceNumberExtractor:
     def __init__(self, vocab: NumberVocabulary):
         self.vocab = vocab
 
-
-    def numbers_to_digits(self, utterance: str, scale: Optional[Scale] = None) -> str:
-        """Deprecated: use ``ovos_number_parser.numbers_to_digits(utterance, lang)``."""
-        from ovos_number_parser import numtag_readers
-        warn_reader_removed("numbers_to_digits", "ovos_number_parser.numbers_to_digits(utterance, lang)")
-        return numtag_readers.numbers_to_digits(utterance, self.vocab.LANG, scale)
 
 
     def pronounce_number(self,

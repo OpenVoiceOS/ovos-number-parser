@@ -24,8 +24,6 @@ from decimal import Decimal
 from math import floor
 
 from ovos_number_parser.util import convert_to_mixed_fraction
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 _NUM_STRING_ET = {
     0: 'null',
@@ -300,15 +298,3 @@ def nice_number_et(number, speech=True, denominators=range(1, 21)):
     if whole == 0:
         return frac
     return '{} ja {}'.format(whole, frac)
-
-
-def is_ordinal_et(input_str):
-    """Deprecated: use ``ovos_number_parser.is_ordinal(text, "et")``."""
-    warn_reader_removed("is_ordinal_et", 'ovos_number_parser.is_ordinal(text, "et")')
-    return numtag_readers.is_ordinal(input_str, "et")
-
-
-def extract_number_et(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "et")``."""
-    warn_reader_removed("extract_number_et", 'ovos_number_parser.extract_number(text, "et")')
-    return numtag_readers.extract_number(text, "et", short_scale, ordinals)

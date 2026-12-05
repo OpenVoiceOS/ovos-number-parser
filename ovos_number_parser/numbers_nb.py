@@ -28,8 +28,7 @@ Sources:
 from decimal import Decimal
 from math import floor
 
-from ovos_number_parser.util import (convert_to_mixed_fraction, GrammaticalGender, Scale, warn_reader_removed)
-from ovos_number_parser import numtag_readers
+from ovos_number_parser.util import (convert_to_mixed_fraction, GrammaticalGender)
 
 # indefinite articles are homographs of "one"
 #: the numeral 1 before a feminine or neuter noun. Wiktionary "ett" (Norwegian
@@ -353,15 +352,3 @@ def pronounce_number_nb(number, places=2, short_scale=False,
 def pronounce_ordinal_nb(number):
     """Pronounce a number as a Bokmål ordinal: 21 -> "tjueførste"."""
     return _pronounce_ordinal(number, _TABLES_NB)
-
-
-def is_ordinal_nb(input_str):
-    """Deprecated: use ``ovos_number_parser.is_ordinal(text, "nb")``."""
-    warn_reader_removed("is_ordinal_nb", 'ovos_number_parser.is_ordinal(text, "nb")')
-    return numtag_readers.is_ordinal(input_str, "nb")
-
-
-def numbers_to_digits_nb(text, short_scale=False, ordinals=False, fractions=True):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "nb")``."""
-    warn_reader_removed("numbers_to_digits_nb", 'ovos_number_parser.numbers_to_digits(text, "nb")')
-    return numtag_readers.numbers_to_digits(text, "nb", Scale.SHORT if short_scale else Scale.LONG, ordinals)

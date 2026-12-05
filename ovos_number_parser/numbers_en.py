@@ -19,8 +19,7 @@ from collections import OrderedDict
 from decimal import Decimal
 
 from ovos_number_parser.util import (invert_dict, scientific_parts,
-                                     round_half_up, Scale, warn_reader_removed)
-from ovos_number_parser import numtag_readers
+                                     round_half_up)
 
 
 _NUM_STRING_EN = {
@@ -564,15 +563,3 @@ def pronounce_number_en(number, places=2, short_scale=True, scientific=False,
         for char in _num_str:
             result += " " + number_names[int(char)]
     return result
-
-
-def numbers_to_digits_en(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "en")``."""
-    warn_reader_removed("numbers_to_digits_en", 'ovos_number_parser.numbers_to_digits(text, "en")')
-    return numtag_readers.numbers_to_digits(text, "en", Scale.SHORT if short_scale else Scale.LONG, ordinals)
-
-
-def extract_number_en(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "en")``."""
-    warn_reader_removed("extract_number_en", 'ovos_number_parser.extract_number(text, "en")')
-    return numtag_readers.extract_number(text, "en", short_scale, ordinals)

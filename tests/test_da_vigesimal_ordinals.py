@@ -13,8 +13,7 @@ compound puts the unit first and joins it with "og", as the cardinal does
 """
 import unittest
 
-from ovos_number_parser import extract_number
-from ovos_number_parser.numbers_da import is_ordinal_da
+from ovos_number_parser import extract_number, is_ordinal
 
 TENS = {40: ("fyrretyvende", "fyrrende"),
         50: ("halvtredsindstyvende", "halvtredsende"),
@@ -33,7 +32,7 @@ class TestVigesimalOrdinals(unittest.TestCase):
         for value, words in TENS.items():
             for word in words:
                 with self.subTest(word=word):
-                    self.assertEqual(is_ordinal_da(word), value)
+                    self.assertEqual(is_ordinal(word, "da"), value)
 
     def test_unit_og_ten(self):
         for value, words in TENS.items():
@@ -41,7 +40,7 @@ class TestVigesimalOrdinals(unittest.TestCase):
                 for unit, unit_value in UNITS:
                     compound = f"{unit}og{word}"
                     with self.subTest(word=compound):
-                        self.assertEqual(is_ordinal_da(compound),
+                        self.assertEqual(is_ordinal(compound, "da"),
                                          unit_value + value)
 
     def test_in_a_sentence(self):
@@ -54,12 +53,12 @@ class TestVigesimalOrdinals(unittest.TestCase):
         for word, value in [("tyvende", 20), ("enogtyvende", 21),
                             ("tredivte", 30), ("femogtredivte", 35)]:
             with self.subTest(word=word):
-                self.assertEqual(is_ordinal_da(word), value)
+                self.assertEqual(is_ordinal(word, "da"), value)
 
     def test_a_cardinal_ten_is_no_ordinal(self):
         for word in ("fyrre", "halvtreds", "tres", "firs", "halvfems"):
             with self.subTest(word=word):
-                self.assertIs(is_ordinal_da(word), False)
+                self.assertIs(is_ordinal(word, "da"), False)
 
 
 if __name__ == "__main__":

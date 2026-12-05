@@ -26,8 +26,7 @@ import re
 from decimal import Decimal
 from math import floor
 
-from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender, Scale, warn_reader_removed)
-from ovos_number_parser import numtag_readers
+from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender)
 
 #: the last word of a whole number before a common-gender (FEMININE) or neuter
 #: noun (ICU RBNF da spellout-cardinal-common and -neuter: "hundrede og en",
@@ -171,12 +170,6 @@ for _scale_number, _scale_word in _LONG_SCALE.items():
 
 # _EXTRA_SPACE_DA = " "
 _EXTRA_SPACE_DA = ""
-
-
-def is_ordinal_da(input_str):
-    """Deprecated: use ``ovos_number_parser.is_ordinal(text, "da")``."""
-    warn_reader_removed("is_ordinal_da", 'ovos_number_parser.is_ordinal(text, "da")')
-    return numtag_readers.is_ordinal(input_str, "da")
 
 
 def nice_number_da(number, speech=True, denominators=range(1, 21)):
@@ -427,9 +420,3 @@ def pronounce_ordinal_da(number, gender=GrammaticalGender.MASCULINE):
         return cardinal + "sende"
     # 20-29 and 40+ both just append the cardinal's usual +nde/+ende
     return cardinal + ("nde" if cardinal[-1:] == 'e' else "ende")
-
-
-def numbers_to_digits_da(text, short_scale=False, ordinals=False, fractions=True):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "da")``."""
-    warn_reader_removed("numbers_to_digits_da", 'ovos_number_parser.numbers_to_digits(text, "da")')
-    return numtag_readers.numbers_to_digits(text, "da", Scale.SHORT if short_scale else Scale.LONG, ordinals)

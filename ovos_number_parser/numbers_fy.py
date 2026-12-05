@@ -2,8 +2,6 @@ from decimal import Decimal
 from math import floor
 
 from ovos_number_parser.util import convert_to_mixed_fraction, invert_dict
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 
 _NUM_STRING_FY = {
@@ -303,9 +301,3 @@ def pronounce_ordinal_fy(number):
         tens = number - ones
         return _NUM_STRING_FY[ones] + "en" + _ORDINAL_STRING_BASE_FY[tens]
     return pronounce_number_fy(number) + "ste"
-
-
-def extract_number_fy(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "fy")``."""
-    warn_reader_removed("extract_number_fy", 'ovos_number_parser.extract_number(text, "fy")')
-    return numtag_readers.extract_number(text, "fy", short_scale, ordinals)

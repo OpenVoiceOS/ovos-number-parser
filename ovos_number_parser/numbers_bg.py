@@ -29,8 +29,6 @@ from decimal import Decimal
 from collections import OrderedDict
 
 from ovos_number_parser.util import convert_to_mixed_fraction, invert_dict, scientific_parts
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 _NUM_STRING_BG = {
     0: 'нула',
@@ -419,9 +417,3 @@ def pronounce_number_bg(number, places=2, short_scale=True, scientific=False,
         for char in _num_str:
             result += " " + _NUM_STRING_BG[int(char)]
     return result
-
-
-def extract_number_bg(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "bg")``."""
-    warn_reader_removed("extract_number_bg", 'ovos_number_parser.extract_number(text, "bg")')
-    return numtag_readers.extract_number(text, "bg", short_scale, ordinals)

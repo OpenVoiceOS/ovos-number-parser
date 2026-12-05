@@ -7,8 +7,7 @@ pairs follow the "milliomodik" and "milliárdodik" pattern.
 from decimal import Decimal, ROUND_HALF_UP
 from math import floor
 
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import convert_to_mixed_fraction, scientific_parts, warn_reader_removed
+from ovos_number_parser.util import convert_to_mixed_fraction, scientific_parts
 
 _NUM_STRING_HU = {
     0: 'nulla',
@@ -380,9 +379,3 @@ def pronounce_ordinal_hu(number):
 # that only appear inside compounds ("két", "huszon")
 _STRING_NUM_HU = {word: val for val, word in _NUM_STRING_HU.items()}
 _STRING_NUM_HU["két"] = 2
-
-
-def extract_number_hu(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "hu")``."""
-    warn_reader_removed("extract_number_hu", 'ovos_number_parser.extract_number(text, "hu")')
-    return numtag_readers.extract_number(text, "hu", short_scale, ordinals)

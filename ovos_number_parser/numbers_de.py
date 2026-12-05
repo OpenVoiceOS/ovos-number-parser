@@ -1,11 +1,8 @@
-import re
 from collections import OrderedDict
 from decimal import Decimal
 from math import floor
 
-from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender, numeric_value, Scale,
-                                     warn_reader_removed)
-from ovos_number_parser import numtag_readers
+from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender)
 
 #: the final 1 of a whole number before a feminine or neuter noun (ICU RBNF de
 #: spellout-cardinal-feminine and -neuter: "eine", "einhunderteine", "ein").
@@ -16,12 +13,6 @@ _GENDERED_ONE_DE = {
     GrammaticalGender.NEUTRAL: "ein",
 }
 
-
-#: German groups the digits of a whole number by threes with ".", and marks
-#: the decimal with "," (CLDR de): "12.000" is 12000, "12.000,5" is 12000.5
-_DIGIT_GROUP_MARK_DE = "."
-_GROUPED_DIGITS_DE = re.compile(
-    rf"-?[1-9]\d{{0,2}}(?:{re.escape(_DIGIT_GROUP_MARK_DE)}\d{{3}})+(?:,\d+)?")
 
 # _SPOKEN_NUMBER
 _NUM_STRING = {
@@ -434,42 +425,3 @@ def pronounce_ordinal_de(number):
     if number == 0:
         return "nullte"
     return pronounce_number_de(number) + "ste"
-
-
-def _get_ordinal_index(input_str: str, type_: type = str):
-    warn_reader_removed("_get_ordinal_index", 'ovos_number_parser.is_ordinal(text, "de")')
-    if input_str.endswith(".") and is_numeric_de(input_str[:-1]):
-        return type_(input_str.replace(".", ""))
-    value = numtag_readers.is_ordinal(input_str, "de")
-    return type_(value) if value else value
-
-
-def _ungroup_digits_de(word: str) -> str:
-    if _GROUPED_DIGITS_DE.fullmatch(word):
-        return word.replace(_DIGIT_GROUP_MARK_DE, "").replace(",", ".")
-    return word
-
-
-def is_numeric_de(input_str):
-    """
-    Takes in a string and tests to see if it is a number.
-
-    Args:
-        text (str): string to test if a number
-    Returns:
-        (bool): True if a number, else False
-    """
-    # da float("1.") = 1.0
-    if input_str.endswith('.'):
-        return False
-    try:
-        numeric_value(_ungroup_digits_de(input_str))
-        return True
-    except ValueError:
-        return False
-
-
-def numbers_to_digits_de(text, short_scale=False, ordinals=False, fractions=True):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "de")``."""
-    warn_reader_removed("numbers_to_digits_de", 'ovos_number_parser.numbers_to_digits(text, "de")')
-    return numtag_readers.numbers_to_digits(text, "de", Scale.SHORT if short_scale else Scale.LONG, ordinals)

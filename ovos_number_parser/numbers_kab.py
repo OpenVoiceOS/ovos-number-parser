@@ -26,8 +26,7 @@ Sources:
 """
 from typing import Union
 
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import GrammaticalGender, warn_reader_removed
+from ovos_number_parser.util import GrammaticalGender
 
 # pan-Amazigh cardinals, masculine (pronunciation defaults)
 _UNITS_AMAZIGH_M = {0: "ilem", 1: "yiwen", 2: "sin", 3: "kṛaḍ", 4: "kuẓ",
@@ -115,12 +114,3 @@ def pronounce_ordinal_kab(number: Union[int, float],
             else "amezwaru"
     marker = "tis" if gender == GrammaticalGender.FEMININE else "wis"
     return f"{marker} {pronounce_number_kab(number, gender=gender)}"
-
-
-def extract_number_kab(text: str, short_scale: bool = False,
-                       ordinals: bool = False) -> Union[int, float, bool]:
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "kab")``."""
-    warn_reader_removed("extract_number_kab", 'ovos_number_parser.extract_number(text, "kab")')
-    return numtag_readers.extract_number(text, "kab", short_scale, ordinals)
-
-

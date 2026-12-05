@@ -1,6 +1,7 @@
 import unittest
+import warnings
 
-from ovos_number_parser import extract_number, numbers_to_digits
+from ovos_number_parser import extract_number, numbers_to_digits, pronounce_fraction, pronounce_ordinal
 from ovos_number_parser.util import GrammaticalGender
 from ovos_number_parser.numbers_gl import GL
 
@@ -237,6 +238,23 @@ class TestRoundTripGL(unittest.TestCase):
             spoken = GL.pronounce_number(v)
             self.assertAlmostEqual(extract_number(spoken, lang="gl"), v, places=5,
                                    msg=f"negative round-trip failed for {v}: {spoken!r}")
+
+
+class TestPublicCallsDoNotWarn(unittest.TestCase):
+
+    def test_pronounce_fraction_gl_does_not_warn(self):
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            spoken = pronounce_fraction("3/4", "gl")
+        self.assertEqual(spoken, "tres cuartos")
+        self.assertEqual([str(w.message) for w in caught], [])
+
+    def test_pronounce_ordinal_gl_does_not_warn(self):
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            spoken = pronounce_ordinal(5, "gl")
+        self.assertEqual(spoken, "quinto")
+        self.assertEqual([str(w.message) for w in caught], [])
 
 
 if __name__ == '__main__':

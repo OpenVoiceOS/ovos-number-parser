@@ -22,8 +22,6 @@ from decimal import Decimal
 from math import floor
 
 from ovos_number_parser.util import convert_to_mixed_fraction
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 _NUM_STRING_FI = {
     0: 'nolla',
@@ -282,15 +280,3 @@ def nice_number_fi(number, speech=True, denominators=range(1, 21)):
     if whole == 0:
         return frac
     return '{} ja {}'.format(whole, frac)
-
-
-def is_ordinal_fi(input_str):
-    """Deprecated: use ``ovos_number_parser.is_ordinal(text, "fi")``."""
-    warn_reader_removed("is_ordinal_fi", 'ovos_number_parser.is_ordinal(text, "fi")')
-    return numtag_readers.is_ordinal(input_str, "fi")
-
-
-def extract_number_fi(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "fi")``."""
-    warn_reader_removed("extract_number_fi", 'ovos_number_parser.extract_number(text, "fi")')
-    return numtag_readers.extract_number(text, "fi", short_scale, ordinals)
