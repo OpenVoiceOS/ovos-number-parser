@@ -16,8 +16,9 @@
 from decimal import Decimal
 from collections import OrderedDict
 
-from ovos_number_parser.util import convert_to_mixed_fraction, invert_dict, GrammaticalGender, scientific_parts
+from ovos_number_parser.util import convert_to_mixed_fraction, GrammaticalGender, scientific_parts
 from ovos_number_parser import numtag_readers
+from ovos_number_parser.numtag_writers import spell_number
 from ovos_number_parser.util import warn_reader_removed
 from ovos_number_parser.util import Scale
 
@@ -336,6 +337,12 @@ def pronounce_number_pl(num, places=2, short_scale=True, scientific=False,
     Returns:
         (str): The pronounced number
     """
+    # numtag rounds the decimals and speaks a scientific form of its own, so
+    # a fraction and the scientific form stay on the code below
+    if not scientific and not scientific_run and (isinstance(num, int) or float(num).is_integer()):
+        spoken = spell_number(int(num), "pl", ordinal=ordinals, gender=gender)
+        if spoken is not None:
+            return spoken
     # deal with infinity
     if num == float("inf"):
         return "nieskończoność"
@@ -519,42 +526,6 @@ def pronounce_number_pl(num, places=2, short_scale=True, scientific=False,
             last = _ordinal_gender_pl(last, gender)
         result = " ".join(head + [last])
     return result
-
-
-def generate_plurals_pl(originals):
-    """
-    Return a new set or dict containing the plural form of the original values,
-
-    In English this means all with 's' appended to them.
-
-    Args:
-        originals set(str) or dict(str, any): values to pluralize
-
-    Returns:
-        set(str) or dict(str, any)
-
-    """
-    if isinstance(originals, dict):
-        result = {key + 'y': value for key, value in originals.items()}
-        result = {**result, **{key + 'ów': value for key, value in originals.items()}}
-        result = {**result, **{'tysiące': 1000, 'tysięcy': 1000}}
-
-        return result
-
-    result = {value + "y" for value in originals}
-    result = result.union({value + "ów" for value in originals})
-    result = result.union({'tysiące', 'tysięcy'})
-
-    return result
-
-
-_STRING_NUM_PL = invert_dict(_NUM_STRING_PL)
-_STRING_NUM_PL.update(generate_plurals_pl(_STRING_NUM_PL))
-_STRING_NUM_PL.update({
-    'pół': 0.5,
-    'połówka': 0.5,
-    'połowa': 0.5,
-})
 
 
 _ORDINAL_HUNDREDS_PL = {
