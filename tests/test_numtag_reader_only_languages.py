@@ -65,6 +65,9 @@ class TestReaderOnlyLanguages(unittest.TestCase):
 #: lexicon entry; the comment names the source of its ``source`` field
 SPOKEN = [
     ("bn", 21, False, "একুশ"),
+    # a decimal reads digit by digit, as unicode-rbnf read Nepali: 3.14 is three, the mark, one, four
+    ("ne", 3.14, False, "तिन दशमलव एक चार"),
+    ("bn", 3.14, False, "তিন দশমিক এক চার"),
     ("bn", 7, False, "সাত"),  # en.wiktionary "Appendix:Bengali numerals", row 7
     ("bn", 15, False, "পনেরো"),  # en.wiktionary "Appendix:Bengali numerals", row 15
     ("bn", 40, False, "চল্লিশ"),  # en.wiktionary "Appendix:Bengali numerals", row 40

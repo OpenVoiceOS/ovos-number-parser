@@ -793,8 +793,8 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_uk(number, places, short_scale, scientific, ordinals,
                                    gender=gender)
     if lang2 in NUMTAG_WRITERS:
-        spoken = spell_number(number, lang2, ordinal=ordinals, digits=digits,
-                              gender=gender, places=places)
+        # no ``digits``: unicode-rbnf read each decimal digit, and numtag does so by default
+        spoken = spell_number(number, lang2, ordinal=ordinals, gender=gender, places=places)
         if spoken is not None:
             return spoken
     # fallback to unicode RBNF
