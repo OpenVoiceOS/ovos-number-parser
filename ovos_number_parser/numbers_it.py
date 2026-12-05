@@ -496,7 +496,9 @@ def _ordinal_it(number: int) -> str:
 def pronounce_ordinal_it(number: int,
                          gender: GrammaticalGender = GrammaticalGender.MASCULINE
                          ) -> str:
-    """Spoken Italian ordinal of a whole number."""
+    """Spoken Italian ordinal of a whole number.
+    Up to ten an own form; above, the cardinal takes -esimo (``_esimo_it``); from a
+    million up see ``_ordinal_from_a_million_it``. The feminine ends in -a."""
     words = None
     if number - 1000 in _SPACED_AFTER_MILLESIMO_IT:
         words = ["millesimo", _SPACED_AFTER_MILLESIMO_IT[number - 1000]]

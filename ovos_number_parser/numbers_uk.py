@@ -623,7 +623,8 @@ def _ordinal_uk(n, short_scale=True):
 
 
 def pronounce_ordinal_uk(number, gender=GrammaticalGender.MASCULINE):
-    """Pronounce a number as a Ukrainian ordinal in the nominative."""
+    """Pronounce a number as a Ukrainian ordinal in the nominative.
+    Only the final word is ordinal; preceding groups stay cardinal."""
     number = int(number)
     if number <= 0:
         raise ValueError("Ukrainian ordinals start at 1")

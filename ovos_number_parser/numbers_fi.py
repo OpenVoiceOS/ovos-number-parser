@@ -179,14 +179,18 @@ _ORDINAL_SCALES_FI = ((10 ** 12, 'biljoonas'), (10 ** 9, 'miljardis'),
 
 
 def _ordinal_multiplier_fi(number):
-    """Ordinal stem of a scale-word multiplier (before "tuhannes"/"miljoonas")."""
+    """Ordinal stem of a scale-word multiplier (before "tuhannes"/"miljoonas").
+    The compositive stem, not the standalone form: 2000 -> "kahdestuhannes" (Kotus,
+    Kielitoimiston ohjepankki, "järjestyslukujen taivuttaminen")."""
     if number in _ORDINAL_UNITS_COMPOUND_FI and number < 10:
         return _ORDINAL_UNITS_COMPOUND_FI[number]
     return pronounce_ordinal_fi(number)
 
 
 def pronounce_ordinal_fi(number):
-    """Pronounce a number as a Finnish ordinal."""
+    """Pronounce a number as a Finnish ordinal.
+    Every inflectable part takes the compositive stem (Kotus, Kielitoimiston
+    ohjepankki, "järjestyslukujen taivuttaminen"): 2000000 -> "kahdesmiljoonas"."""
     # only for whole positive numbers including zero
     if number < 0 or number != int(number):
         return number

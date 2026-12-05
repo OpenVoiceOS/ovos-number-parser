@@ -152,7 +152,10 @@ def _cardinal_he(number, feminine=False):
 
 def pronounce_number_he(number, places=2, scientific=False, ordinals=False,
                         feminine=True):
-    """Convert a number to its spoken Hebrew equivalent."""
+    """Convert a number to its spoken Hebrew equivalent.
+    Feminine is the default: the Academy of the Hebrew Language ("4.3 השימוש בשם המספר")
+    rules that an unspecified number is feminine. Callers with a masculine noun context
+    (some date fields) pass feminine=False."""
     if number == float("inf"):
         return _INFINITY_HE
     if number == float("-inf"):
@@ -201,7 +204,9 @@ def pronounce_ordinal_he(number):
 
 
 def nice_number_he(number, speech=True, denominators=range(1, 11)):
-    """Hebrew helper for nice_number"""
+    """Hebrew helper for nice_number.
+    Fraction nouns exist for denominators 2-10, so the default is [1 .. 10];
+    numerators 2+ take the plural ("שני שלישים")."""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         return str(round(number, 3))

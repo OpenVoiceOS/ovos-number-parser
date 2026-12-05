@@ -90,7 +90,9 @@ def _prepare(text: str) -> str:
 
 def number(value: str, kind: Kind = Kind.DECIMAL) -> Optional[Union[int, float]]:
     """The ``int`` or ``float`` of a numtag value of ``kind``, or None when the value is
-    an integer with more digits than ``str`` can write."""
+    an integer with more digits than ``str`` can write.
+    When a ``float`` cannot hold the fraction or the value, a decimal rounds half up to
+    an ``int``, and a mixed number ("9007199254740993 1/2") gives its whole part with every digit."""
     whole = value.lstrip("-").split(".")[0].split("/")[0]
     if len(whole) > sys.get_int_max_str_digits() > 0:
         return None
@@ -187,7 +189,10 @@ def _fraction_words(text: str, lang: str, scale: Optional[Scale]) -> str:
 
 def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
                       ordinals: bool = False) -> str:
-    """``utterance`` with each number written in words put in digits."""
+    """``utterance`` with each number written in words put in digits.
+    Digits stay as written ("Version 2.0", "007"), in Western digits ("٠٠٧" -> "007");
+    a sign word gives the signed value ("minus 5" -> "-5"); ordinals stay unless
+    ``ordinals`` is true; German "um 13.30 Uhr" becomes "um 13:30 Uhr"."""
     out, at = [], 0
     found = mentions(utterance, lang, ordinals=True, scale=scale)
     base = _base(lang)

@@ -6,7 +6,9 @@ from ovos_number_parser.util import (convert_to_mixed_fraction, Scale, Grammatic
 
 
 def swap_gender_es(word: str, gender: GrammaticalGender) -> str:
-    """Swap a Castilian number word to the requested grammatical gender."""
+    """Swap a Castilian number word to the requested grammatical gender.
+    Only "uno"/"veintiuno" and the hundreds inflect; all else, and the apocopated
+    NEUTRAL forms before scale nouns, stay unchanged."""
     if gender == GrammaticalGender.FEMININE:
         if word.endswith("ientos"):  # doscientas ... quinientas ... novecientas
             return word[:-2] + "as"
@@ -406,7 +408,8 @@ def fraction_noun_es(denominator: int, plural: bool = False) -> str:
 
 
 def pronounce_number_es(number, places=2, short_scale=False):
-    """Convert a number to its spoken Castilian Spanish form."""
+    """Convert a number to its spoken Castilian Spanish form.
+    Long scale by default; decimals digit by digit ("tres coma uno cuatro")."""
     scale = Scale.SHORT if short_scale else _ES.DEFAULT_SCALE
     return ES.pronounce_number(number, places=places, scale=scale,
                                digits=DigitPronunciation.DIGIT_BY_DIGIT)

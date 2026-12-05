@@ -187,7 +187,10 @@ def _spell_cardinal_eu(n):
 
 
 def pronounce_number_eu(num, places=2):
-    """Convert a number to its spoken Basque equivalent."""
+    """Convert a number to its spoken Basque equivalent.
+    Euskaltzaindia Araua 7 ("Zenbakien idazkeraz", 1994): long scale, milioi 10^6,
+    bilioi 10^12, trilioi 10^18; 10^9 is "mila milioi". Values that round away at
+    ``places`` and integer-valued floats get no koma tail."""
     result = ""
     if num < 0:
         result = "minus "

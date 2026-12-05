@@ -200,7 +200,8 @@ def nice_number_hr(number, speech=True, denominators=range(1, 21)):
 
 def pronounce_number_hr(number, places=2, short_scale=True, scientific=False,
                         ordinals=False):
-    """Convert a number to it's spoken equivalent"""
+    """Convert a number to its spoken Croatian equivalent.
+    Croatian uses the long scale only; short_scale is ignored."""
     num = number
     if num == float("inf"):
         return "beskonačnost"
@@ -334,7 +335,8 @@ def pronounce_number_hr(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_hr(number):
-    """Pronounce a number as a Croatian ordinal."""
+    """Pronounce a number as a Croatian ordinal.
+    Only the last element takes the ordinal form: 21 -> "dvadeset prvi"."""
     number = int(number)
     if number <= 0:
         raise ValueError("Croatian ordinals start at 1")

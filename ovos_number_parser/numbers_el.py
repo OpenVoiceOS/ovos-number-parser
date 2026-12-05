@@ -142,7 +142,8 @@ def _cardinal_el(number: int) -> str:
 
 
 def pronounce_number_el(number, places=2, scientific=False, ordinals=False):
-    """Convert a number to its spoken Modern Greek equivalent."""
+    """Convert a number to its spoken Modern Greek equivalent.
+    Neuter citation forms; decimals digit by digit after "κόμμα"."""
     if number == float("inf"):
         return _INFINITY_EL
     if number == float("-inf"):
@@ -200,7 +201,9 @@ def pronounce_ordinal_el(number):
 
 
 def nice_number_el(number, speech=True, denominators=range(1, 11)):
-    """Greek helper for nice_number"""
+    """Greek helper for nice_number.
+    Fraction nouns exist for denominators 2-10, so the default is [1 .. 10];
+    numerators above 1 take the neuter plural ("δύο τρίτα")."""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         return str(round(number, 3))

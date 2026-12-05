@@ -302,7 +302,8 @@ def pronounce_number_da(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_da(number, gender=GrammaticalGender.MASCULINE):
-    """This function pronounces a number as an ordinal"""
+    """Pronounce a number as a Danish ordinal.
+    NEUTRAL gives the neuter "andet" for 2 (ICU RBNF da spellout-ordinal-neuter)."""
 
     # ordinals 0-19 are irregular (11/12 use a -te suffix on a truncated
     # stem, 13-19 use -de not -ende since the cardinal already ends "-en")

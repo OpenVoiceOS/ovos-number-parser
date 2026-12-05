@@ -81,8 +81,7 @@ def pluralize_fr(word):
 # vigesimal in the 70s/80s/90s and the standalone twenties/teens are single
 # words; the standard-French (France) system used here follows the Académie
 # francaise numeral rules and the 1990 rectifications orthographiques
-# (Journal officiel de la Republique francaise, 6 dec. 1990) - see the
-# extract_number_fr docstring for the full citation. The vigesimal tens and
+# (Journal officiel de la Republique francaise, 6 dec. 1990). The vigesimal tens and
 # the invariable "et"/"tiers"/"demi" quirks are handled by the French hooks
 # below rather than by editing the shared engine.
 _FR = NumberVocabulary(
@@ -233,7 +232,9 @@ _FR = NumberVocabulary(
 )
 
 class FrenchNumberExtractor(RomanceNumberExtractor):
-    """French pronunciation overrides for the shared Romance engine."""
+    """French pronunciation overrides for the shared Romance engine.
+    17-19 are compounds ("dix-sept"); "et" joins X1 in 20-60 and 71, never 81/91;
+    70-99 are vigesimal; plural -s only on a bare round hundred ("deux cents")."""
 
     def __init__(self, vocab, decimal_tens=None):
         super().__init__(vocab)
@@ -312,7 +313,10 @@ class FrenchNumberExtractor(RomanceNumberExtractor):
                          gender=GrammaticalGender.MASCULINE,
                          _force_hundreds_join=False, _under_higher_scale=False,
                          _fraction_digits=False):
-        """French-specific top-level quirks that predate the shared engine."""
+        """French-specific top-level quirks.
+        Magnitudes from 10 ** 15 up fall back to a raw numeral, which ``pronounce_number``
+        reads scientifically; an integer-valued float ("80.0") becomes an int, so it
+        never enters the decimal branch."""
         if digits is None:
             digits = DigitPronunciation.DIGIT_BY_DIGIT
         if ordinals or not isinstance(number, (int, float)) \
@@ -344,7 +348,10 @@ class FrenchNumberExtractor(RomanceNumberExtractor):
 
     def pronounce_ordinal(self, number, gender=GrammaticalGender.MASCULINE,
                           scale=None):
-        """The ordinal is the cardinal with the suffix -ième on its last word."""
+        """The ordinal is the cardinal with the suffix -ième on its last word.
+        TLFi "-ième", "cinquième", "neuvième", "quatre-vingtième", "unième", "millionième":
+        mute e drops, cinq -> cinqu-, neuf -> neuv-, plural -s drops, final "un" -> "unième";
+        rank 1 is "premier"/"première"; a round million or milliard takes no "un"."""
         if not isinstance(number, (int, float)) or int(number) == 0:
             return super().pronounce_ordinal(number, gender, scale)
         if number < 0:

@@ -251,7 +251,8 @@ def pronounce_number_fa(number, places=2, scientific=False,
 
 
 def pronounce_ordinal_fa(number):
-    """Pronounce a number as a Farsi ordinal."""
+    """Pronounce a number as a Farsi ordinal.
+    1 is "اول"; up to 20 named forms; above, the cardinal takes "م" ("ام" after a vowel)."""
     number = int(number)
     if number <= 0:
         raise ValueError("Farsi ordinals start at 1")

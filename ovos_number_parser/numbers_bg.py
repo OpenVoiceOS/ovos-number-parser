@@ -348,7 +348,8 @@ def nice_number_bg(number, speech=True, denominators=range(1, 21)):
 
 def pronounce_number_bg(number, places=2, short_scale=True, scientific=False,
                         ordinals=False):
-    """Convert a number to it's spoken equivalent"""
+    """Convert a number to its spoken Bulgarian equivalent.
+    Bulgarian has one scale; short_scale is ignored."""
     num = number
     if num == float("inf"):
         return "безкрайност"

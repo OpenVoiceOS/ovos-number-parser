@@ -251,8 +251,7 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
     For example, '5.2' would return 'beş nöqtə iki'
 
     Word forms follow standard Azerbaijani cardinal structure (yüz, min,
-    milyon spoken as separate words; see "Say (dilçilik)", az.wikipedia), so
-    the output round-trips through extract_number_az.
+    milyon spoken as separate words; see "Say (dilçilik)", az.wikipedia).
 
     Args:
         num(float or int): the number to pronounce (under 100)

@@ -334,7 +334,9 @@ def nice_number_nb(number, speech=True, denominators=range(1, 21)):
 def pronounce_number_nb(number, places=2, short_scale=False,
                         scientific=False, ordinals=False,
                         gender=GrammaticalGender.MASCULINE):
-    """Convert a number to its spoken Bokmål equivalent."""
+    """Convert a number to its spoken Bokmål equivalent.
+    Official modern forms "sju"/"tjue" (1951 counting reform); 1 takes the form of
+    ``gender`` ("ei", "ett")."""
     if ordinals:
         return pronounce_ordinal_nb(number)
     spoken = _pronounce_number(number, _TABLES_NB, places)

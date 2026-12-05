@@ -45,7 +45,9 @@ def swap_gender_oc(word: str, gender: GrammaticalGender) -> str:
 
 
 def pluralize_oc(word: str) -> str:
-    """Pluralize an Occitan word."""
+    """Pluralize an Occitan word.
+    Noun classes after the Ubaud Diccionari ortografic gramatical e morfologic de
+    l'occitan: -tz -> -ses ("votz" -> "voses"), -ç -> -ces ("tèrç" -> "tèrces")."""
     if word.endswith("tz"):
         return word[:-2] + "ses"  # votz -> voses
     if word.endswith("ç"):
@@ -177,7 +179,7 @@ _OC = NumberVocabulary(
         }
     },
     ALT_SPELLINGS={
-        # variant spellings of 8 and 80
+        # variant spellings of 8 and 80 (issue #302, native reporter)
         'ueit': 8,
         'uèit': 8,
         'uòch': 8,  # Montpellier

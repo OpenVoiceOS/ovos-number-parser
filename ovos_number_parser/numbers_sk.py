@@ -242,7 +242,9 @@ def nice_number_sk(number, speech=True, denominators=range(1, 21)):
 
 def pronounce_number_sk(number, places=2, short_scale=True, scientific=False,
                         ordinals=False):
-    """Convert a number to its spoken Slovak equivalent"""
+    """Convert a number to its spoken Slovak equivalent.
+    Word forms follow the Pravidlá slovenského pravopisu, Jazykovedný ústav Ľudovíta
+    Štúra SAV, 3rd ed. 2000. Slovak uses the long scale names; short_scale is ignored."""
     num = number
     if num == float("inf"):
         return "nekonečno"

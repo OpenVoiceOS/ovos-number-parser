@@ -230,7 +230,9 @@ def nice_number_tr(number, speech=True, denominators=range(1, 21)):
 
 def pronounce_number_tr(number, places=2, short_scale=True, scientific=False,
                         ordinals=False):
-    """Convert a number to it's spoken equivalent"""
+    """Convert a number to its spoken Turkish equivalent.
+    Türk Dil Kurumu "Sayıların Yazılışı": each numeral group (yüz, bin, milyon) is a
+    separate word. Turkish uses the short scale only; short_scale is ignored."""
     num = number
     if num == float("inf"):
         return "sonsuzluk"

@@ -327,8 +327,7 @@ def pronounce_number_cs(number, places=2, short_scale=True, scientific=False,
     For example, '5.2' would return 'five point two'
 
     Word forms follow the Internetová jazyková příručka of the Ústav pro jazyk
-    český AV ČR (§791): each numeral group is spoken as separate words, so the
-    output round-trips through extract_number_cs.
+    český AV ČR (§791): each numeral group is spoken as separate words.
 
     Args:
         num(float or int): the number to pronounce (under 100)
@@ -617,7 +616,8 @@ def _ordinal_gender_cs(word, gender):
 
 def pronounce_ordinal_cs(number, gender=GrammaticalGender.MASCULINE,
                          short_scale=False):
-    """Pronounce a number as a Czech ordinal in the nominative."""
+    """Pronounce a number as a Czech ordinal in the nominative.
+    Czech uses the long scale: 10^9 is "miliarda"."""
     number = int(number)
     if number <= 0:
         raise ValueError("Czech ordinals start at 1")
