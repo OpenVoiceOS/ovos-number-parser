@@ -17,7 +17,7 @@ are in `NUMTAG_LANGS` in `ovos_number_parser/numtag_readers.py`. The functions
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`
 and `is_ordinal` follow this route. Writers speak numbers: 40 languages have a
 writer in this package (a `numbers_<code>` module, or `numbers_id` for Malay),
-and unicode-rbnf speaks nine of the other 11. English ordinals also come from unicode-rbnf.
+numtag speaks Bengali, Marwari and Nepali, and unicode-rbnf speaks seven of the other eight. English ordinals also come from unicode-rbnf.
 
 `docs/support_table.py` builds the table below by calling the library. A `yes`
 in a speaking column means the call returns words and no digit for 21, for the
@@ -37,8 +37,8 @@ its first subtag, with regional forms where the language has them.
 | `da-DK` | Danish | yes | module | yes | yes | yes |
 | `kab` | Kabyle | yes | module | yes | yes | yes |
 | `hi-IN` | Hindi | yes | unicode-rbnf | yes | yes | yes |
-| `bn-IN` | Bengali | yes | none | no | no | no |
-| `mwr` | Marwari | yes | none | no | no | no |
+| `bn-IN` | Bengali | yes | numtag | yes | yes | yes |
+| `mwr` | Marwari | yes | numtag | yes | yes | yes |
 | `an` | Aragonese | yes | module | yes | yes | yes |
 | `ar` | Arabic | yes | module | yes | yes | yes |
 | `ast` | Asturian | yes | module | yes | yes | yes |
@@ -65,7 +65,7 @@ its first subtag, with regional forms where the language has them.
 | `mt` | Maltese | yes | unicode-rbnf | yes | no | no |
 | `mwl` | Mirandese | yes | module | yes | yes | yes |
 | `nb` | Norwegian Bokmål | yes | module | yes | yes | yes |
-| `ne` | Nepali | yes | unicode-rbnf | yes | yes | yes |
+| `ne` | Nepali | yes | numtag | yes | yes | yes |
 | `nn` | Norwegian Nynorsk | yes | module | yes | yes | yes |
 | `oc` | Occitan | yes | module | yes | yes | yes |
 | `pl` | Polish | yes | module | yes | yes | yes |
@@ -112,16 +112,19 @@ The five reading functions read these languages.
 
 ```
 
-unicode-rbnf answers `pronounce_number` for nine of these languages.
-`pronounce_number` raises `NotImplementedError` for Bengali and Marwari.
-unicode-rbnf answers `pronounce_ordinal` for `eo`, `hi`, `ja`, `ne`, `sr` and
-`zh` only. The [full function parity](#full-function-parity) does not cover
+numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `mwr` and
+`ne`. For a value that numtag refuses, Nepali falls back to unicode-rbnf, and
+Bengali and Marwari raise `NotImplementedError`. unicode-rbnf answers
+`pronounce_number` for the other eight languages, and `pronounce_ordinal` for
+`eo`, `hi`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover
 these 11 languages.
 
 ```python
 >>> from ovos_number_parser import pronounce_number, pronounce_ordinal
 >>> pronounce_number(21, "eo"), pronounce_ordinal(21, "eo")
 ('dudek unu', 'dudek unua')
+>>> pronounce_number(21, "bn"), pronounce_ordinal(7, "bn")
+('একুশ', 'সপ্তম')
 
 ```
 

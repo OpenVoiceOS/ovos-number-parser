@@ -56,6 +56,7 @@ from ovos_number_parser.numbers_uk import pronounce_number_uk, pronounce_ordinal
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
 from ovos_number_parser import numtag_readers
+from ovos_number_parser.numtag_writers import NUMTAG_WRITERS, spell_number
 
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
@@ -791,6 +792,11 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
     if lang2 == "uk":
         return pronounce_number_uk(number, places, short_scale, scientific, ordinals,
                                    gender=gender)
+    if lang2 in NUMTAG_WRITERS:
+        spoken = spell_number(number, lang2, ordinal=ordinals, digits=digits,
+                              gender=gender, places=places)
+        if spoken is not None:
+            return spoken
     # fallback to unicode RBNF
     return _pronounce_rbnf(number, lang, ordinals, gender)
 
@@ -1145,6 +1151,10 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
             and _ordinal_ru(abs(int(number)), short_scale) is not None:
         # past the scale words of the Russian engine there is no ordinal
         return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
+    if lang2 in NUMTAG_WRITERS:
+        spoken = spell_number(number, lang2, ordinal=True, gender=gender)
+        if spoken is not None:
+            return spoken
     # fallback to unicode RBNF
     return _pronounce_rbnf(number, lang, True, gender)
 

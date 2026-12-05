@@ -1,4 +1,4 @@
-"""The languages that read through numtag and have no writer module.
+"""The languages that read through numtag and have no writer module of their own.
 
 Each row is a sentence of the numtag gold set of its language
 (``tests/gold/<lang>.jsonl`` in the numtag repository), with the value and
@@ -9,7 +9,8 @@ import unittest
 
 from ovos_number_parser import (extract_number, extract_number_spans,
                                 is_fractional, is_ordinal, numbers_to_digits,
-                                numtag_readers, pronounce_number)
+                                numtag_readers, pronounce_number,
+                                pronounce_ordinal)
 
 #: language, sentence, value, span of the number, sentence in digits
 ROWS = [
@@ -60,14 +61,43 @@ class TestReaderOnlyLanguages(unittest.TestCase):
                 self.assertIs(is_ordinal(text, lang), False)
 
 
-class TestWritersStayAsTheyAre(unittest.TestCase):
+#: language, value, cardinal or ordinal, spoken form: each word is a numtag
+#: lexicon entry; the comment names the source of its ``source`` field
+SPOKEN = [
+    ("bn", 21, False, "একুশ"),
+    ("bn", 7, False, "সাত"),  # en.wiktionary "Appendix:Bengali numerals", row 7
+    ("bn", 15, False, "পনেরো"),  # en.wiktionary "Appendix:Bengali numerals", row 15
+    ("bn", 40, False, "চল্লিশ"),  # en.wiktionary "Appendix:Bengali numerals", row 40
+    ("bn", 100, False, "একশো"),  # CLDR common/rbnf/bn.xml "100: <<শো[ >>];"
+    ("bn", 7, True, "সপ্তম"),  # en.wiktionary "Appendix:Bengali numerals", row 7
+    ("mwr", 21, False, "इक्कीस"),  # Bahal 1964, §5.2.1: "21. इक्कीस"
+    ("mwr", 7, False, "सात"),  # Bahal 1964, §5.2.1: "7. सात"
+    ("mwr", 15, False, "पन्दरे"),  # Bahal 1964, §5.2.1: "15. पन्दरे"
+    ("mwr", 40, False, "चालीस"),  # Bahal 1964, §5.2.1: "40. चालीस"
+    ("mwr", 7, True, "सातमौ"),  # Bahal 1964, §5.2.3: cardinal + -मौ
+    ("mwr", 40, True, "चालीसमौ"),  # Bahal 1964, §5.2.3: cardinal + -मौ
+    ("ne", 7, False, "सात"),  # CLDR 47 RBNF ne, line 33: "7: सात;"
+    ("ne", 15, False, "पन्ध्र"),  # CLDR 47 RBNF ne, line 41: "15: पन्ध्र;"
+    ("ne", 40, False, "चालिस"),  # CLDR 47 RBNF ne, line 66: "40: चालिस;"
+    ("ne", 7, True, "सातौँ"),  # CLDR 47 RBNF ne, line 155: "7: सातौँ;"
+    ("ne", 15, True, "पन्ध्रौँ"),  # CLDR 47 RBNF ne, line 161: cardinal + ौँ
+]
 
-    def test_a_language_with_no_writer_raises(self):
+
+class TestNumtagWriters(unittest.TestCase):
+
+    def test_numtag_speaks_bn_mwr_and_ne(self):
+        for lang, value, ordinal, spoken in SPOKEN:
+            with self.subTest(lang=lang, value=value, ordinal=ordinal):
+                speak = pronounce_ordinal if ordinal else pronounce_number
+                self.assertEqual(speak(value, lang), spoken)
+
+    def test_a_value_past_the_numtag_maximum_still_raises(self):
         for lang in ("bn", "mwr"):
             with self.subTest(lang=lang):
                 with self.assertRaisesRegex(NotImplementedError,
                                             f"Unsupported language: '{lang}'"):
-                    pronounce_number(21, lang)
+                    pronounce_number(10 ** 20, lang)
 
     def test_unicode_rbnf_still_speaks_esperanto(self):
         # dudek unu: 2 x 10 + 1 (PMEG 23.1.1)

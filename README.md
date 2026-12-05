@@ -62,8 +62,8 @@ language has regional forms.
 The leader languages come first in the [support table](docs/languages.md#support-table):
 pt-PT, pt-BR, es-CO, fr-FR, it-IT, de-DE, nl-NL, da-DK, kab, hi-IN, bn-IN and
 mwr. `python docs/support_table.py` prints the full table. Hindi, Bengali and
-Marwari read through numtag but have no writer module here, and Bengali and
-Marwari cannot speak numbers.
+Marwari have no writer module here: numtag speaks Bengali and Marwari, and
+unicode-rbnf speaks Hindi.
 
 ## Documentation
 
