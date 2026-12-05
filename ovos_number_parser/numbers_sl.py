@@ -500,5 +500,3 @@ def pronounce_number_sl(num, places=2, short_scale=True, scientific=False,
 _STRING_NUM_SL = {word: val for val, word in _NUM_STRING_SL.items()}
 _STRING_NUM_SL["en"] = 1
 _STRING_NUM_SL["eno"] = 1
-
-

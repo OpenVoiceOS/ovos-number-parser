@@ -931,5 +931,3 @@ _ORDINAL_UNITS_LOOKUP = _norm_map(
 _ORDINAL_UNITS_LOOKUP.update(_norm_map(
     {stem: value for value, stem in _ORDINAL_STEMS_FEM_AR.items()}))
 _ORDINAL_UNITS_LOOKUP.update(_norm_map({"حادي": 1, "حادية": 1}))
-
-

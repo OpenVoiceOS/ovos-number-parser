@@ -206,18 +206,3 @@ _AN = NumberVocabulary(
 )
 
 AN = RomanceNumberExtractor(_AN)
-
-if __name__ == '__main__':
-    print('--- Aragonese number tests ---')
-    print('16 ->', AN.pronounce_number(16))
-    print('21 ->', AN.pronounce_number(21))
-    print('35 ->', AN.pronounce_number(35))
-    print('101 ->', AN.pronounce_number(101))
-    print('1,234 ->', AN.pronounce_number(1234))
-    print('1,000,000 ->', AN.pronounce_number(1_000_000))
-
-    print('\n--- Ordinals ---')
-    print('1st (m):', AN.pronounce_ordinal(1))
-    print('1st (f):', AN.pronounce_ordinal(1, GrammaticalGender.FEMININE))
-    print('4th (m):', AN.pronounce_ordinal(4))
-    print('11th:', AN.pronounce_ordinal(11))

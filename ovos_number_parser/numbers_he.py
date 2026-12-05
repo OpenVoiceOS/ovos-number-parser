@@ -281,5 +281,3 @@ def nice_number_he(number, speech=True, denominators=range(1, 11)):
 
 _ORDINAL_UNITS_LOOKUP = {w: v for v, w in _ORDINALS_HE.items()}
 _ORDINAL_UNITS_LOOKUP.update({w: v for v, w in _ORDINALS_FEM_HE.items()})
-
-

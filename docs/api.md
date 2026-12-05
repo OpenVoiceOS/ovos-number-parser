@@ -305,13 +305,6 @@ reads "three" as a cardinal. For a language outside the set, `is_ordinal`
 looks the text up among the `pronounce_ordinal` forms of the language.
 For a language outside the set, `numbers_to_digits` returns the text unchanged.
 
-## Deprecated writer names
-
-`pronounce_number_ca`, and `pronounce_number`, `pronounce_ordinal` and
-`pronounce_fraction` with the suffix `_gl`, `_mwl` or `_pt`, also give a
-`DeprecationWarning`. Its text is `migrate to use RomanceNumberExtractor and
-NumberVocabulary directly instead`. That warning names no removal version.
-
 ## Enums
 
 - `Scale`: `Scale.SHORT` / `Scale.LONG` large-number scales.

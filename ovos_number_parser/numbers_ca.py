@@ -1,5 +1,4 @@
 import re
-import warnings
 from typing import Optional, Union
 
 from ovos_number_parser.util import (convert_to_mixed_fraction, DigitPronunciation,
@@ -436,29 +435,3 @@ def nice_number_ca(number, speech, denominators=range(1, 21)):
         else:
             return_string += 's'
     return return_string
-
-
-##################################################################
-# all methods below are deprecated and only for backwards compat
-##################################################################
-
-def pronounce_number_ca(number, places=2, short_scale=False, scientific=False):
-    """
-    DEPRECATED
-    """
-    warnings.warn(
-        "migrate to use RomanceNumberExtractor and NumberVocabulary directly instead",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    scale = Scale.SHORT if short_scale else Scale.LONG
-    return CA.pronounce_number(number, places, scale=scale)
-
-
-if __name__ == '__main__':
-    print('--- Catalan number tests ---')
-    for n in (16, 21, 42, 66, 99, 100, 101, 123, 200, 500, 999, 1000, 2023,
-              1_000_000, 2_000_000, 1_234_600):
-        print(f'{n} ->', CA.pronounce_number(n))
-    print('10^9 ->', CA.pronounce_number(10 ** 9))
-    print('10^12 ->', CA.pronounce_number(10 ** 12))

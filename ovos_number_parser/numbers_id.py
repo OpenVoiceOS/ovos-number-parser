@@ -237,5 +237,3 @@ def nice_number_id(number, speech=True, denominators=range(1, 21)):
 def nice_number_ms(number, speech=True, denominators=range(1, 21)):
     """Malay helper for nice_number: 4.5 becomes "4 setengah"."""
     return _nice_number(number, _MS, speech, denominators)
-
-

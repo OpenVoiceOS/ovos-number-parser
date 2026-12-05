@@ -393,5 +393,3 @@ def pronounce_ordinal_tr(number):
     if number != int(number) or number < 1:
         raise ValueError("ordinals must be positive integers")
     return pronounce_number_tr(int(number), ordinals=True)
-
-

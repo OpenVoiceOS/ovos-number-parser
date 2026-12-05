@@ -19,25 +19,25 @@ from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
 from ovos_number_parser.numbers_az import pronounce_number_az, nice_number_az
 from ovos_number_parser.numbers_bg import pronounce_number_bg, nice_number_bg
-from ovos_number_parser.numbers_ca import pronounce_number_ca, CA, nice_number_ca
+from ovos_number_parser.numbers_ca import CA, nice_number_ca
 from ovos_number_parser.numbers_cs import pronounce_number_cs, pronounce_ordinal_cs, nice_number_cs
 from ovos_number_parser.numbers_da import pronounce_number_da, pronounce_ordinal_da, nice_number_da
 from ovos_number_parser.numbers_de import pronounce_number_de, pronounce_ordinal_de, nice_number_de
 from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
-from ovos_number_parser.numbers_es import pronounce_number_es, fraction_noun_es, ES, nice_number_es
+from ovos_number_parser.numbers_es import fraction_noun_es, ES, nice_number_es
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
 from ovos_number_parser.numbers_et import pronounce_number_et, pronounce_ordinal_et, nice_number_et
 from ovos_number_parser.numbers_fa import pronounce_number_fa, pronounce_ordinal_fa, nice_number_fa
 from ovos_number_parser.numbers_fi import pronounce_number_fi, pronounce_ordinal_fi, nice_number_fi
 from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
 from ovos_number_parser.numbers_fy import pronounce_number_fy, pronounce_ordinal_fy, nice_number_fy
-from ovos_number_parser.numbers_gl import GL, pronounce_number_gl, pronounce_ordinal_gl, pronounce_fraction_gl
+from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_he import pronounce_number_he, pronounce_ordinal_he, nice_number_he
 from ovos_number_parser.numbers_hu import (pronounce_number_hu, pronounce_ordinal_hu, nice_number_hu, pronounce_scientific_hu)
 from ovos_number_parser.numbers_id import (pronounce_number_id, pronounce_number_ms, pronounce_ordinal_id, pronounce_ordinal_ms, nice_number_id, nice_number_ms)
-from ovos_number_parser.numbers_it import pronounce_number_it, pronounce_ordinal_it, IT, nice_number_it
+from ovos_number_parser.numbers_it import pronounce_number_it, pronounce_ordinal_it, nice_number_it
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
 from ovos_number_parser.numbers_oc import OC
@@ -45,7 +45,7 @@ from ovos_number_parser.numbers_nb import nice_number_nb, pronounce_number_nb, p
 from ovos_number_parser.numbers_nn import nice_number_nn, pronounce_number_nn, pronounce_ordinal_nn
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
 from ovos_number_parser.numbers_pl import pronounce_number_pl, pronounce_ordinal_pl, nice_number_pl
-from ovos_number_parser.numbers_pt import PortugueseVariant, PT_PT, PT_BR
+from ovos_number_parser.numbers_pt import PT_PT, PT_BR
 from ovos_number_parser.numbers_ro import RO
 from ovos_number_parser.numbers_ru import pronounce_number_ru, _ordinal_ru, nice_number_ru
 from ovos_number_parser.numbers_sk import pronounce_number_sk, pronounce_ordinal_sk, nice_number_sk

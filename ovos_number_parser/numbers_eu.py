@@ -291,5 +291,3 @@ def pronounce_ordinal_eu(num):
     words = _spell_cardinal_eu(num).split()
     words[-1] = _ordinalize_word_eu(words[-1])
     return " ".join(words)
-
-

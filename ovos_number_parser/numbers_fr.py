@@ -428,16 +428,6 @@ FR_CH = FrenchNumberExtractor(_FR, {70: "septante", 80: "huitante",
                                     90: "nonante"})
 
 
-def pronounce_number_fr(number, places=2):
-    """Thin back-compat wrapper over the shared engine.
-
-    The legacy recursive implementation has been replaced by
-    :class:`FrenchNumberExtractor`; this wrapper only keeps the historical
-    module-level name importable for existing callers.
-    """
-    return FR.pronounce_number(number, places)
-
-
 def nice_number_fr(number, speech=True, denominators=range(1, 21)):
     """ French helper for nice_number
 
@@ -505,5 +495,3 @@ def nice_number_fr(number, speech=True, denominators=range(1, 21)):
             strNumber += 's'
 
     return strNumber
-
-
