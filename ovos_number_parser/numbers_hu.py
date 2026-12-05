@@ -373,9 +373,3 @@ def pronounce_ordinal_hu(number):
                 root.rsplit(_NUM_STRING_HU[last_digit], 1))
         vtype = _get_vocal_type_hu(root)
         return root + "edik" if vtype == 1 else root + "adik"
-
-
-# word → value map used to split compound numbers, including the allomorphs
-# that only appear inside compounds ("két", "huszon")
-_STRING_NUM_HU = {word: val for val, word in _NUM_STRING_HU.items()}
-_STRING_NUM_HU["két"] = 2

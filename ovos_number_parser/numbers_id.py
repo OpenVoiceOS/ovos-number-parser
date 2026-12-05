@@ -22,8 +22,8 @@ take the ``ke-`` prefix ("kedua" = 2nd) with the irregular "pertama"
 """
 import re
 from decimal import Decimal
-from dataclasses import dataclass, field
-from typing import Dict, Union
+from dataclasses import dataclass
+from typing import Union
 
 from ovos_number_parser.numtag_writers import spell_number
 from ovos_number_parser.util import scientific_parts
@@ -45,9 +45,6 @@ _GROUP_MULTIPLIERS_COMMON = {
 }
 
 
-_HALF_WORDS = {"setengah": 0.5, "separuh": 0.5}
-
-
 @dataclass
 class _LangDef:
     code: str
@@ -56,7 +53,6 @@ class _LangDef:
     billion: str      # 1e9
     trillion: str     # 1e12
     group_mark: str   # groups the thousands of a digit string
-    quarter_words: Dict[str, float] = field(default_factory=dict)
 
     def __post_init__(self):
         self.units = dict(_UNITS_COMMON)
@@ -76,17 +72,11 @@ class _LangDef:
         self.grouped_digits = re.compile(
             rf"-?[1-9]\d{{0,2}}(?:{group}\d{{3}})+(?:{decimal}\d+)?")
 
-    def fraction_words(self) -> Dict[str, float]:
-        words = dict(_HALF_WORDS)
-        words.update(self.quarter_words)
-        return words
-
 
 _ID = _LangDef(code="id", zero="nol", eight="delapan",
                billion="miliar", trillion="triliun", group_mark=".")
 _MS = _LangDef(code="ms", zero="sifar", eight="lapan",
-               billion="bilion", trillion="trilion", group_mark=",",
-               quarter_words={"suku": 0.25})
+               billion="bilion", trillion="trilion", group_mark=",")
 
 
 def _pronounce_group(n: int, lang: _LangDef) -> str:

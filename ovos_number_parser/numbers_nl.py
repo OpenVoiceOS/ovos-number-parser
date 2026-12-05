@@ -186,11 +186,6 @@ _STRING_NUM_NL.update({
 })
 
 
-_MONTHS_NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni',
-              'juli', 'augustus', 'september', 'oktober', 'november',
-              'december']
-
-
 # Dutch uses "long scale" https://en.wikipedia.org/wiki/Long_and_short_scales
 # Currently, numbers are limited to 1000000000000000000000000,
 # but _NUM_POWERS_OF_TEN can be extended to include additional number words

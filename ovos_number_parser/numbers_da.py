@@ -37,10 +37,6 @@ _GENDERED_LAST_WORD_DA = {
 }
 
 
-_MONTHS_DA = ['januar', 'februar', 'marts', 'april', 'maj', 'juni',
-              'juli', 'august', 'september', 'oktober', 'november',
-              'december']
-
 _NUM_STRING_DA = {
     0: 'nul',
     1: 'en',
@@ -121,44 +117,6 @@ _STRING_FRACTION_DA.update({
     'halvdel': 2,
     'kvart': 4
 })
-
-_LONG_SCALE = {
-    100: 'hundrede',
-    1000: 'tusinde',
-    1000000: 'million',
-    10 ** 9: "milliard",
-    10 ** 12: 'billion',
-    10 ** 15: "billiard",
-    10 ** 18: "trillion",
-    10 ** 21: "trilliard",
-    10 ** 24: "quadrillion",
-    10 ** 27: "quadrilliard"
-}
-
-_MULTIPLIER = set(_LONG_SCALE.values())
-
-_STRING_LONG_SCALE = invert_dict(_LONG_SCALE)
-# "tusind" is the count word for 1000 (Retskrivningsordbogen); "tusinde" also
-# occurs. Both must parse, so register the bare form alongside the inverted map.
-_STRING_LONG_SCALE['tusind'] = 1000
-_MULTIPLIER.add('tusind')
-
-# ending manipulation
-for number, item in _LONG_SCALE.items():
-    if int(number) > 1000:
-        name = item + 'er'
-        _MULTIPLIER.add(name)
-        _STRING_LONG_SCALE[name] = number
-
-# The vigesimal-derived tens (halvtreds = 50, tres = 60, halvfjerds = 70,
-# firs = 80, halvfems = 90) are atoms in their own right; the ones digit is
-# spoken first and joined with "og" ("fireogtyve" = 4 og 20 = 24).
-_DA_SCALE_VALUES = {'hundrede': 100, 'hunderede': 100,
-                    'tusinde': 1000, 'tusind': 1000}
-for _scale_number, _scale_word in _LONG_SCALE.items():
-    if int(_scale_number) >= 1000000:
-        _DA_SCALE_VALUES[_scale_word] = _scale_number
-        _DA_SCALE_VALUES[_scale_word + 'er'] = _scale_number
 
 
 # Numbers below 1 million are written in one word in Danish, yielding very

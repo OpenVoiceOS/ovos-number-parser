@@ -2,12 +2,7 @@ import math
 from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 from enum import Enum
-from typing import List, Dict, NamedTuple, Union, Any, Tuple, Optional, Callable
-import re
-
-class Token(NamedTuple):
-    word: str
-    index: int
+from typing import List, Dict, Union, Any, Tuple, Optional, Callable
 
 
 class Scale(str, Enum):
@@ -34,29 +29,6 @@ class DigitPronunciation(str, Enum):
     FULL_NUMBER = "number"
 
 
-def word_tokenize(utterance: str) -> List[str]:
-    """Split ``utterance`` into words and punctuation marks."""
-    # Split things like 12%
-    utterance = re.sub(r"([0-9]+)([\%])", r"\1 \2", utterance)
-    # Split things like #1
-    utterance = re.sub(r"(\#)([0-9]+\b)", r"\1 \2", utterance)
-    # Split things like amo-te, but preserve numbers like 1-2
-    utterance = re.sub(r"([a-zA-Z]+)(-)([a-zA-Z]+\b)", r"\1 \2 \3",
-                       utterance)
-
-    tokens = utterance.split()
-    # Remove a trailing hyphen if it's the last token
-    if tokens and tokens[-1] == '-':
-        tokens = tokens[:-1]
-
-    return tokens
-
-
-def tokenize(text: str) -> List[Token]:
-    """The tokens of ``text`` with their positions."""
-    return [Token(word, index) for index, word in enumerate(word_tokenize(text))]
-
-
 def invert_dict(original: Dict[Any, Any]) -> Dict[Any, Any]:
     """``original`` with keys and values swapped."""
     return {value: key for key, value in original.items()}
@@ -80,14 +52,6 @@ def is_numeric(input_str: str) -> bool:
             return False
         return True
     return math.isfinite(val)
-
-
-def numeric_value(input_str: str) -> Union[int, float]:
-    """The value of a string that ``is_numeric`` accepts: an ``int`` for a plain
-    integer string, which keeps every digit, else a ``float``."""
-    if input_str.strip().lstrip("+-").isdigit():
-        return int(input_str)
-    return float(input_str)
 
 
 def convert_to_mixed_fraction(number: Union[int, float], denominators=range(1, 21)) -> Optional[Tuple[int, int, int]]:
@@ -300,7 +264,6 @@ class RomanceNumberExtractor:
 
     def __init__(self, vocab: NumberVocabulary):
         self.vocab = vocab
-
 
 
     def pronounce_number(self,

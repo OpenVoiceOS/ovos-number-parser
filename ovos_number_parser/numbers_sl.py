@@ -494,9 +494,3 @@ def pronounce_number_sl(num, places=2, short_scale=True, scientific=False,
         for char in _num_str:
             result += " " + number_names[int(char)]
     return result
-
-
-# unit word → value map, including the allomorphs used inside compounds
-_STRING_NUM_SL = {word: val for val, word in _NUM_STRING_SL.items()}
-_STRING_NUM_SL["en"] = 1
-_STRING_NUM_SL["eno"] = 1

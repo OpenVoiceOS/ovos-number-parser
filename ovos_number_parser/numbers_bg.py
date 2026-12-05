@@ -194,12 +194,6 @@ _FRACTION_STRING_BG = {
 }
 
 
-_STRING_SCALE_BG = {}
-for _value, _word in _SCALE_BG.items():
-    _STRING_SCALE_BG[_word] = _value
-    _STRING_SCALE_BG[_SCALE_PLURAL_BG[_word]] = _value
-
-
 _STRING_NUM_BG = invert_dict(_NUM_STRING_BG)
 _STRING_NUM_BG.update(_VARIANT_NUM_BG)
 _STRING_NUM_BG.update({

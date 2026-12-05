@@ -1,4 +1,3 @@
-from collections import OrderedDict
 from decimal import Decimal
 from math import floor
 
@@ -183,34 +182,6 @@ _ORDINAL_BASE = {
     "1000000.": "millionst"
 }
 
-_LONG_SCALE = OrderedDict([
-    (100, 'hundert'),
-    (1000, 'tausend'),
-    (1000000, 'million'),
-    (10 ** 9, "milliarde"),
-    (10 ** 12, 'billion'),
-    (10 ** 15, "billiarde"),
-    (10 ** 18, "trillion"),
-    (10 ** 21, "trilliarde"),
-    (10 ** 24, "quadrillion"),
-    (10 ** 27, "quadrilliarde")
-])
-
-_MULTIPLIER = set(_LONG_SCALE.values())
-
-_STRING_LONG_SCALE = invert_dict(_LONG_SCALE)
-
-# ending manipulation
-for number, item in _LONG_SCALE.items():
-    if int(number) > 1000:
-        if item.endswith('e'):
-            name = item + 'n'
-            _MULTIPLIER.add(name)
-            _STRING_LONG_SCALE[name] = number
-        else:
-            name = item + 'en'
-            _MULTIPLIER.add(name)
-            _STRING_LONG_SCALE[name] = number
 
 _LONG_ORDINAL = {
     1e6: "millionst",
