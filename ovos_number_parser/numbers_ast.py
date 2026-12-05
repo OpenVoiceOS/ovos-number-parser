@@ -221,18 +221,3 @@ _AST = NumberVocabulary(
 )
 
 AST = RomanceNumberExtractor(_AST)
-
-if __name__ == '__main__':
-    print('--- Asturian number tests ---')
-    print('16 ->', AST.pronounce_number(16))
-    print('21 ->', AST.pronounce_number(21))
-    print('35 ->', AST.pronounce_number(35))
-    print('101 ->', AST.pronounce_number(101))
-    print('1,234 ->', AST.pronounce_number(1234))
-    print('1,000,000 ->', AST.pronounce_number(1_000_000))
-
-    print('\n--- Ordinals ---')
-    print('1st (m):', AST.pronounce_ordinal(1))
-    print('1st (f):', AST.pronounce_ordinal(1, GrammaticalGender.FEMININE))
-    print('23rd (m):', AST.pronounce_ordinal(23))
-    print('100th:', AST.pronounce_ordinal(100))

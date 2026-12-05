@@ -1,12 +1,9 @@
 import re
-import warnings
 from typing import Optional, Union
 
 from ovos_number_parser.util import (convert_to_mixed_fraction, DigitPronunciation,
                                      Scale, GrammaticalGender, NumberVocabulary,
                                      RomanceNumberExtractor)
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 # Fraction nouns, kept for the standalone ``nice_number_ca`` helper below.
 _FRACTION_STRING_CA = {
@@ -54,24 +51,15 @@ _TENS_RE_CA = re.compile(
 
 def _hyphenate_ca(text: str) -> str:
     """Join spoken tens-units compounds with the normative guionet.
-
-    The shared engine composes a tens-units group with spaces ("vint i tres",
-    "quaranta dos"); Catalan writes them hyphenated ("vint-i-tres",
-    "quaranta-dos"), the twenties keeping the fused "-i-". Idempotent, so it may
-    run at every recursion level without harm.
-    """
+    "vint i tres" -> "vint-i-tres", "quaranta dos" -> "quaranta-dos": only the twenties
+    keep the fused "-i-". Idempotent, so it may run at every recursion level."""
     text = _TWENTY_RE_CA.sub(r"vint-i-\1", text)
     text = _TENS_RE_CA.sub(r"\1-\2", text)
     return text
 
 
 def swap_gender_ca(word: str, gender: GrammaticalGender) -> str:
-    """Swap Catalan numeral/ordinal words between masculine and feminine.
-
-    Handles the gendered cardinals ("un"/"una", "dos"/"dues",
-    "dos-cents"/"dues-centes") and the ordinal/fraction endings
-    ("cinquè"/"cinquena", "quart"/"quarta").
-    """
+    """Swap Catalan numeral/ordinal words between masculine and feminine."""
     if gender == GrammaticalGender.FEMININE:
         if word == "un":
             return "una"
@@ -307,12 +295,7 @@ _CA = NumberVocabulary(
 
 class CatalanNumberExtractor(RomanceNumberExtractor):
     """Catalan number engine.
-
-    Adds the Catalan-specific surface conventions the shared engine does not
-    model: hyphenated tens-units compounds on output, a digit-by-digit decimal
-    reading ("tres coma un quatre" for 3.14), and the ordinal composition rule
-    below.
-    """
+    Decimals are read digit by digit ("tres coma un quatre" for 3.14)."""
 
     def _pronounce_ordinal_up_to_999(
             self, n: int,
@@ -352,7 +335,6 @@ class CatalanNumberExtractor(RomanceNumberExtractor):
             parts.append(self.vocab.HUNDRED_PARTICLE if hundred == 100
                          else self.vocab.HUNDREDS[hundred])
 
-        # n is now 1-99
         if n in self.vocab.ORDINAL_TENS:
             # fused single word: teens 11-19 and the round tens 20, 30 ... 90
             parts.append(self.vocab.swap_gender(self.vocab.ORDINAL_TENS[n], gender))
@@ -388,18 +370,7 @@ CA = CatalanNumberExtractor(_CA)
 
 
 def nice_number_ca(number, speech, denominators=range(1, 21)):
-    """ Catalan helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 i mig" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Catalan helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -417,9 +388,7 @@ def nice_number_ca(number, speech, denominators=range(1, 21)):
 
     if num == 0:
         return str(whole)
-    # denominador
     den_str = _FRACTION_STRING_CA[den]
-    # fraccions
     if whole == 0:
         if num == 1:
             # un desè
@@ -431,42 +400,9 @@ def nice_number_ca(number, speech, denominators=range(1, 21)):
     else:
         # vint i 3 desens
         return_string = '{} i {} {}'.format(whole, num, den_str)
-    # plural
     if num > 1:
         if return_string[-1] == "è":
             return_string = return_string[:-1] + "ens"
         else:
             return_string += 's'
     return return_string
-
-
-##################################################################
-# all methods below are deprecated and only for backwards compat
-##################################################################
-
-def pronounce_number_ca(number, places=2, short_scale=False, scientific=False):
-    """
-    DEPRECATED
-    """
-    warnings.warn(
-        "migrate to use RomanceNumberExtractor and NumberVocabulary directly instead",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    scale = Scale.SHORT if short_scale else Scale.LONG
-    return CA.pronounce_number(number, places, scale=scale)
-
-
-if __name__ == '__main__':
-    print('--- Catalan number tests ---')
-    for n in (16, 21, 42, 66, 99, 100, 101, 123, 200, 500, 999, 1000, 2023,
-              1_000_000, 2_000_000, 1_234_600):
-        print(f'{n} ->', CA.pronounce_number(n))
-    print('10^9 ->', CA.pronounce_number(10 ** 9))
-    print('10^12 ->', CA.pronounce_number(10 ** 12))
-
-
-def numbers_to_digits_ca(utterance: str) -> str:
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(utterance, "ca")``."""
-    warn_reader_removed("numbers_to_digits_ca", 'ovos_number_parser.numbers_to_digits(utterance, "ca")')
-    return numtag_readers.numbers_to_digits(utterance, "ca")

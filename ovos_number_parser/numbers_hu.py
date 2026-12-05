@@ -7,8 +7,7 @@ pairs follow the "milliomodik" and "milliárdodik" pattern.
 from decimal import Decimal, ROUND_HALF_UP
 from math import floor
 
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import convert_to_mixed_fraction, scientific_parts, warn_reader_removed
+from ovos_number_parser.util import convert_to_mixed_fraction, scientific_parts
 
 _NUM_STRING_HU = {
     0: 'nulla',
@@ -86,7 +85,6 @@ _EXTRA_SPACE_HU = ""
 
 
 def _get_vocal_type_hu(word):
-    # checks the vocal attributes of a word
     vowels_high = len([char for char in word if char in 'eéiíöőüű'])
     vowels_low = len([char for char in word if char in 'aáoóuú'])
     if vowels_high != 0 and vowels_low != 0:
@@ -95,18 +93,7 @@ def _get_vocal_type_hu(word):
 
 
 def nice_number_hu(number, speech=True, denominators=range(1, 21)):
-    """ Hungarian helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 és fél" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Hungarian helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -333,17 +320,7 @@ _SCALE_ORDINALS_HU = (
 
 
 def pronounce_ordinal_hu(number):
-    """
-    This function pronounces a number as an ordinal
-
-    1 -> first
-    2 -> second
-
-    Args:
-        number (int): the number to format
-    Returns:
-        (str): The pronounced number string.
-    """
+    """This function pronounces a number as an ordinal"""
     ordinals = ["nulladik", "első", "második", "harmadik", "negyedik",
                 "ötödik", "hatodik", "hetedik", "nyolcadik", "kilencedik",
                 "tizedik"]
@@ -374,15 +351,3 @@ def pronounce_ordinal_hu(number):
                 root.rsplit(_NUM_STRING_HU[last_digit], 1))
         vtype = _get_vocal_type_hu(root)
         return root + "edik" if vtype == 1 else root + "adik"
-
-
-# word → value map used to split compound numbers, including the allomorphs
-# that only appear inside compounds ("két", "huszon")
-_STRING_NUM_HU = {word: val for val, word in _NUM_STRING_HU.items()}
-_STRING_NUM_HU["két"] = 2
-
-
-def extract_number_hu(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "hu")``."""
-    warn_reader_removed("extract_number_hu", 'ovos_number_parser.extract_number(text, "hu")')
-    return numtag_readers.extract_number(text, "hu", short_scale, ordinals)

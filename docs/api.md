@@ -305,41 +305,6 @@ reads "three" as a cardinal. For a language outside the set, `is_ordinal`
 looks the text up among the `pronounce_ordinal` forms of the language.
 For a language outside the set, `numbers_to_digits` returns the text unchanged.
 
-## Deprecated reader names
-
-A `numbers_<code>` module exports each reader name listed below. The function calls the numtag reader and gives a `DeprecationWarning` that names the removal version. The warning fires when you call the function.
-
-```python
->>> import warnings
->>> from ovos_number_parser.numbers_en import extract_number_en
-
->>> with warnings.catch_warnings(record=True) as caught:
-...     warnings.simplefilter("always")
-...     extract_number_en("twenty one")
-21
-
->>> str(caught[0].message)
-'extract_number_en is deprecated and is removed in 1.0.0; use ovos_number_parser.extract_number(text, "en")'
-
-```
-
-The deprecated names are:
-
-- `extract_number_<code>` for az, bg, cs, en, et, fi, fy, hr, hu, it, kab, nl, pl, ru, sk and uk
-- `numbers_to_digits_<code>` for az, ca, cs, da, de, en, es, nb, nl, nn, pl, pt, ru and uk
-- `is_ordinal_<code>` for da, et, fi, nb and nn
-
-Each deprecated name keeps the parameters of the reader it replaces, and it answers what
-the public function answers.
-
-The `numbers_to_digits` method of a `RomanceNumberExtractor` engine, such as
-`CA` or `PT_PT`, gives the same warning with the removal version.
-
-`pronounce_number_ca`, and `pronounce_number`, `pronounce_ordinal` and
-`pronounce_fraction` with the suffix `_gl`, `_mwl` or `_pt`, also give a
-`DeprecationWarning`. Its text is `migrate to use RomanceNumberExtractor and
-NumberVocabulary directly instead`. That warning names no removal version.
-
 ## Enums
 
 - `Scale`: `Scale.SHORT` / `Scale.LONG` large-number scales.

@@ -29,8 +29,6 @@ from decimal import Decimal
 from collections import OrderedDict
 
 from ovos_number_parser.util import convert_to_mixed_fraction, invert_dict, scientific_parts
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 _NUM_STRING_BG = {
     0: 'нула',
@@ -196,12 +194,6 @@ _FRACTION_STRING_BG = {
 }
 
 
-_STRING_SCALE_BG = {}
-for _value, _word in _SCALE_BG.items():
-    _STRING_SCALE_BG[_word] = _value
-    _STRING_SCALE_BG[_SCALE_PLURAL_BG[_word]] = _value
-
-
 _STRING_NUM_BG = invert_dict(_NUM_STRING_BG)
 _STRING_NUM_BG.update(_VARIANT_NUM_BG)
 _STRING_NUM_BG.update({
@@ -316,18 +308,7 @@ def _ordinal_bg(n):
 
 
 def nice_number_bg(number, speech=True, denominators=range(1, 21)):
-    """Bulgarian helper for nice_number
-
-    This function formats a float to a human understandable string. Like
-    4.5 becomes "четири и половина" for speech and "4 1/2" for text.
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Bulgarian helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -367,23 +348,9 @@ def nice_number_bg(number, speech=True, denominators=range(1, 21)):
 
 def pronounce_number_bg(number, places=2, short_scale=True, scientific=False,
                         ordinals=False):
-    """
-    Convert a number to it's spoken equivalent
-
-    For example, '5.2' would return 'пет запетая две'
-
-    Args:
-        number(float or int): the number to pronounce
-        places(int): maximum decimal places to speak
-        short_scale (bool): Bulgarian uses a single (short) scale; the
-                            argument is accepted for API parity
-        scientific (bool): pronounce in scientific notation
-        ordinals (bool): pronounce in ordinal form "първи" instead of "едно"
-    Returns:
-        (str): The pronounced number
-    """
+    """Convert a number to its spoken Bulgarian equivalent.
+    Bulgarian has one scale; short_scale is ignored."""
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "безкрайност"
     elif num == float("-inf"):
@@ -412,16 +379,9 @@ def pronounce_number_bg(number, places=2, short_scale=True, scientific=False,
             num, places, short_scale, scientific=True)
     result += " ".join(whole_words)
 
-    # deal with fractional part
     if not num == int(num) and places > 0:
         result += " запетая"
         _num_str = f"{Decimal(str(num)):f}".split(".")[1][0:places]
         for char in _num_str:
             result += " " + _NUM_STRING_BG[int(char)]
     return result
-
-
-def extract_number_bg(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "bg")``."""
-    warn_reader_removed("extract_number_bg", 'ovos_number_parser.extract_number(text, "bg")')
-    return numtag_readers.extract_number(text, "bg", short_scale, ordinals)

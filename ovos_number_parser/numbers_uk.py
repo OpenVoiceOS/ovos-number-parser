@@ -16,9 +16,6 @@ from decimal import Decimal
 from collections import OrderedDict
 
 from ovos_number_parser.util import (convert_to_mixed_fraction, invert_dict, GrammaticalGender, scientific_parts)
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
-from ovos_number_parser.util import Scale
 
 #: the last word of a cardinal that agrees with a feminine or neuter noun
 #: (ICU RBNF uk spellout-cardinal-feminine and -neuter); the scale words
@@ -249,19 +246,7 @@ _LONG_ORDINAL_UK.update(_ORDINAL_BASE_UK)
 
 
 def generate_plurals_uk(originals):
-    """
-    Return a new set or dict containing the plural form of the original values,
-    Generate different cases of values
-
-    In English this means all with 's' appended to them.
-
-    Args:
-        originals set(str) or dict(str, any): values to pluralize
-
-    Returns:
-        set(str) or dict(str, any)
-
-    """
+    """Return a new set or dict with the plural form of the original values."""
     suffixes = ["а", "ах", "их", "ам", "ами", "ів",
                 "ям", "ох", "и", "на", "ни", "і", "ні",
                 "ий", "ний", 'ьох', 'ьома', 'ьом', 'ох',
@@ -288,48 +273,9 @@ _STRING_NUM_UK.update({
     "одна": 1, "одної": 1, "одній": 1, "одну": 1
 })
 
-_WORDS_NEXT_UK = [
-    "майбутня", "майбутнє", "майбутній", "майбутньому", "майбутнім", "майбутньої", "майбутнього",
-    "нова", "нове", "новий", "нового", "нової", "новим", "новою", "через",
-    "наступна", "наступне", "наступний", "наступній", "наступному", "наступним", "наступною",
-]
-_WORDS_PREV_UK = [
-    "попередня", "попередній", "попереднім", "попередньої",
-    "попередню", "попереднього", "попередне", "тому",
-    "минула", "минулий", "минуле", "минулу", "минулого", "минулій", "минулому",
-    "минулої", "минулою", "минулим",
-    "та", "той", "ті", "те", "того",
-]
-_WORDS_CURRENT_UK = [
-    "теперішній", "теперішня", "теперішні", "теперішній", "теперішньому",
-    "теперішньою", "теперішнім", "теперішнього", "теперішньої",
-    "дана", "даний", "дане", "даним", "даною", "даного", "даної", "даному", "даній",
-    "поточний", "поточна", "поточні", "поточне", "поточного", "поточної",
-    "поточному", "поточній", "поточним", "поточною",
-    "нинішній", "нинішня", "нинішнє", "нинішньому", "нинішній",
-    "нинішнього", "нинішньої", "нинішнім", "нинішньою",
-    "цей", "ця", "це", "цим", "цією", "цьому", "цій"
-]
-_WORDS_NOW_UK = [
-    "тепер",
-    "зараз",
-]
-_WORDS_DAY_UK = ["вдень", "опівдні"]
-
 
 def nice_number_uk(number, speech=True, denominators=range(1, 21)):
-    """ Ukrainian helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 and a half" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Ukrainian helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -387,7 +333,6 @@ def pronounce_number_uk(number, places=2, short_scale=True, scientific=False,
         (str): The pronounced number
     """
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "нескінченність"
     elif num == float("-inf"):
@@ -442,13 +387,11 @@ def pronounce_number_uk(number, places=2, short_scale=True, scientific=False,
     else:
         hundreds = [_LONG_SCALE_UK[n] for n in _LONG_SCALE_UK.keys()]
 
-    # deal with negative numbers
     result = ""
     if num < 0:
         result = "мінус "
     num = abs(num)
 
-    # check for a direct match
     if num in number_names and not ordinals:
         result += number_names[num]
     elif ordinals and num == int(num) and \
@@ -577,7 +520,6 @@ def pronounce_number_uk(number, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "мінус " or not result):
         result += "нуль"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " крапка"
         _num_str = f"{Decimal(str(num)):f}"
@@ -681,30 +623,9 @@ def _ordinal_uk(n, short_scale=True):
 
 
 def pronounce_ordinal_uk(number, gender=GrammaticalGender.MASCULINE):
-    """
-    Pronounce a number as a Ukrainian ordinal in the nominative.
-
-    Only the final word is ordinal, preceding groups stay cardinal.
-
-    Args:
-        number (int): the number to pronounce
-        gender (GrammaticalGender): gender of the noun the ordinal agrees with
-    Returns:
-        (str): the ordinal in Ukrainian
-    """
+    """Pronounce a number as a Ukrainian ordinal in the nominative.
+    Only the final word is ordinal; preceding groups stay cardinal."""
     number = int(number)
     if number <= 0:
         raise ValueError("Ukrainian ordinals start at 1")
     return pronounce_number_uk(number, ordinals=True, gender=gender)
-
-
-def extract_number_uk(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "uk")``."""
-    warn_reader_removed("extract_number_uk", 'ovos_number_parser.extract_number(text, "uk")')
-    return numtag_readers.extract_number(text, "uk", short_scale, ordinals)
-
-
-def numbers_to_digits_uk(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "uk")``."""
-    warn_reader_removed("numbers_to_digits_uk", 'ovos_number_parser.numbers_to_digits(text, "uk")')
-    return numtag_readers.numbers_to_digits(text, "uk", Scale.SHORT if short_scale else Scale.LONG, ordinals)

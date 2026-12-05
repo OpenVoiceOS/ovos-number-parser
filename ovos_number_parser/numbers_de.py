@@ -1,11 +1,7 @@
-import re
-from collections import OrderedDict
 from decimal import Decimal
 from math import floor
 
-from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender, numeric_value, Scale,
-                                     warn_reader_removed)
-from ovos_number_parser import numtag_readers
+from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender)
 
 #: the final 1 of a whole number before a feminine or neuter noun (ICU RBNF de
 #: spellout-cardinal-feminine and -neuter: "eine", "einhunderteine", "ein").
@@ -16,12 +12,6 @@ _GENDERED_ONE_DE = {
     GrammaticalGender.NEUTRAL: "ein",
 }
 
-
-#: German groups the digits of a whole number by threes with ".", and marks
-#: the decimal with "," (CLDR de): "12.000" is 12000, "12.000,5" is 12000.5
-_DIGIT_GROUP_MARK_DE = "."
-_GROUPED_DIGITS_DE = re.compile(
-    rf"-?[1-9]\d{{0,2}}(?:{re.escape(_DIGIT_GROUP_MARK_DE)}\d{{3}})+(?:,\d+)?")
 
 # _SPOKEN_NUMBER
 _NUM_STRING = {
@@ -192,34 +182,6 @@ _ORDINAL_BASE = {
     "1000000.": "millionst"
 }
 
-_LONG_SCALE = OrderedDict([
-    (100, 'hundert'),
-    (1000, 'tausend'),
-    (1000000, 'million'),
-    (10 ** 9, "milliarde"),
-    (10 ** 12, 'billion'),
-    (10 ** 15, "billiarde"),
-    (10 ** 18, "trillion"),
-    (10 ** 21, "trilliarde"),
-    (10 ** 24, "quadrillion"),
-    (10 ** 27, "quadrilliarde")
-])
-
-_MULTIPLIER = set(_LONG_SCALE.values())
-
-_STRING_LONG_SCALE = invert_dict(_LONG_SCALE)
-
-# ending manipulation
-for number, item in _LONG_SCALE.items():
-    if int(number) > 1000:
-        if item.endswith('e'):
-            name = item + 'n'
-            _MULTIPLIER.add(name)
-            _STRING_LONG_SCALE[name] = number
-        else:
-            name = item + 'en'
-            _MULTIPLIER.add(name)
-            _STRING_LONG_SCALE[name] = number
 
 _LONG_ORDINAL = {
     1e6: "millionst",
@@ -236,16 +198,7 @@ _LONG_ORDINAL.update(_ORDINAL_BASE)
 
 
 def nice_number_de(number, speech=True, denominators=range(1, 21)):
-    """ German helper for nice_number
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 einhalb" for speech and "4 1/2" for text
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """German helper for nice_number."""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -329,7 +282,6 @@ def pronounce_number_de(number, places=2, short_scale=True, scientific=False,
 
     def pronounce_fractional_de(num,
                                 places):  # fixed number of places even with
-        # trailing zeros
         result = ""
         for digit in f"{Decimal(str(num)):f}".split(".")[1][:places].ljust(places, "0"):
             word = _NUM_STRING[int(digit)]
@@ -402,17 +354,7 @@ def pronounce_number_de(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_de(number):
-    """
-      This function pronounces a number as an ordinal
-
-      1 -> first
-      2 -> second
-
-      Args:
-          number (int): the number to format
-      Returns:
-          (str): The pronounced number string.
-      """
+    """This function pronounces a number as an ordinal"""
     # ordinals for 1, 3, 7 and 8 are irregular
     # this produces the base form, it will have to be adapted for genus,
     # casus, numerus
@@ -434,42 +376,3 @@ def pronounce_ordinal_de(number):
     if number == 0:
         return "nullte"
     return pronounce_number_de(number) + "ste"
-
-
-def _get_ordinal_index(input_str: str, type_: type = str):
-    warn_reader_removed("_get_ordinal_index", 'ovos_number_parser.is_ordinal(text, "de")')
-    if input_str.endswith(".") and is_numeric_de(input_str[:-1]):
-        return type_(input_str.replace(".", ""))
-    value = numtag_readers.is_ordinal(input_str, "de")
-    return type_(value) if value else value
-
-
-def _ungroup_digits_de(word: str) -> str:
-    if _GROUPED_DIGITS_DE.fullmatch(word):
-        return word.replace(_DIGIT_GROUP_MARK_DE, "").replace(",", ".")
-    return word
-
-
-def is_numeric_de(input_str):
-    """
-    Takes in a string and tests to see if it is a number.
-
-    Args:
-        text (str): string to test if a number
-    Returns:
-        (bool): True if a number, else False
-    """
-    # da float("1.") = 1.0
-    if input_str.endswith('.'):
-        return False
-    try:
-        numeric_value(_ungroup_digits_de(input_str))
-        return True
-    except ValueError:
-        return False
-
-
-def numbers_to_digits_de(text, short_scale=False, ordinals=False, fractions=True):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "de")``."""
-    warn_reader_removed("numbers_to_digits_de", 'ovos_number_parser.numbers_to_digits(text, "de")')
-    return numtag_readers.numbers_to_digits(text, "de", Scale.SHORT if short_scale else Scale.LONG, ordinals)

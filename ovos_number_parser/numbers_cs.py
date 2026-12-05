@@ -2,9 +2,6 @@ from decimal import Decimal
 from collections import OrderedDict
 
 from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender, scientific_parts)
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
-from ovos_number_parser.util import Scale
 
 #: the last word of a cardinal that agrees with a feminine or neuter noun
 #: (ICU RBNF cs spellout-cardinal-feminine and -neuter). The masculine keeps
@@ -267,18 +264,7 @@ _LONG_ORDINAL_CS.update(_ORDINAL_BASE_CS)
 
 
 def generate_plurals_cs(originals):
-    """
-    Return a new set or dict containing the plural form of the original values,
-
-    In English this means all with 's' appended to them.
-
-    Args:
-        originals set(str) or dict(str, any): values to pluralize
-
-    Returns:
-        set(str) or dict(str, any)
-
-    """
+    """Return a new set or dict with the plural form of the original values."""
     if isinstance(originals, dict):
         return {key + 'ý': value for key, value in originals.items()}
     return {value + "ý" for value in originals}
@@ -297,18 +283,7 @@ _STRING_NUM_CS.update({
 
 
 def nice_number_cs(number, speech=True, denominators=range(1, 21)):
-    """ English helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 and a half" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """English helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -352,8 +327,7 @@ def pronounce_number_cs(number, places=2, short_scale=True, scientific=False,
     For example, '5.2' would return 'five point two'
 
     Word forms follow the Internetová jazyková příručka of the Ústav pro jazyk
-    český AV ČR (§791): each numeral group is spoken as separate words, so the
-    output round-trips through extract_number_cs.
+    český AV ČR (§791): each numeral group is spoken as separate words.
 
     Args:
         num(float or int): the number to pronounce (under 100)
@@ -367,7 +341,6 @@ def pronounce_number_cs(number, places=2, short_scale=True, scientific=False,
         (str): The pronounced number
     """
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "nekonečno"
     elif num == float("-inf"):
@@ -410,7 +383,6 @@ def pronounce_number_cs(number, places=2, short_scale=True, scientific=False,
     else:
         hundreds = [_LONG_SCALE_CS[n] for n in _LONG_SCALE_CS.keys()]
 
-    # deal with zápornés
     result = ""
     if num < 0:
         result = "záporné " if scientific else "mínus "
@@ -420,7 +392,6 @@ def pronounce_number_cs(number, places=2, short_scale=True, scientific=False,
     # ("nineteen seventy two"); numbers are spoken with full scale words
     # ("tisíc devět set sedmdesát dva"), handled by the routine below.
 
-    # check for a direct match
     if num in number_names and not ordinals:
         result += number_names[num]
     elif ordinals and num == int(num) and \
@@ -557,7 +528,6 @@ def pronounce_number_cs(number, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "mínus " or not result):
         result += "nula"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " tečka"
         _num_str = f"{Decimal(str(num)):f}"
@@ -646,31 +616,10 @@ def _ordinal_gender_cs(word, gender):
 
 def pronounce_ordinal_cs(number, gender=GrammaticalGender.MASCULINE,
                          short_scale=False):
-    """
-    Pronounce a number as a Czech ordinal in the nominative.
-
-    Args:
-        number (int): the number to pronounce
-        gender (GrammaticalGender): gender of the noun the ordinal agrees with
-        short_scale (bool): use the short scale; Czech uses the long scale,
-            where 10^9 is "miliarda"
-    Returns:
-        (str): the ordinal in Czech
-    """
+    """Pronounce a number as a Czech ordinal in the nominative.
+    Czech uses the long scale: 10^9 is "miliarda"."""
     number = int(number)
     if number <= 0:
         raise ValueError("Czech ordinals start at 1")
     return pronounce_number_cs(number, short_scale=short_scale, ordinals=True,
                                gender=gender)
-
-
-def extract_number_cs(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "cs")``."""
-    warn_reader_removed("extract_number_cs", 'ovos_number_parser.extract_number(text, "cs")')
-    return numtag_readers.extract_number(text, "cs", short_scale, ordinals)
-
-
-def numbers_to_digits_cs(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "cs")``."""
-    warn_reader_removed("numbers_to_digits_cs", 'ovos_number_parser.numbers_to_digits(text, "cs")')
-    return numtag_readers.numbers_to_digits(text, "cs", Scale.SHORT if short_scale else Scale.LONG, ordinals)

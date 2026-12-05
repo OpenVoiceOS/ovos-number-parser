@@ -36,7 +36,7 @@ three point five
 | Page | What you get there |
 | :--- | :--- |
 | [Use the library](uses.md) | Four uses with real output: speech recognition output, speech synthesis input, number extraction and skills |
-| [API reference](api.md) | Every public function with its parameters, defaults and an example, the engine that answers it and the deprecated reader names |
+| [API reference](api.md) | Every public function with its parameters, defaults and an example and the engine that answers it |
 | [Language notes](languages.md) | The support table, the languages with no writer module, the rules of single languages and the known gaps |
 | [Adding a language](adding-a-language.md) | The steps to add reading and speaking for another language |
 

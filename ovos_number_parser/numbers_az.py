@@ -17,9 +17,6 @@ from decimal import Decimal
 from collections import OrderedDict
 
 from ovos_number_parser.util import (convert_to_mixed_fraction, scientific_parts)
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
-from ovos_number_parser.util import Scale
 
 _NUM_STRING_AZ = {
     0: 'sıfır',
@@ -218,18 +215,7 @@ def _get_ordinal_ak(word):
 
 
 def nice_number_az(number, speech=True, denominators=range(1, 21)):
-    """ Azerbaijani helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 yarım" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Azerbaijani helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -265,8 +251,7 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
     For example, '5.2' would return 'beş nöqtə iki'
 
     Word forms follow standard Azerbaijani cardinal structure (yüz, min,
-    milyon spoken as separate words; see "Say (dilçilik)", az.wikipedia), so
-    the output round-trips through extract_number_az.
+    milyon spoken as separate words; see "Say (dilçilik)", az.wikipedia).
 
     Args:
         num(float or int): the number to pronounce (under 100)
@@ -279,7 +264,6 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
         (str): The pronounced number
     """
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "sonsuzluq"
     elif num == float("-inf"):
@@ -322,14 +306,12 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
     else:
         hundreds = [_LONG_SCALE_AZ[n] for n in _LONG_SCALE_AZ.keys()]
 
-    # deal with negatives
     result = ""
     if num < 0:
         # result = "mənfi " if scientific else "minus "
         result = "mənfi "
     num = abs(num)
 
-    # check for a direct match
     if num == 0 and ordinals:
         result += "sıfır" + _get_ordinal_ak("sıfır")
     elif num in number_names and not ordinals:
@@ -422,7 +404,6 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
                     continue
                 number = pronounce_number_az(z, places, True, scientific,
                                              ordinals=ordi and not i)
-                # strip off the comma after the thousand
                 if i:
                     if i >= len(hundreds):
                         return ""
@@ -463,7 +444,6 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "mənfi " or not result):
         result += "sıfır"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " nöqtə"
         _num_str = f"{Decimal(str(num)):f}"
@@ -471,15 +451,3 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
         for char in _num_str:
             result += " " + number_names[int(char)]
     return result
-
-
-def extract_number_az(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "az")``."""
-    warn_reader_removed("extract_number_az", 'ovos_number_parser.extract_number(text, "az")')
-    return numtag_readers.extract_number(text, "az", short_scale, ordinals)
-
-
-def numbers_to_digits_az(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "az")``."""
-    warn_reader_removed("numbers_to_digits_az", 'ovos_number_parser.numbers_to_digits(text, "az")')
-    return numtag_readers.numbers_to_digits(text, "az", Scale.SHORT if short_scale else Scale.LONG, ordinals)

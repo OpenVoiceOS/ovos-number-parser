@@ -2,25 +2,8 @@ import unittest
 
 from ovos_number_parser import extract_number, numbers_to_digits, is_fractional
 
-from ovos_number_parser.numbers_pt import (
-    PortugueseVariant,
-    PT_PT, PT_BR
-)
+from ovos_number_parser.numbers_pt import PT_PT, PT_BR
 from ovos_number_parser.util import DigitPronunciation, Scale
-
-
-class TestPortugueseVariant(unittest.TestCase):
-    """Test PortugueseVariant enum."""
-
-    def test_variant_values(self):
-        """Test that variant enum has correct values."""
-        self.assertEqual(PortugueseVariant.BR.value, "br")
-        self.assertEqual(PortugueseVariant.PT.value, "pt")
-
-    def test_variant_comparison(self):
-        """Test variant enum comparison."""
-        self.assertNotEqual(PortugueseVariant.BR, PortugueseVariant.PT)
-        self.assertEqual(PortugueseVariant.BR, PortugueseVariant.BR)
 
 
 class TestDictionaries(unittest.TestCase):

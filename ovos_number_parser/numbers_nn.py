@@ -21,8 +21,6 @@ units-first order ("einogtjue") is still accepted when parsing.
 from ovos_number_parser.numbers_nb import (
     _NorwegianTables, _nice_number, _pronounce_number, _pronounce_ordinal,
     _NUM_STRING_NB, _SCALE_ORDER_NB)
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import Scale, warn_reader_removed
 
 _NUM_STRING_NN = dict(_NUM_STRING_NB)
 _NUM_STRING_NN[1] = 'ein'
@@ -113,15 +111,3 @@ def pronounce_number_nn(number, places=2, short_scale=False,
 def pronounce_ordinal_nn(number):
     """Pronounce a number as a Nynorsk ordinal: 21 -> "tjueførste"."""
     return _pronounce_ordinal(number, _TABLES_NN)
-
-
-def is_ordinal_nn(input_str):
-    """Deprecated: use ``ovos_number_parser.is_ordinal(text, "nn")``."""
-    warn_reader_removed("is_ordinal_nn", 'ovos_number_parser.is_ordinal(text, "nn")')
-    return numtag_readers.is_ordinal(input_str, "nn")
-
-
-def numbers_to_digits_nn(text, short_scale=False, ordinals=False, fractions=True):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "nn")``."""
-    warn_reader_removed("numbers_to_digits_nn", 'ovos_number_parser.numbers_to_digits(text, "nn")')
-    return numtag_readers.numbers_to_digits(text, "nn", Scale.SHORT if short_scale else Scale.LONG, ordinals)

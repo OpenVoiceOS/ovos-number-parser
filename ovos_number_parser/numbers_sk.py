@@ -19,8 +19,6 @@ from decimal import Decimal
 from collections import OrderedDict
 
 from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, scientific_parts)
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 _NUM_STRING_SK = {
     0: 'nula',
@@ -201,18 +199,7 @@ def _scale_declined_sk(word, count):
 
 
 def nice_number_sk(number, speech=True, denominators=range(1, 21)):
-    """Slovak helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 a polovica" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Slovak helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -255,28 +242,10 @@ def nice_number_sk(number, speech=True, denominators=range(1, 21)):
 
 def pronounce_number_sk(number, places=2, short_scale=True, scientific=False,
                         ordinals=False):
-    """
-    Convert a number to its spoken Slovak equivalent
-
-    For example, '5.2' would return 'päť celá dva'
-
-    Word forms follow the Rules of Slovak Orthography (Pravidlá slovenského
-    pravopisu, Jazykovedný ústav Ľudovíta Štúra SAV, 3rd ed. 2000): million and
-    milliard groups are spoken as separate words, so the output round-trips
-    through extract_number_sk.
-
-    Args:
-        number(float or int): the number to pronounce
-        places(int): maximum decimal places to speak
-        short_scale (bool): kept for API compatibility; Slovak uses the
-            long scale names regardless
-        scientific (bool): pronounce in scientific notation
-        ordinals (bool): pronounce in ordinal form "prvý" instead of "jeden"
-    Returns:
-        (str): The pronounced number
-    """
+    """Convert a number to its spoken Slovak equivalent.
+    Word forms follow the Pravidlá slovenského pravopisu, Jazykovedný ústav Ľudovíta
+    Štúra SAV, 3rd ed. 2000. Slovak uses the long scale names; short_scale is ignored."""
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "nekonečno"
     elif num == float("-inf"):
@@ -308,13 +277,11 @@ def pronounce_number_sk(number, places=2, short_scale=True, scientific=False,
 
     hundreds = list(_SCALE_SK.values())
 
-    # deal with negative numbers
     result = ""
     if num < 0:
         result = "mínus "
     num = abs(num)
 
-    # check for a direct match
     if num in number_names and not ordinals:
         result += number_names[num]
     else:
@@ -404,7 +371,6 @@ def pronounce_number_sk(number, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "mínus " or not result):
         result += "nula"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " celá"
         _num_str = f"{Decimal(str(num)):f}"
@@ -415,14 +381,7 @@ def pronounce_number_sk(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_sk(number):
-    """
-    Pronounce a number as a Slovak ordinal.
-
-    Args:
-        number (int): the number to pronounce
-    Returns:
-        (str): the ordinal in Slovak
-    """
+    """Pronounce a number as a Slovak ordinal."""
     number = int(number)
     if number <= 0:
         raise ValueError("Slovak ordinals start at 1")
@@ -442,9 +401,3 @@ def pronounce_ordinal_sk(number):
         joiner = " " if prefix % 1000000 == 0 else ""
         return pronounce_number_sk(prefix) + joiner + pronounce_ordinal_sk(last)
     raise NotImplementedError(f"cannot pronounce {number} as a Slovak ordinal")
-
-
-def extract_number_sk(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "sk")``."""
-    warn_reader_removed("extract_number_sk", 'ovos_number_parser.extract_number(text, "sk")')
-    return numtag_readers.extract_number(text, "sk", short_scale, ordinals)

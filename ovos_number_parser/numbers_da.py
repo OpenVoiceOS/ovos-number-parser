@@ -26,8 +26,7 @@ import re
 from decimal import Decimal
 from math import floor
 
-from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender, Scale, warn_reader_removed)
-from ovos_number_parser import numtag_readers
+from ovos_number_parser.util import (invert_dict, convert_to_mixed_fraction, GrammaticalGender)
 
 #: the last word of a whole number before a common-gender (FEMININE) or neuter
 #: noun (ICU RBNF da spellout-cardinal-common and -neuter: "hundrede og en",
@@ -37,10 +36,6 @@ _GENDERED_LAST_WORD_DA = {
     GrammaticalGender.NEUTRAL: {"en": "et"},
 }
 
-
-_MONTHS_DA = ['januar', 'februar', 'marts', 'april', 'maj', 'juni',
-              'juli', 'august', 'september', 'oktober', 'november',
-              'december']
 
 _NUM_STRING_DA = {
     0: 'nul',
@@ -123,44 +118,6 @@ _STRING_FRACTION_DA.update({
     'kvart': 4
 })
 
-_LONG_SCALE = {
-    100: 'hundrede',
-    1000: 'tusinde',
-    1000000: 'million',
-    10 ** 9: "milliard",
-    10 ** 12: 'billion',
-    10 ** 15: "billiard",
-    10 ** 18: "trillion",
-    10 ** 21: "trilliard",
-    10 ** 24: "quadrillion",
-    10 ** 27: "quadrilliard"
-}
-
-_MULTIPLIER = set(_LONG_SCALE.values())
-
-_STRING_LONG_SCALE = invert_dict(_LONG_SCALE)
-# "tusind" is the count word for 1000 (Retskrivningsordbogen); "tusinde" also
-# occurs. Both must parse, so register the bare form alongside the inverted map.
-_STRING_LONG_SCALE['tusind'] = 1000
-_MULTIPLIER.add('tusind')
-
-# ending manipulation
-for number, item in _LONG_SCALE.items():
-    if int(number) > 1000:
-        name = item + 'er'
-        _MULTIPLIER.add(name)
-        _STRING_LONG_SCALE[name] = number
-
-# The vigesimal-derived tens (halvtreds = 50, tres = 60, halvfjerds = 70,
-# firs = 80, halvfems = 90) are atoms in their own right; the ones digit is
-# spoken first and joined with "og" ("fireogtyve" = 4 og 20 = 24).
-_DA_SCALE_VALUES = {'hundrede': 100, 'hunderede': 100,
-                    'tusinde': 1000, 'tusind': 1000}
-for _scale_number, _scale_word in _LONG_SCALE.items():
-    if int(_scale_number) >= 1000000:
-        _DA_SCALE_VALUES[_scale_word] = _scale_number
-        _DA_SCALE_VALUES[_scale_word + 'er'] = _scale_number
-
 
 # Numbers below 1 million are written in one word in Danish, yielding very
 # long words
@@ -173,23 +130,8 @@ for _scale_number, _scale_word in _LONG_SCALE.items():
 _EXTRA_SPACE_DA = ""
 
 
-def is_ordinal_da(input_str):
-    """Deprecated: use ``ovos_number_parser.is_ordinal(text, "da")``."""
-    warn_reader_removed("is_ordinal_da", 'ovos_number_parser.is_ordinal(text, "da")')
-    return numtag_readers.is_ordinal(input_str, "da")
-
-
 def nice_number_da(number, speech=True, denominators=range(1, 21)):
-    """ Danish helper for nice_number
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 en halv" for speech and "4 1/2" for text
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Danish helper for nice_number."""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -360,20 +302,8 @@ def pronounce_number_da(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_da(number, gender=GrammaticalGender.MASCULINE):
-    """
-    This function pronounces a number as an ordinal
-
-    1 -> first
-    2 -> second
-
-    Args:
-        number (int): the number to format
-        gender (GrammaticalGender): NEUTRAL gives the neuter "andet" for 2
-            (ICU RBNF da spellout-ordinal-neuter); the other ordinals have
-            one form
-    Returns:
-        (str): The pronounced number string.
-    """
+    """Pronounce a number as a Danish ordinal.
+    NEUTRAL gives the neuter "andet" for 2 (ICU RBNF da spellout-ordinal-neuter)."""
 
     # ordinals 0-19 are irregular (11/12 use a -te suffix on a truncated
     # stem, 13-19 use -de not -ende since the cardinal already ends "-en")
@@ -427,9 +357,3 @@ def pronounce_ordinal_da(number, gender=GrammaticalGender.MASCULINE):
         return cardinal + "sende"
     # 20-29 and 40+ both just append the cardinal's usual +nde/+ende
     return cardinal + ("nde" if cardinal[-1:] == 'e' else "ende")
-
-
-def numbers_to_digits_da(text, short_scale=False, ordinals=False, fractions=True):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "da")``."""
-    warn_reader_removed("numbers_to_digits_da", 'ovos_number_parser.numbers_to_digits(text, "da")')
-    return numtag_readers.numbers_to_digits(text, "da", Scale.SHORT if short_scale else Scale.LONG, ordinals)

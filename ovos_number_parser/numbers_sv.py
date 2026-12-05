@@ -16,8 +16,7 @@
 from decimal import Decimal
 from math import floor
 
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import (convert_to_mixed_fraction, Token, GrammaticalGender, warn_reader_removed)
+from ovos_number_parser.util import (convert_to_mixed_fraction, GrammaticalGender)
 
 _NUM_STRING_SV = {
     0: 'noll',
@@ -123,18 +122,7 @@ _EXTRA_SPACE_SV = " "
 
 
 def nice_number_sv(number, speech=True, denominators=range(1, 21)):
-    """ Swedish helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 och en halv" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Swedish helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -294,17 +282,7 @@ def pronounce_number_sv(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_sv(number):
-    """
-    This function pronounces a number as an ordinal
-
-    1 -> first
-    2 -> second
-
-    Args:
-        number (int): the number to format
-    Returns:
-        (str): The pronounced number string.
-    """
+    """This function pronounces a number as an ordinal"""
 
     # In Swedish only the final element of a compound is inflected as an
     # ordinal; the preceding magnitude words stay in their cardinal form
@@ -358,38 +336,3 @@ def pronounce_ordinal_sv(number):
     # magnitude word stays cardinal; only the remainder is the ordinal
     return pronounce_number_sv(number - rem).strip() + ' ' \
         + pronounce_ordinal_sv(rem)
-
-
-def _find_numbers_in_text(tokens):
-    """Finds duration related numbers in texts and makes a list of mappings.
-
-    The mapping will be for number to token that created it, if no number was
-    created from the token the mapping will be from None to the token.
-
-    The function is optimized to generate data that can be parsed to a duration
-    so it returns the list in reverse order to make the "size" (minutes/hours/
-    etc.) come first and the related numbers afterwards.
-
-    Args:
-        tokens: Tokens to parse
-
-    Returns:
-        list of (number, token) tuples
-    """
-    warn_reader_removed("_find_numbers_in_text", 'ovos_number_parser.extract_number_spans(text, "sv")')
-    parts = []
-    for tok in tokens:
-        res = 0.25 if tok.word == 'kvart' else numtag_readers.extract_number(tok.word, "sv")
-        if res:
-            parts.insert(0, (res, tok))
-            # Special case for quarter of an hour
-            if tok.word == 'kvart':
-                parts.insert(0, (None, Token('timmar', index=-1)))
-        elif tok.word in ['halvtimme', 'halvtimma']:
-            parts.insert(0, (30, tok))
-            parts.insert(0, (None, Token('minuter', index=-1)))
-        else:
-            parts.insert(0, (None, tok))
-    return parts
-
-

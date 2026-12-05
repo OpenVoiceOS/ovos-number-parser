@@ -152,26 +152,10 @@ def _cardinal_he(number, feminine=False):
 
 def pronounce_number_he(number, places=2, scientific=False, ordinals=False,
                         feminine=True):
-    """
-    Convert a number to its spoken Hebrew equivalent.
-
-    Uses the feminine forms, which are the abstract counting forms in Hebrew:
-    the Academy of the Hebrew Language rules that an unspecified number -- in
-    arithmetic, phone numbers, counting aloud -- is expressed in the feminine,
-    independent of any noun's gender ("4.3 השימוש בשם המספר"). The decimal part
-    is read digit by digit after "נקודה" (e.g. 5.2 -> "חמש נקודה שתיים").
-
-    Args:
-        number (float or int): the number to pronounce
-        places (int): maximum decimal places to speak
-        scientific (bool): pronounce in scientific notation
-        ordinals (bool): pronounce in ordinal form "ראשון" instead of "אחד"
-        feminine (bool): use the feminine (abstract counting) forms; True by
-            default per the Academy ruling. Callers with a masculine noun
-            context (some date fields) pass feminine=False.
-    Returns:
-        (str): The pronounced number
-    """
+    """Convert a number to its spoken Hebrew equivalent.
+    Feminine is the default: the Academy of the Hebrew Language ("4.3 השימוש בשם המספר")
+    rules that an unspecified number is feminine. Callers with a masculine noun context
+    (some date fields) pass feminine=False."""
     if number == float("inf"):
         return _INFINITY_HE
     if number == float("-inf"):
@@ -209,18 +193,8 @@ def pronounce_number_he(number, places=2, scientific=False, ordinals=False,
 
 
 def pronounce_ordinal_he(number):
-    """
-    Pronounce a number as a Hebrew ordinal (masculine, with the definite
-    article for 11+), e.g. 1 -> "ראשון", 25 -> "העשרים וחמישה".
-
-    Ordinal forms exist for 1-10 only; larger ordinals use the definite
-    cardinal, which is the standard Hebrew pattern.
-
-    Args:
-        number (int): the number to pronounce
-    Returns:
-        (str): the ordinal in Hebrew
-    """
+    """Pronounce a number as a Hebrew ordinal (masculine, with the definite article for
+    11+), e.g. 1 -> "ראשון", 25 -> "העשרים וחמישה"."""
     number = int(number)
     if number <= 0:
         raise ValueError("Hebrew ordinals start at 1")
@@ -230,21 +204,9 @@ def pronounce_ordinal_he(number):
 
 
 def nice_number_he(number, speech=True, denominators=range(1, 11)):
-    """Hebrew helper for nice_number
-
-    Formats a float as a whole number plus a Hebrew fraction noun, e.g.
-    4.5 becomes "4 וחצי" for speech and "4 1/2" for text. Fraction nouns
-    exist for denominators 2-10 (חצי, שליש, רבע, חמישית...); numerators
-    2+ take the plural with construct-state agreement ("שני שלישים",
-    "שלוש חמישיות").
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 10]
-    Returns:
-        (str): The formatted string.
-    """
+    """Hebrew helper for nice_number.
+    Fraction nouns exist for denominators 2-10, so the default is [1 .. 10];
+    numerators 2+ take the plural ("שני שלישים")."""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         return str(round(number, 3))
@@ -281,5 +243,3 @@ def nice_number_he(number, speech=True, denominators=range(1, 11)):
 
 _ORDINAL_UNITS_LOOKUP = {w: v for v, w in _ORDINALS_HE.items()}
 _ORDINAL_UNITS_LOOKUP.update({w: v for v, w in _ORDINALS_FEM_HE.items()})
-
-

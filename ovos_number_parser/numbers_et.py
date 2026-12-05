@@ -24,8 +24,6 @@ from decimal import Decimal
 from math import floor
 
 from ovos_number_parser.util import convert_to_mixed_fraction
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 _NUM_STRING_ET = {
     0: 'null',
@@ -222,7 +220,6 @@ def pronounce_ordinal_et(number):
     Raises:
         NotImplementedError: from 10 ** 15, past the largest scale word
     """
-    # only for whole positive numbers
     if number < 1 or number != int(number):
         return number
     number = int(number)
@@ -264,18 +261,7 @@ def pronounce_ordinal_et(number):
 
 
 def nice_number_et(number, speech=True, denominators=range(1, 21)):
-    """Estonian helper for nice_number
-
-    This function formats a float to a human understandable string. Like
-    4.5 becomes "4 ja pool" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Estonian helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -300,15 +286,3 @@ def nice_number_et(number, speech=True, denominators=range(1, 21)):
     if whole == 0:
         return frac
     return '{} ja {}'.format(whole, frac)
-
-
-def is_ordinal_et(input_str):
-    """Deprecated: use ``ovos_number_parser.is_ordinal(text, "et")``."""
-    warn_reader_removed("is_ordinal_et", 'ovos_number_parser.is_ordinal(text, "et")')
-    return numtag_readers.is_ordinal(input_str, "et")
-
-
-def extract_number_et(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "et")``."""
-    warn_reader_removed("extract_number_et", 'ovos_number_parser.extract_number(text, "et")')
-    return numtag_readers.extract_number(text, "et", short_scale, ordinals)

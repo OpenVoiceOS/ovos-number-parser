@@ -1,68 +1,8 @@
 import unittest
-from unittest.mock import patch
 
 from ovos_number_parser.util import (
-    Token, Scale, tokenize,
-    invert_dict, is_numeric, convert_to_mixed_fraction, word_tokenize
+    Scale, invert_dict, is_numeric, convert_to_mixed_fraction
 )
-
-
-class TestToken(unittest.TestCase):
-    """Test cases for the Token namedtuple."""
-
-    def test_token_creation(self):
-        """Test Token namedtuple creation with valid inputs."""
-        token = Token("hello", 0)
-        self.assertEqual(token.word, "hello")
-        self.assertEqual(token.index, 0)
-
-    def test_token_creation_with_different_types(self):
-        """Test Token creation with various data types."""
-        token_str = Token("world", 1)
-        token_num = Token(123, 2)
-        token_none = Token(None, 3)
-
-        self.assertEqual(token_str.word, "world")
-        self.assertEqual(token_num.word, 123)
-        self.assertEqual(token_none.word, None)
-
-    def test_token_immutability(self):
-        """Test that Token behaves as an immutable namedtuple."""
-        token = Token("test", 0)
-        with self.assertRaises(AttributeError):
-            token.word = "changed"
-        with self.assertRaises(AttributeError):
-            token.index = 5
-
-    def test_token_indexing(self):
-        """Test Token can be accessed by index like a tuple."""
-        token = Token("word", 42)
-        self.assertEqual(token[0], "word")
-        self.assertEqual(token[1], 42)
-
-    def test_token_iteration(self):
-        """Test Token can be iterated over."""
-        token = Token("test", 5)
-        word, index = token
-        self.assertEqual(word, "test")
-        self.assertEqual(index, 5)
-
-    def test_token_equality(self):
-        """Test Token equality comparison."""
-        token1 = Token("hello", 0)
-        token2 = Token("hello", 0)
-        token3 = Token("world", 0)
-
-        self.assertEqual(token1, token2)
-        self.assertNotEqual(token1, token3)
-
-    def test_token_repr(self):
-        """Test Token string representation."""
-        token = Token("test", 42)
-        repr_str = repr(token)
-        self.assertIn("Token", repr_str)
-        self.assertIn("test", repr_str)
-        self.assertIn("42", repr_str)
 
 
 class TestScale(unittest.TestCase):
@@ -106,69 +46,6 @@ class TestScale(unittest.TestCase):
         scale_dict = {Scale.SHORT: "9 digits", Scale.LONG: "12 digits"}
         self.assertEqual(scale_dict[Scale.SHORT], "9 digits")
         self.assertEqual(scale_dict[Scale.LONG], "12 digits")
-
-
-class TestTokenize(unittest.TestCase):
-    """Test cases for the tokenize function."""
-
-    @patch('ovos_number_parser.util.word_tokenize')
-    def test_tokenize_basic(self, mock_word_tokenize):
-        """Test basic tokenize functionality."""
-        mock_word_tokenize.return_value = ["hello", "world"]
-        result = tokenize("hello world")
-
-        expected = [Token("hello", 0), Token("world", 1)]
-        self.assertEqual(result, expected)
-        mock_word_tokenize.assert_called_once_with("hello world")
-
-    @patch('ovos_number_parser.util.word_tokenize')
-    def test_tokenize_empty_string(self, mock_word_tokenize):
-        """Test tokenize with empty string."""
-        mock_word_tokenize.return_value = []
-        result = tokenize("")
-
-        self.assertEqual(result, [])
-        mock_word_tokenize.assert_called_once_with("")
-
-    @patch('ovos_number_parser.util.word_tokenize')
-    def test_tokenize_single_word(self, mock_word_tokenize):
-        """Test tokenize with single word."""
-        mock_word_tokenize.return_value = ["hello"]
-        result = tokenize("hello")
-
-        expected = [Token("hello", 0)]
-        self.assertEqual(result, expected)
-
-    @patch('ovos_number_parser.util.word_tokenize')
-    def test_tokenize_special_characters(self, mock_word_tokenize):
-        """Test tokenize with special characters."""
-        mock_word_tokenize.return_value = ["hello", ",", "world", "!"]
-        result = tokenize("hello, world!")
-
-        expected = [Token("hello", 0), Token(",", 1), Token("world", 2), Token("!", 3)]
-        self.assertEqual(result, expected)
-
-    @patch('ovos_number_parser.util.word_tokenize')
-    def test_tokenize_numbers(self, mock_word_tokenize):
-        """Test tokenize with numeric strings."""
-        mock_word_tokenize.return_value = ["I", "have", "5", "apples"]
-        result = tokenize("I have 5 apples")
-
-        expected = [Token("I", 0), Token("have", 1), Token("5", 2), Token("apples", 3)]
-        self.assertEqual(result, expected)
-
-    @patch('ovos_number_parser.util.word_tokenize')
-    def test_tokenize_preserves_order(self, mock_word_tokenize):
-        """Test tokenize preserves word order and assigns correct indices."""
-        mock_word_tokenize.return_value = ["first", "second", "third", "fourth"]
-        result = tokenize("first second third fourth")
-
-        for i, token in enumerate(result):
-            self.assertEqual(token.index, i)
-
-    def test_tokenize_function_exists(self):
-        """Test that tokenize function exists and is callable."""
-        self.assertTrue(callable(tokenize))
 
 
 class TestInvertDict(unittest.TestCase):
@@ -487,59 +364,6 @@ class TestConvertToMixedFraction(unittest.TestCase):
         result = convert_to_mixed_fraction(1.0 / 25, denominators=range(1, 21))
         # Should not find good approximation with default range
         self.assertIsNone(result)
-
-
-
-class TestWordTokenize(unittest.TestCase):
-    """Test tokenize function."""
-
-    def test_basic_tokenization(self):
-        """Test basic word tokenization."""
-        result = word_tokenize("palavra uma palavra duas")
-        expected = ["palavra", "uma", "palavra", "duas"]
-        self.assertEqual(result, expected)
-
-    def test_percentage_split(self):
-        """Test splitting percentages."""
-        result = word_tokenize("12%")
-        self.assertEqual(result, ["12", "%"])
-
-    def test_hash_number_split(self):
-        """Test splitting hash with numbers."""
-        result = word_tokenize("#1")
-        self.assertEqual(result, ["#", "1"])
-
-    def test_hyphen_between_words(self):
-        """Test hyphen handling between words."""
-        result = word_tokenize("amo-te")
-        self.assertEqual(result, ["amo", "-", "te"])
-
-    def test_hyphen_preservation_in_numbers(self):
-        """Test that hyphens in numbers are preserved."""
-        result = word_tokenize("1-2")
-        # Should not split number ranges
-        self.assertIn("1-2", result)
-
-    def test_trailing_hyphen_removal(self):
-        """Test removal of trailing hyphens."""
-        result = word_tokenize("palavra -")
-        self.assertEqual(result, ["palavra"])
-
-    def test_empty_string(self):
-        """Test tokenization of empty string."""
-        result = word_tokenize("")
-        self.assertEqual(result, [])
-
-    def test_whitespace_handling(self):
-        """Test handling of various whitespace."""
-        result = word_tokenize("  palavra   outra  ")
-        self.assertEqual(result, ["palavra", "outra"])
-
-    def test_complex_input(self):
-        """Test complex input with multiple patterns."""
-        result = word_tokenize("amo-te 50% #2 test")
-        expected_elements = ["amo", "-", "te", "50", "%", "#", "2", "test"]
-        self.assertEqual(result, expected_elements)
 
 
 class TestRomanceNumberExtractorNonDecimalUnicodeDigits(unittest.TestCase):

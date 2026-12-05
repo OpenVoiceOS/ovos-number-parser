@@ -97,18 +97,7 @@ class NumberVariantFA(IntEnum):
 
 def nice_number_fa(number, speech=True, denominators=range(1, 21),
                    variant: NumberVariantFA = NumberVariantFA.CONVERSATIONAL):
-    """ Farsi helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 and a half" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Farsi helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -227,21 +216,8 @@ def _to_cardinal(number, places):
 def pronounce_number_fa(number, places=2, scientific=False,
                         ordinals=False,
                         variant: NumberVariantFA = NumberVariantFA.CONVERSATIONAL):
-    """
-    Convert a number to it's spoken equivalent
-
-    For example, '5.2' would return 'five point two'
-
-    Args:
-        num(float or int): the number to pronounce (under 100)
-        places(int): maximum decimal places to speak
-        scientific (bool): pronounce in scientific notation
-        ordinals (bool): pronounce in ordinal form "first" instead of "one"
-    Returns:
-        (str): The pronounced number
-    """
+    """Convert a number to it's spoken equivalent"""
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "بینهایت"
     elif num == float("-inf"):
@@ -275,17 +251,8 @@ def pronounce_number_fa(number, places=2, scientific=False,
 
 
 def pronounce_ordinal_fa(number):
-    """
-    Pronounce a number as a Farsi ordinal.
-
-    Uses the irregular "اول" for 1 and the fraction/ordinal names up to 20,
-    beyond that the cardinal takes the suffix "م" ("ام" after a vowel).
-
-    Args:
-        number (int): the number to pronounce
-    Returns:
-        (str): the ordinal in Farsi
-    """
+    """Pronounce a number as a Farsi ordinal.
+    1 is "اول"; up to 20 named forms; above, the cardinal takes "م" ("ام" after a vowel)."""
     number = int(number)
     if number <= 0:
         raise ValueError("Farsi ordinals start at 1")

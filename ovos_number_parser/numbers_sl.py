@@ -165,18 +165,7 @@ _SHORT_ORDINAL_SL.update(_ORDINAL_BASE_SL)
 
 
 def nice_number_sl(number, speech=True, denominators=None):
-    """ Slovenian helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "2 in polovica" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Slovenian helper for nice_number"""
     if denominators is None:
         denominators = range(1, 21)
     result = convert_to_mixed_fraction(number, denominators)
@@ -229,7 +218,6 @@ def pronounce_number_sl(num, places=2, short_scale=True, scientific=False,
     Returns:
         (str): The pronounced number
     """
-    # deal with infinity
     if num == float("inf"):
         return "neskončno"
     elif num == float("-inf"):
@@ -272,13 +260,11 @@ def pronounce_number_sl(num, places=2, short_scale=True, scientific=False,
     else:
         hundreds = [_LONG_SCALE_SL[n] for n in _LONG_SCALE_SL.keys()]
 
-    # deal with negatives
     result = ""
     if num < 0:
         result = "minus "
     num = abs(num)
 
-    # check for a direct match
     if num in number_names and not ordinals:
         result += number_names[num]
     else:
@@ -478,7 +464,6 @@ def pronounce_number_sl(num, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "minus " or not result):
         result += "nič"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         if int(abs(num)) % 100 == 1:
             result += " cela"
@@ -494,11 +479,3 @@ def pronounce_number_sl(num, places=2, short_scale=True, scientific=False,
         for char in _num_str:
             result += " " + number_names[int(char)]
     return result
-
-
-# unit word → value map, including the allomorphs used inside compounds
-_STRING_NUM_SL = {word: val for val, word in _NUM_STRING_SL.items()}
-_STRING_NUM_SL["en"] = 1
-_STRING_NUM_SL["eno"] = 1
-
-

@@ -56,9 +56,6 @@ from decimal import Decimal
 from math import floor
 
 from ovos_number_parser.util import convert_to_mixed_fraction, invert_dict
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
-from ovos_number_parser.util import Scale
 
 
 _NUM_STRING_NL = {
@@ -189,11 +186,6 @@ _STRING_NUM_NL.update({
 })
 
 
-_MONTHS_NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni',
-              'juli', 'augustus', 'september', 'oktober', 'november',
-              'december']
-
-
 # Dutch uses "long scale" https://en.wikipedia.org/wiki/Long_and_short_scales
 # Currently, numbers are limited to 1000000000000000000000000,
 # but _NUM_POWERS_OF_TEN can be extended to include additional number words
@@ -216,16 +208,7 @@ _EXTRA_SPACE_NL = ""
 
 
 def nice_number_nl(number, speech=True, denominators=range(1, 21)):
-    """ Dutch helper for nice_number
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 einhalb" for speech and "4 1/2" for text
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Dutch helper for nice_number."""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -316,7 +299,6 @@ def pronounce_number_nl(number, places=2, short_scale=True, scientific=False,
 
     def pronounce_fractional_nl(num,
                                 places):  # fixed number of places even with
-        # trailing zeros
         result = ""
         for digit in f"{Decimal(str(num)):f}".split(".")[1][:places].ljust(places, "0"):
             result += " " + _NUM_STRING_NL[int(digit)]
@@ -429,15 +411,3 @@ def pronounce_ordinal_nl(number):
     if 0 < last < 20:
         return spoken + "de"
     return spoken + "ste"
-
-
-def extract_number_nl(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "nl")``."""
-    warn_reader_removed("extract_number_nl", 'ovos_number_parser.extract_number(text, "nl")')
-    return numtag_readers.extract_number(text, "nl", short_scale, ordinals)
-
-
-def numbers_to_digits_nl(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.numbers_to_digits(text, "nl")``."""
-    warn_reader_removed("numbers_to_digits_nl", 'ovos_number_parser.numbers_to_digits(text, "nl")')
-    return numtag_readers.numbers_to_digits(text, "nl", Scale.SHORT if short_scale else Scale.LONG, ordinals)

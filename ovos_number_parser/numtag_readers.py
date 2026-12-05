@@ -89,15 +89,10 @@ def _prepare(text: str) -> str:
 
 
 def number(value: str, kind: Kind = Kind.DECIMAL) -> Optional[Union[int, float]]:
-    """The ``int`` or ``float`` of a numtag value of ``kind``, or None when
-    the value is an integer with more digits than ``str`` can write.
-
-    A value that is no whole number is a ``float``. When the ``float`` has
-    no room for the part after the point, or none for the value at all, a
-    decimal rounds half up to an ``int``, and a mixed number within the
-    range of a ``float`` ("9007199254740993 1/2") is its whole part, so the
-    whole part keeps every digit.
-    """
+    """The ``int`` or ``float`` of a numtag value of ``kind``, or None when the value is
+    an integer with more digits than ``str`` can write.
+    When a ``float`` cannot hold the fraction or the value, a decimal rounds half up to
+    an ``int``, and a mixed number ("9007199254740993 1/2") gives its whole part with every digit."""
     whole = value.lstrip("-").split(".")[0].split("/")[0]
     if len(whole) > sys.get_int_max_str_digits() > 0:
         return None
@@ -195,15 +190,9 @@ def _fraction_words(text: str, lang: str, scale: Optional[Scale]) -> str:
 def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
                       ordinals: bool = False) -> str:
     """``utterance`` with each number written in words put in digits.
-
-    A number already in digits stays as written ("Version 2.0", "5 1/2",
-    "007"), in Western digits ("٠٠٧" is "007"); with a sign word it is the
-    digits of its value ("minus 5" is "-5"). An ordinal ("the sixth
-    sense") stays as written too, unless ``ordinals`` is true: then it is the
-    digits of its value ("the twenty-first of march" is "the 21 of march").
-    In German a clock time written with a point is written with a colon
-    ("um 13.30 Uhr" is "um 13:30 Uhr").
-    """
+    Digits stay as written ("Version 2.0", "007"), in Western digits ("٠٠٧" -> "007");
+    a sign word gives the signed value ("minus 5" -> "-5"); ordinals stay unless
+    ``ordinals`` is true; German "um 13.30 Uhr" becomes "um 13:30 Uhr"."""
     out, at = [], 0
     found = mentions(utterance, lang, ordinals=True, scale=scale)
     base = _base(lang)

@@ -2,8 +2,6 @@ from decimal import Decimal
 from math import floor
 
 from ovos_number_parser.util import convert_to_mixed_fraction, invert_dict
-from ovos_number_parser import numtag_readers
-from ovos_number_parser.util import warn_reader_removed
 
 
 _NUM_STRING_FY = {
@@ -136,18 +134,7 @@ _EXTRA_SPACE_FY = ""
 
 
 def nice_number_fy(number, speech=True, denominators=range(1, 21)):
-    """ West Frisian helper for nice_number
-
-    This function formats a float to a human understandable string. Like
-    4.5 becomes "4 en in heal" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """West Frisian helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -272,17 +259,7 @@ def pronounce_number_fy(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_fy(number):
-    """
-    This function pronounces a West Frisian number as an ordinal
-
-    1 -> earste
-    2 -> twadde
-
-    Args:
-        number (int): the number to format
-    Returns:
-        (str): The pronounced number string.
-    """
+    """This function pronounces a West Frisian number as an ordinal"""
     # only for whole positive numbers including zero
     if number < 0 or number != int(number):
         return number
@@ -303,9 +280,3 @@ def pronounce_ordinal_fy(number):
         tens = number - ones
         return _NUM_STRING_FY[ones] + "en" + _ORDINAL_STRING_BASE_FY[tens]
     return pronounce_number_fy(number) + "ste"
-
-
-def extract_number_fy(text, short_scale=True, ordinals=False):
-    """Deprecated: use ``ovos_number_parser.extract_number(text, "fy")``."""
-    warn_reader_removed("extract_number_fy", 'ovos_number_parser.extract_number(text, "fy")')
-    return numtag_readers.extract_number(text, "fy", short_scale, ordinals)

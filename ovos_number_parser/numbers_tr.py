@@ -198,18 +198,7 @@ def _get_ordinal_ak(word):
 
 
 def nice_number_tr(number, speech=True, denominators=range(1, 21)):
-    """ Turkish helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 buçuk" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Turkish helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -241,26 +230,11 @@ def nice_number_tr(number, speech=True, denominators=range(1, 21)):
 
 def pronounce_number_tr(number, places=2, short_scale=True, scientific=False,
                         ordinals=False):
-    """
-    Convert a number to it's spoken equivalent
-
-    For example, '5.2' would return 'beş virgül iki'
-
+    """Convert a number to its spoken Turkish equivalent.
     Word forms follow the Türk Dil Kurumu spelling rules ("Sayıların
     Yazılışı"): each numeral group (yüz, bin, milyon) is spoken as separate
-    words, so the output round-trips through extract_number_tr.
-
-    Args:
-        num(float or int): the number to pronounce (under 100)
-        places(int): maximum decimal places to speak
-        short_scale (bool) : ignored — Turkish only uses the short scale
-        scientific (bool): pronounce in scientific notation
-        ordinals (bool): pronounce in ordinal form "first" instead of "one"
-    Returns:
-        (str): The pronounced number
-    """
+    words. Turkish uses the short scale only; short_scale is ignored."""
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "sonsuzluk"
     elif num == float("-inf"):
@@ -287,13 +261,11 @@ def pronounce_number_tr(number, places=2, short_scale=True, scientific=False,
 
     hundreds = [_SHORT_SCALE_TR[n] for n in _SHORT_SCALE_TR.keys()]
 
-    # deal with negatives
     result = ""
     if num < 0:
         result = "eksi "
     num = abs(num)
 
-    # check for a direct match
     if num in number_names and not ordinals:
         # "bin" (not "bir bin") but "bir milyon"
         if num > 1000:
@@ -376,7 +348,6 @@ def pronounce_number_tr(number, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "eksi " or not result):
         result += "sıfır"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " virgül"
         _num_str = f"{Decimal(str(num)):f}"
@@ -393,5 +364,3 @@ def pronounce_ordinal_tr(number):
     if number != int(number) or number < 1:
         raise ValueError("ordinals must be positive integers")
     return pronounce_number_tr(int(number), ordinals=True)
-
-

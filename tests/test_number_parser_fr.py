@@ -2,7 +2,7 @@ import unittest
 
 from ovos_number_parser import extract_number, is_fractional
 
-from ovos_number_parser.numbers_fr import pronounce_number_fr, nice_number_fr
+from ovos_number_parser.numbers_fr import FR, nice_number_fr
 
 
 class TestNumberParserFr(unittest.TestCase):
@@ -97,24 +97,24 @@ class TestNumberParserFr(unittest.TestCase):
         self.assertFalse(extract_number("plus", lang="fr"))
 
     def test_pronounce_vigesimal(self):
-        self.assertEqual(pronounce_number_fr(21), "vingt-et-un")
-        self.assertEqual(pronounce_number_fr(71), "soixante-et-onze")
-        self.assertEqual(pronounce_number_fr(80), "quatre-vingts")
-        self.assertEqual(pronounce_number_fr(81), "quatre-vingt-un")
-        self.assertEqual(pronounce_number_fr(91), "quatre-vingt-onze")
-        self.assertEqual(pronounce_number_fr(99), "quatre-vingt-dix-neuf")
-        self.assertEqual(pronounce_number_fr(100), "cent")
-        self.assertEqual(pronounce_number_fr(200), "deux cents")
-        self.assertEqual(pronounce_number_fr(-80), "moins quatre-vingts")
+        self.assertEqual(FR.pronounce_number(21, 2), "vingt-et-un")
+        self.assertEqual(FR.pronounce_number(71, 2), "soixante-et-onze")
+        self.assertEqual(FR.pronounce_number(80, 2), "quatre-vingts")
+        self.assertEqual(FR.pronounce_number(81, 2), "quatre-vingt-un")
+        self.assertEqual(FR.pronounce_number(91, 2), "quatre-vingt-onze")
+        self.assertEqual(FR.pronounce_number(99, 2), "quatre-vingt-dix-neuf")
+        self.assertEqual(FR.pronounce_number(100, 2), "cent")
+        self.assertEqual(FR.pronounce_number(200, 2), "deux cents")
+        self.assertEqual(FR.pronounce_number(-80, 2), "moins quatre-vingts")
 
     def test_round_trip_small(self):
         for n in range(0, 1001):
-            self.assertEqual(extract_number(pronounce_number_fr(n), lang="fr"), n, n)
+            self.assertEqual(extract_number(FR.pronounce_number(n, 2), lang="fr"), n, n)
 
     def test_round_trip_large_sample(self):
         for n in [1234, 2001, 10000, 80080, 999999, 1000000, 1234567,
                   1000000000, 2000000001]:
-            self.assertEqual(extract_number(pronounce_number_fr(n), lang="fr"), n, n)
+            self.assertEqual(extract_number(FR.pronounce_number(n, 2), lang="fr"), n, n)
 
     def test_is_fractional(self):
         with self.subTest(case='is_fractional("demi", "fr")'):
@@ -146,47 +146,47 @@ class TestNumberParserFr(unittest.TestCase):
 
     def test_long_scale_billion_words(self):
         # French is long scale: milliard = 10^9, billion = 10^12.
-        self.assertEqual(pronounce_number_fr(10 ** 6), "un million")
-        self.assertEqual(pronounce_number_fr(10 ** 9), "un milliard")
-        self.assertEqual(pronounce_number_fr(10 ** 12), "un billion")
-        self.assertEqual(pronounce_number_fr(2 * 10 ** 12), "deux billions")
+        self.assertEqual(FR.pronounce_number(10 ** 6, 2), "un million")
+        self.assertEqual(FR.pronounce_number(10 ** 9, 2), "un milliard")
+        self.assertEqual(FR.pronounce_number(10 ** 12, 2), "un billion")
+        self.assertEqual(FR.pronounce_number(2 * 10 ** 12, 2), "deux billions")
         self.assertEqual(extract_number("un billion", lang="fr"), 10 ** 12)
         self.assertEqual(extract_number("deux billions", lang="fr"), 2 * 10 ** 12)
 
     def test_long_scale_round_trip_both_directions(self):
         # word -> number and number -> word must agree at each magnitude.
         for n in [10 ** 6, 10 ** 9, 10 ** 12]:
-            word = pronounce_number_fr(n)
+            word = FR.pronounce_number(n, 2)
             self.assertEqual(extract_number(word, lang="fr"), n, n)
         for word, n in [("un million", 10 ** 6),
                         ("un milliard", 10 ** 9),
                         ("un billion", 10 ** 12)]:
             self.assertEqual(extract_number(word, lang="fr"), n, word)
-            self.assertEqual(extract_number(pronounce_number_fr(n), lang="fr"), n, n)
+            self.assertEqual(extract_number(FR.pronounce_number(n, 2), lang="fr"), n, n)
 
     def test_long_scale_mixed_magnitudes(self):
         # Adversarial nesting: billions must combine with lower scales.
         self.assertEqual(
-            extract_number(pronounce_number_fr(10 ** 12 + 3 * 10 ** 9), lang="fr"),
+            extract_number(FR.pronounce_number(10 ** 12 + 3 * 10 ** 9, 2), lang="fr"),
             10 ** 12 + 3 * 10 ** 9)
         self.assertEqual(
-            pronounce_number_fr(10 ** 12 + 3 * 10 ** 9),
+            FR.pronounce_number(10 ** 12 + 3 * 10 ** 9, 2),
             "un billion trois milliards")
 
 
     def test_round_trip_sweep_to_ten_million(self):
         # Strided sweep across 0..10,000,000 both signs.
         for n in range(0, 10 ** 7 + 1, 4999):
-            self.assertEqual(extract_number(pronounce_number_fr(n), lang="fr"), n, n)
-            self.assertEqual(extract_number(pronounce_number_fr(-n), lang="fr"), -n, -n)
+            self.assertEqual(extract_number(FR.pronounce_number(n, 2), lang="fr"), n, n)
+            self.assertEqual(extract_number(FR.pronounce_number(-n, 2), lang="fr"), -n, -n)
 
     def test_scientific_notation_does_not_crash(self):
         # Very small / very large / scientific floats must not raise.
         for value in [1e-9, 1e-5, 6.022e23, 1e15, -1e-9]:
             try:
-                pronounce_number_fr(value)
+                FR.pronounce_number(value, 2)
             except Exception as error:  # noqa: BLE001
-                self.fail(f"pronounce_number_fr({value!r}) raised {error!r}")
+                self.fail(f"FR.pronounce_number({value!r}) raised {error!r}")
 
     def test_non_decimal_unicode_ordinal_does_not_crash(self):
         # Superscripts (¹) and vulgar fractions (½) are digit-like

@@ -1,7 +1,7 @@
 # ovos-number-parser: agent guide
 <!-- agent-hint
 covers: the purpose, repository map, setup, test commands and hard rules for a change to ovos-number-parser
-source: ovos_number_parser/__init__.py, ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, tests/test_deprecated_readers.py, tests/test_lang_parity.py, tests/numtag_xfail.json
+source: ovos_number_parser/__init__.py, ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, tests/test_lang_parity.py, tests/numtag_xfail.json
 generated: no
 verify: grep -oP '^\| \x60\K[^\x60]*' AGENTS.md | grep -v '<' | xargs ls -d > /dev/null || exit 1
 see: docs/index.md, docs/api.md, docs/languages.md, docs/adding-a-language.md
@@ -18,7 +18,7 @@ of them. Read this file before you change anything. The documentation index is
 |---|---|
 | `ovos_number_parser/__init__.py` | The public functions and their per-language dispatch |
 | `ovos_number_parser/numtag_readers.py` | `NUMTAG_LANGS` and the numtag readers |
-| `ovos_number_parser/numbers_<code>.py` | The writers of one language, and the deprecated reader shims |
+| `ovos_number_parser/numbers_<code>.py` | The writers of one language |
 | `ovos_number_parser/util.py` | `NumberVocabulary`, `RomanceNumberExtractor` and the enums |
 | `tests/` | The test suite. `tests/numtag_xfail.json` lists strict xfails with issue URLs |
 | `benchmarks/` | The ICU differential harness ([benchmarks/README.md](benchmarks/README.md)) |
@@ -52,13 +52,9 @@ Build the venv inside the checkout. Language data is Python code in
 4. Take each expected form in a test from reference material or native usage,
    never from the output of the code under test
    ([adding-a-language.md](docs/adding-a-language.md#add-speaking)).
-5. A deprecated reader name in a `numbers_<code>` module keeps its parameters,
-   warns with a removal version and answers what the public function answers.
-   `tests/test_deprecated_readers.py` enforces this
-   ([api.md](docs/api.md#deprecated-reader-names)).
-6. Never edit `ovos_number_parser/version.py`. The release workflow bumps it
+5. Never edit `ovos_number_parser/version.py`. The release workflow bumps it
    ([release_workflow.yml](.github/workflows/release_workflow.yml)).
-7. Write the pull request title as a Conventional Commits message.
+6. Write the pull request title as a Conventional Commits message.
    [conventional-label.yaml](.github/workflows/conventional-label.yaml) labels
    the pull request from it.
 
