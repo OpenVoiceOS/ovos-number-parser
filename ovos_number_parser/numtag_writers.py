@@ -15,6 +15,9 @@ _GENDERS = {GrammaticalGender.MASCULINE: "masculine", GrammaticalGender.FEMININE
             GrammaticalGender.NEUTRAL: "neuter"}
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
+#: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
+NUMTAG_WRITERS = frozenset({"bn", "mwr", "ne"})
+
 
 def _digit_string(value: Union[int, float, Decimal]) -> str:
     """The canonical digit string of ``value``: "21", "-2.5"."""

@@ -7,6 +7,7 @@ from importlib.util import find_spec
 
 from ovos_number_parser import extract_number, pronounce_fraction, pronounce_number, pronounce_ordinal
 from ovos_number_parser.numtag_readers import NUMTAG_LANGS
+from ovos_number_parser.numtag_writers import NUMTAG_WRITERS
 
 #: leader languages first, in the order of the docs standard: tag, language code, name
 LEADERS = [("pt-PT", "pt", "European Portuguese"), ("pt-BR", "pt", "Brazilian Portuguese"),
@@ -40,7 +41,8 @@ def row(tag, name):
     module = find_spec(f"ovos_number_parser.numbers_{'id' if code == 'ms' else code}") is not None
     cells = [spoken(lambda: pronounce_number(21, tag)), spoken(lambda: pronounce_ordinal(21, tag)),
              spoken(lambda: pronounce_fraction("1/2", tag))]
-    writer = "module" if module else "unicode-rbnf" if cells[0] else "none"
+    writer = ("module" if module else "numtag" if code in NUMTAG_WRITERS
+              else "unicode-rbnf" if cells[0] else "none")
     read = extract_number("21", tag) == 21
     return (f"| `{tag}` | {name} | {'yes' if read else 'no'} | {writer} | "
             + " | ".join("yes" if c else "no" for c in cells) + " |")
