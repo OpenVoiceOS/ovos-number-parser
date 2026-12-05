@@ -1,0 +1,50 @@
+"""Speak numbers through numtag, for the languages whose writer is a numtag lexicon.
+
+``spell_number`` is the one adapter: a language module calls it first and
+keeps its own code only for the value that numtag refuses.
+"""
+from decimal import Decimal
+from typing import Optional, Union
+
+from numtag import SpokenForm, spell
+
+from ovos_number_parser.util import DigitPronunciation, GrammaticalGender, Scale
+
+#: onp spells the third gender "neutral"; a numtag lexicon spells it "neuter"
+_GENDERS = {GrammaticalGender.MASCULINE: "masculine", GrammaticalGender.FEMININE: "feminine",
+            GrammaticalGender.NEUTRAL: "neuter"}
+_DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
+
+#: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
+NUMTAG_WRITERS = frozenset({"bn", "mwr", "ne"})
+
+
+def _digit_string(value: Union[int, float, Decimal]) -> str:
+    """The canonical digit string of ``value``: "21", "-2.5"."""
+    if isinstance(value, int):
+        return str(value)
+    text = format(Decimal(repr(value)) if isinstance(value, float) else value, "f")
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return "0" if text == "-0" else text
+
+
+def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool = False,
+                 digits: Optional[DigitPronunciation] = None,
+                 gender: Optional[GrammaticalGender] = None, case: Optional[str] = None,
+                 scale: Optional[Scale] = None, places: Optional[int] = None,
+                 scientific: bool = False) -> Optional[str]:
+    """The best spelling of a finite ``value`` in ``lang``, or None where numtag refuses it.
+
+    numtag raises ValueError for a value above the language maximum and for an
+    ordinal that the language cannot write; the caller then reads the value
+    its own way.
+    """
+    try:
+        return spell(_digit_string(value), lang,
+                     form=SpokenForm.ORDINAL if ordinal else SpokenForm.CARDINAL,
+                     gender=gender and _GENDERS[gender], case=case, scale=scale and Scale(scale).value,
+                     places=places, scientific=scientific,
+                     decimals=digits and _DECIMALS[digits])[0].text
+    except ValueError:
+        return None

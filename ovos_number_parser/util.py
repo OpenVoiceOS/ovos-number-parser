@@ -45,12 +45,7 @@ class DigitPronunciation(str, Enum):
 
 
 def word_tokenize(utterance: str) -> List[str]:
-    """
-    Splits a Portuguese text string into a list of tokens, separating words and punctuation.
-
-    Returns:
-        A list of tokens, where each token is a word or punctuation mark from the input string.
-    """
+    """Split ``utterance`` into words and punctuation marks."""
     # Split things like 12%
     utterance = re.sub(r"([0-9]+)([\%])", r"\1 \2", utterance)
     # Split things like #1
@@ -68,45 +63,18 @@ def word_tokenize(utterance: str) -> List[str]:
 
 
 def tokenize(text: str) -> List[Token]:
-    """
-    Generate a list of token object, given a string.
-    Args:
-        text str: Text to tokenize.
-
-    Returns:
-        [Token]
-
-    """
+    """The tokens of ``text`` with their positions."""
     return [Token(word, index) for index, word in enumerate(word_tokenize(text))]
 
 
 def invert_dict(original: Dict[Any, Any]) -> Dict[Any, Any]:
-    """
-    Produce a dictionary with the keys and values
-    inverted, relative to the dict passed in.
-
-    Args:
-        original dict: The dict like object to invert
-
-    Returns:
-        dict
-
-    """
+    """``original`` with keys and values swapped."""
     return {value: key for key, value in original.items()}
 
 
 def is_numeric(input_str: str) -> bool:
-    """
-    Return True if the input string represents a valid number, otherwise False.
-
-    Parameters:
-        input_str (str): The string to test for numeric value.
-
-    Returns:
-        bool: True if the string is a finite number or a plain integer string
-            that ``int`` can read, False for a non-finite token such as "inf",
-            "nan" or "1e309".
-    """
+    """Whether ``input_str`` is a finite number, or an integer string that ``int`` can read.
+    "inf", "nan" and "1e309" are no numbers."""
     try:
         val = float(input_str)
     except ValueError:
@@ -125,38 +93,17 @@ def is_numeric(input_str: str) -> bool:
 
 
 def numeric_value(input_str: str) -> Union[int, float]:
-    """
-    Return the value of a string that ``is_numeric`` accepts.
-
-    A plain integer string, signed or not, is read with ``int`` and keeps
-    every digit, where ``float`` keeps only about 17 significant digits. Any
-    other numeric string, a decimal or an exponent, is read as a float.
-
-    Args:
-        input_str (str): a string for which ``is_numeric`` is True
-
-    Returns:
-        int for a plain integer string, else float
-    """
+    """The value of a string that ``is_numeric`` accepts: an ``int`` for a plain
+    integer string, which keeps every digit, else a ``float``."""
     if input_str.strip().lstrip("+-").isdigit():
         return int(input_str)
     return float(input_str)
 
 
 def convert_to_mixed_fraction(number: Union[int, float], denominators=range(1, 21)) -> Optional[Tuple[int, int, int]]:
-    """
-    Convert floats to components of a mixed fraction representation
-
-    Returns the closest fractional representation using the
-    provided denominators.  For example, 4.500002 would become
-    the whole number 4, the numerator 1 and the denominator 2
-
-    Args:
-        number (float): number for convert
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        whole, numerator, denominator (int): Integers of the mixed fraction
-    """
+    """The whole part, numerator and denominator of ``number`` as a mixed
+    fraction, using the closest of ``denominators`` (4.500002 is 4, 1, 2), or
+    None when none is within 0.01."""
     int_number = int(number)
     if int_number == number:
         return int_number, 0, 1  # whole number, no fraction

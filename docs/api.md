@@ -1,5 +1,4 @@
 # API reference
-
 <!-- agent-hint
 covers: every public function of ovos_number_parser with its parameters, defaults and examples
 source: ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numtag_readers.py (NUMTAG_LANGS), ovos_number_parser/util.py (enums)
@@ -17,16 +16,19 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 40 supported languages and the 11 [languages with no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 11 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
-All 40 supported languages provide every public function. Where a language has
-no hand-written writer, a generic fallback fills in, as
-[Full function parity](languages.md#full-function-parity) describes.
+The 40 languages with a writer module provide every public function. Where a
+language has no hand-written writer, a generic fallback fills in, as
+[Full function parity](languages.md#full-function-parity) describes. The
+[support table](languages.md#support-table) lists each language.
 
 A `lang` that numtag does not read raises `NotImplementedError` in
-`extract_number`, `extract_number_spans` and `is_fractional`. The other
-functions answer through unicode-rbnf or return the text unchanged.
+`extract_number`, `extract_number_spans` and `is_fractional`. `is_ordinal`
+returns `False` and `numbers_to_digits` returns the text unchanged. The
+`pronounce_*` functions answer through unicode-rbnf when it has the language,
+and raise `NotImplementedError` when it does not.
 
 ```python
 >>> from ovos_number_parser import pronounce_number, pronounce_ordinal, is_fractional
@@ -54,7 +56,7 @@ the dispatcher. `nice_number_<code>` formats a `float` as a mixed fraction with
 a spoken denominator. `nice_number_de(5.5)` is `"5 und ein halb"`. It has no
 top-level dispatcher, so you reach it per language.
 
-## `pronounce_number(number, lang, places=3, short_scale=None, scientific=False, ordinals=False, digits=None, gender=GrammaticalGender.MASCULINE, scale=None, case=None)`
+## `pronounce_number(number, lang, places=3, short_scale=None, scientific=False, ordinals=False, digits=None, gender=None, scale=None, case=None)`
 
 Convert a numeric value to its spoken form.
 
@@ -91,8 +93,24 @@ Convert a numeric value to its spoken form.
 
 - `digits`: `DigitPronunciation` enum for digit-by-digit reading styles.
 
-- `gender`: `GrammaticalGender` enum for languages whose numerals inflect
-  (e.g. Portuguese `"uma hora"` vs `"um minuto"`).
+- `gender`: `GrammaticalGender` value for numerals that inflect, such as
+  Portuguese `"uma hora"` vs `"um minuto"`. `None` gives the form of the
+  language: `GrammaticalGender.FEMININE` for Hebrew and
+  `GrammaticalGender.MASCULINE` for every other language.
+
+  The dispatcher passes `gender` to the writers of these languages: Arabic
+  (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Hebrew (`he`), Italian
+  (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese
+  (`pt`), Russian (`ru`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
+  with its Belgian and Swiss variants). The engines of `an`, `ast`, `ca`, `es`,
+  `gl`, `mwl`, `oc` and `ro` receive it too. For Hebrew, `FEMININE` selects the
+  feminine form and every other value selects the masculine form.
+
+  The writers of Azerbaijani, Bulgarian, Greek, English, Basque, Estonian,
+  Persian, Finnish, Frisian, Croatian, Hungarian, Indonesian, Dutch, Nynorsk,
+  Slovak, Slovenian, Turkish and Malay take no `gender`. A language with no
+  writer module passes `gender` to the Unicode RBNF rule set for that gender.
+  A language with no such rule set uses its default form.
 
 Some values reach unicode-rbnf and come back as digits, such as
 `pronounce_number(10**24, "am")`
@@ -120,7 +138,7 @@ NotImplementedError: 'es' has no spoken ordinal for 1000000000000000000000000
 ```
 
 For some values the writer gives the cardinal word and not the ordinal. These
-are the Slovenian and Turkish hundreds 200 to 900 and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
+are the Slovenian hundreds 200 to 900, Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
 
 ## `pronounce_fraction(fraction_word, lang, scale=None)`
 
@@ -224,14 +242,16 @@ the text intact.
 
 ## Readers backed by numtag
 
-`extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads:
+`extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
+[support table](languages.md#support-table) lists them, and 11 of them are
+[languages with no writer module](languages.md#languages-with-no-writer-module).
 
-```text
-an ar ast az bg bn ca cs da de el en eo es et eu fa fi fr fy gl he hi hr hu id it ja kab lt ms mt mwl mwr nb ne nl nn oc pl pt ro ru sk sl sq sr sv tr uk zh
+```python
+>>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
+>>> len(NUMTAG_LANGS), "kab" in NUMTAG_LANGS
+(51, True)
+
 ```
-
-The codes `bn`, `eo`, `hi`, `ja`, `lt`, `mt`, `mwr`, `ne`, `sq`, `sr` and `zh`
-are [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 The ISO 639-3 codes of the Arabic varieties (`arb`, `arz`, `apc`, `ary` and the
 others in `AR_DIALECT_DEFAULT_CASE`) read as `ar`, and `zsm` reads as `ms`.
@@ -327,4 +347,4 @@ NumberVocabulary directly instead`. That warning names no removal version.
 - `DigitPronunciation`: full-number vs digit-by-digit reading styles.
 
 ---
-[Index](index.md) · [← Home](../README.md) · [Language notes →](languages.md)
+[← Use the library](uses.md) · [Home](index.md) · [Language notes →](languages.md)

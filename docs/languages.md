@@ -1,54 +1,107 @@
 # Language notes
-
 <!-- agent-hint
-covers: the 40 languages, the 11 languages with no writer module, how their codes read through numtag, and the rules of single languages
-source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py
-generated: no
-verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin
+covers: the 51 languages that read through numtag, the 40 that have a writer module, how their codes route, and the rules of single languages
+source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py, docs/support_table.py
+generated: the support table, by docs/support_table.py
+verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin && diff <(.venv/bin/python -I docs/support_table.py) <(sed -n '/^| Tag /,/^$/p' docs/languages.md | sed '$d')
 see: api.md, adding-a-language.md, ../README.md
 -->
 
-This page lists the 40 languages and shows how their codes are read and
-spoken. It then gives the rules of single languages and the known gaps.
+This page lists the languages and shows how their codes are read and spoken.
+It then gives the rules of single languages and the known gaps.
 
-## Language table
+## Support table
 
-All 40 languages read words through [numtag](https://github.com/TigreGotico/numtag). Their codes are in `NUMTAG_LANGS` in `ovos_number_parser/numtag_readers.py`. Every tag for which linguatag's `is_arabic_variety` is true (`arb`, `ars`, `acw`, `afb`, `arz`, `apc`, `ajp`, `acm`, `ary`, `aeb`, `ayl`, `acy`, `pga` and the other Arabic varieties) reads as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names. The functions `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` follow this route.
+[numtag](https://github.com/TigreGotico/numtag) reads 51 languages. The codes
+are in `NUMTAG_LANGS` in `ovos_number_parser/numtag_readers.py`. The functions
+`extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`
+and `is_ordinal` follow this route. Writers speak numbers: 40 languages have a
+writer in this package (a `numbers_<code>` module, or `numbers_id` for Malay),
+numtag speaks Bengali, Marwari and Nepali, and unicode-rbnf speaks seven of the other eight. English ordinals also come from unicode-rbnf.
 
-Each of the 40 languages speaks numbers with a writer in this repository. Most have a `pronounce_number_<code>` function. Aragonese, Asturian, Occitan and Romanian speak through the `AN`, `AST`, `OC` and `RO` engine objects. English ordinals come from unicode-rbnf.
+`docs/support_table.py` builds the table below by calling the library. A `yes`
+in a speaking column means the call returns words and no digit for 21, for the
+ordinal 21 and for the fraction 1/2. Languages with a language leader come
+first. A regional tag such as `pt-BR` reads and speaks through the language of
+its first subtag, with regional forms where the language has them.
 
-```text
-ar Arabic, an Aragonese, ast Asturian, az Azerbaijani, eu Basque, bg Bulgarian
-ca Catalan, hr Croatian, cs Czech, da Danish, nl Dutch, en English
-et Estonian, fi Finnish, fr French, gl Galician, de German, el Greek
-he Hebrew, hu Hungarian, id Indonesian, it Italian, kab Kabyle, ms Malay
-mwl Mirandese, nb Norwegian Bokmål, nn Norwegian Nynorsk, oc Occitan, fa Persian, pl Polish
-pt Portuguese, ro Romanian, ru Russian, sk Slovak, sl Slovenian, es Spanish
-sv Swedish, tr Turkish, uk Ukrainian, fy West Frisian
-```
+| Tag | Language | Reads | Writer | Speaks numbers | Speaks ordinals | Speaks fractions |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `pt-PT` | European Portuguese | yes | module | yes | yes | yes |
+| `pt-BR` | Brazilian Portuguese | yes | module | yes | yes | yes |
+| `es-CO` | Colombian Spanish | yes | module | yes | yes | yes |
+| `fr-FR` | French | yes | module | yes | yes | yes |
+| `it-IT` | Italian | yes | module | yes | yes | yes |
+| `de-DE` | German | yes | module | yes | yes | yes |
+| `nl-NL` | Dutch | yes | module | yes | yes | yes |
+| `da-DK` | Danish | yes | module | yes | yes | yes |
+| `kab` | Kabyle | yes | module | yes | yes | yes |
+| `hi-IN` | Hindi | yes | unicode-rbnf | yes | yes | yes |
+| `bn-IN` | Bengali | yes | numtag | yes | yes | yes |
+| `mwr` | Marwari | yes | numtag | yes | yes | yes |
+| `an` | Aragonese | yes | module | yes | yes | yes |
+| `ar` | Arabic | yes | module | yes | yes | yes |
+| `ast` | Asturian | yes | module | yes | yes | yes |
+| `az` | Azerbaijani | yes | module | yes | yes | yes |
+| `bg` | Bulgarian | yes | module | yes | yes | yes |
+| `ca` | Catalan | yes | module | yes | yes | yes |
+| `cs` | Czech | yes | module | yes | yes | yes |
+| `el` | Greek | yes | module | yes | yes | yes |
+| `en` | English | yes | module | yes | yes | yes |
+| `eo` | Esperanto | yes | unicode-rbnf | yes | yes | yes |
+| `et` | Estonian | yes | module | yes | yes | yes |
+| `eu` | Basque | yes | module | yes | yes | yes |
+| `fa` | Persian | yes | module | yes | yes | yes |
+| `fi` | Finnish | yes | module | yes | yes | yes |
+| `fy` | West Frisian | yes | module | yes | yes | yes |
+| `gl` | Galician | yes | module | yes | yes | yes |
+| `he` | Hebrew | yes | module | yes | yes | yes |
+| `hr` | Croatian | yes | module | yes | yes | yes |
+| `hu` | Hungarian | yes | module | yes | yes | yes |
+| `id` | Indonesian | yes | module | yes | yes | yes |
+| `ja` | Japanese | yes | unicode-rbnf | yes | yes | yes |
+| `lt` | Lithuanian | yes | unicode-rbnf | yes | no | no |
+| `ms` | Malay | yes | module | yes | yes | yes |
+| `mt` | Maltese | yes | unicode-rbnf | yes | no | no |
+| `mwl` | Mirandese | yes | module | yes | yes | yes |
+| `nb` | Norwegian Bokmål | yes | module | yes | yes | yes |
+| `ne` | Nepali | yes | numtag | yes | yes | yes |
+| `nn` | Norwegian Nynorsk | yes | module | yes | yes | yes |
+| `oc` | Occitan | yes | module | yes | yes | yes |
+| `pl` | Polish | yes | module | yes | yes | yes |
+| `ro` | Romanian | yes | module | yes | yes | yes |
+| `ru` | Russian | yes | module | yes | yes | yes |
+| `sk` | Slovak | yes | module | yes | yes | yes |
+| `sl` | Slovenian | yes | module | yes | yes | yes |
+| `sq` | Albanian | yes | unicode-rbnf | yes | no | no |
+| `sr` | Serbian | yes | unicode-rbnf | yes | yes | yes |
+| `sv` | Swedish | yes | module | yes | yes | yes |
+| `tr` | Turkish | yes | module | yes | yes | yes |
+| `uk` | Ukrainian | yes | module | yes | yes | yes |
+| `zh` | Chinese | yes | unicode-rbnf | yes | yes | yes |
 
-A code with a region (`pt-BR`, `fr-BE`) uses the language of its first
-subtag. `no` reads as `nb`, `azj` as `az`, `ekk` as `et` and `pes` as `fa`.
+Run `python docs/support_table.py` to print the table again.
+
+A tag with a region uses the language of its first subtag. `no` reads as `nb`,
+`azj` as `az`, `ekk` as `et` and `pes` as `fa`. Every tag for which linguatag's
+`is_arabic_variety` is true (`arb`, `ars`, `acw`, `afb`, `arz`, `apc`, `ajp`,
+`acm`, `ary`, `aeb`, `ayl`, `acy`, `pga` and the other Arabic varieties) reads
+as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-numtag reads 11 more languages. This package has no `numbers_<code>` writer module for them.
-
-```text
-bn Bengali, eo Esperanto, hi Hindi, ja Japanese, lt Lithuanian, mt Maltese
-mwr Marwari, ne Nepali, sq Albanian, sr Serbian, zh Chinese
-```
-
-`NUMTAG_LANGS` holds the 40 codes of the table and these 11 codes.
+This package has no writer for 11 of the 51 languages. The command prints
+them. It skips Malay, which `numbers_id` writes.
 
 ```python
+>>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
->>> len(NUMTAG_LANGS)
-51
+>>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
+['bn', 'eo', 'hi', 'ja', 'lt', 'mt', 'mwr', 'ne', 'sq', 'sr', 'zh']
+
 ```
 
-`extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`
-and `is_ordinal` read these languages.
+The five reading functions read these languages.
 
 ```python
 >>> from ovos_number_parser import extract_number, numbers_to_digits
@@ -59,16 +112,19 @@ and `is_ordinal` read these languages.
 
 ```
 
-unicode-rbnf answers `pronounce_number` for nine of these languages.
-`pronounce_number` raises `NotImplementedError` for Bengali and Marwari.
-unicode-rbnf answers `pronounce_ordinal` for `eo`, `hi`, `ja`, `ne`, `sr` and
-`zh` only. The [full function parity](#full-function-parity) does not cover
-the 11 languages.
+numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `mwr` and
+`ne`. For a value that numtag refuses, Nepali falls back to unicode-rbnf, and
+Bengali and Marwari raise `NotImplementedError`. unicode-rbnf answers
+`pronounce_number` for the other eight languages, and `pronounce_ordinal` for
+`eo`, `hi`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover
+these 11 languages.
 
 ```python
 >>> from ovos_number_parser import pronounce_number, pronounce_ordinal
 >>> pronounce_number(21, "eo"), pronounce_ordinal(21, "eo")
 ('dudek unu', 'dudek unua')
+>>> pronounce_number(21, "bn"), pronounce_ordinal(7, "bn")
+('একুশ', 'সপ্তম')
 
 ```
 
@@ -279,7 +335,8 @@ tracks it. The examples that follow show the real output.
   reads as 1000
   ([numtag#157](https://github.com/TigreGotico/numtag/issues/157)).
 
-- Kabyle `mraw d yiwen` and `mraw u yiwen` read as 10, not 11
+- Kabyle `mraw u yiwen` reads as 10, not 11. The issue lists the same joiner
+  problem for the form with `d`
   ([numtag#168](https://github.com/TigreGotico/numtag/issues/168)).
 
 - A denominator word without a count is no fraction. `is_fractional("quarter", "en")`
@@ -301,7 +358,7 @@ tracks it. The examples that follow show the real output.
 
 The writing gaps are:
 
-- `pronounce_ordinal` gives a cardinal for the Slovenian and Turkish hundreds 200 to 900 and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
+- `pronounce_ordinal` gives a cardinal for the Slovenian hundreds 200 to 900, Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 - A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
 
@@ -313,7 +370,7 @@ The writing gaps are:
 >>> extract_number(pronounce_number(1234, "cs"), "cs")
 1000
 >>> extract_number("mraw d yiwen", "kab"), extract_number("mraw u yiwen", "kab")
-(10, 10)
+(11, 10)
 
 >>> from ovos_number_parser import is_fractional
 >>> is_fractional("quarter", "en"), is_fractional("third", "en")
@@ -328,7 +385,7 @@ The writing gaps are:
 
 ## Full function parity
 
-Each of the 40 languages provides every public function. Where a language
+Each of the 40 languages with a writer module provides every public function. Where a language
 has no hand-written implementation, a generic fallback fills in:
 
 - `pronounce_fraction` reuses the language's `nice_number` fraction wording (which carries its plural/declension rules) and spells out any digits. The Slavic languages use feminine numerators (`dvě třetiny`, `две трети`) and Hungarian its `két` allomorph. Denominators outside the language's fraction vocabulary fall back to "cardinal numerator + ordinal denominator".
@@ -341,7 +398,7 @@ has no hand-written implementation, a generic fallback fills in:
   `'eins mal zehn hoch einhundert'`.
 
 The parity guarantee is enforced by `tests/test_lang_parity.py`, which runs
-every public function against each of the 40 languages.
+every public function against each of those 40 languages.
 
 ---
-[Index](index.md) · [← API reference](api.md) · [Adding a language →](adding-a-language.md)
+[← API reference](api.md) · [Home](index.md) · [Adding a language →](adding-a-language.md)

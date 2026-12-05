@@ -25,6 +25,7 @@ from decimal import Decimal
 from dataclasses import dataclass, field
 from typing import Dict, Union
 
+from ovos_number_parser.numtag_writers import spell_number
 from ovos_number_parser.util import scientific_parts
 
 _UNITS_COMMON = {
@@ -200,9 +201,13 @@ def _nice_number(number, lang: _LangDef, speech=True,
 # --- public per-language API ------------------------------------------------
 
 def pronounce_number_id(number, places=2, short_scale=True, scientific=False,
-                        ordinals=False):
+                        ordinals=False, digits=None, scale=None):
     """Convert a number to its spoken Indonesian equivalent."""
-    return _pronounce_number(number, _ID, places, scientific, ordinals)
+    spoken = spell_number(number, "id", ordinal=ordinals, digits=digits, scale=scale,
+                          places=places, scientific=scientific)
+    if spoken is None:
+        return _pronounce_number(number, _ID, places, scientific, ordinals)
+    return spoken
 
 
 def pronounce_number_ms(number, places=2, short_scale=True, scientific=False,
@@ -213,7 +218,10 @@ def pronounce_number_ms(number, places=2, short_scale=True, scientific=False,
 
 def pronounce_ordinal_id(number):
     """Spoken Indonesian ordinal, e.g. 2 -> "kedua"."""
-    return _pronounce_ordinal(number, _ID)
+    spoken = spell_number(number, "id", ordinal=True)
+    if spoken is None:
+        return _pronounce_ordinal(number, _ID)
+    return spoken
 
 
 def pronounce_ordinal_ms(number):
