@@ -122,18 +122,7 @@ _EXTRA_SPACE_SV = " "
 
 
 def nice_number_sv(number, speech=True, denominators=range(1, 21)):
-    """ Swedish helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 och en halv" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Swedish helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -293,17 +282,7 @@ def pronounce_number_sv(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_sv(number):
-    """
-    This function pronounces a number as an ordinal
-
-    1 -> first
-    2 -> second
-
-    Args:
-        number (int): the number to format
-    Returns:
-        (str): The pronounced number string.
-    """
+    """This function pronounces a number as an ordinal"""
 
     # In Swedish only the final element of a compound is inflected as an
     # ordinal; the preceding magnitude words stay in their cardinal form

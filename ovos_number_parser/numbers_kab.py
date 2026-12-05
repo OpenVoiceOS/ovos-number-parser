@@ -56,12 +56,7 @@ _THOUSANDS_LOAN = {1000: "alef", 2000: "juǧ alaf", 3000: "telt-alaf",
 def pronounce_number_kab(number: Union[int, float], places: int = 3,
                          ordinals: bool = False,
                          gender: GrammaticalGender = GrammaticalGender.MASCULINE) -> str:
-    """Pronounce a number in Kabyle (everyday counting system).
-
-    Supports integers from 0 to 9999; the minus word and decimal-separator
-    word are not reliably attested, so negative and non-integer values are
-    rejected rather than guessed.
-    """
+    """Pronounce a number in Kabyle (everyday counting system)."""
     if ordinals:
         return pronounce_ordinal_kab(number, gender)
     if isinstance(number, float):

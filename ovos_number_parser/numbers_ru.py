@@ -274,18 +274,7 @@ _LONG_ORDINAL_RU.update(_ORDINAL_BASE_RU)
 
 
 def generate_plurals_ru(originals):
-    """
-    Return a new set or dict containing the plural form of the original values,
-
-    In English this means all with 's' appended to them.
-
-    Args:
-        originals set(str) or dict(str, any): values to pluralize
-
-    Returns:
-        set(str) or dict(str, any)
-
-    """
+    """Return a new set or dict with the plural form of the original values."""
     suffixes = ["а", "ах", "ам", "ами", "ные", "ный", "ов", "ом", "ы"]
     if isinstance(originals, dict):
         return {key + suffix: value for key, value in originals.items() for suffix in suffixes}
@@ -320,18 +309,7 @@ _STRING_NUM_RU.update({
 
 
 def nice_number_ru(number, speech=True, denominators=range(1, 21)):
-    """ English helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 and a half" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """English helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -392,7 +370,6 @@ def pronounce_number_ru(number, places=2, short_scale=True, scientific=False,
         (str): The pronounced number
     """
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "бесконечность"
     elif num == float("-inf"):
@@ -437,13 +414,11 @@ def pronounce_number_ru(number, places=2, short_scale=True, scientific=False,
 
     tens = [number_names[n] for n in range(10, 100, 10)]
 
-    # deal with negative numbers
     result = ""
     if num < 0:
         result = "минус "
     num = abs(num)
 
-    # check for a direct match
     if num in number_names and not ordinals:
         result += number_names[num]
     elif ordinals and num == int(num) and \
@@ -505,7 +480,6 @@ def pronounce_number_ru(number, places=2, short_scale=True, scientific=False,
     if result in ("", "минус ") and num >= 1e6:
         return result + pronounce_number_ru(
             num, places, short_scale, scientific=True)
-    # Deal with fractional part
     elif not num == int(num) and places > 0:
         if abs(num) < 1.0 and (result == "минус " or not result):
             result += "ноль"

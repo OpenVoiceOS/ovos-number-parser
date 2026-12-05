@@ -198,16 +198,7 @@ _LONG_ORDINAL.update(_ORDINAL_BASE)
 
 
 def nice_number_de(number, speech=True, denominators=range(1, 21)):
-    """ German helper for nice_number
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 einhalb" for speech and "4 1/2" for text
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """German helper for nice_number."""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -291,7 +282,6 @@ def pronounce_number_de(number, places=2, short_scale=True, scientific=False,
 
     def pronounce_fractional_de(num,
                                 places):  # fixed number of places even with
-        # trailing zeros
         result = ""
         for digit in f"{Decimal(str(num)):f}".split(".")[1][:places].ljust(places, "0"):
             word = _NUM_STRING[int(digit)]
@@ -321,7 +311,7 @@ def pronounce_number_de(number, places=2, short_scale=True, scientific=False,
         elif last_triplet > 1:
             # Before a scale noun the count ends in "ein", not "eins":
             # "einhunderteintausend" and "einhundertein Millionen", not
-            # "einhunderteinstausend" / "einhunderteins Millionen" (#612).
+            # "einhunderteinstausend" / "einhunderteins Millionen".
             one_for_scale = one if scale_level == 0 else "ein"
             result += pronounce_triplet_de(last_triplet, one_for_scale)
             if scale_level == 1:
@@ -364,17 +354,7 @@ def pronounce_number_de(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_de(number):
-    """
-      This function pronounces a number as an ordinal
-
-      1 -> first
-      2 -> second
-
-      Args:
-          number (int): the number to format
-      Returns:
-          (str): The pronounced number string.
-      """
+    """This function pronounces a number as an ordinal"""
     # ordinals for 1, 3, 7 and 8 are irregular
     # this produces the base form, it will have to be adapted for genus,
     # casus, numerus

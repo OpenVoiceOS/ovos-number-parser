@@ -66,18 +66,7 @@ FRACTION_STRING_EU = {
 
 
 def nice_number_eu(number, speech=True, denominators=range(1, 21)):
-    """ Euskara helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 eta erdi" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Euskara helper for nice_number"""
     strNumber = ""
     whole = 0
     num = 0
@@ -106,14 +95,11 @@ def nice_number_eu(number, speech=True, denominators=range(1, 21)):
             strNumber = strNumber.replace(".", ",")
             return strNumber
         den_str = FRACTION_STRING_EU[den]
-        # if it is not an integer
         if whole == 0:
-            # if there is no whole number
             if num == 1:
                 # if numerator is 1, return "un medio", for example
                 strNumber = '{} bat'.format(den_str)
             else:
-                # else return "cuatro tercios", for example
                 strNumber = '{} {}'.format(num, den_str)
         elif num == 1:
             # if there is a whole number and numerator is 1
@@ -121,10 +107,8 @@ def nice_number_eu(number, speech=True, denominators=range(1, 21)):
                 # if denominator is 2, return "1 y medio", for example
                 strNumber = '{} eta {}'.format(whole, den_str)
             else:
-                # else return "1 y 1 tercio", for example
                 strNumber = '{} eta {} bat'.format(whole, den_str)
         else:
-            # else return "2 y 3 cuarto", for example
             strNumber = '{} eta {} {}'.format(whole, num, den_str)
 
     return strNumber
@@ -195,7 +179,6 @@ def _spell_cardinal_eu(n):
             head = f"{word} {NUM_STRING_EU[1]}" if count == 1 \
                 else f"{_spell_cardinal_eu(count)} {word}"
             return head if rem == 0 else f"{head} {_join_rem_eu(rem)}"
-    # thousands
     thousands, rem = divmod(n, 1000)
     # 1000 is bare "mila", not "*bat mila"
     head = NUM_STRING_EU[1000] if thousands == 1 \
@@ -204,24 +187,7 @@ def _spell_cardinal_eu(n):
 
 
 def pronounce_number_eu(num, places=2):
-    """
-    Convert a number to its spoken Basque equivalent.
-
-    For example, '5.2' would return 'bost koma bi'. Integers are composed with
-    the vigesimal ``eta`` rule of Euskaltzaindia Araua 7 ("Zenbakien
-    idazkeraz", 1994), which defines Basque as a long-scale system: ``milioi``
-    is 10^6, ``bilioi`` is 10^12 and ``trilioi`` is 10^18, while 10^9 has no
-    distinct word and is spoken ``mila milioi`` (thousand-million). The
-    fractional part is read digit by digit after ``koma``; magnitudes small
-    enough to round away at ``places`` decimals and integer-valued floats
-    (including scientific-notation values) are rendered without the koma tail.
-
-    Args:
-        num(float or int): the number to pronounce
-        places(int): maximum decimal places to speak
-    Returns:
-        (str): The pronounced number
-    """
+    """Convert a number to its spoken Basque equivalent."""
     result = ""
     if num < 0:
         result = "minus "

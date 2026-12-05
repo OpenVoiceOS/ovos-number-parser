@@ -188,7 +188,6 @@ def _nice_number(number, lang: _LangDef, speech=True,
     return '{} {} {}'.format(whole, num, den_str)
 
 
-# --- public per-language API ------------------------------------------------
 
 def pronounce_number_id(number, places=2, short_scale=True, scientific=False,
                         ordinals=False, digits=None, scale=None):

@@ -142,20 +142,7 @@ def _cardinal_el(number: int) -> str:
 
 
 def pronounce_number_el(number, places=2, scientific=False, ordinals=False):
-    """
-    Convert a number to its spoken Modern Greek equivalent.
-
-    Uses the neuter citation forms; the decimal part is read digit by
-    digit after "κόμμα" (e.g. 3.14 -> "τρία κόμμα ένα τέσσερα").
-
-    Args:
-        number (float or int): the number to pronounce
-        places (int): maximum decimal places to speak
-        scientific (bool): pronounce in scientific notation
-        ordinals (bool): pronounce the ordinal form "πρώτος" instead of "ένα"
-    Returns:
-        (str): The pronounced number
-    """
+    """Convert a number to its spoken Modern Greek equivalent."""
     if number == float("inf"):
         return _INFINITY_EL
     if number == float("-inf"):
@@ -187,15 +174,8 @@ def pronounce_number_el(number, places=2, scientific=False, ordinals=False):
 
 
 def pronounce_ordinal_el(number):
-    """
-    Pronounce a number as a Modern Greek ordinal (masculine),
-    e.g. 1 -> "πρώτος", 13 -> "δέκατος τρίτος", 21 -> "εικοστός πρώτος".
-
-    Args:
-        number (int): the number to pronounce
-    Returns:
-        (str): the ordinal in Greek
-    """
+    """Pronounce a number as a Modern Greek ordinal (masculine), e.g. 1 -> "πρώτος", 13
+    -> "δέκατος τρίτος", 21 -> "εικοστός πρώτος"."""
     number = int(number)
     if number <= 0:
         raise ValueError("Greek ordinals start at 1")
@@ -220,20 +200,7 @@ def pronounce_ordinal_el(number):
 
 
 def nice_number_el(number, speech=True, denominators=range(1, 11)):
-    """Greek helper for nice_number
-
-    Formats a float as a whole number plus a Greek fraction noun, e.g.
-    4.5 becomes "4 και μισό" for speech and "4 1/2" for text. Fraction
-    nouns exist for denominators 2-10 (μισό, τρίτο, τέταρτο, ...); the
-    neuter plural is used for numerators above 1 (δύο τρίτα).
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 10]
-    Returns:
-        (str): The formatted string.
-    """
+    """Greek helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         return str(round(number, 3))

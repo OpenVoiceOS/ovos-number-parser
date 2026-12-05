@@ -50,25 +50,14 @@ _TENS_RE_CA = re.compile(
 
 
 def _hyphenate_ca(text: str) -> str:
-    """Join spoken tens-units compounds with the normative guionet.
-
-    The shared engine composes a tens-units group with spaces ("vint i tres",
-    "quaranta dos"); Catalan writes them hyphenated ("vint-i-tres",
-    "quaranta-dos"), the twenties keeping the fused "-i-". Idempotent, so it may
-    run at every recursion level without harm.
-    """
+    """Join spoken tens-units compounds with the normative guionet."""
     text = _TWENTY_RE_CA.sub(r"vint-i-\1", text)
     text = _TENS_RE_CA.sub(r"\1-\2", text)
     return text
 
 
 def swap_gender_ca(word: str, gender: GrammaticalGender) -> str:
-    """Swap Catalan numeral/ordinal words between masculine and feminine.
-
-    Handles the gendered cardinals ("un"/"una", "dos"/"dues",
-    "dos-cents"/"dues-centes") and the ordinal/fraction endings
-    ("cinquè"/"cinquena", "quart"/"quarta").
-    """
+    """Swap Catalan numeral/ordinal words between masculine and feminine."""
     if gender == GrammaticalGender.FEMININE:
         if word == "un":
             return "una"
@@ -303,13 +292,7 @@ _CA = NumberVocabulary(
 
 
 class CatalanNumberExtractor(RomanceNumberExtractor):
-    """Catalan number engine.
-
-    Adds the Catalan-specific surface conventions the shared engine does not
-    model: hyphenated tens-units compounds on output, a digit-by-digit decimal
-    reading ("tres coma un quatre" for 3.14), and the ordinal composition rule
-    below.
-    """
+    """Catalan number engine."""
 
     def _pronounce_ordinal_up_to_999(
             self, n: int,
@@ -349,7 +332,6 @@ class CatalanNumberExtractor(RomanceNumberExtractor):
             parts.append(self.vocab.HUNDRED_PARTICLE if hundred == 100
                          else self.vocab.HUNDREDS[hundred])
 
-        # n is now 1-99
         if n in self.vocab.ORDINAL_TENS:
             # fused single word: teens 11-19 and the round tens 20, 30 ... 90
             parts.append(self.vocab.swap_gender(self.vocab.ORDINAL_TENS[n], gender))
@@ -385,18 +367,7 @@ CA = CatalanNumberExtractor(_CA)
 
 
 def nice_number_ca(number, speech, denominators=range(1, 21)):
-    """ Catalan helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 i mig" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Catalan helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -414,9 +385,7 @@ def nice_number_ca(number, speech, denominators=range(1, 21)):
 
     if num == 0:
         return str(whole)
-    # denominador
     den_str = _FRACTION_STRING_CA[den]
-    # fraccions
     if whole == 0:
         if num == 1:
             # un desè
@@ -428,7 +397,6 @@ def nice_number_ca(number, speech, denominators=range(1, 21)):
     else:
         # vint i 3 desens
         return_string = '{} i {} {}'.format(whole, num, den_str)
-    # plural
     if num > 1:
         if return_string[-1] == "è":
             return_string = return_string[:-1] + "ens"

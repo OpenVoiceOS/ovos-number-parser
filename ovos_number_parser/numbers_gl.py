@@ -3,16 +3,8 @@ from ovos_number_parser.util import (Scale, GrammaticalGender, NumberVocabulary,
 
 
 def swap_gender_gl(word: str, gender: GrammaticalGender) -> str:
-    """
-    Convert a Galician word between masculine and feminine grammatical gender by adjusting its ending.
-
-    Parameters:
-        word (str): The word to convert.
-        gender (GrammaticalGender): The target grammatical gender.
-
-    Returns:
-        str: The word with its ending swapped to match the specified gender, if applicable; otherwise, the original word.
-    """
+    """Convert a Galician word between masculine and feminine grammatical gender by
+    adjusting its ending."""
     if word == "dous" and gender == GrammaticalGender.FEMININE:
         return "dúas"
     elif word == "dúas" and gender == GrammaticalGender.MASCULINE:

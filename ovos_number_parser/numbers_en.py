@@ -279,18 +279,7 @@ _LONG_ORDINAL_EN.update(_ORDINAL_BASE_EN)
 
 
 def _generate_plurals_en(originals):
-    """
-    Return a new set or dict containing the plural form of the original values,
-
-    In English this means all with 's' appended to them.
-
-    Args:
-        originals set(str) or dict(str, any): values to pluralize
-
-    Returns:
-        set(str) or dict(str, any)
-
-    """
+    """Return a new set or dict with the plural form of the original values."""
     # TODO migrate to https://github.com/MycroftAI/lingua-franca/pull/36
     if isinstance(originals, dict):
         return {key + 's': value for key, value in originals.items()}
@@ -322,7 +311,6 @@ def pronounce_number_en(number, places=2, short_scale=True, scientific=False,
         (str): The pronounced number
     """
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "infinity"
     elif num == float("-inf"):
@@ -373,7 +361,6 @@ def pronounce_number_en(number, places=2, short_scale=True, scientific=False,
     else:
         hundreds = [_LONG_SCALE_EN[n] for n in _LONG_SCALE_EN.keys()]
 
-    # deal with negatives
     result = ""
     if num < 0:
         result = "negative " if scientific else "minus "
@@ -414,7 +401,6 @@ def pronounce_number_en(number, places=2, short_scale=True, scientific=False,
             # TODO this probably shouldn't go to stdout
             print('ERROR: Exception in pronounce_number_en: {}' + repr(e))
 
-    # check for a direct match
     if ordinals and num == 0:
         result += "zeroth"
     elif ordinals and num == 100:
@@ -512,7 +498,6 @@ def pronounce_number_en(number, places=2, short_scale=True, scientific=False,
                         and number in ("hundredth", "thousandth"):
                     # the bare form is for the round unit alone
                     number = "one " + number
-                # strip off the comma after the thousand
                 if i:
                     if i >= len(hundreds):
                         return ""
@@ -553,7 +538,6 @@ def pronounce_number_en(number, places=2, short_scale=True, scientific=False,
         # the scientific reading speaks its own sign word
         return pronounce_number_en(
             -num if result else num, places, short_scale, scientific=True)
-    # Deal with fractional part
     elif not num == int(num) and places > 0:
         if abs(num) < 1.0 and (result == "minus " or not result):
             result += "zero"

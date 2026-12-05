@@ -308,18 +308,7 @@ def _ordinal_bg(n):
 
 
 def nice_number_bg(number, speech=True, denominators=range(1, 21)):
-    """Bulgarian helper for nice_number
-
-    This function formats a float to a human understandable string. Like
-    4.5 becomes "четири и половина" for speech and "4 1/2" for text.
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Bulgarian helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -359,23 +348,8 @@ def nice_number_bg(number, speech=True, denominators=range(1, 21)):
 
 def pronounce_number_bg(number, places=2, short_scale=True, scientific=False,
                         ordinals=False):
-    """
-    Convert a number to it's spoken equivalent
-
-    For example, '5.2' would return 'пет запетая две'
-
-    Args:
-        number(float or int): the number to pronounce
-        places(int): maximum decimal places to speak
-        short_scale (bool): Bulgarian uses a single (short) scale; the
-                            argument is accepted for API parity
-        scientific (bool): pronounce in scientific notation
-        ordinals (bool): pronounce in ordinal form "първи" instead of "едно"
-    Returns:
-        (str): The pronounced number
-    """
+    """Convert a number to it's spoken equivalent"""
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "безкрайност"
     elif num == float("-inf"):
@@ -404,7 +378,6 @@ def pronounce_number_bg(number, places=2, short_scale=True, scientific=False,
             num, places, short_scale, scientific=True)
     result += " ".join(whole_words)
 
-    # deal with fractional part
     if not num == int(num) and places > 0:
         result += " запетая"
         _num_str = f"{Decimal(str(num)):f}".split(".")[1][0:places]

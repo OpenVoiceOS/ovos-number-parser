@@ -276,18 +276,7 @@ _ALT_ORDINALS_PL = {
 
 
 def nice_number_pl(number, speech=True, denominators=range(1, 21)):
-    """ English helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 and a half" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """English helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -340,7 +329,6 @@ def pronounce_number_pl(num, places=2, short_scale=True, scientific=False,
         spoken = spell_number(int(num), "pl", ordinal=ordinals, gender=gender)
         if spoken is not None:
             return spoken
-    # deal with infinity
     if num == float("inf"):
         return "nieskończoność"
     elif num == float("-inf"):
@@ -377,13 +365,11 @@ def pronounce_number_pl(num, places=2, short_scale=True, scientific=False,
         tens = [number_names[n] for n in range(10, 100, 10)]
     hundreds = [_SHORT_SCALE_PL[n] for n in _SHORT_SCALE_PL.keys()]
 
-    # deal with negatives
     result = ""
     if num < 0:
         result = "minus "
     num = abs(num)
 
-    # check for a direct match
     if num in number_names and not ordinals:
         result += number_names[num]
     elif ordinals and num == int(num) and (word := _ordinal_pl(int(num))):
@@ -499,7 +485,6 @@ def pronounce_number_pl(num, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "minus " or not result):
         result += "zero"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " przecinek"
         _num_str = f"{Decimal(str(num)):f}"
@@ -609,15 +594,7 @@ def _ordinal_gender_pl(word, gender):
 
 
 def pronounce_ordinal_pl(number, gender=GrammaticalGender.MASCULINE):
-    """
-    Pronounce a number as a Polish ordinal in the nominative.
-
-    Args:
-        number (int): the number to pronounce
-        gender (GrammaticalGender): gender of the noun the ordinal agrees with
-    Returns:
-        (str): the ordinal in Polish
-    """
+    """Pronounce a number as a Polish ordinal in the nominative."""
     number = int(number)
     if number <= 0:
         raise ValueError("Polish ordinals start at 1")

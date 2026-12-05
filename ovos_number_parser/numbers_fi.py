@@ -179,34 +179,14 @@ _ORDINAL_SCALES_FI = ((10 ** 12, 'biljoonas'), (10 ** 9, 'miljardis'),
 
 
 def _ordinal_multiplier_fi(number):
-    """Ordinal stem of a scale-word multiplier (before "tuhannes"/"miljoonas").
-
-    A bare multiplier takes the compositive ordinal stem rather than the
-    standalone form: 2000th is "kahdestuhannes", not "toinentuhannes". Kotus,
-    Kielitoimiston ohjepankki, "järjestyslukujen taivuttaminen", gives the
-    compound base "kahdeskymmenesyhdes" (21st), showing the compositive stems
-    "yhdes"/"kahdes" carry through compounds instead of "ensimmäinen"/"toinen".
-    """
+    """Ordinal stem of a scale-word multiplier (before "tuhannes"/"miljoonas")."""
     if number in _ORDINAL_UNITS_COMPOUND_FI and number < 10:
         return _ORDINAL_UNITS_COMPOUND_FI[number]
     return pronounce_ordinal_fi(number)
 
 
 def pronounce_ordinal_fi(number):
-    """
-    Pronounce a number as a Finnish ordinal.
-
-    1 -> "ensimmäinen", 2 -> "toinen", 21 -> "kahdeskymmenesensimmäinen",
-    2000 -> "kahdestuhannes", 2000000 -> "kahdesmiljoonas"
-
-    Compound ordinals mark every inflectable part with the compositive ordinal
-    stem (Kotus, Kielitoimiston ohjepankki, "järjestyslukujen taivuttaminen").
-
-    Args:
-        number (int): the number to format
-    Returns:
-        (str): The pronounced ordinal string.
-    """
+    """Pronounce a number as a Finnish ordinal."""
     # only for whole positive numbers including zero
     if number < 0 or number != int(number):
         return number
@@ -244,18 +224,7 @@ def pronounce_ordinal_fi(number):
 
 
 def nice_number_fi(number, speech=True, denominators=range(1, 21)):
-    """Finnish helper for nice_number
-
-    This function formats a float to a human understandable string. Like
-    4.5 becomes "4 ja puoli" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Finnish helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number

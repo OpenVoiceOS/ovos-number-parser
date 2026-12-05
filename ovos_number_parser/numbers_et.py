@@ -220,7 +220,6 @@ def pronounce_ordinal_et(number):
     Raises:
         NotImplementedError: from 10 ** 15, past the largest scale word
     """
-    # only for whole positive numbers
     if number < 1 or number != int(number):
         return number
     number = int(number)
@@ -262,18 +261,7 @@ def pronounce_ordinal_et(number):
 
 
 def nice_number_et(number, speech=True, denominators=range(1, 21)):
-    """Estonian helper for nice_number
-
-    This function formats a float to a human understandable string. Like
-    4.5 becomes "4 ja pool" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Estonian helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number

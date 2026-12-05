@@ -246,19 +246,7 @@ _LONG_ORDINAL_UK.update(_ORDINAL_BASE_UK)
 
 
 def generate_plurals_uk(originals):
-    """
-    Return a new set or dict containing the plural form of the original values,
-    Generate different cases of values
-
-    In English this means all with 's' appended to them.
-
-    Args:
-        originals set(str) or dict(str, any): values to pluralize
-
-    Returns:
-        set(str) or dict(str, any)
-
-    """
+    """Return a new set or dict with the plural form of the original values."""
     suffixes = ["а", "ах", "их", "ам", "ами", "ів",
                 "ям", "ох", "и", "на", "ни", "і", "ні",
                 "ий", "ний", 'ьох', 'ьома', 'ьом', 'ох',
@@ -287,18 +275,7 @@ _STRING_NUM_UK.update({
 
 
 def nice_number_uk(number, speech=True, denominators=range(1, 21)):
-    """ Ukrainian helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 and a half" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Ukrainian helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -356,7 +333,6 @@ def pronounce_number_uk(number, places=2, short_scale=True, scientific=False,
         (str): The pronounced number
     """
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "нескінченність"
     elif num == float("-inf"):
@@ -411,13 +387,11 @@ def pronounce_number_uk(number, places=2, short_scale=True, scientific=False,
     else:
         hundreds = [_LONG_SCALE_UK[n] for n in _LONG_SCALE_UK.keys()]
 
-    # deal with negative numbers
     result = ""
     if num < 0:
         result = "мінус "
     num = abs(num)
 
-    # check for a direct match
     if num in number_names and not ordinals:
         result += number_names[num]
     elif ordinals and num == int(num) and \
@@ -546,7 +520,6 @@ def pronounce_number_uk(number, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "мінус " or not result):
         result += "нуль"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " крапка"
         _num_str = f"{Decimal(str(num)):f}"
@@ -650,17 +623,7 @@ def _ordinal_uk(n, short_scale=True):
 
 
 def pronounce_ordinal_uk(number, gender=GrammaticalGender.MASCULINE):
-    """
-    Pronounce a number as a Ukrainian ordinal in the nominative.
-
-    Only the final word is ordinal, preceding groups stay cardinal.
-
-    Args:
-        number (int): the number to pronounce
-        gender (GrammaticalGender): gender of the noun the ordinal agrees with
-    Returns:
-        (str): the ordinal in Ukrainian
-    """
+    """Pronounce a number as a Ukrainian ordinal in the nominative."""
     number = int(number)
     if number <= 0:
         raise ValueError("Ukrainian ordinals start at 1")

@@ -3,11 +3,9 @@ from ovos_number_parser.util import (Scale, GrammaticalGender, NumberVocabulary,
 
 # feminine forms of the words that mark gender, applied token by token
 _FEMININE_FORMS = {
-    # cardinals
     "unu": "una",
     "doi": "două",
     "doisprezece": "douăsprezece",
-    # ordinals
     "primul": "prima",
     "unulea": "una",
     "doilea": "doua",

@@ -6,13 +6,7 @@ from ovos_number_parser.util import (convert_to_mixed_fraction, Scale, Grammatic
 
 
 def swap_gender_es(word: str, gender: GrammaticalGender) -> str:
-    """Swap a Castilian number word to the requested grammatical gender.
-
-    Only the words that actually inflect change: "uno"/"veintiuno" and the
-    hundreds series ("doscientos".."novecientos", "quinientos"). Everything
-    else - and the apocopated NEUTRAL forms used before scale nouns - is
-    returned unchanged.
-    """
+    """Swap a Castilian number word to the requested grammatical gender."""
     if gender == GrammaticalGender.FEMININE:
         if word.endswith("ientos"):  # doscientas ... quinientas ... novecientas
             return word[:-2] + "as"
@@ -412,35 +406,14 @@ def fraction_noun_es(denominator: int, plural: bool = False) -> str:
 
 
 def pronounce_number_es(number, places=2, short_scale=False):
-    """Convert a number to its spoken Castilian Spanish form.
-
-    Decimals are read digit by digit ("tres coma uno cuatro").
-
-    Args:
-        number (float or int): the number to pronounce
-        places (int): maximum decimal places to speak
-        short_scale (bool): use the short scale instead of the default long scale
-    Returns:
-        (str): the pronounced number
-    """
+    """Convert a number to its spoken Castilian Spanish form."""
     scale = Scale.SHORT if short_scale else _ES.DEFAULT_SCALE
     return ES.pronounce_number(number, places=places, scale=scale,
                                digits=DigitPronunciation.DIGIT_BY_DIGIT)
 
 
 def nice_number_es(number, speech=True, denominators=range(1, 21)):
-    """ Spanish helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 y medio" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Spanish helper for nice_number"""
     strNumber = ""
     whole = 0
     num = 0
@@ -469,14 +442,11 @@ def nice_number_es(number, speech=True, denominators=range(1, 21)):
             strNumber = strNumber.replace(".", ",")
             return strNumber
         den_str = _FRACTION_STRING_ES[den]
-        # if it is not an integer
         if whole == 0:
-            # if there is no whole number
             if num == 1:
                 # if numerator is 1, return "un medio", for example
                 strNumber = 'un {}'.format(den_str)
             else:
-                # else return "cuatro tercios", for example
                 strNumber = '{} {}'.format(num, den_str)
         elif num == 1:
             # if there is a whole number and numerator is 1
@@ -484,10 +454,8 @@ def nice_number_es(number, speech=True, denominators=range(1, 21)):
                 # if denominator is 2, return "1 y medio", for example
                 strNumber = '{} y {}'.format(whole, den_str)
             else:
-                # else return "1 y 1 tercio", for example
                 strNumber = '{} y 1 {}'.format(whole, den_str)
         else:
-            # else return "2 y 3 cuarto", for example
             strNumber = '{} y {} {}'.format(whole, num, den_str)
         if num > 1:
             # pluralize the denominator ("dos tercios", "tres cuartos")

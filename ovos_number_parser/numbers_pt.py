@@ -131,16 +131,8 @@ from ovos_number_parser.util import (Scale, GrammaticalGender,
 
 
 def swap_gender_pt(word: str, gender: GrammaticalGender) -> str:
-    """
-    Convert a Portuguese word between masculine and feminine grammatical gender by adjusting its ending.
-
-    Parameters:
-        word (str): The word to convert.
-        gender (GrammaticalGender): The target grammatical gender.
-
-    Returns:
-        str: The word with its ending swapped to match the specified gender, if applicable; otherwise, the original word.
-    """
+    """Convert a Portuguese word between masculine and feminine grammatical gender by
+    adjusting its ending."""
     invariant = {"zero", "quatro", "cinco", "oito", "dezoito", "cem", "cento",
                  "mil", "milhão", "bilhão", "trilhão", "conto"}
     if word in invariant:

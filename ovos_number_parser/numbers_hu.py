@@ -85,7 +85,6 @@ _EXTRA_SPACE_HU = ""
 
 
 def _get_vocal_type_hu(word):
-    # checks the vocal attributes of a word
     vowels_high = len([char for char in word if char in 'eéiíöőüű'])
     vowels_low = len([char for char in word if char in 'aáoóuú'])
     if vowels_high != 0 and vowels_low != 0:
@@ -94,18 +93,7 @@ def _get_vocal_type_hu(word):
 
 
 def nice_number_hu(number, speech=True, denominators=range(1, 21)):
-    """ Hungarian helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 és fél" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Hungarian helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -332,17 +320,7 @@ _SCALE_ORDINALS_HU = (
 
 
 def pronounce_ordinal_hu(number):
-    """
-    This function pronounces a number as an ordinal
-
-    1 -> first
-    2 -> second
-
-    Args:
-        number (int): the number to format
-    Returns:
-        (str): The pronounced number string.
-    """
+    """This function pronounces a number as an ordinal"""
     ordinals = ["nulladik", "első", "második", "harmadik", "negyedik",
                 "ötödik", "hatodik", "hetedik", "nyolcadik", "kilencedik",
                 "tizedik"]

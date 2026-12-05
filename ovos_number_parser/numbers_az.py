@@ -215,18 +215,7 @@ def _get_ordinal_ak(word):
 
 
 def nice_number_az(number, speech=True, denominators=range(1, 21)):
-    """ Azerbaijani helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 yarım" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Azerbaijani helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -276,7 +265,6 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
         (str): The pronounced number
     """
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "sonsuzluq"
     elif num == float("-inf"):
@@ -319,14 +307,12 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
     else:
         hundreds = [_LONG_SCALE_AZ[n] for n in _LONG_SCALE_AZ.keys()]
 
-    # deal with negatives
     result = ""
     if num < 0:
         # result = "mənfi " if scientific else "minus "
         result = "mənfi "
     num = abs(num)
 
-    # check for a direct match
     if num == 0 and ordinals:
         result += "sıfır" + _get_ordinal_ak("sıfır")
     elif num in number_names and not ordinals:
@@ -419,7 +405,6 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
                     continue
                 number = pronounce_number_az(z, places, True, scientific,
                                              ordinals=ordi and not i)
-                # strip off the comma after the thousand
                 if i:
                     if i >= len(hundreds):
                         return ""
@@ -460,7 +445,6 @@ def pronounce_number_az(number, places=2, short_scale=True, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "mənfi " or not result):
         result += "sıfır"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " nöqtə"
         _num_str = f"{Decimal(str(num)):f}"

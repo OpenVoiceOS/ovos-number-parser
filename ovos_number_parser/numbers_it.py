@@ -356,18 +356,7 @@ IT = RomanceNumberExtractor(_IT)
 
 
 def nice_number_it(number, speech=True, denominators=range(1, 21)):
-    """ Italian helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 e un mezz" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Italian helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -384,9 +373,7 @@ def nice_number_it(number, speech=True, denominators=range(1, 21)):
 
     if num == 0:
         return str(whole)
-    # denominatore
     den_str = _FRACTION_STRING_IT[den]
-    # frazione
     if whole == 0:
         if num == 1:
             # un decimo
@@ -394,7 +381,6 @@ def nice_number_it(number, speech=True, denominators=range(1, 21)):
         else:
             # tre mezzi
             return_string = '{} {}'.format(num, den_str)
-    # interi  >10
     elif num == 1:
         # trenta e un
         return_string = '{} e un {}'.format(whole, den_str)
@@ -403,7 +389,6 @@ def nice_number_it(number, speech=True, denominators=range(1, 21)):
         # venti e 3 decimi
         return_string = '{} e {} {}'.format(whole, num, den_str)
 
-    # gestisce il plurale del denominatore
     if num > 1:
         return_string += 'i'
     else:
@@ -511,13 +496,7 @@ def _ordinal_it(number: int) -> str:
 def pronounce_ordinal_it(number: int,
                          gender: GrammaticalGender = GrammaticalGender.MASCULINE
                          ) -> str:
-    """Spoken Italian ordinal of a whole number.
-
-    Up to ten the ordinal has its own form; above ten the cardinal, one fused
-    word below a million, takes -esimo (see ``_esimo_it``). From a million up
-    the ordinal is one word as well (see ``_ordinal_from_a_million_it``).
-    The feminine ends in -a.
-    """
+    """Spoken Italian ordinal of a whole number."""
     words = None
     if number - 1000 in _SPACED_AFTER_MILLESIMO_IT:
         words = ["millesimo", _SPACED_AFTER_MILLESIMO_IT[number - 1000]]
@@ -561,7 +540,6 @@ def pronounce_number_it(number, places=2, short_scale=False, scientific=False,
         (str): The pronounced number
     """
     num = number
-    # gestione infinito
     if num == float("inf"):
         return "infinito"
     elif num == float("-inf"):
@@ -591,13 +569,11 @@ def pronounce_number_it(number, places=2, short_scale=False, scientific=False,
 
     hundreds = [_SHORT_SCALE_IT[n] for n in _SHORT_SCALE_IT.keys()]
 
-    # deal with negatives
     result = ""
     if num < 0:
         result = "meno "
     num = abs(num)
 
-    # check for a direct match
     if num in number_names:
         if num > 90:
             result += ""  # inizio stringa
@@ -728,7 +704,6 @@ def pronounce_number_it(number, places=2, short_scale=False, scientific=False,
     if num != int(num) and abs(num) < 1.0 \
             and (result == "meno " or not result):
         result += "zero"
-    # Deal with fractional part
     if not num == int(num) and places > 0:
         result += " virgola"
         _num_str = f"{Decimal(str(num)):f}"

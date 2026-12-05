@@ -134,18 +134,7 @@ _EXTRA_SPACE_FY = ""
 
 
 def nice_number_fy(number, speech=True, denominators=range(1, 21)):
-    """ West Frisian helper for nice_number
-
-    This function formats a float to a human understandable string. Like
-    4.5 becomes "4 en in heal" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """West Frisian helper for nice_number"""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -270,17 +259,7 @@ def pronounce_number_fy(number, places=2, short_scale=True, scientific=False,
 
 
 def pronounce_ordinal_fy(number):
-    """
-    This function pronounces a West Frisian number as an ordinal
-
-    1 -> earste
-    2 -> twadde
-
-    Args:
-        number (int): the number to format
-    Returns:
-        (str): The pronounced number string.
-    """
+    """This function pronounces a West Frisian number as an ordinal"""
     # only for whole positive numbers including zero
     if number < 0 or number != int(number):
         return number

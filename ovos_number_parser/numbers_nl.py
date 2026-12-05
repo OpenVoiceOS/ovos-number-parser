@@ -208,16 +208,7 @@ _EXTRA_SPACE_NL = ""
 
 
 def nice_number_nl(number, speech=True, denominators=range(1, 21)):
-    """ Dutch helper for nice_number
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 einhalb" for speech and "4 1/2" for text
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Dutch helper for nice_number."""
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
         # Give up, just represent as a 3 decimal number
@@ -308,7 +299,6 @@ def pronounce_number_nl(number, places=2, short_scale=True, scientific=False,
 
     def pronounce_fractional_nl(num,
                                 places):  # fixed number of places even with
-        # trailing zeros
         result = ""
         for digit in f"{Decimal(str(num)):f}".split(".")[1][:places].ljust(places, "0"):
             result += " " + _NUM_STRING_NL[int(digit)]

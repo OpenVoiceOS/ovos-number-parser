@@ -233,18 +233,7 @@ _FR = NumberVocabulary(
 )
 
 class FrenchNumberExtractor(RomanceNumberExtractor):
-    """French pronunciation overrides for the shared Romance engine.
-
-    French cannot be produced by the generic addition-based
-    ``_pronounce_up_to_999``: 17-19 are compound ("dix-sept"), the "et"
-    joiner applies only to X1 in the 20s-60s (never 71's "soixante-et-onze"
-    special-case, never 80s/90s), tens/units join with hyphens, 70-99 are
-    vigesimal (60+teens, 4x20+teens), and 200-900 multiply the hundred with
-    a plural "-s" only on a bare round hundred.
-
-    ``decimal_tens`` holds the regional words that replace a vigesimal ten
-    ("septante" for 70); they compound like the tens 20-60.
-    """
+    """French pronunciation overrides for the shared Romance engine."""
 
     def __init__(self, vocab, decimal_tens=None):
         super().__init__(vocab)
@@ -323,16 +312,7 @@ class FrenchNumberExtractor(RomanceNumberExtractor):
                          gender=GrammaticalGender.MASCULINE,
                          _force_hundreds_join=False, _under_higher_scale=False,
                          _fraction_digits=False):
-        """French-specific top-level quirks that predate the shared engine.
-
-        Kept as an override rather than a change to the shared engine: (1)
-        magnitudes from 10 ** 15 up fall back to a raw numeral, which
-        ``ovos_number_parser.pronounce_number`` reads scientifically; (2) an
-        integer-valued float ("80.0") is normalised to ``int`` first so it
-        never enters the decimal branch, avoiding the shared engine's
-        "quatre-vingts virgule zéro" artifact for a value with no fractional
-        part.
-        """
+        """French-specific top-level quirks that predate the shared engine."""
         if digits is None:
             digits = DigitPronunciation.DIGIT_BY_DIGIT
         if ordinals or not isinstance(number, (int, float)) \
@@ -364,19 +344,7 @@ class FrenchNumberExtractor(RomanceNumberExtractor):
 
     def pronounce_ordinal(self, number, gender=GrammaticalGender.MASCULINE,
                           scale=None):
-        """The ordinal is the cardinal with the suffix -ième on its last word.
-
-        TLFi "-ième": "-ième sert à former des adjectifs numéraux ordinaux
-        [...] : deuxième, troisième, centième, cent unième, deux cent
-        troisième". The final mute e drops ("quatre" -> "quatrième"), "cinq"
-        takes a u and "neuf" a v (TLFi "cinquième", "neuvième"), the plural -s
-        of "quatre-vingts", "cents" and "millions" drops (TLFi
-        "quatre-vingtième", "Qui occupe le rang marqué par le nombre
-        quatre-vingts"), and a final "un" gives "unième" (TLFi "unième":
-        "vingt et unième, quatre vingt-unième, cent unième"). Rank 1 is
-        "premier"/"première", and a round million or milliard takes no "un"
-        (TLFi "millionième": "Qui occupe le rang marqué par le nombre d'un
-        million")."""
+        """The ordinal is the cardinal with the suffix -ième on its last word."""
         if not isinstance(number, (int, float)) or int(number) == 0:
             return super().pronounce_ordinal(number, gender, scale)
         if number < 0:
@@ -429,18 +397,7 @@ FR_CH = FrenchNumberExtractor(_FR, {70: "septante", 80: "huitante",
 
 
 def nice_number_fr(number, speech=True, denominators=range(1, 21)):
-    """ French helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 et demi" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """French helper for nice_number"""
     strNumber = ""
     whole = 0
     num = 0
@@ -469,14 +426,11 @@ def nice_number_fr(number, speech=True, denominators=range(1, 21)):
             strNumber = strNumber.replace(".", ",")
             return strNumber
         den_str = _FRACTION_STRING_FR[den]
-        # if it is not an integer
         if whole == 0:
-            # if there is no whole number
             if num == 1:
                 # if numerator is 1, return "un demi", for example
                 strNumber = 'un {}'.format(den_str)
             else:
-                # else return "quatre tiers", for example
                 strNumber = '{} {}'.format(num, den_str)
         elif num == 1:
             # if there is a whole number and numerator is 1
@@ -484,10 +438,8 @@ def nice_number_fr(number, speech=True, denominators=range(1, 21)):
                 # if denominator is 2, return "1 et demi", for example
                 strNumber = '{} et {}'.format(whole, den_str)
             else:
-                # else return "1 et 1 tiers", for example
                 strNumber = '{} et 1 {}'.format(whole, den_str)
         else:
-            # else return "2 et 3 quart", for example
             strNumber = '{} et {} {}'.format(whole, num, den_str)
         if num > 1 and den != 3:
             # if the numerator is greater than 1 and the denominator
