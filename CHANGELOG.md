@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.32.1a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a4) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a3...0.32.1a4)
+
+**Merged pull requests:**
+
+- refactor\(pl\): the Polish writer calls numtag.spell [\#643](https://github.com/OpenVoiceOS/ovos-number-parser/pull/643) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.32.1a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a3) (2026-12-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a2...0.32.1a3)
@@ -365,10 +373,6 @@
 ## [0.30.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.0a1) (2026-11-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.29.0a1...0.30.0a1)
-
-**Merged pull requests:**
-
-- feat: add Algerian Arabic \(arq\) cardinals [\#529](https://github.com/OpenVoiceOS/ovos-number-parser/pull/529) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.29.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.29.0a1) (2026-11-18)
 
