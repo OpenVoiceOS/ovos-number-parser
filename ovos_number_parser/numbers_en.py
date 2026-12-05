@@ -409,7 +409,7 @@ def pronounce_number_en(number, places=2, short_scale=True, scientific=False,
                         second = number_names[int(_num[2:3]) * 10]
                         last = second + " " + number_names[int(_num[3:4])]
                     return first + " " + last
-        # exception used to catch any unforseen edge cases
+        # exception used to catch any unforeseen edge cases
         # will default back to normal subroutine
         except Exception as e:
             # TODO this probably shouldn't go to stdout
