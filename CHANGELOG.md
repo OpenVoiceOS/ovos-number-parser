@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.32.2a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.2a2) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.2a1...0.32.2a2)
+
+**Merged pull requests:**
+
+- ci: run the downstream dependency check on Python 3.12 [\#627](https://github.com/OpenVoiceOS/ovos-number-parser/pull/627) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.32.2a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a4...0.32.2a1)
