@@ -1,7 +1,8 @@
 import math
+from decimal import Decimal
 from enum import IntEnum
 
-from ovos_number_parser.util import (convert_to_mixed_fraction)
+from ovos_number_parser.util import convert_to_mixed_fraction, scientific_parts, round_half_up
 
 _FRACTION_STRING_FA = {
     2: 'دوم',
@@ -83,16 +84,6 @@ _FARSI_BIG = [
     "تریلیارد",
 ]
 
-# accept the Tehrani colloquial spellings on input and normalise them to the
-# standard written forms used for output (پانزده, شانزده, هفده, هجده). Standard
-# forms per Persian dictionaries; see ویراستاران "عددنویسی", archived under
-# papers/linguistics/fa/.
-_COLLOQUIAL_VARIANT = {
-    'هیفده': 'هفده',
-    'هیجده': 'هجده',
-    'شونزده': 'شانزده',
-    'پونزده': 'پانزده',
-}
 
 _FARSI_FRAC = ["", "ده", "صد"]
 _FARSI_FRAC_BIG = ["", "هزار", "میلیونی", "میلیاردی"]
@@ -104,178 +95,9 @@ class NumberVariantFA(IntEnum):
     FORMAL = 1
 
 
-def _is_number(s):
-    try:
-        # a non-finite token ("inf", "nan", "1e309" or an overflowing digit
-        # string) carries no usable number and must not be treated as one
-        return math.isfinite(float(s))
-    except ValueError:
-        return False
-
-
-def _parse_sentence(text):
-    for key, value in _COLLOQUIAL_VARIANT.items():
-        text = text.replace(key, value)
-    ar = text.split()
-    result = []
-    current_number = 0
-    current_words = []
-    s = 0
-    mode = 'init'
-
-    def finish_num():
-        nonlocal current_number
-        nonlocal s
-        nonlocal result
-        nonlocal mode
-        nonlocal current_words
-        current_number += s
-        if current_number != 0:
-            result.append((current_number, current_words))
-        s = 0
-        current_number = 0
-        current_words = []
-        mode = 'init'
-
-    for x in ar:
-        if x == "و":
-            if mode == 'num_ten' or mode == 'num_hundred' or mode == 'num_one':
-                mode += '_va'
-                current_words.append(x)
-            elif mode == 'num':
-                current_words.append(x)
-            else:
-                finish_num()
-                result.append(x)
-        elif x == "نیم":
-            current_words.append(x)
-            current_number += 0.5
-            finish_num()
-        elif x in _FARSI_ONES:
-            t = _FARSI_ONES.index(x)
-            if mode != 'init' and mode != 'num_hundred_va' and mode != 'num':
-                if not (t < 10 and mode == 'num_ten_va'):
-                    finish_num()
-            current_words.append(x)
-            s += t
-            mode = 'num_one'
-        elif x in _FARSI_TENS:
-            if mode != 'init' and mode != 'num_hundred_va' and mode != 'num':
-                finish_num()
-            current_words.append(x)
-            s += _FARSI_TENS.index(x) * 10
-            mode = 'num_ten'
-        elif x in _FARSI_HUNDREDS:
-            if mode != 'init' and mode != 'num':
-                finish_num()
-            current_words.append(x)
-            s += _FARSI_HUNDREDS.index(x) * 100
-            mode = 'num_hundred'
-        elif x in _FARSI_BIG:
-            current_words.append(x)
-            d = _FARSI_BIG.index(x)
-            if s == 0:
-                # a bare scale word ("... و هزار") means one of that scale
-                s = 1
-            s *= 10 ** (3 * d)
-            current_number += s
-            s = 0
-            mode = 'num'
-        elif _is_number(x):
-            current_words.append(x)
-            current_number = float(x)
-            finish_num()
-        else:
-            finish_num()
-            result.append(x)
-    if mode[:3] == 'num':
-        finish_num()
-    return result
-
-
-def extract_numbers_fa(text, short_scale=True, ordinals=False):
-    """
-        Takes in a string and extracts a list of numbers.
-
-    Args:
-        text (str): the string to extract a number from
-        short_scale (bool): Use "short scale" or "long scale" for large
-            numbers -- over a million.  The default is short scale, which
-            is now common in most English speaking countries.
-            See https://en.wikipedia.org/wiki/Names_of_large_numbers
-        ordinals (bool): consider ordinal numbers, e.g. third=3 instead of 1/3
-    Returns:
-        list: list of extracted numbers as floats
-    """
-
-    ar = _parse_sentence(text)
-    # fold spoken decimals: [(3, [.. "و"]), (14, [..]), "صدم"] -> 3.14
-    _denoms = {"دهم": 10, "صدم": 100, "هزارم": 1000}
-    folded = []
-    i = 0
-    while i < len(ar):
-        x = ar[i]
-        if type(x) == tuple and i + 1 < len(ar) and \
-                isinstance(ar[i + 1], str) and ar[i + 1] in _denoms:
-            frac = x[0] / _denoms[ar[i + 1]]
-            if folded and type(folded[-1]) == tuple and \
-                    folded[-1][1] and folded[-1][1][-1] == "و":
-                whole = folded.pop()
-                frac = whole[0] + frac if whole[0] >= 0 \
-                    else whole[0] - frac
-            folded.append((frac, x[1] + [ar[i + 1]]))
-            i += 2
-            continue
-        folded.append(x)
-        i += 1
-    result = []
-    for x in folded:
-        if type(x) == tuple:
-            result.append(x[0])
-    return result
-
-
-def extract_number_fa(text, ordinals=False):
-    """
-    This function extracts a number from a text string,
-    handles pronunciations in long scale and short scale
-
-    https://en.wikipedia.org/wiki/Names_of_large_numbers
-
-    Args:
-        text (str): the string to normalize
-        short_scale (bool): use short scale if True, long scale if False
-        ordinals (bool): consider ordinal numbers, third=3 instead of 1/3
-    Returns:
-        (int) or (float) or False: The extracted number or False if no number
-                                   was found
-
-    """
-    negative = False
-    words = text.split()
-    if words and words[0] == "منفی":
-        negative = True
-        text = " ".join(words[1:])
-    x = extract_numbers_fa(text, ordinals=ordinals)
-    if (len(x) == 0):
-        return False
-    return -x[0] if negative else x[0]
-
-
 def nice_number_fa(number, speech=True, denominators=range(1, 21),
                    variant: NumberVariantFA = NumberVariantFA.CONVERSATIONAL):
-    """ Farsi helper for nice_number
-
-    This function formats a float to human understandable functions. Like
-    4.5 becomes "4 and a half" for speech and "4 1/2" for text
-
-    Args:
-        number (int or float): the float to format
-        speech (bool): format for speech (True) or display (False)
-        denominators (iter of ints): denominators to use, default [1 .. 20]
-    Returns:
-        (str): The formatted string.
-    """
+    """Farsi helper for nice_number"""
 
     result = convert_to_mixed_fraction(number, denominators)
     if not result:
@@ -378,10 +200,6 @@ def _to_ordinal(number):
     return r + 'م'
 
 
-def _to_ordinal_num(value):
-    return str(value) + "م"
-
-
 def _to_cardinal(number, places):
     if number < 0:
         return "منفی " + _to_cardinal(-number, places)
@@ -398,21 +216,8 @@ def _to_cardinal(number, places):
 def pronounce_number_fa(number, places=2, scientific=False,
                         ordinals=False,
                         variant: NumberVariantFA = NumberVariantFA.CONVERSATIONAL):
-    """
-    Convert a number to it's spoken equivalent
-
-    For example, '5.2' would return 'five point two'
-
-    Args:
-        num(float or int): the number to pronounce (under 100)
-        places(int): maximum decimal places to speak
-        scientific (bool): pronounce in scientific notation
-        ordinals (bool): pronounce in ordinal form "first" instead of "one"
-    Returns:
-        (str): The pronounced number
-    """
+    """Convert a number to it's spoken equivalent"""
     num = number
-    # deal with infinity
     if num == float("inf"):
         return "بینهایت"
     elif num == float("-inf"):
@@ -420,56 +225,34 @@ def pronounce_number_fa(number, places=2, scientific=False,
     if scientific:
         if number == 0:
             return "صفر"
-        number = '%E' % num
-        n, power = number.replace("+", "").split("E")
-        power = int(power)
+        n, power = scientific_parts(num, places)
         if power != 0:
             return '{}{} ضرب در ده به توان {}{}'.format(
                 'منفی ' if float(n) < 0 else '',
                 pronounce_number_fa(
-                    abs(float(n)), places, False, ordinals=False),
+                    abs(n), places, False, ordinals=False),
                 'منفی ' if power < 0 else '',
                 pronounce_number_fa(abs(power), places, False, ordinals=False))
         return '{}{}'.format(
             'منفی ' if float(n) < 0 else '',
-            pronounce_number_fa(abs(float(n)), places, False, ordinals=False))
+            pronounce_number_fa(abs(n), places, False, ordinals=False))
+    if abs(number) >= 1000 ** len(_FARSI_BIG) or places > 0 and \
+            0 < abs(number) < 10 ** (1 - 3 * len(_FARSI_FRAC_BIG)):
+        # a magnitude or a fraction with no spoken name reads scientifically
+        return pronounce_number_fa(number, places, scientific=True)
     if ordinals:
         return _to_ordinal(number)
+    # the finest fraction word names the 11th decimal
+    most_places = 3 * len(_FARSI_FRAC_BIG) - 1
+    if places > most_places and not isinstance(number, int):
+        places = most_places
+        number = float(round_half_up(Decimal(str(number)), places))
     return _to_cardinal(number, places)
 
 
-_STRING_FRACTION_FA = {word: val for val, word in _FRACTION_STRING_FA.items()}
-_STRING_FRACTION_FA["نیم"] = 2
-
-
-def is_fractional_fa(input_str, short_scale=True):
-    """
-    Check if the given word is a Farsi fraction.
-
-    Args:
-        input_str (str): the string to check if fractional
-        short_scale (bool): ignored, present for API compatibility
-    Returns:
-        (bool) or (float): False if not a fraction, otherwise the fraction
-    """
-    word = input_str.strip()
-    if word in _STRING_FRACTION_FA:
-        return 1.0 / _STRING_FRACTION_FA[word]
-    return False
-
-
 def pronounce_ordinal_fa(number):
-    """
-    Pronounce a number as a Farsi ordinal.
-
-    Uses the irregular "اول" for 1 and the fraction/ordinal names up to 20,
-    beyond that the cardinal takes the suffix "م" ("ام" after a vowel).
-
-    Args:
-        number (int): the number to pronounce
-    Returns:
-        (str): the ordinal in Farsi
-    """
+    """Pronounce a number as a Farsi ordinal.
+    1 is "اول"; up to 20 named forms; above, the cardinal takes "م" ("ام" after a vowel)."""
     number = int(number)
     if number <= 0:
         raise ValueError("Farsi ordinals start at 1")

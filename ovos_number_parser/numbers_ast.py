@@ -47,7 +47,6 @@ _AST = NumberVocabulary(
     NO_PREV_UNIT=[100, 1000],  # "mil" vs "um mil"  / "cem" vs "um cem"
     NO_PLURAL=[1000],  # "dois mil" vs "dois mils" / "dois milhões" vs "dois milhão"
 
-    NUMBER_OVERFLOW="número exageradamente grande",
     DEFAULT_SCALE=Scale.LONG,
     JOIN_WORD=["y"],
 
@@ -122,9 +121,6 @@ _AST = NumberVocabulary(
         11: 'onceavos',
         12: 'doceavos'
     },
-    FRACTION_FEMALE={
-        2: "media"  # una y media -> 1.5
-    },
     SHORT_SCALE={
         10 ** 6: "millón",
         10 ** 3: "mil"
@@ -144,7 +140,6 @@ _AST = NumberVocabulary(
             1: "una"
         }
     },
-    DIGIT_SPELLINGS={},
     ALT_SPELLINGS={
         "unu": 1,
         "oito": 8,  # https://en.wiktionary.org/wiki/ocho#Asturian
@@ -226,28 +221,3 @@ _AST = NumberVocabulary(
 )
 
 AST = RomanceNumberExtractor(_AST)
-
-if __name__ == '__main__':
-    print('--- Asturian number tests ---')
-    print('16 ->', AST.pronounce_number(16))
-    print('21 ->', AST.pronounce_number(21))
-    print('35 ->', AST.pronounce_number(35))
-    print('101 ->', AST.pronounce_number(101))
-    print('1,234 ->', AST.pronounce_number(1234))
-    print('1,000,000 ->', AST.pronounce_number(1_000_000))
-
-    print('\n--- Ordinals ---')
-    print('1st (m):', AST.pronounce_ordinal(1))
-    print('1st (f):', AST.pronounce_ordinal(1, GrammaticalGender.FEMININE))
-    print('23rd (m):', AST.pronounce_ordinal(23))
-    print('100th:', AST.pronounce_ordinal(100))
-
-    print('\n--- Extraction ---')
-    print("'un millón' ->", AST.extract_number('un millón'))
-    print("'dos millones trescientos' ->", AST.extract_number('dos millones trescientos'))
-    print("'ventiuno' ->", AST.extract_number('ventiuno'))
-    print("'tres cuartos' (fraction word) ->", AST.extract_number('tres cuartos'))
-
-    print('\n--- numbers_to_digits ---')
-    print(AST.numbers_to_digits('hai dos millones cincuenta persoas'))
-    print(AST.numbers_to_digits('merquei ventiuno panes'))
