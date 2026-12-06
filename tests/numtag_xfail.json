@@ -84,10 +84,10 @@
   "lang='pt', text='dois mil milhões trezentos mil'": "https://github.com/TigreGotico/numtag/issues/161"
  },
  "tests/test_extraction_misreads.py::TestScaleAfterScaleRoundTrip::test_round_trip": {
-  "lang='ms', spoken='satu juta trilion'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='ms', spoken='dua belas juta trilion tiga ratus empat puluh lima'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='id', spoken='satu juta triliun'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='id', spoken='dua belas juta triliun tiga ratus empat puluh lima'": "https://github.com/TigreGotico/numtag/issues/161",
+  "lang='ms', spoken='satu kali sepuluh pangkat lapan belas'": "https://github.com/TigreGotico/numtag/issues/701",
+  "lang='ms', spoken='satu perpuluhan dua kali sepuluh pangkat sembilan belas'": "https://github.com/TigreGotico/numtag/issues/701",
+  "lang='id', spoken='satu kali sepuluh pangkat delapan belas'": "https://github.com/TigreGotico/numtag/issues/701",
+  "lang='id', spoken='satu koma dua kali sepuluh pangkat sembilan belas'": "https://github.com/TigreGotico/numtag/issues/701",
   "lang='ar', spoken='مليون تريليون'": "https://github.com/TigreGotico/numtag/issues/161",
   "lang='ar', spoken='اثنا عشر مليون تريليون وثلاثمئة وخمسة وأربعون'": "https://github.com/TigreGotico/numtag/issues/161",
   "lang='ar', spoken='مئة وثلاثة وعشرون ألف وأربعمئة وستة وخمسون تريليون وسبعمئة وتسعة وثمانون'": "https://github.com/TigreGotico/numtag/issues/161",
@@ -5189,9 +5189,6 @@
  },
  "tests/test_es_fraction_nouns.py::TestSpanishFractionNouns::test_compound_ordinal_denominator_is_plural_on_every_word": {
   "": "https://github.com/TigreGotico/numtag/issues/697"
- },
- "tests/test_lang_parity.py::TestPronounceFractionAnchors::test_anchors": {
-  "lang='de', fraction='1/2'": "https://github.com/TigreGotico/numtag/issues/696"
  },
  "tests/test_it_feminine_and_hundred_eight.py::TestFeminineOne::test_decimals_keep_uno": {
   "": "https://github.com/TigreGotico/numtag/issues/693"
