@@ -480,6 +480,9 @@
   "number=-3.5": "https://github.com/TigreGotico/numtag/issues/163",
   "number=0.5": "https://github.com/TigreGotico/numtag/issues/163"
  },
+ "tests/test_number_parser_ca.py::TestCatalanLongScale::test_round_trip_both_directions": {
+  "scale=<Scale.SHORT: 'short'>, number=1000000000000": "https://github.com/TigreGotico/numtag/issues/705"
+ },
  "tests/test_number_parser_ca.py::TestCatalanLongScale::test_scale_word_alone_without_multiplier": {
   "": "https://github.com/TigreGotico/numtag/issues/161"
  },
