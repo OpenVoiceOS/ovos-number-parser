@@ -25,7 +25,6 @@ from ovos_number_parser.numbers_da import pronounce_number_da, pronounce_ordinal
 from ovos_number_parser.numbers_de import pronounce_number_de, pronounce_ordinal_de, nice_number_de
 from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
-from ovos_number_parser.numbers_es import fraction_noun_es, ES, nice_number_es
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
 from ovos_number_parser.numbers_et import pronounce_number_et, pronounce_ordinal_et, nice_number_et
 from ovos_number_parser.numbers_fa import pronounce_number_fa, pronounce_ordinal_fa, nice_number_fa
@@ -60,10 +59,9 @@ from ovos_number_parser.numtag_writers import NUMTAG_WRITERS, spell_fraction, sp
 
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
-#: bare language code; Galician and Spanish have their own fraction and
-#: ordinal rules
+#: bare language code; Galician has its own fraction and ordinal rules
 _ENGINES = {"an": AN, "ast": AST, "ca": CA, "mwl": MWL, "oc": OC, "ro": RO}
-_NUMBER_ENGINES = {**_ENGINES, "es": ES, "gl": GL}
+_NUMBER_ENGINES = {**_ENGINES, "gl": GL}
 
 
 def _portuguese(lang: str):
@@ -103,7 +101,6 @@ _NICE_NUMBER_FNS = {
     "ar": nice_number_ar, "az": nice_number_az, "bg": nice_number_bg,
     "ca": nice_number_ca, "cs": nice_number_cs,
     "da": nice_number_da, "de": nice_number_de, "el": nice_number_el,
-    "es": nice_number_es,
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
     "he": nice_number_he, "hr": nice_number_hr,
@@ -170,15 +167,6 @@ def _pronounce_fraction_generic(fraction_word: str, lang: str) -> str:
                     if t.isdecimal() else t
                     for t in tokens)
 
-    if result is None and lang2 == "es" and n2 > 1:
-        try:
-            noun = fraction_noun_es(n2, plural=n1 != 1)
-        except OverflowError:  # no reading for the denominator
-            noun = None
-        if noun:
-            # the noun is masculine: "un veintiunavo", "veintiún cincuentavos"
-            count = pronounce_number(n1, lang, gender=GrammaticalGender.NEUTRAL)
-            result = f"{count} {noun}"
     if result is None:
         # approximate: cardinal numerator + ordinal denominator
         result = f"{pronounce_number(n1, lang)} {pronounce_ordinal(n2, lang)}"
@@ -793,10 +781,16 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_uk(number, places, short_scale, scientific, ordinals,
                                    gender=gender)
     if lang2 in NUMTAG_WRITERS:
-        # no ``digits``: unicode-rbnf read each decimal digit, and numtag does so by default
-        spoken = spell_number(number, lang2, ordinal=ordinals, gender=gender, places=places)
+        # ``digits`` only for Spanish: unicode-rbnf read each decimal digit of the other
+        # languages, and numtag does so by default
+        spoken = spell_number(number, lang2, ordinal=ordinals, gender=gender, places=places,
+                              scale=scale,
+                              digits=digits if lang2 == "es" else None)
         if spoken is not None:
             return spoken
+        if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
+            # past the numtag maximum: the caller reads it in scientific form
+            raise OverflowError(number)
     # fallback to unicode RBNF
     return _pronounce_rbnf(number, lang, ordinals, gender)
 
@@ -1155,7 +1149,7 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         # past the scale words of the Russian engine there is no ordinal
         return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
     if lang2 in NUMTAG_WRITERS:
-        spoken = spell_number(number, lang2, ordinal=True, gender=gender)
+        spoken = spell_number(number, lang2, ordinal=True, gender=gender, scale=scale)
         if spoken is not None:
             return spoken
     # fallback to unicode RBNF

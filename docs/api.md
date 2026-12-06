@@ -102,7 +102,7 @@ Convert a numeric value to its spoken form.
   (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Hebrew (`he`), Italian
   (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese
   (`pt`), Russian (`ru`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
-  with its Belgian and Swiss variants). The engines of `an`, `ast`, `ca`, `es`,
+  with its Belgian and Swiss variants). The engines of `an`, `ast`, `ca`,
   `gl`, `mwl`, `oc` and `ro` receive it too. For Hebrew, `FEMININE` selects the
   feminine form and every other value selects the masculine form.
 
@@ -124,16 +124,16 @@ A whole number past the largest scale compound a language uses is read in scient
 Spoken ordinal form (`1 -> "first"`). `short_scale`, `scale` and `case` work
 as in `pronounce_number`.
 
-English ordinals come from unicode-rbnf. So do French 0 and French values from 10**15. Unicode-rbnf has no ordinal for some large values, and the call raises `NotImplementedError` for them. These are Azerbaijani from 10**24 and Spanish from 10**24 (from 10**18 on the short scale). Russian has none from 10**96 on its default short scale.
+English ordinals come from unicode-rbnf. So do French 0 and French values from 10**15. Unicode-rbnf has no ordinal for some large values, and the call raises `NotImplementedError` for them. This is the case for Azerbaijani from 10**24. Russian has none from 10**96 on its default short scale.
 
 ```python
 >>> pronounce_ordinal(21, "en"), pronounce_ordinal(70, "fr-BE")
 ('twenty-first', 'septantième')
 
->>> pronounce_ordinal(10**24, "es")
+>>> pronounce_ordinal(10**24, "az")
 Traceback (most recent call last):
     ...
-NotImplementedError: 'es' has no spoken ordinal for 1000000000000000000000000
+NotImplementedError: 'az' has no spoken ordinal for 1000000000000000000000000
 
 ```
 

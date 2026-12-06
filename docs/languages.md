@@ -29,7 +29,7 @@ its first subtag, with regional forms where the language has them.
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `pt-PT` | European Portuguese | yes | module | yes | yes | yes |
 | `pt-BR` | Brazilian Portuguese | yes | module | yes | yes | yes |
-| `es-CO` | Colombian Spanish | yes | module | yes | yes | yes |
+| `es-CO` | Colombian Spanish | yes | numtag | yes | yes | yes |
 | `fr-FR` | French | yes | module | yes | yes | yes |
 | `it-IT` | Italian | yes | module | yes | yes | yes |
 | `de-DE` | German | yes | module | yes | yes | yes |
@@ -112,8 +112,8 @@ The five reading functions read these languages.
 
 ```
 
-numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `hi`, `mwr`
-and `ne`. For a value that numtag refuses, Hindi and Nepali fall back to
+numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `es`, `hi`,
+`mwr` and `ne`. For a value that numtag refuses, Hindi and Nepali fall back to
 unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. unicode-rbnf answers
 `pronounce_number` for the other seven languages, and `pronounce_ordinal` for
 `eo`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover

@@ -2,8 +2,8 @@
 import unittest
 
 from ovos_number_parser import (extract_number, is_fractional, is_ordinal,
-                                 numbers_to_digits, pronounce_number)
-from ovos_number_parser.numbers_es import nice_number_es
+                                 numbers_to_digits, pronounce_fraction,
+                                 pronounce_number)
 
 
 class TestDispatchFixes(unittest.TestCase):
@@ -32,9 +32,9 @@ class TestDispatchFixes(unittest.TestCase):
             numbers_to_digits("zweitausendfünfhundert euro", "de"),
             "2500 euro")
 
-    def test_es_nice_number_pluralizes_tercios(self):
-        self.assertEqual(nice_number_es(2 / 3), "2 tercios")
-        self.assertEqual(nice_number_es(0.75), "3 cuartos")
+    def test_es_fraction_pluralizes_tercios(self):
+        self.assertEqual(pronounce_fraction("2/3", "es"), "dos tercios")
+        self.assertEqual(pronounce_fraction("3/4", "es"), "tres cuartos")
 
 
 class TestPronounceNaNGuard(unittest.TestCase):

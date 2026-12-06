@@ -35,8 +35,7 @@ agree.
 """
 import unittest
 
-from ovos_number_parser import pronounce_number, pronounce_ordinal
-from ovos_number_parser.numbers_es import fraction_noun_es
+from ovos_number_parser import pronounce_fraction, pronounce_number, pronounce_ordinal
 from ovos_number_parser.util import GrammaticalGender, Scale
 
 M = GrammaticalGender.MASCULINE
@@ -100,8 +99,8 @@ class TestSpanishOrdinals(unittest.TestCase):
             for scale in (10 ** 3, 10 ** 6):
                 number = count * scale
                 with self.subTest(number=number):
-                    self.assertEqual(pronounce_ordinal(number, "es"),
-                                     fraction_noun_es(number))
+                    self.assertEqual(f"un {pronounce_ordinal(number, 'es')}",
+                                     pronounce_fraction(f"1/{number}", "es"))
 
     def test_no_short_scale_ordinal_from_ten_to_the_18(self):
         # the short scale ends at "trillonésimo" (10**12); a count of a
@@ -111,12 +110,13 @@ class TestSpanishOrdinals(unittest.TestCase):
                 with self.assertRaises(NotImplementedError):
                     pronounce_ordinal(number, "es", scale=Scale.SHORT)
 
-    def test_no_ordinal_from_ten_to_the_24(self):
-        # the vocabulary has no ordinal scale word past "trillonésimo"
-        for number in (10 ** 24, 10 ** 30):
+    def test_ordinal_from_ten_to_the_24(self):
+        # DPD "cardinales" §1 table: "10 24 un cuatrillón"; the numtag lexicon
+        # names the ordinal scale words from "trillonésimo" up
+        for number, expected in ((10 ** 24, "cuatrillonésimo"),
+                                 (10 ** 30, "quintillonésimo")):
             with self.subTest(number=number):
-                with self.assertRaises(NotImplementedError):
-                    pronounce_ordinal(number, "es")
+                self.assertEqual(pronounce_ordinal(number, "es"), expected)
 
 
 if __name__ == "__main__":

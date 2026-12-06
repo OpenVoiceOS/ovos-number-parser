@@ -236,7 +236,9 @@ class TestSpanishLongScale(unittest.TestCase):
                     magnitude, spoken)
 
     def test_extract_to_pronounce_roundtrip_long(self):
-        for spoken in ("un millón", "un millardo", "un billón"):
+        # DPD "cardinales" §1: "1 000 000 000 mil millones o un millardo"; the
+        # writer takes the first form
+        for spoken in ("un millón", "mil millones", "un billón"):
             with self.subTest(spoken=spoken):
                 value = extract_number(spoken, lang="es", scale=Scale.LONG)
                 self.assertEqual(
