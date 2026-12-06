@@ -4470,9 +4470,6 @@
   "case='is_fractional(\"derde\", \"nl\")'": "https://github.com/TigreGotico/numtag/issues/262",
   "case='is_fractional(\"kwart\", \"nl\")'": "https://github.com/TigreGotico/numtag/issues/262"
  },
- "tests/test_lang_parity.py::TestPronounceOrdinalAnchors::test_invalid_ordinals_raise": {
-  "lang='pl'": "https://github.com/TigreGotico/numtag/issues/TBD-pl-ordinal-zero"
- },
  "tests/test_lang_parity.py::TestLanguageParity::test_is_ordinal_roundtrip": {
   "lang='ro'": "https://github.com/TigreGotico/numtag/issues/263"
  },
@@ -5142,9 +5139,6 @@
  },
  "tests/test_number_parser_sv.py::TestSwedishFractions::test_capitalized_input_does_not_crash": {
   "case='is_fractional(\"Kvart\", lang=\"sv\")'": "https://github.com/TigreGotico/numtag/issues/262"
- },
- "tests/test_ordinal_anchors.py::TestPronounceOrdinalAnchors::test_invalid_ordinals_raise": {
-  "lang='pl'": "https://github.com/TigreGotico/numtag/issues/TBD-pl-ordinal-zero"
  },
  "tests/test_ordinal_anchors.py::TestFarsiFractions::test_is_fractional": {
   "case='is_fractional(\"سوم\", \"fa\")'": "https://github.com/TigreGotico/numtag/issues/262"
