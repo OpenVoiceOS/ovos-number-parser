@@ -5234,6 +5234,6 @@
   "value=999000000000000000000000000000000000000000": "https://github.com/TigreGotico/numtag/issues/693"
  },
  "tests/test_tr_numtag_writer.py::TestTurkishNumtagWriter::test_scientific_flag": {
-  "number=2000": "https://github.com/TigreGotico/numtag/issues/TBD-tr-scientific"
+  "number=2000": "https://github.com/TigreGotico/numtag/issues/711"
  }
 }
