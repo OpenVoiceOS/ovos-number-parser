@@ -40,9 +40,10 @@ class TestGermanNumtagWriter(unittest.TestCase):
         self.assertEqual(pronounce_fraction("1/2", "de"), "ein halb")
         self.assertEqual(pronounce_fraction("3/4", "de"), "drei Viertel")
 
-    def test_a_count_before_million_takes_the_feminine(self):
-        # Duden: "die Million", "ein[und]dreiviertel Millionen"
-        self.assertEqual(pronounce_number(201000000, "de"), "zweihunderteine Millionen")
+    def test_a_count_before_millions_stays_ein(self):
+        # Duden, Richtiges und gutes Deutsch, "ein - Zahlwort": "ein" stays uninflected before a
+        # plural noun ("mit hundert(und)ein Salutschüssen")
+        self.assertEqual(pronounce_number(201000000, "de"), "zweihundertein Millionen")
 
 
 if __name__ == "__main__":
