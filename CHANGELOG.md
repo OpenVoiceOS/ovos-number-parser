@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/10.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/9.0.0a1...10.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Romanian numbers come from numtag [\#672](https://github.com/OpenVoiceOS/ovos-number-parser/pull/672) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [9.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/9.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/8.0.0a1...9.0.0a1)
@@ -312,10 +320,6 @@
 ## [0.31.4a8](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a8) (2026-11-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a7...0.31.4a8)
-
-**Merged pull requests:**
-
-- refactor: drop the vocabulary fields and helpers the deleted readers used [\#562](https://github.com/OpenVoiceOS/ovos-number-parser/pull/562) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.4a7](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a7) (2026-11-24)
 
