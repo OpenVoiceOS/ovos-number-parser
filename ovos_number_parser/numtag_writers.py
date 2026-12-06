@@ -16,7 +16,7 @@ _GENDERS = {GrammaticalGender.MASCULINE: "masculine", GrammaticalGender.FEMININE
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "mwr", "ne"})
+NUMTAG_WRITERS = frozenset({"bn", "hi", "mwr", "ne"})
 
 
 def _digit_string(value: Union[int, float, Decimal]) -> str:
@@ -46,5 +46,17 @@ def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool 
                      gender=gender and _GENDERS[gender], case=case, scale=scale and Scale(scale).value,
                      places=places, scientific=scientific,
                      decimals=digits and _DECIMALS[digits])[0].text
+    except ValueError:
+        return None
+
+
+def spell_fraction(fraction: str, lang: str, scale: Optional[Scale] = None) -> Optional[str]:
+    """The spelling of a "n/d" string in ``lang``.
+
+    None where numtag has no writer or no fraction form for ``lang``, and for
+    a zero denominator; the caller then reads the fraction its own way.
+    """
+    try:
+        return spell(fraction, lang, scale=scale and Scale(scale).value)[0].text
     except ValueError:
         return None

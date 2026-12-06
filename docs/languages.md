@@ -36,7 +36,7 @@ its first subtag, with regional forms where the language has them.
 | `nl-NL` | Dutch | yes | module | yes | yes | yes |
 | `da-DK` | Danish | yes | module | yes | yes | yes |
 | `kab` | Kabyle | yes | module | yes | yes | yes |
-| `hi-IN` | Hindi | yes | unicode-rbnf | yes | yes | yes |
+| `hi-IN` | Hindi | yes | numtag | yes | yes | yes |
 | `bn-IN` | Bengali | yes | numtag | yes | yes | yes |
 | `mwr` | Marwari | yes | numtag | yes | yes | yes |
 | `an` | Aragonese | yes | module | yes | yes | yes |
@@ -112,11 +112,11 @@ The five reading functions read these languages.
 
 ```
 
-numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `mwr` and
-`ne`. For a value that numtag refuses, Nepali falls back to unicode-rbnf, and
-Bengali and Marwari raise `NotImplementedError`. unicode-rbnf answers
-`pronounce_number` for the other eight languages, and `pronounce_ordinal` for
-`eo`, `hi`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover
+numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `hi`, `mwr`
+and `ne`. For a value that numtag refuses, Hindi and Nepali fall back to
+unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. unicode-rbnf answers
+`pronounce_number` for the other seven languages, and `pronounce_ordinal` for
+`eo`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover
 these 11 languages.
 
 ```python

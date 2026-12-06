@@ -91,11 +91,10 @@ class TestSpanishFractionNouns(unittest.TestCase):
         ])
 
     def test_numerator_beyond_the_scale_words(self):
-        # 10**43 has no scale word, so the numerator keeps its scientific
-        # reading; the noun after it is still the plural fraction noun
-        numerator = 10 ** 43
-        self.assertEqual(pronounce_fraction(f"{numerator}/30", "es-ES"),
-                         f"{pronounce_number(numerator, 'es-ES')} treintavos")
+        # 10**43 is "diez septillones" (DPD "cardinales" §1: 10**42 is the
+        # septillón); the noun after it is the plural fraction noun
+        self.assertEqual(pronounce_fraction(f"{10 ** 43}/30", "es-ES"),
+                         "diez septillones treintavos")
 
     def test_uno_compounds_apocopate_above_999(self):
         # "uno" § 2.2: the apocope also rules "uno" inside a compound
