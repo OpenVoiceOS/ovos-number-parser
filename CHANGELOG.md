@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/5.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/4.0.0a1...5.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Catalan numbers come from numtag [\#661](https://github.com/OpenVoiceOS/ovos-number-parser/pull/661) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/4.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/3.0.0a1...4.0.0a1)
@@ -381,10 +389,6 @@
 ## [0.31.1a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a2) (2026-11-21)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.1a1...0.31.1a2)
-
-**Merged pull requests:**
-
-- docs: README, docs index, navigation and agent hints [\#548](https://github.com/OpenVoiceOS/ovos-number-parser/pull/548) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a1) (2026-11-21)
 
