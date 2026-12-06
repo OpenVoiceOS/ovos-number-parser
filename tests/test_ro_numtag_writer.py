@@ -52,7 +52,9 @@ class TestRomanianNumtagWriter(unittest.TestCase):
         self.assertEqual(pronounce_fraction("3/4", "ro"), "trei sferturi")
 
     def test_thousand_and_one_neuter(self):
-        self.assertEqual(pronounce_number(1001, "ro"), "o mie unu")
+        # DEX «doi»: «num. m., f. două»; a neuter noun takes the masculine singular and the feminine plural
+        self.assertEqual(pronounce_number(1001, "ro", gender=GrammaticalGender.NEUTRAL), "o mie unu")
+        self.assertEqual(pronounce_number(1002, "ro", gender=GrammaticalGender.NEUTRAL), "o mie două")
         self.assertEqual(pronounce_number(1002, "ro"), "o mie doi")
         self.assertEqual(pronounce_number(1001, "ro", gender=GrammaticalGender.FEMININE),
                          "o mie una")
