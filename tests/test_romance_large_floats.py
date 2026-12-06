@@ -2,7 +2,7 @@
 
 Very large floats and scientific-notation floats used to leak an exponent
 (``"e"``) into the decimal-splitting / ``int()`` logic and raise ValueError for
-every language that routes through the shared extractor (ro/ast/oc/an/gl/mwl).
+every language that routes through the shared extractor (ast/oc/an/gl/mwl).
 These tests pin the no-crash contract and guard against regressions in the
 ordinary int/float/decimal behaviour.
 """
@@ -11,12 +11,12 @@ import math
 import pytest
 
 import ovos_number_parser as N
-from ovos_number_parser import RO
+from ovos_number_parser import AN
 
 # languages that share RomanceNumberExtractor.pronounce_number in util.py
-ROMANCE_LANGS = ("ro", "ast", "oc", "an", "gl", "mwl")
-# the same contract holds for Portuguese, which numtag speaks
-LANGS = ("pt",) + ROMANCE_LANGS
+ROMANCE_LANGS = ("ast", "oc", "an", "gl", "mwl")
+# the same contract holds for Portuguese and Romanian, which numtag speaks
+LANGS = ("pt", "ro") + ROMANCE_LANGS
 
 # large / scientific / near-zero floats that previously crashed
 PATHOLOGICAL = (
@@ -51,9 +51,9 @@ def test_negative_scientific_keeps_sign_word(value):
 
 @pytest.mark.parametrize("nonfinite", [float("nan"), float("inf"), float("-inf")])
 def test_extractor_nonfinite_returns_sentinel_not_crash(nonfinite):
-    # the shared extractor (Romanian) must never raise on non-finite floats; it returns a
+    # the shared extractor (Aragonese) must never raise on non-finite floats; it returns a
     # clean textual sentinel (the public API separately rejects NaN up front).
-    result = RO.pronounce_number(nonfinite)
+    result = AN.pronounce_number(nonfinite)
     assert isinstance(result, str)
     assert result
 
