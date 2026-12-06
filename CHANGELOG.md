@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/7.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/6.0.0a1...7.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Turkish numbers come from numtag [\#665](https://github.com/OpenVoiceOS/ovos-number-parser/pull/665) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [6.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/6.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/5.0.0a1...6.0.0a1)
@@ -378,17 +386,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.1a3...0.31.1a4)
 
-**Merged pull requests:**
-
-- test: follow numtag 0.19.2a1 [\#555](https://github.com/OpenVoiceOS/ovos-number-parser/pull/555) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.31.1a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a3) (2026-11-21)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.1a2...0.31.1a3)
-
-**Merged pull requests:**
-
-- test\(ar\): numtag reads the spoken hundreds; follow its xfails [\#554](https://github.com/OpenVoiceOS/ovos-number-parser/pull/554) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.1a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a2) (2026-11-21)
 
