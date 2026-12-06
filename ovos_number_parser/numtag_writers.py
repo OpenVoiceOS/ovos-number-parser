@@ -23,7 +23,7 @@ _LANG_GENDERS = {
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "es", "hi", "id", "it", "ms", "mwr", "ne"})
+NUMTAG_WRITERS = frozenset({"bn", "ca", "es", "hi", "id", "it", "ms", "mwr", "ne"})
 
 #: the writers whose ordinal that numtag refuses has no unicode-rbnf reading either: unicode-rbnf
 #: gives id and ms «kenol» and «negatif ketiga» for 0 and -3, against the cardinals «nol» and «minus tiga»

@@ -250,7 +250,7 @@ class TestRomanceScalesDoNotStack(unittest.TestCase):
         ("pt-BR", 10 ** 69, 999999 * 10 ** 63, "vigintilhões"),
         ("gl", 10 ** 400, None, None),
         ("es", 10 ** 78, 999999 * 10 ** 72, "duodecillones"),
-        ("ca", 10 ** 30, 999999 * 10 ** 24, "quadrilions"),
+        ("ca", 10 ** 36, 999999 * 10 ** 30, "quintilions"),
         ("an", 10 ** 12, 999999 * 10 ** 6, "millones"),
     ]
 

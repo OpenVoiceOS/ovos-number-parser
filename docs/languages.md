@@ -44,7 +44,7 @@ its first subtag, with regional forms where the language has them.
 | `ast` | Asturian | yes | module | yes | yes | yes |
 | `az` | Azerbaijani | yes | module | yes | yes | yes |
 | `bg` | Bulgarian | yes | module | yes | yes | yes |
-| `ca` | Catalan | yes | module | yes | yes | yes |
+| `ca` | Catalan | yes | numtag | yes | yes | yes |
 | `cs` | Czech | yes | module | yes | yes | yes |
 | `el` | Greek | yes | module | yes | yes | yes |
 | `en` | English | yes | module | yes | yes | yes |
@@ -112,9 +112,9 @@ The five reading functions read these languages.
 
 ```
 
-numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `es`, `hi`, `id`, `it`,
+numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `ca`, `es`, `hi`, `id`, `it`,
 `ms`, `mwr` and `ne`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
-unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too. Spanish and Italian read
+unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too. Catalan, Spanish and Italian read
 a number past the numtag maximum in scientific form. unicode-rbnf answers
 `pronounce_number` for the other seven languages, and `pronounce_ordinal` for
 `eo`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover

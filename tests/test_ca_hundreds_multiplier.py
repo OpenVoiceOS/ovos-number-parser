@@ -1,8 +1,6 @@
 import unittest
 
-from ovos_number_parser import extract_number
-
-from ovos_number_parser.numbers_ca import CA
+from ovos_number_parser import extract_number, pronounce_number
 
 
 class TestCatalanHundredsMultiplier(unittest.TestCase):
@@ -24,7 +22,7 @@ class TestCatalanHundredsMultiplier(unittest.TestCase):
     def test_roundtrip_up_to_100000(self):
         bad = []
         for n in list(range(0, 3000)) + list(range(3000, 100001, 331)):
-            if extract_number(CA.pronounce_number(n, 2), lang="ca") != n:
+            if extract_number(pronounce_number(n, "ca"), lang="ca") != n:
                 bad.append(n)
         self.assertEqual(bad, [], f"round-trip failures: {bad[:10]}")
 
