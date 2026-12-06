@@ -108,17 +108,13 @@ class TestOrdinalsFromAMillion(unittest.TestCase):
                     pronounce_ordinal(number, "it", gender=FEMININE), feminine)
 
     def test_both_functions_agree(self):
-        for number, _, _ in self.CASES:
+        for number, _, _ in self.CASES + [(10 ** 40, "", "")]:
             for gender in (MASCULINE, FEMININE):
                 with self.subTest(number=number, gender=gender.name):
                     self.assertEqual(
                         pronounce_ordinal(number, "it", gender=gender),
                         pronounce_number(number, "it", ordinals=True,
                                          gender=gender))
-
-    def test_past_the_largest_scale_word_has_no_ordinal(self):
-        with self.assertRaises(NotImplementedError):
-            pronounce_ordinal(10 ** 40, "it")
 
     def test_feminine_agrees_in_gender(self):
         # the fallback gave "ventunamilionesima"

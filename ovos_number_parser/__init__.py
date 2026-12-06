@@ -786,9 +786,11 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                    gender=gender)
     if lang2 in NUMTAG_WRITERS:
         # no ``digits``: unicode-rbnf read each decimal digit, and numtag does so by default
-        spoken = spell_number(number, lang2, ordinal=ordinals, gender=gender, places=places,
-                              scale=scale,
-                              scientific=scientific and _has_scientific_mode(lang))
+        scientific = scientific and _has_scientific_mode(lang)
+        # a scientific mantissa is a bare number: it takes no gender
+        spoken = spell_number(number, lang2, ordinal=ordinals,
+                              gender=None if scientific else gender, places=places,
+                              scale=scale, scientific=scientific)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:

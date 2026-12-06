@@ -5212,15 +5212,19 @@
   "number=21000000": "https://github.com/TigreGotico/numtag/issues/693",
   "number=1000001001": "https://github.com/TigreGotico/numtag/issues/693"
  },
+ "tests/test_it_ordinals_hundred_ten_and_millions.py::TestOrdinalsFromAMillion::test_both_functions_agree": {
+  "number=10000000000000000000000000000000000000000, gender='MASCULINE'": "https://github.com/TigreGotico/numtag/issues/693",
+  "number=10000000000000000000000000000000000000000, gender='FEMININE'": "https://github.com/TigreGotico/numtag/issues/693"
+ },
  "tests/test_scale_words.py::TestItalianLongScale::test_powers_of_a_thousand": {
   "power=21": "https://github.com/TigreGotico/numtag/issues/693",
   "power=27": "https://github.com/TigreGotico/numtag/issues/693",
-  "power=30": "numtag: no word above 10**30 - 1; read in scientific form",
-  "power=33": "numtag: no word above 10**30 - 1; read in scientific form",
-  "power=36": "numtag: no word above 10**30 - 1; read in scientific form",
-  "power=39": "numtag: no word above 10**30 - 1; read in scientific form"
+  "power=30": "https://github.com/TigreGotico/numtag/issues/693",
+  "power=33": "https://github.com/TigreGotico/numtag/issues/693",
+  "power=36": "https://github.com/TigreGotico/numtag/issues/693",
+  "power=39": "https://github.com/TigreGotico/numtag/issues/693"
  },
  "tests/test_scale_words.py::TestItalianLongScale::test_composed_readings": {
-  "value=999000000000000000000000000000000000000000": "numtag: no word above 10**30 - 1; read in scientific form"
+  "value=999000000000000000000000000000000000000000": "https://github.com/TigreGotico/numtag/issues/693"
  }
 }

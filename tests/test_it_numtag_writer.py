@@ -30,6 +30,15 @@ class TestItalianNumtagWriter(unittest.TestCase):
         self.assertEqual(pronounce_number(10 ** 42, "it"),
                          "uno per dieci elevato alla quarantadue")
 
+    def test_scientific_mantissa_takes_no_gender(self):
+        feminine = GrammaticalGender.FEMININE
+        for value, expected in [(10 ** 45, "uno per dieci elevato alla quarantacinque"),
+                                (-10 ** 31, "meno uno per dieci elevato alla trentuno")]:
+            with self.subTest(value=value):
+                self.assertEqual(pronounce_number(value, "it", gender=feminine), expected)
+        self.assertEqual(pronounce_number(10 ** 20, "it", scientific=True, gender=feminine),
+                         "uno per dieci elevato alla venti")
+
 
 if __name__ == "__main__":
     unittest.main()

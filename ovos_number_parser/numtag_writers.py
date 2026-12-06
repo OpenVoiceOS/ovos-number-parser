@@ -18,6 +18,7 @@ _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FUL
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
 NUMTAG_WRITERS = frozenset({"bn", "it", "mwr", "ne"})
 
+#: onp's masculine is the standalone word; numtag's masculine is the form before a noun.
 #: a bare Italian number is the full form ("ventuno"); numtag's masculine is the
 #: apocopated form before a noun ("ventun"), which only an explicit request earns
 _BARE_MASCULINE = frozenset({"it"})
