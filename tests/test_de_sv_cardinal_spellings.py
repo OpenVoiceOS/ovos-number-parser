@@ -13,9 +13,10 @@ class TestCardinalSpellings(unittest.TestCase):
         self.assertEqual(pronounce_number(1000, "de"), "eintausend")
 
     def test_german_ein_before_million(self):
-        # #612: the form before a scale noun is "ein", even above tausend.
+        # Duden: "Million" is feminine ("die Million"), so a count that ends in
+        # 1 takes "eine" before it; ICU 78.3 spellout-cardinal gives the same.
         self.assertEqual(pronounce_number(101000000, "de"),
-                         "einhundertein Millionen")
+                         "einhunderteine Millionen")
         self.assertEqual(pronounce_number(1000000, "de"), "eine Million")
 
     def test_swedish_ett_joins_tusen(self):

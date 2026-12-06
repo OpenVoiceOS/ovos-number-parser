@@ -15,9 +15,7 @@ It then gives the rules of single languages and the known gaps.
 [numtag](https://github.com/TigreGotico/numtag) reads 51 languages. The codes
 are in `NUMTAG_LANGS` in `ovos_number_parser/numtag_readers.py`. The functions
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`
-and `is_ordinal` follow this route. Writers speak numbers: 40 languages have a
-writer in this package (a `numbers_<code>` module),
-numtag speaks Bengali, Indonesian, Malay, Marwari and Nepali, and unicode-rbnf speaks seven of the other eight. English ordinals also come from unicode-rbnf.
+and `is_ordinal` follow this route. Writers speak numbers: a `numbers_<code>` module in this package speaks a language, or numtag speaks it (the languages in `NUMTAG_WRITERS`), and unicode-rbnf speaks seven of the other eight. English ordinals also come from unicode-rbnf.
 
 `docs/support_table.py` builds the table below by calling the library. A `yes`
 in a speaking column means the call returns words and no digit for 21, for the
@@ -32,7 +30,7 @@ its first subtag, with regional forms where the language has them.
 | `es-CO` | Colombian Spanish | yes | numtag | yes | yes | yes |
 | `fr-FR` | French | yes | module | yes | yes | yes |
 | `it-IT` | Italian | yes | numtag | yes | yes | yes |
-| `de-DE` | German | yes | module | yes | yes | yes |
+| `de-DE` | German | yes | numtag | yes | yes | yes |
 | `nl-NL` | Dutch | yes | module | yes | yes | yes |
 | `da-DK` | Danish | yes | module | yes | yes | yes |
 | `kab` | Kabyle | yes | module | yes | yes | yes |
@@ -90,14 +88,14 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no writer for 19 of the 51 languages. The command prints
+This package has no writer for 20 of the 51 languages. The command prints
 them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['bn', 'ca', 'eo', 'es', 'hi', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'sq', 'sr', 'tr', 'zh']
+['bn', 'ca', 'de', 'eo', 'es', 'hi', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'sq', 'sr', 'tr', 'zh']
 
 ```
 
@@ -112,9 +110,9 @@ The five reading functions read these languages.
 
 ```
 
-numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `ca`, `es`, `hi`, `id`, `it`,
+numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `ca`, `de`, `es`, `hi`, `id`, `it`,
 `ms`, `mwr`, `ne`, `pl`, `pt`, `ro` and `tr`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
-unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too, and so does a Polish, Portuguese, Romanian or Turkish ordinal that numtag refuses (a fraction, and for Portuguese, Romanian and Turkish a value past the maximum, and for Romanian 0 and a negative number). Catalan, Spanish, Italian, Polish, Portuguese, Romanian and Turkish read
+unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too, and so does a German, Polish, Portuguese, Romanian or Turkish ordinal that numtag refuses (a fraction, and for German, Portuguese, Romanian and Turkish a value past the maximum, and for Romanian 0 and a negative number). Catalan, German, Spanish, Italian, Polish, Portuguese, Romanian and Turkish read
 a number past the numtag maximum in scientific form. unicode-rbnf answers
 `pronounce_number` for the other seven languages, and `pronounce_ordinal` for
 `eo`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover

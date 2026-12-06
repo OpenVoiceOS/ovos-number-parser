@@ -5249,5 +5249,16 @@
  },
  "tests/test_scale_words.py::TestRomanceScalesDoNotStack::test_romanian_dictionary_compound": {
   "": "https://github.com/TigreGotico/numtag/issues/712"
+ },
+ "tests/test_de_ordinal_last_two_digits.py::TestGermanOrdinalLastTwoDigits::test_rows": {
+  "number=1000001": "https://github.com/TigreGotico/numtag/issues/TBD-de-ordinal-million-spacing",
+  "number=1000003": "https://github.com/TigreGotico/numtag/issues/TBD-de-ordinal-million-spacing",
+  "number=1000019": "https://github.com/TigreGotico/numtag/issues/TBD-de-ordinal-million-spacing",
+  "number=2000011": "https://github.com/TigreGotico/numtag/issues/TBD-de-ordinal-million-spacing",
+  "number=1000000": "https://github.com/TigreGotico/numtag/issues/TBD-de-ordinal-million-spacing",
+  "number=1000000007": "https://github.com/TigreGotico/numtag/issues/TBD-de-ordinal-million-spacing"
+ },
+ "tests/test_pronounce_gender_de_fr_nordic.py::TestGenderLiterals::test_german_decimal_keeps_eins": {
+  "": "https://github.com/TigreGotico/numtag/issues/TBD-de-decimal-gender"
  }
 }

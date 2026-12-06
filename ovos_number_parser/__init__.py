@@ -21,7 +21,6 @@ from ovos_number_parser.numbers_az import pronounce_number_az, nice_number_az
 from ovos_number_parser.numbers_bg import pronounce_number_bg, nice_number_bg
 from ovos_number_parser.numbers_cs import pronounce_number_cs, pronounce_ordinal_cs, nice_number_cs
 from ovos_number_parser.numbers_da import pronounce_number_da, pronounce_ordinal_da, nice_number_da
-from ovos_number_parser.numbers_de import pronounce_number_de, pronounce_ordinal_de, nice_number_de
 from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
@@ -89,7 +88,7 @@ def _resolve_scale(lang: str,
 _NICE_NUMBER_FNS = {
     "ar": nice_number_ar, "az": nice_number_az, "bg": nice_number_bg,
     "cs": nice_number_cs,
-    "da": nice_number_da, "de": nice_number_de, "el": nice_number_el,
+    "da": nice_number_da, "el": nice_number_el,
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
     "he": nice_number_he, "hr": nice_number_hr,
@@ -708,9 +707,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
     if lang2 == "da":
         return pronounce_number_da(number, places, short_scale, scientific, ordinals,
                                    gender=gender)
-    if lang2 == "de":
-        return pronounce_number_de(number, places, short_scale, scientific, ordinals,
-                                   gender=gender)
     if lang2 == "el":
         return pronounce_number_el(number, places, scientific, ordinals)
     if lang2 == "eu":
@@ -1057,8 +1053,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_ar(number, gender=gender, case=case)
     if lang2 == "da":
         return pronounce_ordinal_da(number, gender)
-    if lang2 == "de":
-        return pronounce_ordinal_de(number)
     if lang2 == "et":
         return pronounce_ordinal_et(number)
     if lang2 == "es" and (isinstance(number, int) or number.is_integer()) \

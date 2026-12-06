@@ -1,10 +1,9 @@
 import math
 import unittest
 
-from ovos_number_parser import extract_number
+from ovos_number_parser import extract_number, pronounce_number
 
 from ovos_number_parser.numbers_ru import pronounce_number_ru
-from ovos_number_parser.numbers_de import pronounce_number_de
 
 INF_WORD = "бесконечность"
 
@@ -48,7 +47,7 @@ class TestRussianLargeNumbers(unittest.TestCase):
         # a sibling backend that falls back to a raw digit string must also
         # never emit an infinity word for a finite value
         for x in [1e120, 1e200, 1e306]:
-            r = pronounce_number_de(x)
+            r = pronounce_number(x, "de")
             self.assertTrue(r)
             self.assertNotIn("unendlich", r)
 

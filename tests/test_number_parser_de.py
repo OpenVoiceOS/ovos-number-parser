@@ -13,7 +13,7 @@ class TestGermanPronounce(unittest.TestCase):
                 self.assertEqual(pronounce_number(number, lang="de"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'minus sieben', -42: 'minus zweiundvierzig', 2.5: 'zwei Komma fünf null null', 3.14: 'drei Komma eins vier null', -3.5: 'minus drei Komma fünf null null', 0.5: 'null Komma fünf null null'}
+        expected = {-7: 'minus sieben', -42: 'minus zweiundvierzig', 2.5: 'zwei Komma fünf', 3.14: 'drei Komma eins vier', -3.5: 'minus drei Komma fünf', 0.5: 'null Komma fünf'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="de"), spoken)
