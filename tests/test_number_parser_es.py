@@ -243,6 +243,8 @@ class TestSpanishLongScale(unittest.TestCase):
                 value = extract_number(spoken, lang="es", scale=Scale.LONG)
                 self.assertEqual(
                     pronounce_number(value, lang="es", scale=Scale.LONG), spoken)
+        # the second DPD form still reads, though the writer does not write it
+        self.assertEqual(extract_number("un millardo", lang="es", scale=Scale.LONG), 10**9)
 
     def test_scale_default_short_still_reads_million(self):
         # unrelated smaller magnitudes must not regress on either scale
