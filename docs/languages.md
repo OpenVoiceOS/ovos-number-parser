@@ -90,14 +90,14 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no writer for 16 of the 51 languages. The command prints
+This package has no writer for 17 of the 51 languages. The command prints
 them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['bn', 'ca', 'eo', 'es', 'hi', 'id', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'sq', 'sr', 'tr', 'zh']
+['bn', 'ca', 'eo', 'es', 'hi', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'sq', 'sr', 'tr', 'zh']
 
 ```
 
