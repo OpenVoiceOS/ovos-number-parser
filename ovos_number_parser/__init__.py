@@ -37,7 +37,7 @@ from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal
 from ovos_number_parser.numbers_he import pronounce_number_he, pronounce_ordinal_he, nice_number_he
 from ovos_number_parser.numbers_hu import (pronounce_number_hu, pronounce_ordinal_hu, nice_number_hu, pronounce_scientific_hu)
 from ovos_number_parser.numbers_id import (pronounce_number_id, pronounce_number_ms, pronounce_ordinal_id, pronounce_ordinal_ms, nice_number_id, nice_number_ms)
-from ovos_number_parser.numbers_it import pronounce_number_it, pronounce_ordinal_it, nice_number_it
+from ovos_number_parser.numbers_it import nice_number_it
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
 from ovos_number_parser.numbers_oc import OC
@@ -755,14 +755,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_ms(number, places, short_scale, scientific, ordinals)
     if lang2 == "tr":
         return pronounce_number_tr(number, places, short_scale, scientific, ordinals)
-    if lang2 == "it":
-        # NOT routed through IT: the engine spaces the tens ("venti cinque")
-        # where Italian elides them ("venticinque"). Legacy path until the
-        # engine handles elision, so `digits` stays unused here.
-        if ordinals and not scientific and number == int(number):
-            return pronounce_ordinal_it(int(number), gender)
-        return pronounce_number_it(number, places, short_scale, scientific,
-                                   gender)
     if lang2 == "kab":
         return pronounce_number_kab(number, places, ordinals, gender)
     if lang2 == "fy":
@@ -794,9 +786,16 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                    gender=gender)
     if lang2 in NUMTAG_WRITERS:
         # no ``digits``: unicode-rbnf read each decimal digit, and numtag does so by default
-        spoken = spell_number(number, lang2, ordinal=ordinals, gender=gender, places=places)
+        scientific = scientific and _has_scientific_mode(lang)
+        # a scientific mantissa is a bare number: it takes no gender
+        spoken = spell_number(number, lang2, ordinal=ordinals,
+                              gender=None if scientific else gender, places=places,
+                              scale=scale, scientific=scientific)
         if spoken is not None:
             return spoken
+        if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
+            # past the numtag maximum: the caller reads it in scientific form
+            raise OverflowError(number)
     # fallback to unicode RBNF
     return _pronounce_rbnf(number, lang, ordinals, gender)
 
@@ -1110,8 +1109,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_hu(number)
     if lang2 == "id":
         return pronounce_ordinal_id(number)
-    if lang2 == "it" and number == int(number):
-        return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
     if lang2 == "ms":
         return pronounce_ordinal_ms(number)
     if lang2 == "tr":
