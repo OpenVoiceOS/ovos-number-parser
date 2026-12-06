@@ -142,9 +142,10 @@ are the Slovenian hundreds 200 to 900, Turkish hundreds such as 200 and 500, and
 
 ## `pronounce_fraction(fraction_word, lang, scale=None)`
 
-Speak a fraction string such as `"3/4"`. Portuguese, Asturian, Catalan,
-Occitan, Aragonese, Mirandese, Galician and Romanian have their own writers.
-Every other language uses the generic one.
+Speak a fraction string such as `"3/4"`. numtag speaks it for every language
+that has a numtag fraction form. For the other languages, Portuguese, Asturian,
+Catalan, Occitan, Aragonese, Mirandese, Galician and Romanian have their own
+writers, and every remaining language uses the generic one.
 
 ```python
 >>> from ovos_number_parser import pronounce_fraction

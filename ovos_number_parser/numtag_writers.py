@@ -16,11 +16,10 @@ _GENDERS = {GrammaticalGender.MASCULINE: "masculine", GrammaticalGender.FEMININE
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "it", "mwr", "ne"})
+NUMTAG_WRITERS = frozenset({"bn", "hi", "it", "mwr", "ne"})
 
-#: onp's masculine is the standalone word; numtag's masculine is the form before a noun.
-#: a bare Italian number is the full form ("ventuno"); numtag's masculine is the
-#: apocopated form before a noun ("ventun"), which only an explicit request earns
+#: onp's masculine is the standalone word ("ventuno"); numtag's masculine is the form
+#: before a noun ("ventun"), which only an explicit request earns
 _BARE_MASCULINE = frozenset({"it"})
 
 
@@ -53,5 +52,23 @@ def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool 
                      gender=gender and _GENDERS[gender], case=case, scale=scale and Scale(scale).value,
                      places=places, scientific=scientific,
                      decimals=digits and _DECIMALS[digits])[0].text
+    except ValueError:
+        return None
+
+
+#: languages whose numtag fraction forms are worse than onp's: TigreGotico/numtag#696
+_OWN_FRACTIONS = frozenset({"ru", "cs", "nb", "nn", "ro", "kab"})
+
+
+def spell_fraction(fraction: str, lang: str, scale: Optional[Scale] = None) -> Optional[str]:
+    """The spelling of a "n/d" string in ``lang``.
+
+    None where numtag has no writer or no fraction form for ``lang``, and for
+    a zero denominator; the caller then reads the fraction its own way.
+    """
+    if lang.replace("_", "-").partition("-")[0].lower() in _OWN_FRACTIONS:
+        return None
+    try:
+        return spell(fraction, lang, scale=scale and Scale(scale).value)[0].text
     except ValueError:
         return None

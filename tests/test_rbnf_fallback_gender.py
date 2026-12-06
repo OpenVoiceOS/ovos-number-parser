@@ -21,6 +21,12 @@ F = GrammaticalGender.FEMININE
 N = GrammaticalGender.NEUTRAL
 
 
+#: languages that numtag writes: CLDR RBNF drops the chandrabindu of the
+#: Hindi feminine ordinal, which ends in -वीं (Kendriya Hindi Nideshalaya 2016,
+#: §3.6.2.3 p. 26)
+_NUMTAG_ORDINALS = {("hi", F, 21): "इक्कीसवीं"}
+
+
 def _rbnf(lang, number, ruleset):
     engine = RbnfEngine.for_language(lang)
     return engine.format_number(number, ruleset_names=[ruleset]).text
@@ -46,9 +52,10 @@ class TestRbnfFallbackGender(unittest.TestCase):
                 ruleset = f"spellout-ordinal-{name}"
                 for number in (1, 2, 3, 21):
                     with self.subTest(lang=lang, gender=gender, number=number):
+                        expected = _NUMTAG_ORDINALS.get((lang, gender, number)) \
+                            or _rbnf(lang, number, ruleset)
                         self.assertEqual(
-                            pronounce_ordinal(number, lang, gender=gender),
-                            _rbnf(lang, number, ruleset))
+                            pronounce_ordinal(number, lang, gender=gender), expected)
 
     def test_cardinal_rule_set_by_gender(self):
         for lang in ("be", "is", "mk", "sr", "lt"):

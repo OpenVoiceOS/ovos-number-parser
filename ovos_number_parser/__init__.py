@@ -56,7 +56,7 @@ from ovos_number_parser.numbers_uk import pronounce_number_uk, pronounce_ordinal
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
 from ovos_number_parser import numtag_readers
-from ovos_number_parser.numtag_writers import NUMTAG_WRITERS, spell_number
+from ovos_number_parser.numtag_writers import NUMTAG_WRITERS, spell_fraction, spell_number
 
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
@@ -1014,6 +1014,9 @@ def pronounce_fraction(fraction_word: str, lang: str, scale: Optional[Scale] = N
     Raises:
         NotImplementedError: ``lang`` has no reading.
     """
+    spoken = spell_fraction(fraction_word, lang, scale)
+    if spoken is not None:
+        return spoken
     lang2 = _base_lang(lang)
     if lang2 == "pt":
         return _portuguese(lang).pronounce_fraction(fraction_word, scale=scale)

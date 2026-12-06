@@ -5187,6 +5187,12 @@
   "value=14, form='اربعتاش', code='arq'": "https://github.com/TigreGotico/numtag/issues/266",
   "value=18, form='ثمنتاش', code='arq'": "https://github.com/TigreGotico/numtag/issues/266"
  },
+ "tests/test_es_fraction_nouns.py::TestSpanishFractionNouns::test_compound_ordinal_denominator_is_plural_on_every_word": {
+  "": "https://github.com/TigreGotico/numtag/issues/697"
+ },
+ "tests/test_lang_parity.py::TestPronounceFractionAnchors::test_anchors": {
+  "lang='de', fraction='1/2'": "https://github.com/TigreGotico/numtag/issues/696"
+ },
  "tests/test_it_feminine_and_hundred_eight.py::TestFeminineOne::test_decimals_keep_uno": {
   "": "https://github.com/TigreGotico/numtag/issues/693"
  },
