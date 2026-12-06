@@ -41,7 +41,7 @@ def row(tag, name):
     module = find_spec(f"ovos_number_parser.numbers_{'id' if code == 'ms' else code}") is not None
     cells = [spoken(lambda: pronounce_number(21, tag)), spoken(lambda: pronounce_ordinal(21, tag)),
              spoken(lambda: pronounce_fraction("1/2", tag))]
-    writer = ("module" if module else "numtag" if code in NUMTAG_WRITERS
+    writer = ("numtag" if code in NUMTAG_WRITERS else "module" if module
               else "unicode-rbnf" if cells[0] else "none")
     read = extract_number("21", tag) == 21
     return (f"| `{tag}` | {name} | {'yes' if read else 'no'} | {writer} | "

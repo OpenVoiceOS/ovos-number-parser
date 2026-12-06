@@ -20,7 +20,6 @@ import unittest
 
 from ovos_number_parser import (extract_number, pronounce_number,
                                 pronounce_ordinal)
-from ovos_number_parser.numbers_it import pronounce_ordinal_it
 from ovos_number_parser.util import GrammaticalGender
 
 FEMININE = GrammaticalGender.FEMININE
@@ -148,9 +147,9 @@ class TestOrdinalsAfterMillesimo(unittest.TestCase):
                 (2001010, "duemilionemilledecimo", "duemilionemilledecima"),
                 (1001011, "milionemilleundicesimo", "milionemilleundicesima")]:
             with self.subTest(number=number):
-                self.assertEqual(pronounce_ordinal_it(number), masculine)
+                self.assertEqual(pronounce_ordinal(number, "it"), masculine)
                 self.assertEqual(
-                    pronounce_ordinal_it(number, FEMININE), feminine)
+                    pronounce_ordinal(number, "it", gender=FEMININE), feminine)
 
     def test_ventunomila_is_kept(self):
         # Crusca: "ventunomila o ventunmila: entrambe le forme vanno bene"

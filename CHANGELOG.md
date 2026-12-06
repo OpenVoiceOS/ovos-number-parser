@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.1.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/2.1.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/2.0.0a1...2.1.0a1)
+
+**Merged pull requests:**
+
+- feat: pronounce\_fraction asks numtag first; Hindi speaks through numtag [\#653](https://github.com/OpenVoiceOS/ovos-number-parser/pull/653) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [2.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/2.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/1.0.0a1...2.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: speak Italian with numtag and remove the Italian writer [\#651](https://github.com/OpenVoiceOS/ovos-number-parser/pull/651) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/1.0.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.2a2...1.0.0a1)
@@ -358,10 +374,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.0a1...0.31.1a1)
 
-**Merged pull requests:**
-
-- fix: numtag adapter answers the old API values [\#539](https://github.com/OpenVoiceOS/ovos-number-parser/pull/539) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.31.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.0a1) (2026-11-21)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.30.3a1...0.31.0a1)
@@ -369,10 +381,6 @@
 ## [0.30.3a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.3a1) (2026-11-21)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.30.2a1...0.30.3a1)
-
-**Merged pull requests:**
-
-- fix: read ordinals of long numbers in words or decline with a named error [\#540](https://github.com/OpenVoiceOS/ovos-number-parser/pull/540) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.30.2a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.2a1) (2026-11-21)
 
@@ -385,10 +393,6 @@
 ## [0.30.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.1a1) (2026-11-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.30.0a1...0.30.1a1)
-
-**Merged pull requests:**
-
-- fix: end a German ordinal on its last word, not on the whole number [\#541](https://github.com/OpenVoiceOS/ovos-number-parser/pull/541) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.30.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.0a1) (2026-11-18)
 

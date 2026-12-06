@@ -13,7 +13,6 @@ from unicode_rbnf import FormatPurpose, RbnfEngine
 from ovos_number_parser import (GrammaticalGender, extract_number,
                                 numbers_to_digits, pronounce_number,
                                 _pronounce_bignum_fallback)
-from ovos_number_parser.numbers_it import pronounce_number_it
 
 #: Czech long scale (cs.wikipedia "Desítková soustava", "Názvy velkých čísel")
 CS_LONG = ["tisíc", "milion", "miliarda", "bilion", "biliarda", "trilion",
@@ -194,8 +193,8 @@ class TestItalianLongScale(unittest.TestCase):
                 self.assertEqual(pronounce_number(value, "it"),
                                  pronounce_number(value, "it",
                                                   scientific=True))
-                self.assertEqual(pronounce_number_it(value),
-                                 pronounce_number_it(value, scientific=True))
+                self.assertEqual(pronounce_number(value, "it"),
+                                 pronounce_number(value, "it", scientific=True))
 
 
 class TestUkrainianScales(unittest.TestCase):
