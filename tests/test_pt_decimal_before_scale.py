@@ -4,7 +4,7 @@
 ler números grandes (acima de 1 milhão)": "o correto é 1,4 milhão", and
 "se escrevermos esse número por extenso, teremos "um milhão e quatrocentos
 mil""; "Somente a partir de 2 é que a concordância é feita no plural: 2,5
-milhões". The numbers_pt module docstring holds the quotes. Expected values
+milhões". The numtag pt lexicon holds the quotes. Expected values
 are hand arithmetic: the decimal times the scale.
 """
 import unittest

@@ -1,134 +1,100 @@
 import unittest
 
-from ovos_number_parser import extract_number, numbers_to_digits, is_fractional
-
-from ovos_number_parser.numbers_pt import PT_PT, PT_BR
+from ovos_number_parser import (extract_number, numbers_to_digits, is_fractional, pronounce_fraction,
+                                pronounce_number)
 from ovos_number_parser.util import DigitPronunciation, Scale
 
 
-class TestDictionaries(unittest.TestCase):
-    """Test the pronunciation dictionaries."""
+class TestVariantWords(unittest.TestCase):
+    """The two Portuguese varieties write their own words."""
 
-    def test_units_completeness(self):
-        """Test that _UNITS contains all expected numbers."""
-        expected_keys = list(range(0, 10))
-        self.assertEqual(set(PT_PT.vocab.UNITS.keys()), set(expected_keys))
+    def test_tens_variants_differ(self):
+        for number, brazil, portugal in ((16, "dezesseis", "dezasseis"),
+                                         (17, "dezessete", "dezassete"),
+                                         (19, "dezenove", "dezanove")):
+            with self.subTest(number=number):
+                self.assertEqual(pronounce_number(number, "pt-BR"), brazil)
+                self.assertEqual(pronounce_number(number, "pt-PT"), portugal)
 
-    def test_tens_br_completeness(self):
-        """Test that _TENS_BR contains all expected numbers."""
-        expected_keys = list(range(10, 20)) + list(range(20, 100, 10))
-        self.assertEqual(set(PT_BR.vocab.TENS.keys()), set(expected_keys))
+    def test_hundreds(self):
+        spoken = [pronounce_number(n, "pt-PT") for n in range(100, 1000, 100)]
+        self.assertEqual(spoken, ["cem", "duzentos", "trezentos", "quatrocentos", "quinhentos",
+                                  "seiscentos", "setecentos", "oitocentos", "novecentos"])
 
-    def test_tens_pt_completeness(self):
-        """Test that _TENS_PT contains all expected numbers."""
-        expected_keys = list(range(10, 20)) + list(range(20, 100, 10))
-        self.assertEqual(set(PT_PT.vocab.TENS.keys()), set(expected_keys))
+    def test_fraction_words(self):
+        self.assertEqual(pronounce_fraction("1/2", "pt-PT"), "um meio")
+        self.assertEqual(pronounce_fraction("1/3", "pt-PT"), "um terço")
+        self.assertEqual(pronounce_fraction("1/10", "pt-PT"), "um décimo")
 
-    def test_tens_variants_differences(self):
-        """Test that BR and PT variants have expected differences."""
-        # Key differences between BR and PT
-        self.assertEqual(PT_BR.vocab.TENS[16], "dezesseis")
-        self.assertEqual(PT_PT.vocab.TENS[16], "dezasseis")
-        self.assertEqual(PT_BR.vocab.TENS[17], "dezessete")
-        self.assertEqual(PT_PT.vocab.TENS[17], "dezassete")
-        self.assertEqual(PT_BR.vocab.TENS[19], "dezenove")
-        self.assertEqual(PT_PT.vocab.TENS[19], "dezanove")
-
-    def test_hundreds_completeness(self):
-        """Test that _HUNDREDS contains all expected numbers."""
-        expected_keys = list(range(100, 1000, 100))
-        self.assertEqual(set(PT_PT.vocab.HUNDREDS.keys()), set(expected_keys))
-
-    def test_fraction_string_pt_completeness(self):
-        """Test that _FRACTION_STRING_PT contains expected fractions."""
-        self.assertIn(2, PT_PT.vocab.FRACTION)
-        self.assertIn(3, PT_PT.vocab.FRACTION)
-        self.assertIn(10, PT_PT.vocab.FRACTION)
-        self.assertEqual(PT_PT.vocab.FRACTION[2], "meio")
-        self.assertEqual(PT_PT.vocab.FRACTION[3], "terço")
-
-    def test_numbers_br_construction(self):
-        """Test that _NUMBERS_BR is correctly constructed."""
-        _NUMBERS_BR = PT_BR.vocab.get_number_strings()
-        self.assertIn("um", _NUMBERS_BR)
-        self.assertIn("dezesseis", _NUMBERS_BR)
-        self.assertIn("bilhão", _NUMBERS_BR)
-        self.assertEqual(_NUMBERS_BR["um"], 1)
-        self.assertEqual(_NUMBERS_BR["dezesseis"], 16)
-
-    def test_numbers_pt_construction(self):
-        """Test that _NUMBERS_PT is correctly constructed."""
-        _NUMBERS_PT = PT_PT.vocab.get_number_strings()
-        self.assertIn("um", _NUMBERS_PT)
-        self.assertIn("dezasseis", _NUMBERS_PT)
-        self.assertIn("bilião", _NUMBERS_PT)
-        self.assertEqual(_NUMBERS_PT["um"], 1)
-        self.assertEqual(_NUMBERS_PT["dezasseis"], 16)
+    def test_billion_follows_the_variety(self):
+        self.assertEqual(pronounce_number(10 ** 9, "pt-BR"), "um bilhão")
+        self.assertEqual(pronounce_number(10 ** 9, "pt-PT"), "mil milhões")
+        self.assertEqual(pronounce_number(10 ** 12, "pt-PT"), "um bilião")
 
 
 class TestPronounceUpTo999(unittest.TestCase):
-    """Test PT_PT.pronounce_number function."""
+    """Test pronounce_number function."""
 
     def test_zero(self):
         """Test pronunciation of zero."""
-        result = PT_PT.pronounce_number(0)
+        result = pronounce_number(0, "pt-PT")
         self.assertEqual(result, "zero")
 
     def test_single_digits_br(self):
         """Test pronunciation of single digits in BR variant."""
-        self.assertEqual(PT_BR.pronounce_number(1), "um")
-        self.assertEqual(PT_BR.pronounce_number(5), "cinco")
-        self.assertEqual(PT_BR.pronounce_number(9), "nove")
+        self.assertEqual(pronounce_number(1, "pt-BR"), "um")
+        self.assertEqual(pronounce_number(5, "pt-BR"), "cinco")
+        self.assertEqual(pronounce_number(9, "pt-BR"), "nove")
 
     def test_single_digits_pt(self):
         """Test pronunciation of single digits in PT variant."""
-        self.assertEqual(PT_PT.pronounce_number(1), "um")
-        self.assertEqual(PT_PT.pronounce_number(5), "cinco")
-        self.assertEqual(PT_PT.pronounce_number(9), "nove")
+        self.assertEqual(pronounce_number(1, "pt-PT"), "um")
+        self.assertEqual(pronounce_number(5, "pt-PT"), "cinco")
+        self.assertEqual(pronounce_number(9, "pt-PT"), "nove")
 
     def test_teens_br(self):
         """Test pronunciation of teens in BR variant."""
-        self.assertEqual(PT_BR.pronounce_number(16), "dezesseis")
-        self.assertEqual(PT_BR.pronounce_number(17), "dezessete")
-        self.assertEqual(PT_BR.pronounce_number(19), "dezenove")
+        self.assertEqual(pronounce_number(16, "pt-BR"), "dezesseis")
+        self.assertEqual(pronounce_number(17, "pt-BR"), "dezessete")
+        self.assertEqual(pronounce_number(19, "pt-BR"), "dezenove")
 
     def test_teens_pt(self):
         """Test pronunciation of teens in PT variant."""
-        self.assertEqual(PT_PT.pronounce_number(16), "dezasseis")
-        self.assertEqual(PT_PT.pronounce_number(17), "dezassete")
-        self.assertEqual(PT_PT.pronounce_number(19), "dezanove")
+        self.assertEqual(pronounce_number(16, "pt-PT"), "dezasseis")
+        self.assertEqual(pronounce_number(17, "pt-PT"), "dezassete")
+        self.assertEqual(pronounce_number(19, "pt-PT"), "dezanove")
 
     def test_tens(self):
         """Test pronunciation of tens."""
-        self.assertEqual(PT_PT.pronounce_number(20), "vinte")
-        self.assertEqual(PT_PT.pronounce_number(30), "trinta")
-        self.assertEqual(PT_PT.pronounce_number(90), "noventa")
+        self.assertEqual(pronounce_number(20, "pt-PT"), "vinte")
+        self.assertEqual(pronounce_number(30, "pt-PT"), "trinta")
+        self.assertEqual(pronounce_number(90, "pt-PT"), "noventa")
 
     def test_tens_with_units(self):
         """Test pronunciation of tens with units."""
-        self.assertEqual(PT_PT.pronounce_number(21), "vinte e um")
-        self.assertEqual(PT_PT.pronounce_number(35), "trinta e cinco")
-        self.assertEqual(PT_PT.pronounce_number(99), "noventa e nove")
+        self.assertEqual(pronounce_number(21, "pt-PT"), "vinte e um")
+        self.assertEqual(pronounce_number(35, "pt-PT"), "trinta e cinco")
+        self.assertEqual(pronounce_number(99, "pt-PT"), "noventa e nove")
 
     def test_exact_hundred(self):
         """Test pronunciation of exact hundred."""
-        self.assertEqual(PT_PT.pronounce_number(100), "cem")
+        self.assertEqual(pronounce_number(100, "pt-PT"), "cem")
 
     def test_hundreds_with_remainder(self):
         """Test pronunciation of hundreds with remainder."""
-        self.assertEqual(PT_PT.pronounce_number(101), "cento e um")
-        self.assertEqual(PT_PT.pronounce_number(123), "cento e vinte e três")
-        self.assertEqual(PT_PT.pronounce_number(200), "duzentos")
-        self.assertEqual(PT_PT.pronounce_number(234), "duzentos e trinta e quatro")
+        self.assertEqual(pronounce_number(101, "pt-PT"), "cento e um")
+        self.assertEqual(pronounce_number(123, "pt-PT"), "cento e vinte e três")
+        self.assertEqual(pronounce_number(200, "pt-PT"), "duzentos")
+        self.assertEqual(pronounce_number(234, "pt-PT"), "duzentos e trinta e quatro")
 
     def test_complex_numbers(self):
         """Test pronunciation of complex numbers."""
-        self.assertEqual(PT_PT.pronounce_number(567), "quinhentos e sessenta e sete")
-        self.assertEqual(PT_PT.pronounce_number(999), "novecentos e noventa e nove")
+        self.assertEqual(pronounce_number(567, "pt-PT"), "quinhentos e sessenta e sete")
+        self.assertEqual(pronounce_number(999, "pt-PT"), "novecentos e noventa e nove")
 
 
 class TestIsFractionalPt(unittest.TestCase):
-    """Test PT_PT.is_fractional function."""
+    """Test is_fractional function."""
 
     def test_basic_fractions(self):
         """Test basic fraction recognition."""
@@ -195,7 +161,7 @@ class TestIsFractionalPt(unittest.TestCase):
 
 
 class TestExtractNumberPt(unittest.TestCase):
-    """Test PT_PT.extract_number function."""
+    """Test extract_number function."""
 
     def test_simple_numbers_br(self):
         """Test extraction of simple numbers in BR variant."""
@@ -267,144 +233,144 @@ class TestExtractNumberPt(unittest.TestCase):
 
 
 class TestPronounceNumberPt(unittest.TestCase):
-    """Test PT_PT.pronounce_number function."""
+    """Test pronounce_number function."""
 
     def test_type_validation(self):
         """Test type validation."""
         with self.assertRaises(TypeError):
-            PT_PT.pronounce_number("not a number")
+            pronounce_number("not a number", "pt-PT")
         with self.assertRaises(TypeError):
-            PT_PT.pronounce_number(None)
+            pronounce_number(None, "pt-PT")
 
     def test_zero(self):
         """Test pronunciation of zero."""
-        self.assertEqual(PT_PT.pronounce_number(0), "zero")
+        self.assertEqual(pronounce_number(0, "pt-PT"), "zero")
 
     def test_negative_numbers(self):
         """Test pronunciation of negative numbers."""
-        result = PT_PT.pronounce_number(-5)
+        result = pronounce_number(-5, "pt-PT")
         self.assertTrue(result.startswith("menos"))
         self.assertIn("cinco", result)
 
     def test_simple_integers(self):
         """Test pronunciation of simple integers."""
-        self.assertEqual(PT_PT.pronounce_number(1), "um")
-        self.assertEqual(PT_BR.pronounce_number(16), "dezesseis")
-        self.assertEqual(PT_PT.pronounce_number(16), "dezasseis")
+        self.assertEqual(pronounce_number(1, "pt-PT"), "um")
+        self.assertEqual(pronounce_number(16, "pt-BR"), "dezesseis")
+        self.assertEqual(pronounce_number(16, "pt-PT"), "dezasseis")
 
     def test_hundreds(self):
         """Test pronunciation of hundreds."""
-        self.assertEqual(PT_PT.pronounce_number(100), "cem")
-        self.assertEqual(PT_PT.pronounce_number(200), "duzentos")
-        self.assertEqual(PT_PT.pronounce_number(123), "cento e vinte e três")
+        self.assertEqual(pronounce_number(100, "pt-PT"), "cem")
+        self.assertEqual(pronounce_number(200, "pt-PT"), "duzentos")
+        self.assertEqual(pronounce_number(123, "pt-PT"), "cento e vinte e três")
 
     def test_thousands(self):
         """Test pronunciation of thousands."""
-        result = PT_PT.pronounce_number(1000)
+        result = pronounce_number(1000, "pt-PT")
         self.assertIn("mil", result)
 
-        result = PT_PT.pronounce_number(2500)
+        result = pronounce_number(2500, "pt-PT")
         self.assertIn("mil", result)
         self.assertIn("quinhentos", result)
 
     def test_millions_short_scale_br(self):
         """Test pronunciation of millions in short scale BR."""
-        result = PT_BR.pronounce_number(1000000, scale=Scale.SHORT)
+        result = pronounce_number(1000000, "pt-BR", scale=Scale.SHORT)
         self.assertIn("milhão", result)
 
-        result = PT_BR.pronounce_number(1000000000, scale=Scale.SHORT)
+        result = pronounce_number(1000000000, "pt-BR", scale=Scale.SHORT)
         self.assertIn("bilhão", result)
 
     def test_millions_short_scale_pt(self):
         """Test pronunciation of millions in short scale PT."""
-        result = PT_PT.pronounce_number(1000000, scale=Scale.SHORT)
+        result = pronounce_number(1000000, "pt-PT", scale=Scale.SHORT)
         self.assertIn("milhão", result)
 
-        result = PT_PT.pronounce_number(1000000000, scale=Scale.SHORT)
+        result = pronounce_number(1000000000, "pt-PT", scale=Scale.SHORT)
         self.assertIn("bilião", result)
 
     def test_millions_long_scale(self):
         """Test pronunciation of millions in long scale."""
-        result = PT_PT.pronounce_number(1000000, scale=Scale.LONG)
+        result = pronounce_number(1000000, "pt-PT", scale=Scale.LONG)
         self.assertIn("milhão", result)
 
-        result = PT_PT.pronounce_number(1000000000000, scale=Scale.LONG)
+        result = pronounce_number(1000000000000, "pt-PT", scale=Scale.LONG)
         self.assertIn("bilião", result)
 
     def test_decimal_numbers(self):
         """Test pronunciation of decimal numbers."""
-        result = PT_PT.pronounce_number(1.5)
+        result = pronounce_number(1.5, "pt-PT")
         self.assertIn("vírgula", result)
         self.assertIn("um", result)
         self.assertIn("cinco", result)
 
     def test_significant_digits(self):
         """Test pronunciation of decimal places and rounding"""
-        self.assertEqual(PT_PT.pronounce_number(123.456789, places=1),
+        self.assertEqual(pronounce_number(123.456789, "pt-PT", places=1),
                          "cento e vinte e três vírgula cinco")
-        self.assertEqual(PT_PT.pronounce_number(123.456789, places=2),
+        self.assertEqual(pronounce_number(123.456789, "pt-PT", places=2),
                          "cento e vinte e três vírgula quarenta e seis")
-        self.assertEqual(PT_PT.pronounce_number(123.456789, places=3),
+        self.assertEqual(pronounce_number(123.456789, "pt-PT", places=3),
                          "cento e vinte e três vírgula quatrocentos e cinquenta e sete")
-        self.assertEqual(PT_PT.pronounce_number(123.456789, places=4),
+        self.assertEqual(pronounce_number(123.456789, "pt-PT", places=4),
                          "cento e vinte e três vírgula quatro mil quinhentos e sessenta e oito")
-        self.assertEqual(PT_PT.pronounce_number(123.456789, places=5),
+        self.assertEqual(pronounce_number(123.456789, "pt-PT", places=5),
                          "cento e vinte e três vírgula quarenta e cinco mil seiscentos e setenta e nove")
 
     def test_leading_zeros(self):
         """Test pronunciation of decimal numbers."""
         # no rounding to significant digit when we have leading zeros
-        self.assertEqual(PT_PT.pronounce_number(10.05),
+        self.assertEqual(pronounce_number(10.05, "pt-PT"),
                          "dez vírgula zero cinco")
-        self.assertEqual(PT_PT.pronounce_number(10.005),
+        self.assertEqual(pronounce_number(10.005, "pt-PT"),
                          "dez vírgula zero zero cinco")
-        self.assertEqual(PT_PT.pronounce_number(10.0005),
+        self.assertEqual(pronounce_number(10.0005, "pt-PT", places=7),
                          "dez vírgula zero zero zero cinco")
-        self.assertEqual(PT_PT.pronounce_number(10.0000005),
+        self.assertEqual(pronounce_number(10.0000005, "pt-PT", places=7),
                          "dez vírgula zero zero zero zero zero zero cinco")
-        self.assertEqual(PT_PT.pronounce_number(10.00000056),
+        self.assertEqual(pronounce_number(10.00000056, "pt-PT", places=7),
                          "dez vírgula zero zero zero zero zero zero seis")
 
     @unittest.skip("TODO - do we want it to behave like this? currently not implemented")
     def test_decimal_edge_cases(self):
         """Test edge cases for decimal numbers."""
         # Test when decimal part rounds to zero, should we read the significant digits?
-        result = PT_PT.pronounce_number(1.0)
+        result = pronounce_number(1.0, "pt-PT")
         self.assertEqual(result, "um vírgula zero")
-        result = PT_PT.pronounce_number(1.00)
+        result = pronounce_number(1.00, "pt-PT")
         self.assertEqual(result, "um vírgula zero zero")
-        result = PT_PT.pronounce_number(1.000)
+        result = pronounce_number(1.000, "pt-PT")
         self.assertEqual(result, "um vírgula zero zero zero")
 
     def test_conjunction_logic(self):
         """Test conjunction logic for complex numbers."""
-        result = PT_PT.pronounce_number(1001)
+        result = pronounce_number(1001, "pt-PT")
         self.assertIn("e", result)  # Should have conjunction for small remainder
 
-        result = PT_PT.pronounce_number(1100)
+        result = pronounce_number(1100, "pt-PT")
         self.assertIn("e", result)  # Should have conjunction for multiple of 100
 
     def test_mil(self):
         """Test 'um mil' """
-        result = PT_PT.pronounce_number(1000)
+        result = pronounce_number(1000, "pt-PT")
         # Should not start with "um mil" but just "mil"
         self.assertFalse(result.startswith("um mil"))
 
     def test_places_parameter(self):
         """
-        Test that the `places` parameter in `PT_PT.pronounce_number` correctly limits the number of decimal places pronounced when using digit-by-digit pronunciation.
+        Test that the `places` parameter in `pronounce_number` correctly limits the number of decimal places pronounced when using digit-by-digit pronunciation.
         
         Ensures that specifying different values for `places` produces valid string outputs without errors.
         """
-        result1 = PT_PT.pronounce_number(1.23456, places=2, digits=DigitPronunciation.DIGIT_BY_DIGIT)
-        result2 = PT_PT.pronounce_number(1.23456, places=5, digits=DigitPronunciation.DIGIT_BY_DIGIT)
+        result1 = pronounce_number(1.23456, "pt-PT", places=2, digits=DigitPronunciation.DIGIT_BY_DIGIT)
+        result2 = pronounce_number(1.23456, "pt-PT", places=5, digits=DigitPronunciation.DIGIT_BY_DIGIT)
         # Both should work without error
         self.assertIsInstance(result1, str)
         self.assertIsInstance(result2, str)
 
 
 class TestNumbersToDigitsPt(unittest.TestCase):
-    """Test PT_PT.numbers_to_digits function."""
+    """Test numbers_to_digits function."""
 
     def test_simple_replacement(self):
         """Test simple number word replacement."""
@@ -457,72 +423,71 @@ class TestNumbersToDigitsPt(unittest.TestCase):
 
 
 class TestPronounceFractionPt(unittest.TestCase):
-    """Test PT_PT.pronounce_fraction function."""
+    """Test pronounce_fraction function."""
 
     def test_simple_fractions(self):
         """Test pronunciation of simple fractions."""
-        result = PT_PT.pronounce_fraction("1/2")
+        result = pronounce_fraction("1/2", "pt-PT")
         self.assertIn("um", result)
         self.assertIn("meio", result)
 
-        result = PT_PT.pronounce_fraction("1/3")
+        result = pronounce_fraction("1/3", "pt-PT")
         self.assertIn("um", result)
         self.assertIn("terço", result)
 
     def test_plural_fractions(self):
         """Test pronunciation of plural fractions."""
-        result = PT_PT.pronounce_fraction("2/3")
+        result = pronounce_fraction("2/3", "pt-PT")
         self.assertIn("dois", result)
         self.assertIn("terços", result)
 
-        result = PT_PT.pronounce_fraction("3/4")
+        result = pronounce_fraction("3/4", "pt-PT")
         self.assertIn("três", result)
         self.assertIn("quartos", result)
 
     def test_zero_division(self):
-        """Test pronunciation of plural fractions."""
-        result = PT_PT.pronounce_fraction("0/0")
-        self.assertIn("zero", result)
-        self.assertIn(PT_PT.vocab.DIVIDED_BY_ZERO, result)
+        """A zero denominator raises."""
+        with self.assertRaises(ZeroDivisionError):
+            pronounce_fraction("0/0", "pt-PT")
 
     def test_large_denominators(self):
         """Test fractions with large denominators."""
-        result = PT_PT.pronounce_fraction("1/7")
+        result = pronounce_fraction("1/7", "pt-PT")
         self.assertIn("um", result)
         self.assertIn("sétimo", result)
 
-        result = PT_PT.pronounce_fraction("5/7")
+        result = pronounce_fraction("5/7", "pt-PT")
         self.assertIn("cinco", result)
         self.assertIn("sétimos", result)
 
     def test_unknown_denominators(self):
         """Test fractions with denominators not in predefined list."""
-        result = PT_PT.pronounce_fraction("1/13")
+        result = pronounce_fraction("1/13", "pt-PT")
         self.assertIn("um", result)
         # Should use "avos" for unknown denominators
 
-        result = PT_PT.pronounce_fraction("2/13")
+        result = pronounce_fraction("2/13", "pt-PT")
         self.assertIn("dois", result)
         self.assertIn("avos", result)
 
     def test_variant_differences(self):
         """Test variant differences in fraction pronunciation."""
-        br_result = PT_BR.pronounce_fraction("1/16")
-        pt_result = PT_PT.pronounce_fraction("1/16")
+        br_result = pronounce_fraction("1/16", "pt-BR")
+        pt_result = pronounce_fraction("1/16", "pt-PT")
         # Both should work, may have slight differences in underlying number pronunciation
         self.assertIsInstance(br_result, str)
         self.assertIsInstance(pt_result, str)
 
     def test_scale_parameter(self):
         """Test scale parameter in fraction pronunciation."""
-        result_short = PT_PT.pronounce_fraction("1/1000000", scale=Scale.SHORT)
-        result_long = PT_PT.pronounce_fraction("1/1000000", scale=Scale.LONG)
+        result_short = pronounce_fraction("1/1000000", "pt-PT", scale=Scale.SHORT)
+        result_long = pronounce_fraction("1/1000000", "pt-PT", scale=Scale.LONG)
         self.assertIsInstance(result_short, str)
         self.assertIsInstance(result_long, str)
 
     def test_zero_numerator(self):
         """Test fractions with zero numerator."""
-        result = PT_PT.pronounce_fraction("0/5")
+        result = pronounce_fraction("0/5", "pt-PT")
         self.assertIn("zero", result)
 
 
@@ -535,7 +500,7 @@ class TestIntegrationScenarios(unittest.TestCase):
 
         for num in test_numbers:
             # Convert number to text
-            text = PT_BR.pronounce_number(num)
+            text = pronounce_number(num, "pt-BR")
             # Convert text back to number
             extracted = extract_number(text, lang="pt-BR")
             self.assertEqual(extracted, num, f"Round-trip failed for {num}: {text} -> {extracted}")
@@ -546,18 +511,18 @@ class TestIntegrationScenarios(unittest.TestCase):
 
         for num in test_numbers:
             # Test BR variant
-            br_text = PT_BR.pronounce_number(num)
+            br_text = pronounce_number(num, "pt-BR")
             br_extracted = extract_number(br_text, lang="pt-BR")
             self.assertEqual(br_extracted, num)
 
             # Test PT variant
-            pt_text = PT_PT.pronounce_number(num)
+            pt_text = pronounce_number(num, "pt-PT")
             pt_extracted = extract_number(pt_text, lang="pt-PT")
             self.assertEqual(pt_extracted, num)
 
 
     def test_numbers_to_digits_integration(self):
-        """Test integration with PT_PT.numbers_to_digits."""
+        """Test integration with numbers_to_digits."""
         test_phrases = [
             "há duzentos e cinquenta carros",
             "comprei dezesseis livros",
@@ -576,11 +541,11 @@ class TestIntegrationScenarios(unittest.TestCase):
         invalid_inputs = ["", "   ", "xyz123", "palavra-palavra"]
 
         for invalid_input in invalid_inputs:
-            # PT_PT.extract_number should return False for invalid input
+            # extract_number should return False for invalid input
             result = extract_number(invalid_input, lang="pt-PT")
             self.assertFalse(result)
 
-            # PT_PT.numbers_to_digits should handle gracefully
+            # numbers_to_digits should handle gracefully
             result = numbers_to_digits(invalid_input, lang="pt-PT")
             self.assertIsInstance(result, str)
 
@@ -590,13 +555,13 @@ class TestIntegrationScenarios(unittest.TestCase):
 
         # Should not raise exceptions
         try:
-            result = PT_PT.pronounce_number(very_large)
+            result = pronounce_number(very_large, "pt-PT")
             self.assertIsInstance(result, str)
         except Exception as e:
             self.fail(f"Large number pronunciation failed: {e}")
 
     def test_negative(self):
-        text = PT_PT.pronounce_number(-234)
+        text = pronounce_number(-234, "pt-PT")
         self.assertTrue(text.startswith("menos"))
         self.assertEqual(extract_number(text, lang="pt-PT"), -234) # -234 != -166
 
@@ -621,11 +586,11 @@ class TestGenderedForms(unittest.TestCase):
 
     def test_pronounce_feminine(self):
         from ovos_number_parser.util import GrammaticalGender
-        self.assertEqual(PT_PT.pronounce_number(2, gender=GrammaticalGender.FEMININE),
+        self.assertEqual(pronounce_number(2, "pt-PT", gender=GrammaticalGender.FEMININE),
                          "duas")
-        self.assertEqual(PT_PT.pronounce_number(200, gender=GrammaticalGender.FEMININE),
+        self.assertEqual(pronounce_number(200, "pt-PT", gender=GrammaticalGender.FEMININE),
                          "duzentas")
-        self.assertEqual(PT_PT.pronounce_number(21, gender=GrammaticalGender.FEMININE),
+        self.assertEqual(pronounce_number(21, "pt-PT", gender=GrammaticalGender.FEMININE),
                          "vinte e uma")
 
 
@@ -653,7 +618,7 @@ class TestRoundTripSweep(unittest.TestCase):
 
     def test_negative_sweep(self):
         for n in (-1, -16, -100, -234, -1000, -1234567):
-            text = PT_PT.pronounce_number(n)
+            text = pronounce_number(n, "pt-PT")
             self.assertTrue(text.startswith("menos"))
             self.assertEqual(extract_number(text, lang="pt-PT"), n)
 
@@ -670,7 +635,7 @@ class TestAdversarialNumberInputs(unittest.TestCase):
     def test_pronounce_rejects_non_numbers(self):
         for bad in ("not a number", None, [1, 2]):
             with self.assertRaises(TypeError):
-                PT_PT.pronounce_number(bad)
+                pronounce_number(bad, "pt-PT")
 
 
     def test_zero_and_negative_zero(self):

@@ -8,7 +8,7 @@ quantidade (ex.: ele tem mil e uma artimanhas)". "milhão" is a noun
 (Priberam: "nome masculino", "Mil vezes mil"), so a collective noun after it
 counts only the cardinal after it, and counts the "milhão" itself only right
 after it, through "de". A collective noun ends its number: after "e" a new
-number starts, unless half a group follows. The numbers_pt module docstring
+number starts, unless half a group follows. The numtag pt lexicon
 holds the quotes. Expected values are hand arithmetic: the count times the
 group size.
 """

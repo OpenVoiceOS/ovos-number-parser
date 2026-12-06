@@ -3,7 +3,7 @@ extract_number does: half of that noun. After the numeral "mil" the half is
 half of one.
 
 "Um milhão e meio" is 1500000 and a decimal needs the decimal marker
-("um milhão vírgula cinco" is 1000000.5); the numbers_pt module docstring
+("um milhão vírgula cinco" is 1000000.5); the numtag pt lexicon
 states the rule. Expected values are hand arithmetic: the scale times 1.5,
 plus the count before the scale.
 """

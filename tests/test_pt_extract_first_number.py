@@ -3,7 +3,7 @@
 A sentence that holds two numbers answers the first one, the value that
 ``extract_number_spans`` gives for its first span: "ganhou mil euros e
 comprou duas dúzias" is 1000. One number stays one number, whatever words it
-spans. A half counts the unit before it (numbers_pt docstring): after a word
+spans. A half counts the unit before it (numtag pt lexicon): after a word
 outside the number, such as "hora", it is half of that word, so "uma hora e
 meia" is 1. Expected values are hand arithmetic.
 """
