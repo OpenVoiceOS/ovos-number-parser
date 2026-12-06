@@ -40,7 +40,6 @@ from ovos_number_parser.numbers_oc import OC
 from ovos_number_parser.numbers_nb import nice_number_nb, pronounce_number_nb, pronounce_ordinal_nb
 from ovos_number_parser.numbers_nn import nice_number_nn, pronounce_number_nn, pronounce_ordinal_nn
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
-from ovos_number_parser.numbers_pt import PT_PT, PT_BR
 from ovos_number_parser.numbers_ro import RO
 from ovos_number_parser.numbers_ru import pronounce_number_ru, _ordinal_ru, nice_number_ru
 from ovos_number_parser.numbers_sk import pronounce_number_sk, pronounce_ordinal_sk, nice_number_sk
@@ -57,10 +56,6 @@ from ovos_number_parser.numtag_writers import NUMTAG_ONLY_ORDINALS, NUMTAG_WRITE
 #: bare language code; Galician has its own fraction and ordinal rules
 _ENGINES = {"an": AN, "ast": AST, "mwl": MWL, "oc": OC, "ro": RO}
 _NUMBER_ENGINES = {**_ENGINES, "gl": GL}
-
-
-def _portuguese(lang: str):
-    return PT_BR if _is_brazilian(lang) else PT_PT
 
 
 # Scale a language uses when the caller names none: 10^9 is "billion" on the
@@ -441,6 +436,13 @@ def _is_brazilian(lang: str) -> bool:
     return default_region(lang.strip()) == "BR"
 
 
+def _writer_tag(lang: str, lang2: str) -> str:
+    """The tag numtag writes: Portuguese keeps its region, every other language its code."""
+    if lang2 == "pt":
+        return "pt-BR" if _is_brazilian(lang) else "pt-PT"
+    return lang2
+
+
 @lru_cache(maxsize=4096)
 def _is_arabic(lang: str) -> bool:
     return is_arabic_variety(lang.strip())
@@ -742,8 +744,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                    gender=gender)
     if lang2 == "nl":
         return pronounce_number_nl(number, places, short_scale, scientific, ordinals)
-    if lang2 == "pt":
-        return _portuguese(lang).pronounce_number(number, places, scale, ordinals, digits, gender)
     if lang2 == "ru":
         return pronounce_number_ru(number, places, short_scale, scientific, ordinals,
                                    gender=gender)
@@ -762,10 +762,10 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
-        spoken = spell_number(number, lang2, ordinal=ordinals,
+        spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("ca", "es", "id", "ms") else None)
+                              digits=digits if lang2 in ("ca", "es", "id", "ms", "pt") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
@@ -993,8 +993,6 @@ def pronounce_fraction(fraction_word: str, lang: str, scale: Optional[Scale] = N
     if spoken is not None:
         return spoken
     lang2 = _base_lang(lang)
-    if lang2 == "pt":
-        return _portuguese(lang).pronounce_fraction(fraction_word, scale=scale)
     if lang2 == "gl":
         return GL.pronounce_fraction(fraction_word, scale=scale)
     engine = _ENGINES.get(lang2)
@@ -1050,8 +1048,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
     scale = _resolve_scale(lang, scale, short_scale)
     short_scale = scale == Scale.SHORT
     lang2 = _base_lang(lang)
-    if lang2 == "pt":
-        return _portuguese(lang).pronounce_ordinal(number, scale=scale, gender=gender)
     if lang2 in _ENGINES:
         return _ENGINES[lang2].pronounce_ordinal(number, scale=scale, gender=gender)
     if lang2 == "az" and (isinstance(number, int) or number.is_integer()) \
@@ -1119,7 +1115,7 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         # past the scale words of the Russian engine there is no ordinal
         return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
     if lang2 in NUMTAG_WRITERS:
-        spoken = spell_number(number, lang2, ordinal=True, gender=gender, scale=scale)
+        spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=True, gender=gender, scale=scale)
         if spoken is not None:
             return spoken
         if lang2 in NUMTAG_ONLY_ORDINALS:

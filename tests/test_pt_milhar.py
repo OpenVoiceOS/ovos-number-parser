@@ -2,7 +2,7 @@
 no count before it is no number.
 
 Owner ruling for this repository: "um milhar e meio" is 1500. The
-numbers_pt module docstring cites the sources. Expected values are hand
+numtag pt lexicon cites the sources. Expected values are hand
 arithmetic: the count times 1000, plus the half of the noun or the group
 after it.
 """

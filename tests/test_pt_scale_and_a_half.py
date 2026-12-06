@@ -1,7 +1,7 @@
 """Portuguese "e meio" after a scale noun is half of that noun.
 
-"Mil" is a numeral, not a noun, so "mil e meio" is 1000.5; the numbers_pt
-module docstring cites the sources. Owner ruling for this repository: ""um
+"Mil" is a numeral, not a noun, so "mil e meio" is 1000.5; the numtag pt
+lexicon cites the sources. Owner ruling for this repository: ""um
 milhar e meio" would be 1500 "mil e meio" would be 1000.5".
 
 Owner ruling for this repository: "1000000.5 would be 'um milhão virgula
@@ -63,7 +63,7 @@ class TestScaleAndAHalf(unittest.TestCase):
         self.assertEqual(extract_number("meio milhão", lang="pt"), 500_000)
 
     def test_a_half_after_a_noun_is_half_of_that_noun(self):
-        # "meia" agrees with the unit it halves (numbers_pt docstring): after
+        # "meia" agrees with the unit it halves (numtag pt lexicon): after
         # a noun it is half of that noun, so it is no part of the number
         for text, value in [("comprei mil livros e meio quilo de café", 1000),
                             ("mil euros e meio", 1000),

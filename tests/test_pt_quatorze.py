@@ -2,7 +2,7 @@
 
 pt-BR writes "quatorze" and pt-PT writes "catorze", and both variants read
 both forms. A pt-BR fraction takes the pt-BR spelling of its cardinal. The
-numbers_pt module docstring cites the sources.
+numtag pt lexicon cites the sources.
 """
 import unittest
 

@@ -12,8 +12,7 @@ ten written by hand.
 """
 import unittest
 
-from ovos_number_parser import extract_number, numbers_to_digits
-from ovos_number_parser.numbers_pt import PT_PT
+from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number
 from ovos_number_parser.util import Scale
 
 
@@ -56,7 +55,7 @@ class TestBilhaoSpelling(unittest.TestCase):
     def test_writing_keeps_the_variety_spelling(self):
         self.assertEqual(numbers_to_digits("um bilião", lang="pt-PT"),
                          "1000000000000")
-        self.assertIn("bilião", PT_PT.pronounce_number(10 ** 12))
+        self.assertIn("bilião", pronounce_number(10 ** 12, "pt-PT"))
 
 
 if __name__ == "__main__":
