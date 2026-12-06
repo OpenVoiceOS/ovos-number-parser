@@ -118,7 +118,7 @@ class TestPronunciationRO(unittest.TestCase):
                    10: "al zecelea", 12: "al doisprezecelea",
                    20: "al douăzecilea", 21: "al douăzeci și unulea",
                    45: "al patruzeci și cincilea", 100: "al o sutălea", 101: "al o sută unulea",
-                   1000: "al miilea"}
+                   1000: "al mielea"}
         for n, expected in anchors.items():
             with self.subTest(n=n):
                 self.assertEqual(ro_ordinal(n), expected)
@@ -137,10 +137,10 @@ class TestPronunciationRO(unittest.TestCase):
     def test_fractions(self):
         self.assertEqual(ro_fraction("1/2"), "o jumătate")
         self.assertEqual(ro_fraction("1/3"), "o treime")
-        self.assertEqual(ro_fraction("1/4"), "o pătrime")
+        self.assertEqual(ro_fraction("1/4"), "un sfert")
         self.assertEqual(ro_fraction("1/5"), "o cincime")
         self.assertEqual(ro_fraction("2/3"), "două treimi")
-        self.assertEqual(ro_fraction("3/4"), "trei pătrimi")
+        self.assertEqual(ro_fraction("3/4"), "trei sferturi")
         self.assertEqual(ro_fraction("3/2"), "trei jumătăți")
         self.assertEqual(ro_fraction("5/8"), "cinci optimi")
         self.assertEqual(ro_fraction("7/10"), "șapte zecimi")

@@ -5240,9 +5240,6 @@
   "lang='pt-PT', fraction='2/1'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/669",
   "lang='pt-BR', fraction='7/1'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/669"
  },
- "tests/test_number_parser_ro.py::TestPronunciationRO::test_ordinals_masculine": {
-  "n=1000": "https://github.com/TigreGotico/numtag/issues/713"
- },
  "tests/test_ro_numtag_writer.py::TestRomanianNumtagWriter::test_fraction_over_one_is_a_whole_number": {
   "fraction='2/1'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/669",
   "fraction='7/1'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/669"

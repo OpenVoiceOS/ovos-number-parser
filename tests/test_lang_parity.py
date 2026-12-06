@@ -105,7 +105,7 @@ class TestPronounceFractionAnchors(unittest.TestCase):
         "az": [("1/2", "yarım"), ("2/3", "üçdə iki")],
         "pt": [("1/2", "um meio"), ("2/3", "dois terços")],
         "ro": [("1/2", "o jumătate"), ("2/3", "două treimi"),
-               ("3/4", "trei pătrimi"), ("1/4", "o pătrime")],
+               ("3/4", "trei sferturi"), ("1/4", "un sfert")],
         "an": [("1/2", "un meyo"), ("2/3", "dos tercios"),
                ("3/4", "tres cuartos")],
         "fy": [("1/2", "ien heal")],

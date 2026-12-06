@@ -46,10 +46,23 @@ class TestRomanianNumtagWriter(unittest.TestCase):
         with self.assertRaises(ZeroDivisionError):
             pronounce_fraction("1/0", "ro")
 
-    def test_quarter_is_a_patrime(self):
-        # DEX "pătrime" and "sfert" are synonyms
-        self.assertEqual(pronounce_fraction("1/4", "ro"), "o pătrime")
-        self.assertEqual(pronounce_fraction("3/4", "ro"), "trei pătrimi")
+    def test_quarter_is_a_sfert(self):
+        # numtag 4.1.1a1 writes «sfert» first; «pătrime» is a variant
+        self.assertEqual(pronounce_fraction("1/4", "ro"), "un sfert")
+        self.assertEqual(pronounce_fraction("3/4", "ro"), "trei sferturi")
+
+    def test_thousand_and_one_neuter(self):
+        self.assertEqual(pronounce_number(1001, "ro"), "o mie unu")
+        self.assertEqual(pronounce_number(1002, "ro"), "o mie doi")
+        self.assertEqual(pronounce_number(1001, "ro", gender=GrammaticalGender.FEMININE),
+                         "o mie una")
+
+    def test_ordinal_one_hundred_one(self):
+        self.assertEqual(pronounce_ordinal(101, "ro"), "al o sută unulea")
+
+    def test_ordinal_thousand_is_mielea(self):
+        # DOOM 3 «al mielea»; numtag 4.1.0a1 wrote «al miilea»
+        self.assertEqual(pronounce_ordinal(1000, "ro"), "al mielea")
 
     def test_numerator_of_twenty_links_with_de(self):
         self.assertEqual(pronounce_fraction("20/3", "ro"), "douăzeci de treimi")
