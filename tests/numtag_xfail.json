@@ -3988,9 +3988,6 @@
  "tests/test_number_parser_hr.py::TestCroatianExtract::test_extract_number": {
   "spoken='šesto'": "https://github.com/TigreGotico/numtag/issues/168"
  },
- "tests/test_number_parser_it.py::TestItalianFusedRoundTrip::test_dense_fused_ranges_both_signs": {
-  "": "https://github.com/TigreGotico/numtag/issues/168"
- },
  "tests/test_number_parser_kab.py::TestExtractNumberKab::test_diacritic_tolerance": {
   "": "https://github.com/TigreGotico/numtag/issues/168"
  },
@@ -5189,5 +5186,41 @@
   "value=13, form='ثلثاش', code='arq'": "https://github.com/TigreGotico/numtag/issues/266",
   "value=14, form='اربعتاش', code='arq'": "https://github.com/TigreGotico/numtag/issues/266",
   "value=18, form='ثمنتاش', code='arq'": "https://github.com/TigreGotico/numtag/issues/266"
+ },
+ "tests/test_it_feminine_and_hundred_eight.py::TestFeminineOne::test_decimals_keep_uno": {
+  "": "numtag: feminine gender reaches the decimal digits ('una virgola cinque', 'tre virgola una quattro')"
+ },
+ "tests/test_it_feminine_and_hundred_eight.py::TestOrdinalsAfterMillesimo::test_two_words_only_on_their_own": {
+  "number=1001001": "numtag: spaced 'millesimo primo' after a scale word; CLDR RBNF fuses ('milionemilleunesimo')",
+  "number=1000001001": "numtag: spaced 'millesimo primo' after a scale word; CLDR RBNF fuses ('milionemilleunesimo')",
+  "number=1000000001002": "numtag: spaced 'millesimo primo' after a scale word; CLDR RBNF fuses ('milionemilleunesimo')",
+  "number=2001010": "numtag: spaced 'millesimo primo' after a scale word; CLDR RBNF fuses ('milionemilleunesimo')",
+  "number=1001011": "numtag: spaced 'millesimo primo' after a scale word; CLDR RBNF fuses ('milionemilleunesimo')"
+ },
+ "tests/test_it_native_ordinals.py::TestItalianOrdinals::test_from_a_million_one_word": {
+  "number=21000000, gender='MASCULINE'": "numtag: 'ventunomilionesimo'; CLDR RBNF 'ventunmilionesimo'",
+  "number=1000000008, gender='MASCULINE'": "numtag: 'miliardoottesimo'; CLDR RBNF 'miliardottesimo'"
+ },
+ "tests/test_it_ordinals_hundred_ten_and_millions.py::TestOrdinalsEndingInTen::test_hundred_and_ten": {
+  "number=2010, gender='MASCULINE'": "numtag: 'duemiladecimo'; Treccani 'ordinale' and De Rienzo give 'duemillesimo decimo'",
+  "number=100010, gender='MASCULINE'": "numtag: 'centomiladecimo'; Treccani 'ordinale' and De Rienzo give 'centomillesimo decimo'"
+ },
+ "tests/test_it_ordinals_hundred_ten_and_millions.py::TestOrdinalsEndingInTen::test_inside_a_scale_word_the_tail_stays_fused": {
+  "number=1000110, gender='MASCULINE'": "numtag: 'milionecentesimo decimo' spaced inside a scale word; expected fused 'milionecentodecimo'"
+ },
+ "tests/test_it_ordinals_hundred_ten_and_millions.py::TestOrdinalsFromAMillion::test_pronounce_ordinal_reads_the_engine": {
+  "number=21000000": "numtag: 'ventunomilionesimo'; CLDR RBNF 'ventunmilionesimo'",
+  "number=1000001001": "numtag: 'miliardomillesimo primo'; CLDR RBNF 'miliardomilleunesimo'"
+ },
+ "tests/test_scale_words.py::TestItalianLongScale::test_powers_of_a_thousand": {
+  "power=21": "numtag: 'mille trilioni'; long scale 'un triliardo'",
+  "power=27": "numtag: 'mille quadrilioni'; long scale 'un quadriliardo'",
+  "power=30": "numtag: no word above 10**30 - 1; read in scientific form",
+  "power=33": "numtag: no word above 10**30 - 1; read in scientific form",
+  "power=36": "numtag: no word above 10**30 - 1; read in scientific form",
+  "power=39": "numtag: no word above 10**30 - 1; read in scientific form"
+ },
+ "tests/test_scale_words.py::TestItalianLongScale::test_composed_readings": {
+  "value=999000000000000000000000000000000000000000": "numtag: no word above 10**30 - 1; read in scientific form"
  }
 }

@@ -1,8 +1,7 @@
 import unittest
 
-from ovos_number_parser import extract_number
+from ovos_number_parser import extract_number, pronounce_number
 
-from ovos_number_parser.numbers_it import pronounce_number_it
 
 
 class TestItalianHundredsMultiplier(unittest.TestCase):
@@ -36,7 +35,7 @@ class TestItalianHundredsMultiplier(unittest.TestCase):
         # every value the engine can pronounce must extract back to itself
         bad = []
         for n in list(range(0, 3000)) + list(range(3000, 100001, 331)):
-            if extract_number(pronounce_number_it(n), lang="it") != n:
+            if extract_number(pronounce_number(n, "it"), lang="it") != n:
                 bad.append(n)
         self.assertEqual(bad, [], f"round-trip failures: {bad[:10]}")
 
