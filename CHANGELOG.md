@@ -1,5 +1,13 @@
 # Changelog
 
+## [9.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/9.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/8.0.0a1...9.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Portuguese numbers come from numtag [\#670](https://github.com/OpenVoiceOS/ovos-number-parser/pull/670) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [8.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/8.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/7.0.0a1...8.0.0a1)
@@ -381,10 +389,6 @@
 ## [0.31.1a6](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a6) (2026-11-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.1a5...0.31.1a6)
-
-**Merged pull requests:**
-
-- refactor: read is\_ordinal, is\_fractional and the Arabic varieties through numtag [\#560](https://github.com/OpenVoiceOS/ovos-number-parser/pull/560) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.1a5](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a5) (2026-11-22)
 
