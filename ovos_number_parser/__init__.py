@@ -34,7 +34,6 @@ from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_he import pronounce_number_he, pronounce_ordinal_he, nice_number_he
 from ovos_number_parser.numbers_hu import (pronounce_number_hu, pronounce_ordinal_hu, nice_number_hu, pronounce_scientific_hu)
-from ovos_number_parser.numbers_it import nice_number_it
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
 from ovos_number_parser.numbers_oc import OC
@@ -100,7 +99,7 @@ _NICE_NUMBER_FNS = {
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
     "he": nice_number_he, "hr": nice_number_hr,
-    "hu": nice_number_hu, "it": nice_number_it,
+    "hu": nice_number_hu,
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
     "ru": nice_number_ru, "sk": nice_number_sk, "sl": nice_number_sl,

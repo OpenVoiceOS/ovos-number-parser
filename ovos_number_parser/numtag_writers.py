@@ -74,6 +74,11 @@ def spell_fraction(fraction: str, lang: str, scale: Optional[Scale] = None) -> O
     """
     if lang.replace("_", "-").partition("-")[0].lower() in _OWN_FRACTIONS:
         return None
+    numerator, _, denominator = fraction.partition("/")
+    try:  # the parts as int() reads them: spaces, a plus sign, any Unicode digits
+        fraction = f"{int(numerator)}/{int(denominator)}"
+    except ValueError:
+        pass
     try:
         return spell(fraction, lang, scale=scale and Scale(scale).value)[0].text
     except ValueError:
