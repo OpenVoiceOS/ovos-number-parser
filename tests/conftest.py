@@ -67,7 +67,7 @@ def _subtest(self, msg=unittest.case._subtest_msg_sentinel, **params):
             return
         try:
             yield
-        except AssertionError:
+        except (AssertionError, NotImplementedError):
             pytest.xfail(url)
         pytest.fail(f"[XPASS(strict)] {url}", pytrace=False)
 

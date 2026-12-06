@@ -16,7 +16,11 @@ _GENDERS = {GrammaticalGender.MASCULINE: "masculine", GrammaticalGender.FEMININE
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "hi", "mwr", "ne"})
+NUMTAG_WRITERS = frozenset({"bn", "hi", "it", "mwr", "ne"})
+
+#: onp's masculine is the standalone word ("ventuno"); numtag's masculine is the form
+#: before a noun ("ventun"), which only an explicit request earns
+_BARE_MASCULINE = frozenset({"it"})
 
 
 def _digit_string(value: Union[int, float, Decimal]) -> str:
@@ -40,6 +44,8 @@ def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool 
     ordinal that the language cannot write; the caller then reads the value
     its own way.
     """
+    if lang in _BARE_MASCULINE and gender is GrammaticalGender.MASCULINE:
+        gender = None
     try:
         return spell(_digit_string(value), lang,
                      form=SpokenForm.ORDINAL if ordinal else SpokenForm.CARDINAL,
