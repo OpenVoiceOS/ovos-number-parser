@@ -18,9 +18,9 @@ ROWS = [
     (1007, "eintausendsiebte"), (1011, "eintausendelfte"),
     (2019, "zweitausendneunzehnte"), (20001, "zwanzigtausenderste"),
     (100001, "einhunderttausenderste"),
-    # Amtliches Regelwerk 2024, § 36(1.6): "Zusammen geschrieben wird, wenn es sich um mehrteilige
-    # Kardinalzahlen unter einer Million sowie allgemein um Ordinalzahlen handelt: [...] der
-    # zweimillionste Besucher". An ordinal is one word, whatever its size.
+    # Amtliches Regelwerk 2024, § 36, joined writing when "(1.6) es sich um mehrteilige
+    # Kardinalzahlen unter einer Million sowie allgemein um Ordinalzahlen handelt", with the
+    # example "der zweimillionste Besucher". An ordinal is one word, whatever its size.
     (1000001, "einmillionerste"), (1000003, "einmilliondritte"),
     (1000019, "einmillionneunzehnte"), (2000011, "zweimillionenelfte"),
     (1000000, "einmillionste"), (1000000007, "einmilliardesiebte"),
