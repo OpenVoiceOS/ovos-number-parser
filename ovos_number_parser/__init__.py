@@ -35,7 +35,6 @@ from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_he import pronounce_number_he, pronounce_ordinal_he, nice_number_he
 from ovos_number_parser.numbers_hu import (pronounce_number_hu, pronounce_ordinal_hu, nice_number_hu, pronounce_scientific_hu)
-from ovos_number_parser.numbers_id import (pronounce_number_id, pronounce_number_ms, pronounce_ordinal_id, pronounce_ordinal_ms, nice_number_id, nice_number_ms)
 from ovos_number_parser.numbers_it import nice_number_it
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
@@ -104,8 +103,8 @@ _NICE_NUMBER_FNS = {
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
     "he": nice_number_he, "hr": nice_number_hr,
-    "hu": nice_number_hu, "id": nice_number_id, "it": nice_number_it,
-    "ms": nice_number_ms, "nb": nice_number_nb, "nl": nice_number_nl,
+    "hu": nice_number_hu, "it": nice_number_it,
+    "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
     "pl": nice_number_pl, "ru": nice_number_ru, "sk": nice_number_sk, "sl": nice_number_sl,
     "sv": nice_number_sv, "tr": nice_number_tr,
@@ -459,6 +458,7 @@ _DEFAULT_DIGIT_PRONUNCIATION = {
     "ca": DigitPronunciation.DIGIT_BY_DIGIT,
     "fr": DigitPronunciation.DIGIT_BY_DIGIT,
     "id": DigitPronunciation.DIGIT_BY_DIGIT,
+    "ms": DigitPronunciation.DIGIT_BY_DIGIT,
 }
 
 
@@ -736,11 +736,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
     if lang2 == "hu":
         return pronounce_number_hu(number, places, short_scale, scientific, ordinals)
-    if lang2 == "id":
-        return pronounce_number_id(number, places, short_scale, scientific, ordinals,
-                                   digits, scale)
-    if lang2 == "ms":
-        return pronounce_number_ms(number, places, short_scale, scientific, ordinals)
     if lang2 == "tr":
         return pronounce_number_tr(number, places, short_scale, scientific, ordinals)
     if lang2 == "kab":
@@ -773,14 +768,14 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_uk(number, places, short_scale, scientific, ordinals,
                                    gender=gender)
     if lang2 in NUMTAG_WRITERS:
-        # ``digits`` only for Spanish: unicode-rbnf read each decimal digit of the other
-        # languages, and numtag does so by default
+        # ``digits`` only for es, id and ms: unicode-rbnf read each decimal digit of the
+        # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
         spoken = spell_number(number, lang2, ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 == "es" else None)
+                              digits=digits if lang2 in ("es", "id", "ms") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
@@ -1100,10 +1095,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_he(number)
     if lang2 == "hu":
         return pronounce_ordinal_hu(number)
-    if lang2 == "id":
-        return pronounce_ordinal_id(number)
-    if lang2 == "ms":
-        return pronounce_ordinal_ms(number)
     if lang2 == "tr":
         return pronounce_ordinal_tr(number)
     if lang2 == "fy":

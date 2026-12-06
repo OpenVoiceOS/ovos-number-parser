@@ -16,8 +16,8 @@ It then gives the rules of single languages and the known gaps.
 are in `NUMTAG_LANGS` in `ovos_number_parser/numtag_readers.py`. The functions
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`
 and `is_ordinal` follow this route. Writers speak numbers: 40 languages have a
-writer in this package (a `numbers_<code>` module, or `numbers_id` for Malay),
-numtag speaks Bengali, Marwari and Nepali, and unicode-rbnf speaks seven of the other eight. English ordinals also come from unicode-rbnf.
+writer in this package (a `numbers_<code>` module),
+numtag speaks Bengali, Indonesian, Malay, Marwari and Nepali, and unicode-rbnf speaks seven of the other eight. English ordinals also come from unicode-rbnf.
 
 `docs/support_table.py` builds the table below by calling the library. A `yes`
 in a speaking column means the call returns words and no digit for 21, for the
@@ -58,10 +58,10 @@ its first subtag, with regional forms where the language has them.
 | `he` | Hebrew | yes | module | yes | yes | yes |
 | `hr` | Croatian | yes | module | yes | yes | yes |
 | `hu` | Hungarian | yes | module | yes | yes | yes |
-| `id` | Indonesian | yes | module | yes | yes | yes |
+| `id` | Indonesian | yes | numtag | yes | yes | yes |
 | `ja` | Japanese | yes | unicode-rbnf | yes | yes | yes |
 | `lt` | Lithuanian | yes | unicode-rbnf | yes | no | no |
-| `ms` | Malay | yes | module | yes | yes | yes |
+| `ms` | Malay | yes | numtag | yes | yes | yes |
 | `mt` | Maltese | yes | unicode-rbnf | yes | no | no |
 | `mwl` | Mirandese | yes | module | yes | yes | yes |
 | `nb` | Norwegian Bokmål | yes | module | yes | yes | yes |
@@ -91,7 +91,7 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 ## Languages with no writer module
 
 This package has no writer for 11 of the 51 languages. The command prints
-them. It skips Malay, which `numbers_id` writes.
+them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
@@ -112,8 +112,8 @@ The five reading functions read these languages.
 
 ```
 
-numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `es`, `hi`, `it`,
-`mwr` and `ne`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
+numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `es`, `hi`, `id`, `it`,
+`ms`, `mwr` and `ne`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
 unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. Spanish and Italian read
 a number past the numtag maximum in scientific form. unicode-rbnf answers
 `pronounce_number` for the other seven languages, and `pronounce_ordinal` for

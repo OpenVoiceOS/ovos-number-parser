@@ -23,7 +23,7 @@ _LANG_GENDERS = {
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "es", "hi", "it", "mwr", "ne"})
+NUMTAG_WRITERS = frozenset({"bn", "es", "hi", "id", "it", "ms", "mwr", "ne"})
 
 
 def _digit_string(value: Union[int, float, Decimal]) -> str:

@@ -20,7 +20,8 @@ _DECIMAL_WORD = {
     "hr": "zarez",
     "id": "koma",
     "it": "virgola",
-    "ms": "koma",
+    # numtag lexicon ms.json: CLDR 48 RBNF (ICU 78) ms %spellout-cardinal "x.x: << perpuluhan >>;"
+    "ms": "perpuluhan",
     "pl": "przecinek",
     "ru": "точка",
     "sk": "celá",

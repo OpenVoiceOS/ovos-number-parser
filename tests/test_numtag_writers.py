@@ -1,12 +1,11 @@
-"""The Indonesian writer speaks through numtag, and falls back to its own code where numtag refuses.
+"""Indonesian and Malay speak through numtag.
 
 Each expected value is typed by hand from the Indonesian numeral rules.
 """
 import unittest
 from decimal import Decimal
-from unittest.mock import patch
 
-from ovos_number_parser import numbers_id, pronounce_number, pronounce_ordinal
+from ovos_number_parser import pronounce_number, pronounce_ordinal
 from ovos_number_parser.numtag_writers import spell_number
 from ovos_number_parser.util import DigitPronunciation, GrammaticalGender, Scale
 
@@ -74,14 +73,29 @@ class TestIndonesianRoutedThroughNumtag(unittest.TestCase):
         self.assertEqual(pronounce_ordinal(2, "id"), "kedua")
         self.assertEqual(pronounce_ordinal(1, "id"), "pertama")
 
-    def test_ordinal_of_a_fraction_raises(self):
-        with self.assertRaises(ValueError):
+    def test_a_value_past_the_numtag_maximum_reads_in_scientific_form(self):
+        self.assertEqual(pronounce_number(10 ** 18, "id"), "satu kali sepuluh pangkat delapan belas")
+
+    def test_ordinal_of_a_fraction_has_no_reading(self):
+        with self.assertRaises(NotImplementedError):
             pronounce_ordinal(2.5, "id")
 
-    def test_the_old_code_answers_where_numtag_refuses(self):
-        with patch.object(numbers_id, "spell_number", return_value=None):
-            self.assertEqual(numbers_id.pronounce_number_id(1234), "seribu dua ratus tiga puluh empat")
-            self.assertEqual(numbers_id.pronounce_ordinal_id(3), "ketiga")
+
+class TestMalay(unittest.TestCase):
+    """The decimal word is "perpuluhan": numtag lexicon ms.json, CLDR 48 RBNF (ICU 78) ms
+    %spellout-cardinal "x.x: << perpuluhan >>;" and Kamus Dewan Edisi Keempat, "perpuluhan"."""
+
+    def test_cardinal(self):
+        self.assertEqual(pronounce_number(0, "ms"), "sifar")
+        self.assertEqual(pronounce_number(8, "ms"), "lapan")
+        self.assertEqual(pronounce_number(10 ** 9, "ms"), "satu bilion")
+
+    def test_decimal_reads_digit_by_digit(self):
+        self.assertEqual(pronounce_number(3.14, "ms"), "tiga perpuluhan satu empat")
+
+    def test_ordinal(self):
+        self.assertEqual(pronounce_ordinal(1, "ms"), "pertama")
+        self.assertEqual(pronounce_ordinal(8, "ms"), "kelapan")
 
 
 if __name__ == "__main__":

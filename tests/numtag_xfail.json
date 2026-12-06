@@ -84,10 +84,10 @@
   "lang='pt', text='dois mil milhões trezentos mil'": "https://github.com/TigreGotico/numtag/issues/161"
  },
  "tests/test_extraction_misreads.py::TestScaleAfterScaleRoundTrip::test_round_trip": {
-  "lang='ms', spoken='satu juta trilion'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='ms', spoken='dua belas juta trilion tiga ratus empat puluh lima'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='id', spoken='satu juta triliun'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='id', spoken='dua belas juta triliun tiga ratus empat puluh lima'": "https://github.com/TigreGotico/numtag/issues/161",
+  "lang='ms', spoken='satu kali sepuluh pangkat lapan belas'": "numtag: id and ms write at most 18 digits; a larger value reads in scientific form, which extract_number cannot read back",
+  "lang='ms', spoken='satu perpuluhan dua kali sepuluh pangkat sembilan belas'": "numtag: id and ms write at most 18 digits; a larger value reads in scientific form, which extract_number cannot read back",
+  "lang='id', spoken='satu kali sepuluh pangkat delapan belas'": "numtag: id and ms write at most 18 digits; a larger value reads in scientific form, which extract_number cannot read back",
+  "lang='id', spoken='satu koma dua kali sepuluh pangkat sembilan belas'": "numtag: id and ms write at most 18 digits; a larger value reads in scientific form, which extract_number cannot read back",
   "lang='ar', spoken='مليون تريليون'": "https://github.com/TigreGotico/numtag/issues/161",
   "lang='ar', spoken='اثنا عشر مليون تريليون وثلاثمئة وخمسة وأربعون'": "https://github.com/TigreGotico/numtag/issues/161",
   "lang='ar', spoken='مئة وثلاثة وعشرون ألف وأربعمئة وستة وخمسون تريليون وسبعمئة وتسعة وثمانون'": "https://github.com/TigreGotico/numtag/issues/161",
