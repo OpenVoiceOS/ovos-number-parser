@@ -50,12 +50,18 @@ def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool 
         return None
 
 
+#: languages whose numtag fraction forms are worse than onp's: TigreGotico/numtag#696
+_OWN_FRACTIONS = frozenset({"ru", "cs", "nb", "nn", "ro", "kab"})
+
+
 def spell_fraction(fraction: str, lang: str, scale: Optional[Scale] = None) -> Optional[str]:
     """The spelling of a "n/d" string in ``lang``.
 
     None where numtag has no writer or no fraction form for ``lang``, and for
     a zero denominator; the caller then reads the fraction its own way.
     """
+    if lang.replace("_", "-").partition("-")[0].lower() in _OWN_FRACTIONS:
+        return None
     try:
         return spell(fraction, lang, scale=scale and Scale(scale).value)[0].text
     except ValueError:

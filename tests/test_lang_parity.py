@@ -78,9 +78,8 @@ class TestLanguageParity(unittest.TestCase):
 class TestPronounceFractionAnchors(unittest.TestCase):
     """Hand-verified per-language fraction pronunciations.
 
-    Sources: Rechtschreibrat 2024 § 56(6) E5 ("zwei Drittel"), Rozental 1985
-    § 45 ("две пятых", genitive plural after the count), e-ANS § 7.3 ("een
-    half"), DOOM 3 (ro "pătrimi" and "sferturi" are both valid).
+    Sources: Rechtschreibrat 2024 § 56(6) E5 ("zwei Drittel"), e-ANS § 7.3 ("een
+    half").
     """
     ANCHORS = {
         "en": [("1/2", "one half"), ("3/4", "three quarters"),
@@ -93,7 +92,7 @@ class TestPronounceFractionAnchors(unittest.TestCase):
         "it": [("1/2", "un mezzo"), ("2/3", "due terzi")],
         "cs": [("1/2", "polovina"), ("2/3", "dvě třetiny")],
         "pl": [("1/2", "jedna druga"), ("2/3", "dwie trzecie")],
-        "ru": [("1/2", "половина"), ("2/3", "две третьих")],
+        "ru": [("1/2", "половина"), ("2/3", "две трети")],
         "uk": [("1/2", "одна друга"), ("2/3", "дві треті")],
         "sl": [("1/2", "ena polovica"), ("2/3", "dve tretjini")],
         "hu": [("1/2", "fél"), ("2/3", "két harmad")],
@@ -106,7 +105,7 @@ class TestPronounceFractionAnchors(unittest.TestCase):
         "az": [("1/2", "yarım"), ("2/3", "üçdə iki")],
         "pt": [("1/2", "um meio"), ("2/3", "dois terços")],
         "ro": [("1/2", "o jumătate"), ("2/3", "două treimi"),
-               ("3/4", "trei pătrimi"), ("1/4", "o pătrime")],
+               ("3/4", "trei sferturi"), ("1/4", "un sfert")],
         "an": [("1/2", "un meyo"), ("2/3", "dos tercios"),
                ("3/4", "tres cuartos")],
         "fy": [("1/2", "ien heal")],
