@@ -40,7 +40,6 @@ from ovos_number_parser.numbers_oc import OC
 from ovos_number_parser.numbers_nb import nice_number_nb, pronounce_number_nb, pronounce_ordinal_nb
 from ovos_number_parser.numbers_nn import nice_number_nn, pronounce_number_nn, pronounce_ordinal_nn
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
-from ovos_number_parser.numbers_ro import RO
 from ovos_number_parser.numbers_ru import pronounce_number_ru, _ordinal_ru, nice_number_ru
 from ovos_number_parser.numbers_sk import pronounce_number_sk, pronounce_ordinal_sk, nice_number_sk
 from ovos_number_parser.numbers_sl import pronounce_number_sl, nice_number_sl
@@ -54,7 +53,7 @@ from ovos_number_parser.numtag_writers import NUMTAG_ONLY_ORDINALS, NUMTAG_WRITE
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
 #: bare language code; Galician has its own fraction and ordinal rules
-_ENGINES = {"an": AN, "ast": AST, "mwl": MWL, "oc": OC, "ro": RO}
+_ENGINES = {"an": AN, "ast": AST, "mwl": MWL, "oc": OC}
 _NUMBER_ENGINES = {**_ENGINES, "gl": GL}
 
 
@@ -765,7 +764,7 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("ca", "es", "id", "ms", "pt") else None)
+                              digits=digits if lang2 in ("ca", "es", "id", "ms", "pt", "ro") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:

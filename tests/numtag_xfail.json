@@ -5239,5 +5239,15 @@
  "tests/test_pt_numtag_writer.py::TestPortugueseNumtagWriter::test_fraction_over_one_is_a_whole_number": {
   "lang='pt-PT', fraction='2/1'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/669",
   "lang='pt-BR', fraction='7/1'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/669"
+ },
+ "tests/test_ro_numtag_writer.py::TestRomanianNumtagWriter::test_fraction_over_one_is_a_whole_number": {
+  "fraction='2/1'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/669",
+  "fraction='7/1'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/669"
+ },
+ "tests/test_ro_numtag_writer.py::TestRomanianNumtagWriter::test_a_thousand_trilioane_in_words": {
+  "": "https://github.com/TigreGotico/numtag/issues/712"
+ },
+ "tests/test_scale_words.py::TestRomanceScalesDoNotStack::test_romanian_dictionary_compound": {
+  "": "https://github.com/TigreGotico/numtag/issues/712"
  }
 }

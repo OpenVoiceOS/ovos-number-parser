@@ -16,7 +16,7 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 18 of which have [no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 19 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
 The 40 languages with a writer module provide every public function. Where a
@@ -101,9 +101,9 @@ Convert a numeric value to its spoken form.
   The dispatcher passes `gender` to the writers of these languages: Arabic
   (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Hebrew (`he`), Italian
   (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese
-  (`pt`), Russian (`ru`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
+  (`pt`), Romanian (`ro`), Russian (`ru`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
   with its Belgian and Swiss variants). The engines of `an`, `ast`,
-  `gl`, `mwl`, `oc` and `ro` receive it too. For Hebrew, `FEMININE` selects the
+  `gl`, `mwl` and `oc` receive it too. For Hebrew, `FEMININE` selects the
   feminine form and every other value selects the masculine form.
 
   The writers of Azerbaijani, Bulgarian, Greek, English, Basque, Estonian,
@@ -117,7 +117,7 @@ Some values reach unicode-rbnf and come back as digits, such as
 ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
 
-A whole number past the largest scale compound a language uses is read in scientific form. Romanian reads `10 ** 24` as `"un milion de trilioane"` and `10 ** 27` as `"unu ori zece la puterea douăzeci și șapte"`. Belgian and Swiss French (`fr-BE`, `fr-CH`) read 70 and 90 as `septante` and `nonante`, and Swiss French reads 80 as `huitante`. Their ordinals use the same words (`septantième`, `nonantième`, `huitantième`).
+A whole number past the largest scale compound a language uses is read in scientific form. Romanian reads `10 ** 21` as `"unu ori zece la puterea douăzeci și unu"`. Belgian and Swiss French (`fr-BE`, `fr-CH`) read 70 and 90 as `septante` and `nonante`, and Swiss French reads 80 as `huitante`. Their ordinals use the same words (`septantième`, `nonantième`, `huitantième`).
 
 ## `pronounce_ordinal(number, lang, short_scale=None, gender=GrammaticalGender.MASCULINE, scale=None, case=None)`
 
@@ -144,7 +144,7 @@ are the Slovenian hundreds 200 to 900, Turkish hundreds such as 200 and 500, and
 
 Speak a fraction string such as `"3/4"`. numtag speaks it for every language
 that has a numtag fraction form. For the other languages, Portuguese, Asturian,
-Occitan, Aragonese, Mirandese, Galician and Romanian have their own
+Occitan, Aragonese, Mirandese and Galician have their own
 writers, and every remaining language uses the generic one.
 
 ```python
@@ -244,7 +244,7 @@ the text intact.
 ## Readers backed by numtag
 
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
-[support table](languages.md#support-table) lists them, and 18 of them are
+[support table](languages.md#support-table) lists them, and 19 of them are
 [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 ```python

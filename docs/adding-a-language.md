@@ -73,7 +73,7 @@ hand, follow these steps.
 
 For a Romance language with unit, ten, hundred and scale words and joiner words, describe the language with `NumberVocabulary` and `RomanceNumberExtractor` from `ovos_number_parser/util.py`. `numbers_gl.py` and `numbers_ast.py` are worked examples.
 
-`numbers_ro.py` shows the knobs for articled scale groups, a linker word between count and scale, multiplicative hundreds and particle ordinals. Other families use a module of the same family as a template: `numbers_de.py` for compound words, `numbers_cs.py` or `numbers_ru.py` for declension, `numbers_en.py` for plain summing.
+Use a module of the same family as a template: `numbers_de.py` for compound words, `numbers_cs.py` or `numbers_ru.py` for declension, `numbers_en.py` for plain summing.
 
 ## Check the result
 
