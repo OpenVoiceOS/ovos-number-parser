@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/11.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/10.0.0a1...11.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: German numbers come from numtag [\#674](https://github.com/OpenVoiceOS/ovos-number-parser/pull/674) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [10.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/10.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/9.0.0a1...10.0.0a1)
@@ -385,10 +393,6 @@
 ## [0.31.2a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.2a1) (2026-11-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.1a6...0.31.2a1)
-
-**Merged pull requests:**
-
-- fix\(cs\): numtag reads "mínus" before a number; drop its four xfail rows [\#563](https://github.com/OpenVoiceOS/ovos-number-parser/pull/563) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.1a6](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a6) (2026-11-22)
 
