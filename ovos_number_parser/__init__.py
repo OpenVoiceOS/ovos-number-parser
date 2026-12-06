@@ -42,7 +42,6 @@ from ovos_number_parser.numbers_oc import OC
 from ovos_number_parser.numbers_nb import nice_number_nb, pronounce_number_nb, pronounce_ordinal_nb
 from ovos_number_parser.numbers_nn import nice_number_nn, pronounce_number_nn, pronounce_ordinal_nn
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
-from ovos_number_parser.numbers_pl import pronounce_number_pl, pronounce_ordinal_pl, nice_number_pl
 from ovos_number_parser.numbers_pt import PT_PT, PT_BR
 from ovos_number_parser.numbers_ro import RO
 from ovos_number_parser.numbers_ru import pronounce_number_ru, _ordinal_ru, nice_number_ru
@@ -106,7 +105,7 @@ _NICE_NUMBER_FNS = {
     "hu": nice_number_hu, "it": nice_number_it,
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
-    "pl": nice_number_pl, "ru": nice_number_ru, "sk": nice_number_sk, "sl": nice_number_sl,
+    "ru": nice_number_ru, "sk": nice_number_sk, "sl": nice_number_sl,
     "sv": nice_number_sv, "tr": nice_number_tr,
     "uk": nice_number_uk,
 }
@@ -120,7 +119,6 @@ _FRACTION_NUMERATOR_OVERRIDES = {
     "cs": {1: "jedna", 2: "dvě"},
     "hr": {2: "dvije"},
     "sk": {1: "jedna", 2: "dve"},
-    "pl": {1: "jedna", 2: "dwie"},
     "hu": {2: "két"},
 }
 
@@ -749,9 +747,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                    gender=gender)
     if lang2 == "nl":
         return pronounce_number_nl(number, places, short_scale, scientific, ordinals)
-    if lang2 == "pl":
-        return pronounce_number_pl(number, places, short_scale, scientific, ordinals,
-                                   gender=gender)
     if lang2 == "pt":
         return _portuguese(lang).pronounce_number(number, places, scale, ordinals, digits, gender)
     if lang2 == "ru":
@@ -1113,8 +1108,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_cs(number, gender, short_scale=short_scale)
     if lang2 == "sk":
         return pronounce_ordinal_sk(number)
-    if lang2 == "pl":
-        return pronounce_ordinal_pl(number, gender)
     if lang2 == "uk":
         return pronounce_ordinal_uk(number, gender)
     if lang2 == "eu":

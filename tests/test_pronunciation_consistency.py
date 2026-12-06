@@ -16,7 +16,6 @@ import pytest
 import ovos_number_parser
 from ovos_number_parser import pronounce_number
 from ovos_number_parser.numbers_hu import pronounce_number_hu
-from ovos_number_parser.numbers_pl import pronounce_number_pl
 
 #: every native backend except kab, which raises for any decimal, and two
 #: languages read by Unicode RBNF
@@ -131,12 +130,6 @@ def test_ordinal_flag_on_a_non_ordinal_value_returns_words(lang):
         pronounce_number(-3.5, lang)
     assert pronounce_number(-1e16, lang, ordinals=True) == \
         pronounce_number(-10 ** 16, lang, ordinals=True)
-
-
-def test_pl_direct_call_past_the_scale_words():
-    expected = pronounce_number(-10 ** 300, "pl")
-    assert pronounce_number_pl(-1e300) == expected
-    assert pronounce_number_pl(-10 ** 300) == expected
 
 
 @pytest.mark.parametrize("lang, connective", [
