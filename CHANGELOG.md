@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/3.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/2.1.0a1...3.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: speak Spanish with numtag and remove numbers\_es [\#656](https://github.com/OpenVoiceOS/ovos-number-parser/pull/656) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.1.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/2.1.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/2.0.0a1...2.1.0a1)
@@ -385,10 +393,6 @@
 ## [0.30.2a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.2a1) (2026-11-21)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.30.1a1...0.30.2a1)
-
-**Merged pull requests:**
-
-- fix: decline an ordinal that unicode-rbnf 2.5.1 reads as digits [\#543](https://github.com/OpenVoiceOS/ovos-number-parser/pull/543) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.30.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.1a1) (2026-11-19)
 
