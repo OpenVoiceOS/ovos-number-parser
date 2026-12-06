@@ -259,8 +259,7 @@ class TestOgCompoundsUnderTheFlag(unittest.TestCase):
     def test_de_glued_compound_is_unaffected(self):
         """German never reaches this fix: a spaced "und" stays two numbers.
 
-        `numbers_de._NUMBER_CONNECTORS` is empty by design (see the comment
-        there): German folds a written compound into one word before
+        German keeps no number connectors: it folds a written compound into one word before
         tokenization runs, so "einundzwanzigste" already reads 21, and a
         spaced "ein und zwanzigste" is the same conjunction as English "and"
         and is left as two numbers, same as "hundert und fünfte" staying

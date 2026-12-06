@@ -5249,5 +5249,14 @@
  },
  "tests/test_scale_words.py::TestRomanceScalesDoNotStack::test_romanian_dictionary_compound": {
   "": "https://github.com/TigreGotico/numtag/issues/712"
+ },
+ "tests/test_pronounce_gender_de_fr_nordic.py::TestGenderLiterals::test_german_decimal_keeps_eins": {
+  "": "https://github.com/TigreGotico/numtag/issues/718"
+ },
+ "tests/test_de_sv_cardinal_spellings.py::TestCardinalSpellings::test_german_ein_before_million": {
+  "": "https://github.com/TigreGotico/numtag/issues/720"
+ },
+ "tests/test_de_numtag_writer.py::TestGermanNumtagWriter::test_a_count_before_millions_stays_ein": {
+  "": "https://github.com/TigreGotico/numtag/issues/720"
  }
 }

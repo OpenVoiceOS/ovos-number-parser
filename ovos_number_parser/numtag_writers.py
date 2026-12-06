@@ -14,8 +14,9 @@ from ovos_number_parser.util import DigitPronunciation, GrammaticalGender, Scale
 _GENDERS = {GrammaticalGender.MASCULINE: "masculine", GrammaticalGender.FEMININE: "feminine",
             GrammaticalGender.NEUTRAL: "neuter"}
 #: where onp's masculine is the bare word and numtag's masculine is the form before a
-#: noun: it «ventuno» / «ventun», es «veintiuno» / «veintiún» (onp's neutral)
+#: noun: it «ventuno» / «ventun», es «veintiuno» / «veintiún» (onp's neutral), de «eins» / «ein»
 _LANG_GENDERS = {
+    "de": {**_GENDERS, GrammaticalGender.MASCULINE: None},
     "it": {**_GENDERS, GrammaticalGender.MASCULINE: None},
     "es": {GrammaticalGender.MASCULINE: None, GrammaticalGender.NEUTRAL: "masculine",
            GrammaticalGender.FEMININE: "feminine"},
@@ -23,7 +24,7 @@ _LANG_GENDERS = {
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "ca", "es", "hi", "id", "it", "ms", "mwr", "ne", "pl", "pt", "ro", "tr"})
+NUMTAG_WRITERS = frozenset({"bn", "ca", "de", "es", "hi", "id", "it", "ms", "mwr", "ne", "pl", "pt", "ro", "tr"})
 
 #: the writers whose ordinal that numtag refuses has no unicode-rbnf reading either: unicode-rbnf
 #: gives id and ms «kenol» and «negatif ketiga» for 0 and -3, against the cardinals «nol» and «minus tiga»
