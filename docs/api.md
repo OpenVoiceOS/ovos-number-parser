@@ -102,7 +102,7 @@ Convert a numeric value to its spoken form.
   (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Hebrew (`he`), Italian
   (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese
   (`pt`), Russian (`ru`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
-  with its Belgian and Swiss variants). The engines of `an`, `ast`, `ca`,
+  with its Belgian and Swiss variants). The engines of `an`, `ast`,
   `gl`, `mwl`, `oc` and `ro` receive it too. For Hebrew, `FEMININE` selects the
   feminine form and every other value selects the masculine form.
 
@@ -144,7 +144,7 @@ are the Slovenian hundreds 200 to 900, Turkish hundreds such as 200 and 500, and
 
 Speak a fraction string such as `"3/4"`. numtag speaks it for every language
 that has a numtag fraction form. For the other languages, Portuguese, Asturian,
-Catalan, Occitan, Aragonese, Mirandese, Galician and Romanian have their own
+Occitan, Aragonese, Mirandese, Galician and Romanian have their own
 writers, and every remaining language uses the generic one.
 
 ```python

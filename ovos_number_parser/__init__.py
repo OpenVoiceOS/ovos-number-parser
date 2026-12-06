@@ -19,7 +19,6 @@ from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
 from ovos_number_parser.numbers_az import pronounce_number_az, nice_number_az
 from ovos_number_parser.numbers_bg import pronounce_number_bg, nice_number_bg
-from ovos_number_parser.numbers_ca import CA, nice_number_ca
 from ovos_number_parser.numbers_cs import pronounce_number_cs, pronounce_ordinal_cs, nice_number_cs
 from ovos_number_parser.numbers_da import pronounce_number_da, pronounce_ordinal_da, nice_number_da
 from ovos_number_parser.numbers_de import pronounce_number_de, pronounce_ordinal_de, nice_number_de
@@ -58,7 +57,7 @@ from ovos_number_parser.numtag_writers import NUMTAG_ONLY_ORDINALS, NUMTAG_WRITE
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
 #: bare language code; Galician has its own fraction and ordinal rules
-_ENGINES = {"an": AN, "ast": AST, "ca": CA, "mwl": MWL, "oc": OC, "ro": RO}
+_ENGINES = {"an": AN, "ast": AST, "mwl": MWL, "oc": OC, "ro": RO}
 _NUMBER_ENGINES = {**_ENGINES, "gl": GL}
 
 
@@ -97,7 +96,7 @@ def _resolve_scale(lang: str,
 
 _NICE_NUMBER_FNS = {
     "ar": nice_number_ar, "az": nice_number_az, "bg": nice_number_bg,
-    "ca": nice_number_ca, "cs": nice_number_cs,
+    "cs": nice_number_cs,
     "da": nice_number_da, "de": nice_number_de, "el": nice_number_el,
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
@@ -763,14 +762,14 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_uk(number, places, short_scale, scientific, ordinals,
                                    gender=gender)
     if lang2 in NUMTAG_WRITERS:
-        # ``digits`` only for es, id and ms: unicode-rbnf read each decimal digit of the
+        # ``digits`` only for ca, es, id and ms: unicode-rbnf read each decimal digit of the
         # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
         spoken = spell_number(number, lang2, ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("es", "id", "ms") else None)
+                              digits=digits if lang2 in ("ca", "es", "id", "ms") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
