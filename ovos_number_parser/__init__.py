@@ -47,7 +47,6 @@ from ovos_number_parser.numbers_ru import pronounce_number_ru, _ordinal_ru, nice
 from ovos_number_parser.numbers_sk import pronounce_number_sk, pronounce_ordinal_sk, nice_number_sk
 from ovos_number_parser.numbers_sl import pronounce_number_sl, nice_number_sl
 from ovos_number_parser.numbers_sv import pronounce_number_sv, pronounce_ordinal_sv, nice_number_sv
-from ovos_number_parser.numbers_tr import pronounce_number_tr, pronounce_ordinal_tr, nice_number_tr
 from ovos_number_parser.numbers_uk import pronounce_number_uk, pronounce_ordinal_uk, nice_number_uk
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
@@ -105,7 +104,7 @@ _NICE_NUMBER_FNS = {
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
     "ru": nice_number_ru, "sk": nice_number_sk, "sl": nice_number_sl,
-    "sv": nice_number_sv, "tr": nice_number_tr,
+    "sv": nice_number_sv,
     "uk": nice_number_uk,
 }
 
@@ -529,7 +528,7 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
 #: its own, keyed by bare language code; Arabic lects are matched by _is_arabic
 _SCIENTIFIC_MODE = frozenset({
     "az", "bg", "cs", "el", "en", "fa", "he", "hr", "id", "it", "ms", "pl",
-    "ru", "sk", "sl", "tr", "uk"})
+    "ru", "sk", "sl", "uk"})
 
 #: a value below the quantum whose first significant digit lies further right
 #: than this many decimals reads in scientific form: 10 ** -323 is the
@@ -733,8 +732,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
     if lang2 == "hu":
         return pronounce_number_hu(number, places, short_scale, scientific, ordinals)
-    if lang2 == "tr":
-        return pronounce_number_tr(number, places, short_scale, scientific, ordinals)
     if lang2 == "kab":
         return pronounce_number_kab(number, places, ordinals, gender)
     if lang2 == "fy":
@@ -1089,8 +1086,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_he(number)
     if lang2 == "hu":
         return pronounce_ordinal_hu(number)
-    if lang2 == "tr":
-        return pronounce_ordinal_tr(number)
     if lang2 == "fy":
         return pronounce_ordinal_fy(number)
     if lang2 == "nn":
