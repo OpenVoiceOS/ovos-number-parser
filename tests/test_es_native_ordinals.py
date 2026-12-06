@@ -102,17 +102,27 @@ class TestSpanishOrdinals(unittest.TestCase):
                     self.assertEqual(f"un {pronounce_ordinal(number, 'es')}",
                                      pronounce_fraction(f"1/{number}", "es"))
 
-    def test_no_short_scale_ordinal_from_ten_to_the_18(self):
-        # the short scale ends at "trillonésimo" (10**12); a count of a
-        # million or more trillions has no single-word ordinal
-        for number in (10 ** 18, 10 ** 21, 10 ** 23):
+    def test_spanish_has_no_short_scale(self):
+        """``scale=SHORT`` reads the long-scale ordinal.
+
+        The numtag es lexicon (DPD "billón"): "'un millón de millones (10 12)'
+        [...] no se recomienda su empleo en español con el sentido de 'mil
+        millones'", and DPD "cardinales" § 1 table: "10 18 un trillón".
+        """
+        for number, expected in ((10 ** 18, "trillonésimo"),
+                                 (10 ** 21, "miltrillonésimo"),
+                                 (10 ** 23, "cienmiltrillonésimo")):
             with self.subTest(number=number):
-                with self.assertRaises(NotImplementedError):
-                    pronounce_ordinal(number, "es", scale=Scale.SHORT)
+                self.assertEqual(
+                    pronounce_ordinal(number, "es", scale=Scale.SHORT), expected)
 
     def test_ordinal_from_ten_to_the_24(self):
-        # DPD "cardinales" §1 table: "10 24 un cuatrillón"; the numtag lexicon
-        # names the ordinal scale words from "trillonésimo" up
+        """The ordinals of 10**24 and 10**30 are numtag's generated forms.
+
+        DPD "cardinales" § 1 table: "10 24 un cuatrillón". The numtag es
+        lexicon has an ordinal rule for each scale word from "trillonésimo" up
+        and no printed source for these ordinal forms.
+        """
         for number, expected in ((10 ** 24, "cuatrillonésimo"),
                                  (10 ** 30, "quintillonésimo")):
             with self.subTest(number=number):

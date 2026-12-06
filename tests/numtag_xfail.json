@@ -5193,11 +5193,6 @@
  "tests/test_es_fraction_nouns.py::TestSpanishFractionNouns::test_compound_ordinal_denominator_is_plural_on_every_word": {
   "": "https://github.com/TigreGotico/numtag/issues/697"
  },
- "tests/test_es_native_ordinals.py::TestSpanishOrdinals::test_no_short_scale_ordinal_from_ten_to_the_18": {
-  "number=1000000000000000000": "numtag: es ordinal ignores scale=short and reads the long-scale ordinal",
-  "number=1000000000000000000000": "numtag: es ordinal ignores scale=short and reads the long-scale ordinal",
-  "number=100000000000000000000000": "numtag: es ordinal ignores scale=short and reads the long-scale ordinal"
- },
  "tests/test_lang_parity.py::TestPronounceFractionAnchors::test_anchors": {
   "lang='de', fraction='1/2'": "https://github.com/TigreGotico/numtag/issues/696"
  }
