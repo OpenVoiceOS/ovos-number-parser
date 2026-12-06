@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/2.1.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/2.0.0a1...2.1.0a1)
+
+**Merged pull requests:**
+
+- feat: pronounce\_fraction asks numtag first; Hindi speaks through numtag [\#653](https://github.com/OpenVoiceOS/ovos-number-parser/pull/653) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/2.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/1.0.0a1...2.0.0a1)
@@ -385,10 +393,6 @@
 ## [0.30.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.1a1) (2026-11-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.30.0a1...0.30.1a1)
-
-**Merged pull requests:**
-
-- fix: end a German ordinal on its last word, not on the whole number [\#541](https://github.com/OpenVoiceOS/ovos-number-parser/pull/541) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.30.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.30.0a1) (2026-11-18)
 
