@@ -75,7 +75,7 @@ _FRACTION_STRING_HU = {
 
 # Numbers below 2 thousand are written in one word in Hungarian
 # Numbers above 2 thousand are separated by hyphens
-# In some circumstances it may better to seperate individual words
+# In some circumstances it may better to separate individual words
 # Set _EXTRA_SPACE_HU=" " for separating numbers below 2 thousand (
 # orthographically incorrect)
 # Set _EXTRA_SPACE_HU="" for correct spelling, this is standard
