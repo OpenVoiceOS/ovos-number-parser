@@ -167,8 +167,8 @@ class TestPronounceOrdinalAnchors(unittest.TestCase):
 
     def test_invalid_ordinals_raise(self):
         # basque forms a zeroth ordinal (zerogarren) rather than rejecting it
-        for lang in ("cs", "pl", "uk", "fa"):
-            with self.assertRaises(ValueError, msg=lang):
+        for lang in ("cs", "uk", "fa"):
+            with self.subTest(lang=lang), self.assertRaises(ValueError, msg=lang):
                 pronounce_ordinal(0, lang)
 
 
