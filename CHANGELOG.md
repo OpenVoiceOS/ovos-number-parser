@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/6.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/5.0.0a1...6.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Polish numbers come from numtag [\#663](https://github.com/OpenVoiceOS/ovos-number-parser/pull/663) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/5.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/4.0.0a1...5.0.0a1)
@@ -365,10 +373,6 @@
 ## [0.31.1a5](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a5) (2026-11-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.1a4...0.31.1a5)
-
-**Merged pull requests:**
-
-- refactor: delete the readers numtag replaces [\#552](https://github.com/OpenVoiceOS/ovos-number-parser/pull/552) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.1a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.1a4) (2026-11-22)
 
