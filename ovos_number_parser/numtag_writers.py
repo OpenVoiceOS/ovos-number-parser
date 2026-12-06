@@ -13,14 +13,17 @@ from ovos_number_parser.util import DigitPronunciation, GrammaticalGender, Scale
 #: onp spells the third gender "neutral"; a numtag lexicon spells it "neuter"
 _GENDERS = {GrammaticalGender.MASCULINE: "masculine", GrammaticalGender.FEMININE: "feminine",
             GrammaticalGender.NEUTRAL: "neuter"}
+#: where onp's masculine is the bare word and numtag's masculine is the form before a
+#: noun: it «ventuno» / «ventun», es «veintiuno» / «veintiún» (onp's neutral)
+_LANG_GENDERS = {
+    "it": {**_GENDERS, GrammaticalGender.MASCULINE: None},
+    "es": {GrammaticalGender.MASCULINE: None, GrammaticalGender.NEUTRAL: "masculine",
+           GrammaticalGender.FEMININE: "feminine"},
+}
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "hi", "it", "mwr", "ne"})
-
-#: onp's masculine is the standalone word ("ventuno"); numtag's masculine is the form
-#: before a noun ("ventun"), which only an explicit request earns
-_BARE_MASCULINE = frozenset({"it"})
+NUMTAG_WRITERS = frozenset({"bn", "es", "hi", "it", "mwr", "ne"})
 
 
 def _digit_string(value: Union[int, float, Decimal]) -> str:
@@ -44,12 +47,11 @@ def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool 
     ordinal that the language cannot write; the caller then reads the value
     its own way.
     """
-    if lang in _BARE_MASCULINE and gender is GrammaticalGender.MASCULINE:
-        gender = None
+    genders = _LANG_GENDERS.get(lang.replace("_", "-").partition("-")[0].lower(), _GENDERS)
     try:
         return spell(_digit_string(value), lang,
                      form=SpokenForm.ORDINAL if ordinal else SpokenForm.CARDINAL,
-                     gender=gender and _GENDERS[gender], case=case, scale=scale and Scale(scale).value,
+                     gender=gender and genders[gender], case=case, scale=scale and Scale(scale).value,
                      places=places, scientific=scientific,
                      decimals=digits and _DECIMALS[digits])[0].text
     except ValueError:

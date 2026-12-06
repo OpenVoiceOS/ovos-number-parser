@@ -236,11 +236,15 @@ class TestSpanishLongScale(unittest.TestCase):
                     magnitude, spoken)
 
     def test_extract_to_pronounce_roundtrip_long(self):
-        for spoken in ("un millón", "un millardo", "un billón"):
+        # DPD "cardinales" §1: "1 000 000 000 mil millones o un millardo"; the
+        # writer takes the first form
+        for spoken in ("un millón", "mil millones", "un billón"):
             with self.subTest(spoken=spoken):
                 value = extract_number(spoken, lang="es", scale=Scale.LONG)
                 self.assertEqual(
                     pronounce_number(value, lang="es", scale=Scale.LONG), spoken)
+        # the second DPD form still reads, though the writer does not write it
+        self.assertEqual(extract_number("un millardo", lang="es", scale=Scale.LONG), 10**9)
 
     def test_scale_default_short_still_reads_million(self):
         # unrelated smaller magnitudes must not regress on either scale
