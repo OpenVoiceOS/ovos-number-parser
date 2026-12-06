@@ -5190,10 +5190,8 @@
   "value=14, form='اربعتاش', code='arq'": "https://github.com/TigreGotico/numtag/issues/266",
   "value=18, form='ثمنتاش', code='arq'": "https://github.com/TigreGotico/numtag/issues/266"
  },
- "tests/test_es_fraction_nouns.py::TestSpanishFractionNouns::test_no_noun_from_ten_to_the_24": {
-  "fraction='1/1000000000000000000000000'": "numtag: es fractions with a denominator past 10**24",
-  "fraction='1/1000000000000000000000001'": "numtag: es fractions with a denominator past 10**24",
-  "fraction='7/1000000000000000000000000000007'": "numtag: es fractions with a denominator past 10**24"
+ "tests/test_es_fraction_nouns.py::TestSpanishFractionNouns::test_compound_ordinal_denominator_is_plural_on_every_word": {
+  "": "https://github.com/TigreGotico/numtag/issues/697"
  },
  "tests/test_lang_parity.py::TestPronounceFractionAnchors::test_anchors": {
   "lang='de', fraction='1/2'": "https://github.com/TigreGotico/numtag/issues/696"

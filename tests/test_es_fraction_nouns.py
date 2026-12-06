@@ -103,14 +103,19 @@ class TestSpanishFractionNouns(unittest.TestCase):
             ("1/1001000000", "un milunmillonésimo"),
         ])
 
-    def test_no_noun_from_ten_to_the_24(self):
-        # the vocabulary names no -ésimo noun above "trillonésimo", so these
-        # raise as they do without a fraction noun
-        for fraction in ("1/" + str(10 ** 24), "1/" + str(10 ** 24 + 1),
-                         "7/" + str(10 ** 30 + 7)):
-            with self.subTest(fraction=fraction):
-                with self.assertRaises(NotImplementedError):
-                    pronounce_fraction(fraction, "es-ES")
+    def test_denominator_past_the_vocabulary_nouns(self):
+        # 10**24 is the cuatrillón (DPD "cardinales" §1: "10 24 un cuatrillón")
+        self.assertReads([
+            ("1/" + str(10 ** 24), "un cuatrillonésimo"),
+            ("1/" + str(10 ** 24 + 1), "un cuatrillonésimo primero"),
+        ])
+
+    def test_compound_ordinal_denominator_is_plural_on_every_word(self):
+        # numtag's es lexicon has no rule for a compound ordinal denominator;
+        # DPD "fraccionarios" gives the plural "-s" on a fraction noun, so
+        # every ordinal word of the denominator takes it
+        spoken = pronounce_fraction("7/" + str(10 ** 30 + 7), "es-ES")
+        self.assertEqual(spoken, "siete quintillonésimos séptimos")
 
     def test_negative_fraction(self):
         self.assertReads([("-1/30", "menos un treintavo"),
