@@ -80,6 +80,11 @@ class TestIndonesianRoutedThroughNumtag(unittest.TestCase):
         with self.assertRaises(NotImplementedError):
             pronounce_ordinal(2.5, "id")
 
+    def test_ordinal_below_one_has_no_reading(self):
+        for number in (0, -3):
+            with self.subTest(number=number), self.assertRaises(NotImplementedError):
+                pronounce_ordinal(number, "id")
+
 
 class TestMalay(unittest.TestCase):
     """The decimal word is "perpuluhan": numtag lexicon ms.json, CLDR 48 RBNF (ICU 78) ms
@@ -96,6 +101,11 @@ class TestMalay(unittest.TestCase):
     def test_ordinal(self):
         self.assertEqual(pronounce_ordinal(1, "ms"), "pertama")
         self.assertEqual(pronounce_ordinal(8, "ms"), "kelapan")
+
+    def test_ordinal_below_one_has_no_reading(self):
+        for number in (0, -3):
+            with self.subTest(number=number), self.assertRaises(NotImplementedError):
+                pronounce_ordinal(number, "ms")
 
 
 if __name__ == "__main__":

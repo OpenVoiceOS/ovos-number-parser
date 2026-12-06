@@ -114,7 +114,7 @@ The five reading functions read these languages.
 
 numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `es`, `hi`, `id`, `it`,
 `ms`, `mwr` and `ne`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
-unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. Spanish and Italian read
+unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too. Spanish and Italian read
 a number past the numtag maximum in scientific form. unicode-rbnf answers
 `pronounce_number` for the other seven languages, and `pronounce_ordinal` for
 `eo`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover

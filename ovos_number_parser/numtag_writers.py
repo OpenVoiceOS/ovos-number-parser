@@ -25,6 +25,10 @@ _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FUL
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
 NUMTAG_WRITERS = frozenset({"bn", "es", "hi", "id", "it", "ms", "mwr", "ne"})
 
+#: the writers whose ordinal that numtag refuses has no unicode-rbnf reading either: unicode-rbnf
+#: gives id and ms «kenol» and «negatif ketiga» for 0 and -3, against the cardinals «nol» and «minus tiga»
+NUMTAG_ONLY_ORDINALS = frozenset({"id", "ms"})
+
 
 def _digit_string(value: Union[int, float, Decimal]) -> str:
     """The canonical digit string of ``value``: "21", "-2.5"."""

@@ -54,7 +54,7 @@ from ovos_number_parser.numbers_uk import pronounce_number_uk, pronounce_ordinal
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
 from ovos_number_parser import numtag_readers
-from ovos_number_parser.numtag_writers import NUMTAG_WRITERS, spell_fraction, spell_number
+from ovos_number_parser.numtag_writers import NUMTAG_ONLY_ORDINALS, NUMTAG_WRITERS, spell_fraction, spell_number
 
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
@@ -1136,6 +1136,8 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         spoken = spell_number(number, lang2, ordinal=True, gender=gender, scale=scale)
         if spoken is not None:
             return spoken
+        if lang2 in NUMTAG_ONLY_ORDINALS:
+            raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
     # fallback to unicode RBNF
     return _pronounce_rbnf(number, lang, True, gender)
 
