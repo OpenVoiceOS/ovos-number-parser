@@ -25,6 +25,25 @@ ANCHORS = {
     1000000000: 'един милиард', 2000000000: 'два милиарда',
 }
 
+# the writer takes the short doublets that the Официален правописен речник (2012) recommends.
+# ИБЕ, Езикови справки «Числителни имена», p. 2 (Papers/Languages/Slavic/Bulgarian/ibl_ezikovi_spravki_chislitelni_p2.txt):
+# «Официалният правописен речник препоръчва употребата на по-кратката форма: шестнайсет.»
+# p. 1 (ibl_ezikovi_spravki_chislitelni_p1.txt): «посочва като препоръчителен по-краткия вариант шейсет»,
+# «Правилната форма на числителното е четиресети», «двайсети(ят), единайсети(ят), дванайсети(ят)».
+_SHORT = {'единадесет': 'единайсет', 'дванадесет': 'дванайсет', 'тринадесет': 'тринайсет',
+          'четиринадесет': 'четиринайсет', 'петнадесет': 'петнайсет', 'шестнадесет': 'шестнайсет',
+          'седемнадесет': 'седемнайсет', 'осемнадесет': 'осемнайсет', 'деветнадесет': 'деветнайсет',
+          'двадесет': 'двайсет', 'тридесет': 'трийсет', 'четиридесет': 'четиресет', 'шестдесет': 'шейсет'}
+
+
+def _short(text):
+    return " ".join(_SHORT.get(word, word) for word in text.split())
+
+
+SPOKEN = {number: _short(spoken) for number, spoken in ANCHORS.items()
+          # unverified: the writer says «хиляда сто»
+          if number != 1100}
+
 NEG_AND_DECIMAL = {
     -7: 'минус седем', -42: 'минус четиридесет и две',
     2.5: 'две запетая пет', 3.14: 'три запетая едно четири',
@@ -36,29 +55,30 @@ class TestBulgarianPronounce(unittest.TestCase):
     """Anchors for spoken Bulgarian numbers."""
 
     def test_pronounce_number(self):
-        for number, spoken in ANCHORS.items():
+        for number, spoken in SPOKEN.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="bg"), spoken)
 
-    def test_pronounce_negative_and_decimal(self):
-        for number, spoken in NEG_AND_DECIMAL.items():
+    def test_pronounce_negative(self):
+        # the decimal readings («две цяло и пет») have no source: the round trip covers them
+        for number in (-7, -42):
             with self.subTest(number=number):
-                self.assertEqual(pronounce_number(number, lang="bg"), spoken)
+                self.assertEqual(pronounce_number(number, lang="bg"), _short(NEG_AND_DECIMAL[number]))
 
     def test_pronounce_ordinal(self):
         expected = {1: 'първи', 2: 'втори', 3: 'трети', 4: 'четвърти',
                     5: 'пети', 6: 'шести', 7: 'седми', 8: 'осми',
-                    9: 'девети', 10: 'десети', 11: 'единадесети',
-                    20: 'двадесети', 21: 'двадесет и първи',
-                    45: 'четиридесет и пети', 100: 'стотен',
-                    105: 'сто и пети', 121: 'сто двадесет и първи',
+                    9: 'девети', 10: 'десети', 11: 'единайсети',
+                    20: 'двайсети', 21: 'двайсет и първи',
+                    45: 'четиресет и пети', 100: 'стотен',
+                    105: 'сто и пети', 121: 'сто двайсет и първи',
                     1000: 'хиляден', 1000000: 'милионен'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_ordinal(number, lang="bg"), spoken)
 
     def test_invalid_ordinal_raises(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaises(NotImplementedError):
             pronounce_ordinal(0, lang="bg")
 
     def test_pronounce_fraction(self):

@@ -24,18 +24,21 @@ _LANG_GENDERS = {
     "sv": {**_GENDERS, GrammaticalGender.MASCULINE: None},
 }
 #: sl cardinals: onp's masculine is the bare counting form «ena», «dve», «tri», which numtag
-#: writes as the feminine; the masculine ordinal «prvi» is numtag's masculine
+#: writes as the feminine; the masculine ordinal «prvi» is numtag's masculine.
+#: bg cardinals: the bare counting form is the neuter «едно», «две»
 _LANG_CARDINAL_GENDERS = {
+    "bg": {**_GENDERS, GrammaticalGender.MASCULINE: "neuter"},
     "sl": {**_GENDERS, GrammaticalGender.MASCULINE: "feminine"},
 }
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "ca", "cs", "da", "de", "es", "hi", "id", "it", "ms", "mwr", "ne", "pl", "pt", "ro", "sl", "sv", "tr", "uk"})
+NUMTAG_WRITERS = frozenset({"bg", "bn", "ca", "cs", "da", "de", "es", "hi", "id", "it", "ms", "mwr", "ne", "pl", "pt", "ro", "sl", "sv", "tr", "uk"})
 
 #: the writers whose ordinal that numtag refuses has no unicode-rbnf reading either: unicode-rbnf
-#: gives id and ms «kenol» and «negatif ketiga» for 0 and -3, against the cardinals «nol» and «minus tiga»
-NUMTAG_ONLY_ORDINALS = frozenset({"id", "ms"})
+#: gives id and ms «kenol» and «negatif ketiga» for 0 and -3, against the cardinals «nol» and «minus tiga»,
+#: and bg the cardinal «нула» for 0
+NUMTAG_ONLY_ORDINALS = frozenset({"bg", "id", "ms"})
 
 
 def _digit_string(value: Union[int, float, Decimal]) -> str:

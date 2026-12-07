@@ -18,7 +18,6 @@ from ovos_number_parser.numbers_ast import AST
 from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
 from ovos_number_parser.numbers_az import pronounce_number_az, nice_number_az
-from ovos_number_parser.numbers_bg import pronounce_number_bg, nice_number_bg
 from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
@@ -81,7 +80,7 @@ def _resolve_scale(lang: str,
 # --- generic language fallbacks -------------------------------------------
 
 _NICE_NUMBER_FNS = {
-    "ar": nice_number_ar, "az": nice_number_az, "bg": nice_number_bg,
+    "ar": nice_number_ar, "az": nice_number_az,
     "el": nice_number_el,
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
@@ -95,7 +94,6 @@ _NICE_NUMBER_FNS = {
 # fraction nouns take feminine numerals in the Slavic languages and the
 # "két" allomorph in Hungarian
 _FRACTION_NUMERATOR_OVERRIDES = {
-    "bg": {1: "една", 2: "две"},
     "ru": {1: "одна", 2: "две"},
     "cs": {1: "jedna", 2: "dvě"},
     "hr": {2: "dvije"},
@@ -440,6 +438,7 @@ def _is_arabic(lang: str) -> bool:
 #: languages that read the decimal part one digit at a time by convention.
 #: Everything else composes it. Keyed by bare language code.
 _DEFAULT_DIGIT_PRONUNCIATION = {
+    "bg": DigitPronunciation.DIGIT_BY_DIGIT,
     "es": DigitPronunciation.DIGIT_BY_DIGIT,
     "ca": DigitPronunciation.DIGIT_BY_DIGIT,
     "fr": DigitPronunciation.DIGIT_BY_DIGIT,
@@ -519,7 +518,7 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
 #: languages whose backend reads ``scientific=True`` in a scientific form of
 #: its own, keyed by bare language code; Arabic lects are matched by _is_arabic
 _SCIENTIFIC_MODE = frozenset({
-    "az", "bg", "cs", "el", "en", "fa", "he", "hr", "id", "it", "ms", "pl",
+    "az", "cs", "el", "en", "fa", "he", "hr", "id", "it", "ms", "pl",
     "ru", "sk"})
 
 #: a value below the quantum whose first significant digit lies further right
@@ -692,8 +691,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_ar(number, places, scientific, ordinals,
                                    case=case, lect=resolve_ar_lect(lang),
                                    gender=gender)
-    if lang2 == "bg":
-        return pronounce_number_bg(number, places, short_scale, scientific, ordinals)
     if lang2 == "el":
         return pronounce_number_el(number, places, scientific, ordinals)
     if lang2 == "eu":
@@ -732,14 +729,14 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
     if lang2 == "sk":
         return pronounce_number_sk(number, places, short_scale, scientific, ordinals)
     if lang2 in NUMTAG_WRITERS:
-        # ``digits`` only for ca, es, id, ms, pt, ro, sl and uk: unicode-rbnf read each decimal digit of the
+        # ``digits`` only for bg, ca, es, id, ms, pt, ro, sl and uk: unicode-rbnf read each decimal digit of the
         # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("ca", "es", "id", "ms", "pt", "ro", "sl", "uk") else None)
+                              digits=digits if lang2 in ("bg", "ca", "es", "id", "ms", "pt", "ro", "sl", "uk") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
@@ -1067,8 +1064,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_eu(number)
     if lang2 == "fa":
         return pronounce_ordinal_fa(number)
-    if lang2 == "bg":
-        return pronounce_number_bg(number, ordinals=True)
     if lang2 == "kab":
         return pronounce_ordinal_kab(number, gender)
     if lang2 == "ru" and (
