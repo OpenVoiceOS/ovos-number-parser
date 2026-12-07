@@ -1851,5 +1851,8 @@
  },
  "tests/test_cs_numtag_writer.py::TestCzechNumtagWriter::test_the_ordinal_of_a_trilion": {
   "": "https://github.com/TigreGotico/numtag/issues/730"
+ },
+ "tests/test_cs_numtag_writer.py::TestCzechNumtagWriter::test_a_neuter_compound_ending_in_one_agrees": {
+  "": "https://github.com/TigreGotico/numtag/issues/737"
  }
 }

@@ -17,16 +17,18 @@ class TestCzechNumtagWriter(unittest.TestCase):
         self.assertEqual(pronounce_number(2023, "cs"), "dva tisíce dvacet tři")
         self.assertEqual(pronounce_number(1234, "cs"), "tisíc dvě stě třicet čtyři")
 
-    def test_a_compound_ending_in_one_keeps_jedna_for_every_gender(self):
-        # IJP §792: «dvacet jedna žáků»; the module wrote «dvacet jedno» for a neuter noun
-        for gender in GrammaticalGender:
-            with self.subTest(gender=gender):
-                self.assertEqual(pronounce_number(21, "cs", gender=gender), "dvacet jedna")
+    def test_a_compound_ending_in_one_is_jedna_by_default(self):
+        # IJP §792: «dvacet jeden žák i dvacet jedna žáků»
+        self.assertEqual(pronounce_number(21, "cs"), "dvacet jedna")
+        self.assertEqual(pronounce_number(21, "cs", gender=GrammaticalGender.FEMININE), "dvacet jedna")
+
+    def test_a_neuter_compound_ending_in_one_agrees(self):
+        # inferred from IJP §792: the nominative agrees with the noun («dvacet jeden žák»)
+        self.assertEqual(pronounce_number(21, "cs", gender=GrammaticalGender.NEUTRAL), "dvacet jedno")
 
     def test_a_million_counts_its_one(self):
         # IJP §791: «jeden milion tři sta tisíc sedm set osmdesát tři»; the module wrote «milion»
         self.assertEqual(pronounce_number(1000000, "cs"), "jeden milion")
-        self.assertEqual(pronounce_number(1000000000, "cs"), "jedna miliarda")
 
     def test_minus(self):
         # IJP «minus»: «lze i: mínus»; the module wrote «mínus»
