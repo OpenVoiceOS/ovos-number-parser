@@ -30,7 +30,7 @@ class TestSlovenianNumtagWriter(unittest.TestCase):
         self.assertEqual(pronounce_number(3000000, "sl"), "trije milijoni")
 
     def test_hundreds_and_thousands(self):
-        # SSKJ² «dvesto»: «dvesto deset kilometrov»; Slovenski pravopis člen 544: «dva tisoč»
+        # SSKJ² «dvesto»: «dvesto deset kilometrov»; SSKJ² «dva»: «dva tisoč»
         self.assertEqual(pronounce_number(210, "sl"), "dvesto deset")
         self.assertEqual(pronounce_number(2000, "sl"), "dva tisoč")
 
