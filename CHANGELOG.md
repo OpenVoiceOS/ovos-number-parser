@@ -1,5 +1,13 @@
 # Changelog
 
+## [15.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/15.0.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/14.0.0a1...15.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Slovenian numbers come from numtag [\#683](https://github.com/OpenVoiceOS/ovos-number-parser/pull/683) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [14.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/14.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/13.0.0a1...14.0.0a1)
@@ -325,10 +333,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a10...0.31.5a1)
 
-**Closed issues:**
-
-- pronounce\_fraction\("3/4", "gl"\) emits a DeprecationWarning from the public path [\#572](https://github.com/OpenVoiceOS/ovos-number-parser/issues/572)
-
 **Merged pull requests:**
 
 - fix: top-level Galician fractions and ordinals call the GL engine without a warning [\#593](https://github.com/OpenVoiceOS/ovos-number-parser/pull/593) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
@@ -364,10 +368,6 @@
 ## [0.31.4a6](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a6) (2026-11-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a5...0.31.4a6)
-
-**Merged pull requests:**
-
-- docs: align docs with the code, STE pass [\#571](https://github.com/OpenVoiceOS/ovos-number-parser/pull/571) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.4a5](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a5) (2026-11-24)
 
