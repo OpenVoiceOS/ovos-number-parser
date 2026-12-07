@@ -1839,12 +1839,12 @@
   "": "https://github.com/TigreGotico/numtag/issues/727"
  },
  "tests/test_ordinal_scale_words.py::TestOrdinalScaleWords::test_ordinals_flag": {
-  "lang='cs', number=25000": "https://github.com/TigreGotico/numtag/issues/TBD-cs-ordinal-thousand-joined",
-  "lang='cs', number=100000": "https://github.com/TigreGotico/numtag/issues/TBD-cs-ordinal-thousand-joined"
+  "lang='cs', number=25000": "https://github.com/TigreGotico/numtag/issues/734",
+  "lang='cs', number=100000": "https://github.com/TigreGotico/numtag/issues/734"
  },
  "tests/test_ordinal_scale_words.py::TestOrdinalScaleWords::test_pronounce_ordinal": {
-  "lang='cs', number=25000": "https://github.com/TigreGotico/numtag/issues/TBD-cs-ordinal-thousand-joined",
-  "lang='cs', number=100000": "https://github.com/TigreGotico/numtag/issues/TBD-cs-ordinal-thousand-joined"
+  "lang='cs', number=25000": "https://github.com/TigreGotico/numtag/issues/734",
+  "lang='cs', number=100000": "https://github.com/TigreGotico/numtag/issues/734"
  },
  "tests/test_pronunciation_consistency.py::test_scientific_mantissa_rounds_once[1.2345-1.235-cs]": {
   "": "https://github.com/TigreGotico/numtag/issues/728"
