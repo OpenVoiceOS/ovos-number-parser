@@ -28,7 +28,7 @@ RULESET = {F: "spellout-cardinal-feminine", N: "spellout-cardinal-neuter"}
 class TestSlavicCardinalGender(unittest.TestCase):
 
     def test_cardinal_matches_rbnf(self):
-        for lang in ("ru", "uk", "pl", "cs"):
+        for lang in ("ru", "uk", "pl"):
             engine = RbnfEngine.for_language(lang)
             for gender, ruleset in RULESET.items():
                 for number in (1, 2, 3, 21, 22, 101, 102):
@@ -38,6 +38,16 @@ class TestSlavicCardinalGender(unittest.TestCase):
                         self.assertEqual(
                             pronounce_number(number, lang, gender=gender),
                             expected)
+
+    def test_czech_cardinal_gender(self):
+        # a compound ending in 1 keeps the bare «jedna» (IJP §792: «dvacet jedna žáků»)
+        cases = {(1, F): "jedna", (1, N): "jedno", (2, F): "dvě", (2, N): "dvě",
+                 (21, F): "dvacet jedna", (21, N): "dvacet jedna",
+                 (22, F): "dvacet dvě", (101, N): "sto jedna"}
+        for (number, gender), expected in cases.items():
+            with self.subTest(number=number, gender=gender):
+                self.assertEqual(pronounce_number(number, "cs", gender=gender),
+                                 expected)
 
     def test_last_group_after_scale(self):
         self.assertEqual(pronounce_number(2001, "ru", gender=F),

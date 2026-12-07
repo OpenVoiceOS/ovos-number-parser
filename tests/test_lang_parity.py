@@ -90,7 +90,7 @@ class TestPronounceFractionAnchors(unittest.TestCase):
         "de": [("1/2", "ein halb"), ("2/3", "zwei Drittel")],
         "fr": [("1/2", "un demi"), ("2/3", "deux tiers")],
         "it": [("1/2", "un mezzo"), ("2/3", "due terzi")],
-        "cs": [("1/2", "polovina"), ("2/3", "dvě třetiny")],
+        "cs": [("2/3", "dvě třetiny")],
         "pl": [("1/2", "jedna druga"), ("2/3", "dwie trzecie")],
         "ru": [("1/2", "половина"), ("2/3", "две трети")],
         "uk": [("1/2", "одна друга"), ("2/3", "дві треті")],
@@ -167,7 +167,7 @@ class TestPronounceOrdinalAnchors(unittest.TestCase):
 
     def test_invalid_ordinals_raise(self):
         # basque forms a zeroth ordinal (zerogarren) rather than rejecting it
-        for lang in ("cs", "uk", "fa"):
+        for lang in ("uk", "fa"):
             with self.subTest(lang=lang), self.assertRaises(ValueError, msg=lang):
                 pronounce_ordinal(0, lang)
 

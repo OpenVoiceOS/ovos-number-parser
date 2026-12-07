@@ -23,7 +23,7 @@ class TestCanonicalScaleWords(unittest.TestCase):
         "pt": ("mil milhões", "um bilião"),      # European Portuguese
         "mwl": ("mil milhones", "un bilion"),    # Mirandese
         "gl": ("mil millóns", "un billón"),      # Galician
-        "cs": ("miliarda", "bilion"),            # Czech
+        "cs": ("jedna miliarda", "jeden bilion"),  # Czech
         "sl": ("milijarda", "bilijon"),          # Slovene
         "sk": ("miliarda", "bilión"),            # Slovak
         "hr": ("milijarda", "bilijun"),          # Croatian

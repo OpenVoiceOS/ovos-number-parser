@@ -81,7 +81,7 @@ def compose_cs(n):
             groups.append(pronounce_number(z, "cs") if not k
                           else counted_cs(z, CS_LONG[k - 1]))
         k += 1
-    return ", ".join(reversed(groups))
+    return " ".join(reversed(groups))
 
 
 def compose_it(n):
@@ -110,9 +110,11 @@ def ukrainian_genitive_plural(noun):
 
 class TestCzechLongScale(unittest.TestCase):
     def test_powers_of_a_thousand(self):
+        # numtag stops before trilion (10 ** 18): numtag#730
         for k, name in enumerate(CS_LONG[2:], start=3):
             with self.subTest(power=3 * k):
-                self.assertEqual(pronounce_number(10 ** (3 * k), "cs"), name)
+                self.assertEqual(pronounce_number(10 ** (3 * k), "cs"),
+                                 counted_cs(1, name))
 
     def test_dictionary_examples(self):
         # SSČ "tři miliony korun", IJP "obchod za tři miliardy", SSJČ "pět
@@ -149,9 +151,9 @@ class TestCzechLongScale(unittest.TestCase):
                 self.assertEqual(extract_number(spoken, "cs"), value)
 
     def test_thousand_with_decimals(self):
-        digits = " ".join(pronounce_number(d, "cs") for d in (2, 5))
-        self.assertEqual(pronounce_number(1000.25, "cs"),
-                         f"{pronounce_number(1000, 'cs')} tečka {digits}")
+        # IJP §791 prints the decimal part as a number and the unit in
+        # brackets («25,4 – dvacet pět celých čtyři (desetiny)»): numtag#731
+        self.assertEqual(pronounce_number(1000.25, "cs"), "tisíc celých dvacet pět")
 
     def test_past_the_table_reads_scientifically(self):
         self.assertEqual(pronounce_number(10 ** 102, "cs"),
