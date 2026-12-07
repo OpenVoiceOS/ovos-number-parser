@@ -39,7 +39,6 @@ from ovos_number_parser.numbers_nn import nice_number_nn, pronounce_number_nn, p
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
 from ovos_number_parser.numbers_ru import pronounce_number_ru, _ordinal_ru, nice_number_ru
 from ovos_number_parser.numbers_sk import pronounce_number_sk, pronounce_ordinal_sk, nice_number_sk
-from ovos_number_parser.numbers_uk import pronounce_number_uk, pronounce_ordinal_uk, nice_number_uk
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
 from ovos_number_parser import numtag_readers
@@ -91,7 +90,6 @@ _NICE_NUMBER_FNS = {
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
     "ru": nice_number_ru, "sk": nice_number_sk,
-    "uk": nice_number_uk,
 }
 
 # fraction nouns take feminine numerals in the Slavic languages and the
@@ -99,7 +97,6 @@ _NICE_NUMBER_FNS = {
 _FRACTION_NUMERATOR_OVERRIDES = {
     "bg": {1: "една", 2: "две"},
     "ru": {1: "одна", 2: "две"},
-    "uk": {1: "одна", 2: "дві"},
     "cs": {1: "jedna", 2: "dvě"},
     "hr": {2: "dvije"},
     "sk": {1: "jedna", 2: "dve"},
@@ -449,6 +446,7 @@ _DEFAULT_DIGIT_PRONUNCIATION = {
     "id": DigitPronunciation.DIGIT_BY_DIGIT,
     "ms": DigitPronunciation.DIGIT_BY_DIGIT,
     "sl": DigitPronunciation.DIGIT_BY_DIGIT,
+    "uk": DigitPronunciation.DIGIT_BY_DIGIT,
 }
 
 
@@ -522,7 +520,7 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
 #: its own, keyed by bare language code; Arabic lects are matched by _is_arabic
 _SCIENTIFIC_MODE = frozenset({
     "az", "bg", "cs", "el", "en", "fa", "he", "hr", "id", "it", "ms", "pl",
-    "ru", "sk", "uk"})
+    "ru", "sk"})
 
 #: a value below the quantum whose first significant digit lies further right
 #: than this many decimals reads in scientific form: 10 ** -323 is the
@@ -733,18 +731,15 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                    gender=gender)
     if lang2 == "sk":
         return pronounce_number_sk(number, places, short_scale, scientific, ordinals)
-    if lang2 == "uk":
-        return pronounce_number_uk(number, places, short_scale, scientific, ordinals,
-                                   gender=gender)
     if lang2 in NUMTAG_WRITERS:
-        # ``digits`` only for ca, es, id, ms and sl: unicode-rbnf read each decimal digit of the
+        # ``digits`` only for ca, es, id, ms, pt, ro, sl and uk: unicode-rbnf read each decimal digit of the
         # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("ca", "es", "id", "ms", "pt", "ro", "sl") else None)
+                              digits=digits if lang2 in ("ca", "es", "id", "ms", "pt", "ro", "sl", "uk") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
@@ -1068,8 +1063,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return GL.pronounce_ordinal(number, scale=scale, gender=gender)
     if lang2 == "sk":
         return pronounce_ordinal_sk(number)
-    if lang2 == "uk":
-        return pronounce_ordinal_uk(number, gender)
     if lang2 == "eu":
         return pronounce_ordinal_eu(number)
     if lang2 == "fa":

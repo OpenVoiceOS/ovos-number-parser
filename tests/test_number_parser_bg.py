@@ -62,9 +62,11 @@ class TestBulgarianPronounce(unittest.TestCase):
             pronounce_ordinal(0, lang="bg")
 
     def test_pronounce_fraction(self):
-        expected = {"1/2": "половина", "2/3": "две трети",
+        # numtag writes the fraction words. en.wiktionary «два» (Papers/Languages/Slavic/Bulgarian/enwikt_bg_dva.txt):
+        # «Fractional: полови́на (polovína), една́ вто́ра (edná vtóra)»; «една четвърта» is SILVER in numtag.
+        expected = {"1/2": "една втора", "2/3": "две трети",
                     "3/4": "три четвърти", "1/3": "една трета",
-                    "1/4": "една четвърт", "1/5": "една пета",
+                    "1/4": "една четвърта", "1/5": "една пета",
                     "2/5": "две пети"}
         for frac, spoken in expected.items():
             with self.subTest(frac=frac):

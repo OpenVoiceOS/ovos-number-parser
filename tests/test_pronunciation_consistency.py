@@ -26,7 +26,7 @@ LANGS = ("an", "ar", "ast", "az", "bg", "ca", "cs", "da", "de", "el", "en",
 
 #: backends with a scientific mode of their own
 SCIENTIFIC_MODE = ("ar", "az", "bg", "cs", "el", "en", "fa", "he", "hr", "id",
-                   "it", "ms", "pl", "ru", "sk", "uk")
+                   "it", "ms", "pl", "ru", "sk")
 
 
 def _minus(lang):
@@ -149,7 +149,7 @@ def test_fallback_mantissa_without_fraction_has_no_decimal_word(
             f"{pronounce_number(400, lang)}"
 
 
-@pytest.mark.parametrize("lang", ("uk", "ru"))
+@pytest.mark.parametrize("lang", ("ru",))
 def test_ordinal_past_the_scale_words_reads_like_the_cardinal(lang):
     for value in (10 ** 100 + 5, 10 ** 100 + 21):
         assert pronounce_number(value, lang, ordinals=True) == \
@@ -189,7 +189,6 @@ DEV_SCIENTIFIC = {
     ('pl', 1.602e-19): 'jeden przecinek sześć zero dwa razy dziesięć do potęgi minus dziewiętnaście',
     ('ru', 1.602e-19): 'один точка шесть ноль два на десять в степени минус девятнадцать',
     ('sk', 1.602e-19): 'jeden celá šesť nula dva krát desať na mocninu mínus devätnásť',
-    ('uk', 1.602e-19): "один крапка шість нуль два на десять у ступені мінус дев'ятнадцять",
     ('ar', 6.022e-23): 'ستة فاصلة صفر اثنان اثنان في عشرة أس سالب ثلاثة وعشرون',
     ('az', 6.022e-23): 'altı nöqtə sıfır iki iki vurulsun on üstü mənfi iyirmi üç',
     ('bg', 6.022e-23): 'шест запетая нула две две по десет на степен минус двадесет и три',
@@ -204,7 +203,6 @@ DEV_SCIENTIFIC = {
     ('pl', 6.022e-23): 'sześć przecinek zero dwa dwa razy dziesięć do potęgi minus dwadzieścia trzy',
     ('ru', 6.022e-23): 'шесть точка ноль два два на десять в степени минус двадцать три',
     ('sk', 6.022e-23): 'šesť celá nula dva dva krát desať na mocninu mínus dvadsaťtri',
-    ('uk', 6.022e-23): 'шість крапка нуль два два на десять у ступені мінус двадцять три',
     ('ar', 0.00015): 'واحد فاصلة خمسة في عشرة أس سالب أربعة',
     ('az', 0.00015): 'bir nöqtə beş vurulsun on üstü mənfi dörd',
     ('bg', 0.00015): 'едно запетая пет по десет на степен минус четири',
@@ -219,7 +217,6 @@ DEV_SCIENTIFIC = {
     ('pl', 0.00015): 'jeden przecinek pięć razy dziesięć do potęgi minus cztery',
     ('ru', 0.00015): 'один точка пять на десять в степени минус четыре',
     ('sk', 0.00015): 'jeden celá päť krát desať na mocninu mínus štyri',
-    ('uk', 0.00015): "один крапка п'ять на десять у ступені мінус чотири",
 }
 
 

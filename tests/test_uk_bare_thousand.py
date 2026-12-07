@@ -1,8 +1,7 @@
 import unittest
 
-from ovos_number_parser import extract_number
+from ovos_number_parser import extract_number, pronounce_number
 
-from ovos_number_parser.numbers_uk import pronounce_number_uk
 
 
 class TestUkrainianBareThousandAfterScale(unittest.TestCase):
@@ -23,7 +22,7 @@ class TestUkrainianBareThousandAfterScale(unittest.TestCase):
         for number in [1001710, 4001978, 7001935, -1001710, 1001000,
                        1000001, 1234567]:
             with self.subTest(number=number):
-                spoken = pronounce_number_uk(number)
+                spoken = pronounce_number(number, lang="uk")
                 self.assertEqual(extract_number(spoken, lang="uk"), number)
 
 
