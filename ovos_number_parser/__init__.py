@@ -19,7 +19,6 @@ from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
 from ovos_number_parser.numbers_az import pronounce_number_az, nice_number_az
 from ovos_number_parser.numbers_bg import pronounce_number_bg, nice_number_bg
-from ovos_number_parser.numbers_cs import pronounce_number_cs, pronounce_ordinal_cs, nice_number_cs
 from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
@@ -86,7 +85,6 @@ def _resolve_scale(lang: str,
 
 _NICE_NUMBER_FNS = {
     "ar": nice_number_ar, "az": nice_number_az, "bg": nice_number_bg,
-    "cs": nice_number_cs,
     "el": nice_number_el,
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
@@ -700,9 +698,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                    gender=gender)
     if lang2 == "bg":
         return pronounce_number_bg(number, places, short_scale, scientific, ordinals)
-    if lang2 == "cs":
-        return pronounce_number_cs(number, places, short_scale, scientific, ordinals,
-                                   gender=gender)
     if lang2 == "el":
         return pronounce_number_el(number, places, scientific, ordinals)
     if lang2 == "eu":
@@ -1080,8 +1075,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_sv(number)
     if lang2 == "gl":
         return GL.pronounce_ordinal(number, scale=scale, gender=gender)
-    if lang2 == "cs":
-        return pronounce_ordinal_cs(number, gender, short_scale=short_scale)
     if lang2 == "sk":
         return pronounce_ordinal_sk(number)
     if lang2 == "uk":

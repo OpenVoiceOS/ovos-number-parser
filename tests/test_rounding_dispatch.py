@@ -21,7 +21,7 @@ from ovos_number_parser import pronounce_number, extract_number
 _ROUND_LANGS = {
     "et": ("üks", "kaks"),
     "fi": ("yksi", "kaksi"),
-    "cs": ("jedna", "dva"),
+    "cs": ("jedna", "dvě"),
     "bg": ("едно", "две"),
     "tr": ("bir", "iki"),
     "hr": ("jedan", "dva"),

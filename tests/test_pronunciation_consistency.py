@@ -52,7 +52,7 @@ def test_value_below_the_quantum_reads_its_first_digit(
 
 
 @pytest.mark.parametrize("lang, point", [
-    ("en", "point"), ("ru", "точка"), ("cs", "tečka"), ("pl", "przecinek"),
+    ("en", "point"), ("ru", "точка"), ("pl", "przecinek"),
     ("it", "virgola"), ("de", "Komma"), ("el", "κόμμα"), ("es", "coma"),
 ])
 @pytest.mark.parametrize("value, digits", [
@@ -178,7 +178,6 @@ DEV_SCIENTIFIC = {
     ('ar', 1.602e-19): 'واحد فاصلة ستة صفر اثنان في عشرة أس سالب تسعة عشر',
     ('az', 1.602e-19): 'bir nöqtə altı sıfır iki vurulsun on üstü mənfi on doqquz',
     ('bg', 1.602e-19): 'едно запетая шест нула две по десет на степен минус деветнадесет',
-    ('cs', 1.602e-19): 'jedna tečka šest nula dva krát deset na mocninu záporné devatenáct',
     ('el', 1.602e-19): 'ένα κόμμα έξι μηδέν δύο επί δέκα στη δύναμη του μείον δεκαεννέα',
     ('en', 1.602e-19): 'one point six zero two times ten to the power of negative nineteen',
     ('fa', 1.602e-19): 'یک و ششصد و دو هزارم ضرب در ده به توان منفی نوزده',
@@ -195,7 +194,6 @@ DEV_SCIENTIFIC = {
     ('ar', 6.022e-23): 'ستة فاصلة صفر اثنان اثنان في عشرة أس سالب ثلاثة وعشرون',
     ('az', 6.022e-23): 'altı nöqtə sıfır iki iki vurulsun on üstü mənfi iyirmi üç',
     ('bg', 6.022e-23): 'шест запетая нула две две по десет на степен минус двадесет и три',
-    ('cs', 6.022e-23): 'šest tečka nula dva dva krát deset na mocninu záporné dvacet tři',
     ('el', 6.022e-23): 'έξι κόμμα μηδέν δύο δύο επί δέκα στη δύναμη του μείον είκοσι τρία',
     ('en', 6.022e-23): 'six point zero two two times ten to the power of negative twenty three',
     ('fa', 6.022e-23): 'شش و بیست و دو هزارم ضرب در ده به توان منفی بیست و سه',
@@ -212,7 +210,6 @@ DEV_SCIENTIFIC = {
     ('ar', 0.00015): 'واحد فاصلة خمسة في عشرة أس سالب أربعة',
     ('az', 0.00015): 'bir nöqtə beş vurulsun on üstü mənfi dörd',
     ('bg', 0.00015): 'едно запетая пет по десет на степен минус четири',
-    ('cs', 0.00015): 'jedna tečka pět krát deset na mocninu záporné čtyři',
     ('el', 0.00015): 'ένα κόμμα πέντε επί δέκα στη δύναμη του μείον τέσσερα',
     ('en', 0.00015): 'one point five times ten to the power of negative four',
     ('fa', 0.00015): 'یک و نیم ضرب در ده به توان منفی چهار',

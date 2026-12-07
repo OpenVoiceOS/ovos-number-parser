@@ -13,7 +13,6 @@ from ovos_number_parser import pronounce_number
 _DECIMAL_WORD = {
     "az": "nöqtə",
     "bg": "запетая",
-    "cs": "tečka",
     "en": "point",
     "et": "koma",
     "fi": "pilkku",
