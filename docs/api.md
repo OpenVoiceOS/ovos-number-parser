@@ -16,7 +16,7 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 20 of which have [no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 21 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
 The 40 languages with a writer module provide every public function. Where a
@@ -51,9 +51,9 @@ number is present. Test with `is not False` and not with truthiness, because a
 valid `0` or `0.0` is falsy.
 
 You can import the language-specific `*_<code>` writers, such as
-`pronounce_number_nl` and `nice_number_nl`, from the top-level package to skip
+`pronounce_number_fy` and `nice_number_fy`, from the top-level package to skip
 the dispatcher. `nice_number_<code>` formats a `float` as a mixed fraction with
-a spoken denominator. `nice_number_nl(5.5)` is `"5 en één half"`. It has no
+a spoken denominator. `nice_number_fy(5.5)` is `"5 en ien heal"`. It has no
 top-level dispatcher, so you reach it per language.
 
 ## `pronounce_number(number, lang, places=3, short_scale=None, scientific=False, ordinals=False, digits=None, gender=None, scale=None, case=None)`
@@ -244,7 +244,7 @@ the text intact.
 ## Readers backed by numtag
 
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
-[support table](languages.md#support-table) lists them, and 20 of them are
+[support table](languages.md#support-table) lists them, and 21 of them are
 [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 ```python

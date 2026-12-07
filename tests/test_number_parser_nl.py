@@ -13,7 +13,7 @@ class TestDutchPronounce(unittest.TestCase):
                 self.assertEqual(pronounce_number(number, lang="nl"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'min zeven', -42: 'min tweeënveertig', 2.5: 'twee komma vijf nul nul', 3.14: 'drie komma een vier nul', -3.5: 'min drie komma vijf nul nul', 0.5: 'nul komma vijf nul nul'}
+        expected = {-7: 'min zeven', -42: 'min tweeënveertig', 2.5: 'twee komma vijf', 3.14: 'drie komma een vier', -3.5: 'min drie komma vijf', 0.5: 'nul komma vijf'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="nl"), spoken)
