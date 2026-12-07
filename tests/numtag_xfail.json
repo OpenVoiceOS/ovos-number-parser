@@ -5268,5 +5268,8 @@
  },
  "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_a_trilliard_is_a_word": {
   "": "https://github.com/TigreGotico/numtag/issues/727"
+ },
+ "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_the_ordinal_of_a_trilliard": {
+  "": "https://github.com/TigreGotico/numtag/issues/727"
  }
 }

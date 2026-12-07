@@ -59,6 +59,14 @@ class TestDanishNumtagWriter(unittest.TestCase):
         # Den Danske Ordbog, «trilliard»: «(an)tallet 10 21 (et ettal efterfulgt af 21 nuller)»
         self.assertEqual(pronounce_number(10 ** 21, "da"), "en trilliard")
 
+    def test_the_ordinal_of_a_trilliard(self):
+        # inferred from Den Danske Ordbog «trilliard» and the -te ordinal of «milliard», «milliardte»
+        try:
+            ordinal = pronounce_ordinal(10 ** 21, "da")
+        except NotImplementedError as err:
+            self.fail(f"no ordinal: {err}")
+        self.assertEqual(ordinal, "trilliardte")
+
 
 if __name__ == "__main__":
     unittest.main()
