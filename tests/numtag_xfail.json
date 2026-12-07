@@ -670,7 +670,6 @@
  },
  "tests/test_scale_words.py::TestUkrainianScales::test_long_scale_powers": {
   "power=21": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=24": "https://github.com/TigreGotico/numtag/issues/161",
   "power=27": "https://github.com/TigreGotico/numtag/issues/161",
   "power=30": "https://github.com/TigreGotico/numtag/issues/161",
   "power=33": "https://github.com/TigreGotico/numtag/issues/161",
@@ -685,16 +684,10 @@
   "power=60": "https://github.com/TigreGotico/numtag/issues/161",
   "power=63": "https://github.com/TigreGotico/numtag/issues/161"
  },
- "tests/test_scale_words.py::TestUkrainianScales::test_round_trip": {
-  "value=10000000000000000, short_scale=True": "https://github.com/TigreGotico/numtag/issues/161",
-  "value=1234567890123456789, short_scale=True": "https://github.com/TigreGotico/numtag/issues/161",
-  "value=987654321987654321987, short_scale=True": "https://github.com/TigreGotico/numtag/issues/161"
- },
  "tests/test_scale_words.py::TestUkrainianScales::test_scale_is_decided_for_the_whole_text": {
   "": "https://github.com/TigreGotico/numtag/issues/161"
  },
  "tests/test_scale_words.py::TestUkrainianScales::test_short_scale_powers": {
-  "power=15": "https://github.com/TigreGotico/numtag/issues/161",
   "power=18": "https://github.com/TigreGotico/numtag/issues/161",
   "power=21": "https://github.com/TigreGotico/numtag/issues/161",
   "power=24": "https://github.com/TigreGotico/numtag/issues/161",

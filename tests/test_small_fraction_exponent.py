@@ -26,7 +26,7 @@ _DECIMAL_WORD = {
     "sk": "celá",
     "sl": "cela",
     "tr": "virgül",
-    "uk": "крапка",
+    "uk": "кома",
 }
 
 def _minus(lang):

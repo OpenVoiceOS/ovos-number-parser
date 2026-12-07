@@ -52,7 +52,8 @@ class TestSlavicCardinalGender(unittest.TestCase):
     def test_last_group_after_scale(self):
         self.assertEqual(pronounce_number(2001, "ru", gender=F),
                          "две тысячи одна")
-        self.assertEqual(pronounce_number(1002, "uk", gender=F), "тисяча дві")
+        # CLDR RBNF uk: "1000: <%spellout-cardinal-feminine< тисяча"
+        self.assertEqual(pronounce_number(1002, "uk", gender=F), "одна тисяча дві")
         self.assertEqual(pronounce_number(1002, "pl", gender=F), "tysiąc dwie")
 
     def test_polish_compound_keeps_jeden(self):
