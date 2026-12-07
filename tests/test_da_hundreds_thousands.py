@@ -43,7 +43,7 @@ class TestSplitAboveHundred(unittest.TestCase):
         (123, "hundrede og treogtyve"),
         (253, "to hundrede og treoghalvtreds"),
         (999, "ni hundrede og nioghalvfems"),
-        (5953, "fem tusinde ni hundrede og treoghalvtreds"),  # sproget.dk example
+        (5953, "fem tusind ni hundrede og treoghalvtreds"),  # RO: «tusind» is the alternative form of «tusinde»
     ]
 
     def test_split_forms(self):

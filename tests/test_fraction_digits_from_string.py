@@ -49,7 +49,7 @@ def test_neighbouring_decimals_read_differently(lang, low, high):
 @pytest.mark.parametrize("value,places,digits", _COMPOSED)
 def test_reading_is_whole_part_then_each_digit(lang, value, places, digits):
     whole = int(value.split(".")[0])
-    if lang == "de":
+    if lang in ("da", "de"):
         digits = digits.rstrip("0")  # numtag reads the digits a decimal has, with no padding zeros
     expected = pronounce_number(whole, lang) + " " + _tail(lang, digits)
     assert pronounce_number(float(value), lang, places=places) == expected

@@ -7,13 +7,18 @@ class TestDanishPronounce(unittest.TestCase):
     """Anchors for spoken Danish numbers."""
 
     def test_pronounce_number(self):
-        expected = {0: 'nul', 1: 'en', 2: 'to', 3: 'tre', 4: 'fire', 5: 'fem', 6: 'seks', 7: 'syv', 8: 'otte', 9: 'ni', 10: 'ti', 11: 'elleve', 12: 'tolv', 13: 'tretten', 14: 'fjorten', 15: 'femten', 16: 'seksten', 17: 'sytten', 18: 'atten', 19: 'nitten', 20: 'tyve', 21: 'enogtyve', 30: 'tredive', 42: 'toogfyrre', 50: 'halvtreds', 66: 'seksogtres', 70: 'halvfjerds', 80: 'firs', 90: 'halvfems', 99: 'nioghalvfems', 100: 'hundrede', 101: 'hundrede og en', 123: 'hundrede og treogtyve', 200: 'to hundrede', 500: 'fem hundrede', 999: 'ni hundrede og nioghalvfems', 1000: 'tusind', 2000: 'to tusinde', 2023: 'to tusinde og treogtyve', 1000000: 'en million', 2000000: 'to millioner'}
+        # «tusind» after a count: Retskrivningsordbogen lists «tusind» as the alternative form of
+        # «tusinde» («over tusind», «tusind gange»); Nyt fra Sprognævnet 1999/1: «2002 og 2064 som to
+        # tusind og to og to tusind og fireogtres»
+        expected = {0: 'nul', 1: 'en', 2: 'to', 3: 'tre', 4: 'fire', 5: 'fem', 6: 'seks', 7: 'syv', 8: 'otte', 9: 'ni', 10: 'ti', 11: 'elleve', 12: 'tolv', 13: 'tretten', 14: 'fjorten', 15: 'femten', 16: 'seksten', 17: 'sytten', 18: 'atten', 19: 'nitten', 20: 'tyve', 21: 'enogtyve', 30: 'tredive', 42: 'toogfyrre', 50: 'halvtreds', 66: 'seksogtres', 70: 'halvfjerds', 80: 'firs', 90: 'halvfems', 99: 'nioghalvfems', 100: 'hundrede', 101: 'hundrede og en', 123: 'hundrede og treogtyve', 200: 'to hundrede', 500: 'fem hundrede', 999: 'ni hundrede og nioghalvfems', 1000: 'tusind', 2000: 'to tusind', 2023: 'to tusind og treogtyve', 1000000: 'en million', 2000000: 'to millioner'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="da"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'minus syv', -42: 'minus toogfyrre', 2.5: 'to komma fem nul nul', 3.14: 'tre komma en fire nul', -3.5: 'minus tre komma fem nul nul', 0.5: 'nul komma fem nul nul'}
+        # Lex, «decimal»: «På dansk er det kutyme at udtale decimaler separat»; a native reader
+        # (andlo, text2spoken#709) reads 1,5 as «en komma fem», with no padding zeros
+        expected = {-7: 'minus syv', -42: 'minus toogfyrre', 2.5: 'to komma fem', 3.14: 'tre komma en fire', -3.5: 'minus tre komma fem', 0.5: 'nul komma fem'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="da"), spoken)

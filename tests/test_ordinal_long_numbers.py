@@ -13,7 +13,7 @@ LIMIT = {
     "nb": 10 ** 21,
     "nn": 10 ** 21,
     "hu": 10 ** 24,
-    "da": 10 ** 24,
+    "da": 10 ** 21,  # numtag stops before «trilliard» (test_da_numtag_writer.py)
     "de": 10 ** 24,
     "nl": 10 ** 24,
     "fy": 10 ** 24,

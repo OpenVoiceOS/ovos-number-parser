@@ -37,12 +37,14 @@ def _say(number, lang):
 class TestDanishZeroBeforeComma(unittest.TestCase):
 
     def test_zero_whole_part_is_spoken(self):
+        # Lex, «decimal»: «0,88 ikke "nul komma otteogfirs", men "nul komma otte otte"»; numtag reads
+        # the digits a decimal has
         expected = {
-            0.5: f"{_say(0, 'da')} komma fem nul nul",
-            -0.5: f"minus {_say(0, 'da')} komma fem nul nul",
-            0.05: f"{_say(0, 'da')} komma nul fem nul",
-            12.25: f"{_say(12, 'da')} komma to fem nul",
-            -3.75: f"{_say(-3, 'da')} komma syv fem nul",
+            0.5: f"{_say(0, 'da')} komma fem",
+            -0.5: f"minus {_say(0, 'da')} komma fem",
+            0.05: f"{_say(0, 'da')} komma nul fem",
+            12.25: f"{_say(12, 'da')} komma to fem",
+            -3.75: f"{_say(-3, 'da')} komma syv fem",
         }
         for number, spoken in expected.items():
             with self.subTest(number=number):
