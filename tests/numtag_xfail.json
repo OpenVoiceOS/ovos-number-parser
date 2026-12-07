@@ -5258,5 +5258,18 @@
  },
  "tests/test_de_numtag_writer.py::TestGermanNumtagWriter::test_a_count_before_millions_stays_ein": {
   "": "https://github.com/TigreGotico/numtag/issues/720"
+ },
+ "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_og_before_a_final_one_after_a_million": {
+  "": "https://github.com/TigreGotico/numtag/issues/726"
+ },
+ "tests/test_da_og_before_last_group.py::TestDanishOgBeforeLastGroup::test_cardinals": {
+  "value=1000001": "https://github.com/TigreGotico/numtag/issues/726",
+  "value=2000024": "https://github.com/TigreGotico/numtag/issues/726"
+ },
+ "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_a_trilliard_is_a_word": {
+  "": "https://github.com/TigreGotico/numtag/issues/727"
+ },
+ "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_the_ordinal_of_a_trilliard": {
+  "": "https://github.com/TigreGotico/numtag/issues/727"
  }
 }
