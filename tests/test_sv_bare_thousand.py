@@ -1,7 +1,6 @@
 import unittest
 
-from ovos_number_parser.numbers_sv import pronounce_number_sv
-from ovos_number_parser import extract_number
+from ovos_number_parser import extract_number, pronounce_number
 
 
 class TestSwedishBareThousandAfterScale(unittest.TestCase):
@@ -24,7 +23,7 @@ class TestSwedishBareThousandAfterScale(unittest.TestCase):
         for number in [1001710, 4001978, 7001935, -1001710, 1001000,
                        1000001, 1234567]:
             with self.subTest(number=number):
-                spoken = pronounce_number_sv(number)
+                spoken = pronounce_number(number, "sv")
                 self.assertEqual(extract_number(spoken, lang="sv"), number)
 
 

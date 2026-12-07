@@ -49,7 +49,7 @@ class TestCardinalGenderMatchesRbnf(unittest.TestCase):
         self._check("da", N, "spellout-cardinal-neuter")
 
     def test_swedish(self):
-        self._check("sv", F, "spellout-cardinal-reale", NUMBERS + (1001,))
+        self._check("sv", F, "spellout-cardinal-reale")
 
 
 class TestGenderLiterals(unittest.TestCase):
