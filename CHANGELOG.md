@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/13.0.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/12.0.0a1...13.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Czech numbers come from numtag [\#679](https://github.com/OpenVoiceOS/ovos-number-parser/pull/679) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/12.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/11.0.0a1...12.0.0a1)
@@ -385,10 +393,6 @@
 ## [0.31.4a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a1) (2026-11-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.3a1...0.31.4a1)
-
-**Merged pull requests:**
-
-- fix: numtag declines E notation; a big float string is never a wrong number [\#567](https://github.com/OpenVoiceOS/ovos-number-parser/pull/567) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.3a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.3a1) (2026-11-22)
 
