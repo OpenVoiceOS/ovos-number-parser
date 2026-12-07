@@ -23,7 +23,7 @@ class TestUkrainianNumtagWriter(unittest.TestCase):
         for number, spoken in [
                 (175, "сто сімдесят п’ять"),
                 (105272307, "сто п’ять мільйонів двісті сімдесят дві тисячі триста сім"),
-                (4300047000, "чотири мільярди триста мільйонів сорок сім тисяч"),
+                (4300047200, "чотири мільярди триста мільйонів сорок сім тисяч двісті"),
                 (720073240027, "сімсот двадцять мільярдів сімдесят три мільйони двісті сорок тисяч двадцять сім")]:
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, "uk"), _numtag_apostrophe(spoken))
@@ -40,7 +40,7 @@ class TestUkrainianNumtagWriter(unittest.TestCase):
         self.assertEqual(pronounce_number(1, "uk", gender=GrammaticalGender.NEUTRAL), "одне")
 
     def test_neuter_two_is_the_masculine_form(self):
-        # uk.wikipedia «Числівник»: «In modern Ukrainian the neuter of два is the masculine form»
+        # CLDR RBNF uk (Papers/Languages/Slavic/Ukrainian/numerals/scale/cldr_rbnf_uk_c32c5fa4.xml), %spellout-cardinal-neuter: «2: два;»
         self.assertEqual(pronounce_number(2, "uk", gender=GrammaticalGender.NEUTRAL), "два")
         self.assertEqual(pronounce_number(2, "uk", gender=GrammaticalGender.FEMININE), "дві")
 
