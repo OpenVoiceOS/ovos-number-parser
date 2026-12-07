@@ -5271,5 +5271,11 @@
  },
  "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_the_ordinal_of_a_trilliard": {
   "": "https://github.com/TigreGotico/numtag/issues/727"
+ },
+ "tests/test_sv_numtag_writer.py::TestSwedishNumtagWriter::test_a_triljard_is_a_word": {
+  "": "https://github.com/TigreGotico/numtag/issues/TBD-sv-triljard"
+ },
+ "tests/test_sv_numtag_writer.py::TestSwedishNumtagWriter::test_the_ordinal_of_a_triljard": {
+  "": "https://github.com/TigreGotico/numtag/issues/TBD-sv-triljard"
  }
 }

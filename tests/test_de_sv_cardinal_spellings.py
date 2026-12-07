@@ -19,12 +19,11 @@ class TestCardinalSpellings(unittest.TestCase):
         self.assertEqual(pronounce_number(1000000, "de"), "eine Million")
 
     def test_swedish_ett_joins_tusen(self):
-        # The trailing scale separator is intentional in this package.
-        self.assertEqual(pronounce_number(1000, "sv"), "ettusen ")
-        self.assertEqual(pronounce_number(31000, "sv"),
-                         "trettioettusen ")
-        self.assertEqual(pronounce_number(81000, "sv"),
-                         "\u00e5ttioettusen ")
+        # Myndigheternas skrivregler §12.1.2: "omkring tusen deltagare" and
+        # "tvåtusenfemhundratrettiofem kronor"; the compound is one word
+        self.assertEqual(pronounce_number(1000, "sv"), "tusen")
+        self.assertEqual(pronounce_number(31000, "sv"), "trettioettusen")
+        self.assertEqual(pronounce_number(81000, "sv"), "\u00e5ttioettusen")
 
 
 if __name__ == "__main__":

@@ -73,7 +73,7 @@ its first subtag, with regional forms where the language has them.
 | `sl` | Slovenian | yes | module | yes | yes | yes |
 | `sq` | Albanian | yes | unicode-rbnf | yes | no | no |
 | `sr` | Serbian | yes | unicode-rbnf | yes | yes | yes |
-| `sv` | Swedish | yes | module | yes | yes | yes |
+| `sv` | Swedish | yes | numtag | yes | yes | yes |
 | `tr` | Turkish | yes | numtag | yes | yes | yes |
 | `uk` | Ukrainian | yes | module | yes | yes | yes |
 | `zh` | Chinese | yes | unicode-rbnf | yes | yes | yes |
@@ -88,14 +88,14 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no writer for 21 of the 51 languages. The command prints
+This package has no writer for 22 of the 51 languages. The command prints
 them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['bn', 'ca', 'da', 'de', 'eo', 'es', 'hi', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'sq', 'sr', 'tr', 'zh']
+['bn', 'ca', 'da', 'de', 'eo', 'es', 'hi', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'sq', 'sr', 'sv', 'tr', 'zh']
 
 ```
 
@@ -111,8 +111,8 @@ The five reading functions read these languages.
 ```
 
 numtag answers `pronounce_number` and `pronounce_ordinal` for `bn`, `ca`, `da`, `de`, `es`, `hi`, `id`, `it`,
-`ms`, `mwr`, `ne`, `pl`, `pt`, `ro` and `tr`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
-unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too, and so does a Danish, German, Polish, Portuguese, Romanian or Turkish ordinal that numtag refuses (a fraction, and for Danish, German, Portuguese, Romanian and Turkish a value past the maximum, and for Romanian 0 and a negative number). Catalan, Danish, German, Spanish, Italian, Polish, Portuguese, Romanian and Turkish read
+`ms`, `mwr`, `ne`, `pl`, `pt`, `ro`, `sv` and `tr`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
+unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too, and so does a Danish, German, Polish, Portuguese, Romanian, Swedish or Turkish ordinal that numtag refuses (a fraction, and for Danish, German, Portuguese, Romanian, Swedish and Turkish a value past the maximum, and for Romanian 0 and a negative number). Catalan, Danish, German, Spanish, Italian, Polish, Portuguese, Romanian, Swedish and Turkish read
 a number past the numtag maximum in scientific form. unicode-rbnf answers
 `pronounce_number` for the other seven languages, and `pronounce_ordinal` for
 `eo`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover
