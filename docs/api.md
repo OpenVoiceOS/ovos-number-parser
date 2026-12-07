@@ -16,7 +16,7 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 23 of which have [no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 24 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
 The 40 languages with a writer module provide every public function. Where a
@@ -101,14 +101,14 @@ Convert a numeric value to its spoken form.
   The dispatcher passes `gender` to the writers of these languages: Arabic
   (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Hebrew (`he`), Italian
   (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese
-  (`pt`), Romanian (`ro`), Russian (`ru`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
+  (`pt`), Romanian (`ro`), Russian (`ru`), Slovenian (`sl`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
   with its Belgian and Swiss variants). The engines of `an`, `ast`,
   `gl`, `mwl` and `oc` receive it too. For Hebrew, `FEMININE` selects the
   feminine form and every other value selects the masculine form.
 
   The writers of Azerbaijani, Bulgarian, Greek, English, Basque, Estonian,
   Persian, Finnish, Frisian, Croatian, Hungarian, Indonesian, Dutch, Nynorsk,
-  Slovak, Slovenian, Turkish and Malay take no `gender`. A language with no
+  Slovak, Turkish and Malay take no `gender`. A language with no
   writer module passes `gender` to the Unicode RBNF rule set for that gender.
   A language with no such rule set uses its default form.
 
@@ -138,7 +138,7 @@ NotImplementedError: 'az' has no spoken ordinal for 1000000000000000000000000
 ```
 
 For some values the writer gives the cardinal word and not the ordinal. These
-are the Slovenian hundreds 200 to 900, Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
+are Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
 
 ## `pronounce_fraction(fraction_word, lang, scale=None)`
 
@@ -244,7 +244,7 @@ the text intact.
 ## Readers backed by numtag
 
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
-[support table](languages.md#support-table) lists them, and 23 of them are
+[support table](languages.md#support-table) lists them, and 24 of them are
 [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 ```python

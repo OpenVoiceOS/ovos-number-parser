@@ -23,10 +23,15 @@ _LANG_GENDERS = {
            GrammaticalGender.FEMININE: "feminine"},
     "sv": {**_GENDERS, GrammaticalGender.MASCULINE: None},
 }
+#: sl cardinals: onp's masculine is the bare counting form «ena», «dve», «tri», which numtag
+#: writes as the feminine; the masculine ordinal «prvi» is numtag's masculine
+_LANG_CARDINAL_GENDERS = {
+    "sl": {**_GENDERS, GrammaticalGender.MASCULINE: "feminine"},
+}
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"bn", "ca", "cs", "da", "de", "es", "hi", "id", "it", "ms", "mwr", "ne", "pl", "pt", "ro", "sv", "tr"})
+NUMTAG_WRITERS = frozenset({"bn", "ca", "cs", "da", "de", "es", "hi", "id", "it", "ms", "mwr", "ne", "pl", "pt", "ro", "sl", "sv", "tr"})
 
 #: the writers whose ordinal that numtag refuses has no unicode-rbnf reading either: unicode-rbnf
 #: gives id and ms «kenol» and «negatif ketiga» for 0 and -3, against the cardinals «nol» and «minus tiga»
@@ -54,7 +59,8 @@ def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool 
     ordinal that the language cannot write; the caller then reads the value
     its own way.
     """
-    genders = _LANG_GENDERS.get(lang.replace("_", "-").partition("-")[0].lower(), _GENDERS)
+    base = lang.replace("_", "-").partition("-")[0].lower()
+    genders = (not ordinal and _LANG_CARDINAL_GENDERS.get(base)) or _LANG_GENDERS.get(base, _GENDERS)
     try:
         return spell(_digit_string(value), lang,
                      form=SpokenForm.ORDINAL if ordinal else SpokenForm.CARDINAL,
