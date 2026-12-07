@@ -24,7 +24,7 @@ _DECIMAL_WORD = {
     "pl": "przecinek",
     "ru": "точка",
     "sk": "celá",
-    "sl": "celih",
+    "sl": "cela",
     "tr": "virgül",
     "uk": "крапка",
 }

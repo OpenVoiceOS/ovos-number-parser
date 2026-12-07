@@ -984,19 +984,6 @@
  "tests/test_number_parser_hr.py::TestCroatianOrdinals::test_the_thousandth_reads_back": {
   "": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559"
  },
- "tests/test_sl_edges.py::TestSlovenianCompoundOrdinals::test_round_hundreds_read_back": {
-  "n=200": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559",
-  "n=300": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559",
-  "n=400": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559",
-  "n=500": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559",
-  "n=600": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559",
-  "n=700": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559",
-  "n=800": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559",
-  "n=900": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559"
- },
- "tests/test_sl_edges.py::TestSlovenianCompoundOrdinals::test_the_millionth_reads_back": {
-  "": "https://github.com/TigreGotico/numtag/issues/264"
- },
  "tests/test_dispatch_fixes.py::TestDispatchFixes::test_nl_is_fractional_uses_dutch": {
   "case='is_fractional(\"derde\", \"nl\")'": "https://github.com/TigreGotico/numtag/issues/262",
   "case='is_fractional(\"kwart\", \"nl\")'": "https://github.com/TigreGotico/numtag/issues/262"
