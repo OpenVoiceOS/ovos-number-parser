@@ -5258,5 +5258,64 @@
  },
  "tests/test_de_numtag_writer.py::TestGermanNumtagWriter::test_a_count_before_millions_stays_ein": {
   "": "https://github.com/TigreGotico/numtag/issues/720"
+ },
+ "tests/test_nl_ordinals_and_duizend_spacing.py::TestGold::test_cardinals": {
+  "number=1001": "https://github.com/TigreGotico/numtag/issues/723"
+ },
+ "tests/test_nl_ordinals_and_duizend_spacing.py::TestGold::test_ordinals": {
+  "number=1001000000": "https://github.com/TigreGotico/numtag/issues/724"
+ },
+ "tests/test_nl_ordinals_and_duizend_spacing.py::TestSweep::test_cardinals_match_the_oracle": {
+  "number=1001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=2001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=3001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=8001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=10001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=11001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=20001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=21001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=30001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=100001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=101001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=108001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=200001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=300001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=999001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=1000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=1001001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=2000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=2002001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=3000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=3003001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=8000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=8008001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=10000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=10010001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=11000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=11011001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=20000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=20020001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=21000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=21021001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=30000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=100000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=100100001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=101000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=101101001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=108000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=108108001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=200000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=300000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=999000001": "https://github.com/TigreGotico/numtag/issues/723",
+  "number=999999001": "https://github.com/TigreGotico/numtag/issues/723"
+ },
+ "tests/test_number_parser_nl.py::TestDutchPronounce::test_pronounce_negative_and_decimal": {
+  "number=3.14": "https://github.com/TigreGotico/numtag/issues/723"
+ },
+ "tests/test_nl_numtag_writer.py::TestDutchNumtagWriter::test_een_takes_no_accent_where_the_article_cannot_stand": {
+  "": "https://github.com/TigreGotico/numtag/issues/723"
+ },
+ "tests/test_nl_numtag_writer.py::TestDutchNumtagWriter::test_an_ordinal_keeps_the_count_before_its_last_scale_word": {
+  "": "https://github.com/TigreGotico/numtag/issues/724"
  }
 }
