@@ -41,7 +41,6 @@ the Polish and Czech millions. Sources for the expected values:
 import unittest
 
 from ovos_number_parser import pronounce_number, pronounce_ordinal
-from ovos_number_parser.numbers_cs import pronounce_ordinal_cs
 from ovos_number_parser.util import GrammaticalGender, Scale
 
 F = GrammaticalGender.FEMININE
@@ -149,7 +148,7 @@ class TestOrdinalScaleWords(unittest.TestCase):
     def test_czech_scale(self):
         # Czech defaults to the long scale; an explicit scale reaches both
         # entry points alike
-        self.assertEqual(pronounce_ordinal_cs(2 * 10 ** 9), "dvoumiliardtý")
+        self.assertEqual(pronounce_ordinal(2 * 10 ** 9, "cs"), "dvoumiliardtý")
         for scale in Scale:
             with self.subTest(scale=scale):
                 self.assertEqual(
