@@ -1,5 +1,13 @@
 # Changelog
 
+## [16.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/16.0.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/15.0.0a1...16.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Ukrainian numbers come from numtag [\#685](https://github.com/OpenVoiceOS/ovos-number-parser/pull/685) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [15.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/15.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/14.0.0a1...15.0.0a1)
@@ -127,10 +135,6 @@
 **Breaking changes:**
 
 - refactor!: delete the deprecated shims, wrappers and dead tables [\#649](https://github.com/OpenVoiceOS/ovos-number-parser/pull/649) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
-**Closed issues:**
-
-- pronounce\_number\_ca warns with no removal version [\#573](https://github.com/OpenVoiceOS/ovos-number-parser/issues/573)
 
 ## [0.32.2a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.2a2) (2026-12-05)
 
@@ -388,7 +392,6 @@
 **Merged pull requests:**
 
 - docs: NUMTAG\_LANGS comment no longer promises numbers\_xx.py readers [\#575](https://github.com/OpenVoiceOS/ovos-number-parser/pull/575) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: strict xfails for the gl fraction warning and the ca removal version [\#574](https://github.com/OpenVoiceOS/ovos-number-parser/pull/574) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.4a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a2) (2026-11-24)
 
@@ -1060,11 +1063,11 @@
 
 ## [0.18.9a27](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a27) (2026-07-18)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a16...0.18.9a27)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a17...0.18.9a27)
 
-## [0.18.9a16](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a16) (2026-07-18)
+## [0.18.9a17](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a17) (2026-07-18)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a25...0.18.9a16)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a25...0.18.9a17)
 
 ## [0.18.9a25](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a25) (2026-07-18)
 
@@ -1096,15 +1099,15 @@
 
 ## [0.18.9a18](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a18) (2026-07-18)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a17...0.18.9a18)
-
-## [0.18.9a17](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a17) (2026-07-18)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a28...0.18.9a17)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a28...0.18.9a18)
 
 ## [0.18.9a28](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a28) (2026-07-18)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a15...0.18.9a28)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a16...0.18.9a28)
+
+## [0.18.9a16](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a16) (2026-07-18)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a15...0.18.9a16)
 
 ## [0.18.9a15](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a15) (2026-07-18)
 
