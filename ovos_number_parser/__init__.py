@@ -129,6 +129,10 @@ def _pronounce_fraction_generic(fraction_word: str, lang: str) -> str:
             if n1 != 1:
                 denom += "s"
         result = f"{pronounce_number(n1, lang)} {denom}"
+    elif lang2 == "bg" and n2 == 2 and n1 % 2:
+        # numtag refuses improper halves; the mixed reading agrees with "половина"
+        whole = pronounce_number(n1 // 2, lang, gender=GrammaticalGender.FEMININE)
+        result = f"{whole} и половина"
     else:
         nice_fn = _NICE_NUMBER_FNS.get(lang2) or \
             (nice_number_ar if _is_arabic(lang) else None)
