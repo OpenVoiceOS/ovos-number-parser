@@ -1,5 +1,13 @@
 # Changelog
 
+## [17.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.0.0a1) (2026-12-08)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/16.0.0a1...17.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Bulgarian numbers come from numtag [\#687](https://github.com/OpenVoiceOS/ovos-number-parser/pull/687) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [16.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/16.0.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/15.0.0a1...16.0.0a1)
@@ -377,10 +385,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a4...0.31.4a5)
 
-**Merged pull requests:**
-
-- test: strict xfail for the Croatian ordinal of 2000 [\#577](https://github.com/OpenVoiceOS/ovos-number-parser/pull/577) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.31.4a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a4) (2026-11-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a3...0.31.4a4)
@@ -388,10 +392,6 @@
 ## [0.31.4a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a3) (2026-11-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a2...0.31.4a3)
-
-**Merged pull requests:**
-
-- docs: NUMTAG\_LANGS comment no longer promises numbers\_xx.py readers [\#575](https://github.com/OpenVoiceOS/ovos-number-parser/pull/575) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.4a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a2) (2026-11-24)
 
