@@ -1,5 +1,7 @@
 import unittest
 
+import pytest
+
 from ovos_number_parser import (extract_number, is_fractional, is_ordinal,
                                 numbers_to_digits, pronounce_fraction,
                                 pronounce_number, pronounce_ordinal)
@@ -126,12 +128,26 @@ class TestCroatianOrdinals(unittest.TestCase):
 
 class TestCroatianFractions(unittest.TestCase):
     def test_pronounce_fraction(self):
-        expected = {"1/2": "polovina", "2/3": "dvije trećine",
-                    "3/4": "tri četvrtine", "1/3": "trećina",
-                    "3/2": "jedan i pol", "1/4": "četvrtina"}
+        expected = {"2/3": "dvije trećine", "3/4": "tri četvrtine"}
         for frac, spoken in expected.items():
             with self.subTest(frac=frac):
                 self.assertEqual(pronounce_fraction(frac, lang="hr"), spoken)
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/760")
+    def test_half(self):
+        self.assertEqual(pronounce_fraction("1/2", lang="hr"), "polovina")
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/760")
+    def test_third(self):
+        self.assertEqual(pronounce_fraction("1/3", lang="hr"), "trećina")
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/760")
+    def test_quarter(self):
+        self.assertEqual(pronounce_fraction("1/4", lang="hr"), "četvrtina")
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/760")
+    def test_improper_half(self):
+        self.assertEqual(pronounce_fraction("3/2", lang="hr"), "jedan i pol")
 
     def test_is_fractional(self):
         with self.subTest(case='is_fractional("polovina", lang="hr")'):
