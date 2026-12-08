@@ -359,8 +359,8 @@ The writing gaps are:
 
 - `pronounce_ordinal` gives a cardinal for Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-parser#559](https://github.com/OpenVoiceOS/ovos-number-parser/issues/559)).
 - The Ukrainian writer speaks the short scale only: with `Scale.LONG`, 10**12 is still «один трильйон».
-- The Bulgarian writer has no fraction words for a denominator from 11 to 20, or for a half with a numerator other than 1: `1/11` is «едно единайсети» and `3/2` is «три втори».
-- A Bulgarian ordinal with a count before its scale word is two words: 2000 is «две хиляден» and 10**7 is «десет милионен».
+- A Bulgarian ordinal with a count before its scale word is two words: 2000 is «две хиляден» and 10**7 is «десет милионен» ([numtag#758](https://github.com/TigreGotico/numtag/issues/758)).
+- With a feminine `gender`, a Bulgarian decimal puts the gender on the digits after the decimal mark: 3.142 is «три цяло и една четири две» ([numtag#759](https://github.com/TigreGotico/numtag/issues/759)).
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 - A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
 
