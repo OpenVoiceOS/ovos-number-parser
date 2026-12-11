@@ -1,6 +1,6 @@
 # Language notes
 <!-- agent-hint
-covers: the 51 languages that read through numtag, the 40 that have a writer module, how their codes route, and the rules of single languages
+covers: the 51 languages that read through numtag, the 39 that have a writer module, how their codes route, and the rules of single languages
 source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py, docs/support_table.py
 generated: the support table, by docs/support_table.py
 verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin && diff <(.venv/bin/python -I docs/support_table.py) <(sed -n '/^| Tag /,/^$/p' docs/languages.md | sed '$d')
@@ -69,7 +69,7 @@ its first subtag, with regional forms where the language has them.
 | `pl` | Polish | yes | numtag | yes | yes | yes |
 | `ro` | Romanian | yes | numtag | yes | yes | yes |
 | `ru` | Russian | yes | module | yes | yes | yes |
-| `sk` | Slovak | yes | module | yes | yes | yes |
+| `sk` | Slovak | yes | numtag | yes | yes | yes |
 | `sl` | Slovenian | yes | numtag | yes | yes | yes |
 | `sq` | Albanian | yes | unicode-rbnf | yes | no | no |
 | `sr` | Serbian | yes | unicode-rbnf | yes | yes | yes |
@@ -88,14 +88,14 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no writer for 26 of the 51 languages. The command prints
+This package has no writer for 27 of the 51 languages. The command prints
 them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['bg', 'bn', 'ca', 'cs', 'da', 'de', 'eo', 'es', 'hi', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
+['bg', 'bn', 'ca', 'cs', 'da', 'de', 'eo', 'es', 'hi', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
 
 ```
 
@@ -111,8 +111,8 @@ The five reading functions read these languages.
 ```
 
 numtag answers `pronounce_number` and `pronounce_ordinal` for `bg`, `bn`, `ca`, `cs`, `da`, `de`, `es`, `hi`, `id`, `it`,
-`ms`, `mwr`, `ne`, `pl`, `pt`, `ro`, `sl`, `sv`, `tr` and `uk`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
-unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too, and so does a Bulgarian ordinal that numtag refuses (0, a fraction, a value past the maximum), and so does a Czech, Danish, German, Polish, Portuguese, Romanian, Slovenian, Swedish, Turkish or Ukrainian ordinal that numtag refuses (a fraction, and for Czech, Danish, German, Portuguese, Romanian, Slovenian, Swedish, Turkish and Ukrainian a value past the maximum, and for Romanian 0 and a negative number). Bulgarian, Catalan, Czech, Danish, German, Spanish, Italian, Polish, Portuguese, Romanian, Slovenian, Swedish, Turkish and Ukrainian read
+`ms`, `mwr`, `ne`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `tr` and `uk`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
+unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too, and so does a Bulgarian ordinal that numtag refuses (0, a fraction, a value past the maximum), and so does a Czech, Danish, German, Polish, Portuguese, Romanian, Slovak, Slovenian, Swedish, Turkish or Ukrainian ordinal that numtag refuses (a fraction, and for Czech, Danish, German, Portuguese, Romanian, Slovak, Slovenian, Swedish, Turkish and Ukrainian a value past the maximum, and for Romanian 0 and a negative number). Bulgarian, Catalan, Czech, Danish, German, Spanish, Italian, Polish, Portuguese, Romanian, Slovak, Slovenian, Swedish, Turkish and Ukrainian read
 a number past the numtag maximum in scientific form. unicode-rbnf answers
 `pronounce_number` for the other seven languages, and `pronounce_ordinal` for
 `eo`, `ja`, `sr` and `zh` only. The [full function parity](#full-function-parity) does not cover
@@ -361,6 +361,9 @@ The writing gaps are:
 - The Ukrainian writer speaks the short scale only: with `Scale.LONG`, 10**12 is still «один трильйон».
 - A Bulgarian ordinal with a count before its scale word is two words: 2000 is «две хиляден» and 10**7 is «десет милионен» ([numtag#758](https://github.com/TigreGotico/numtag/issues/758)).
 - With a feminine `gender`, a Bulgarian decimal puts the gender on the digits after the decimal mark: 3.142 is «три цяло и една четири две» ([numtag#759](https://github.com/TigreGotico/numtag/issues/759)).
+- The Slovak writer has no scientific form ([numtag#799](https://github.com/TigreGotico/numtag/issues/799)) and no word from 10**18: 10**18 reads «jeden krát desať na mocninu osemnásť» ([numtag#800](https://github.com/TigreGotico/numtag/issues/800)).
+- The Slovak fraction writer has no part word for a denominator past 10 and no improper half: 1/11 is «jeden jedenásty» and 5/2 is «päť druhý» ([numtag#801](https://github.com/TigreGotico/numtag/issues/801)).
+- A Slovak ordinal with a count before a scale word is two words, with no source: 2000000 is «dva miliónty» and 5000000 is «päť miliónty», while 2000 is the one word «dvojtisíci» ([numtag#802](https://github.com/TigreGotico/numtag/issues/802)).
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 - A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
 
@@ -387,7 +390,7 @@ The writing gaps are:
 
 ## Full function parity
 
-Each of the 40 languages with a writer module provides every public function. Where a language
+Each of the 39 languages with a writer module provides every public function. Where a language
 has no hand-written implementation, a generic fallback fills in:
 
 - `pronounce_fraction` reuses the language's `nice_number` fraction wording (which carries its plural/declension rules) and spells out any digits. The Slavic languages use feminine numerators (`dvě třetiny`, `две трети`) and Hungarian its `két` allomorph. Denominators outside the language's fraction vocabulary fall back to "cardinal numerator + ordinal denominator".
@@ -400,7 +403,7 @@ has no hand-written implementation, a generic fallback fills in:
   `'eins mal zehn hoch einhundert'`.
 
 The parity guarantee is enforced by `tests/test_lang_parity.py`, which runs
-every public function against each of those 40 languages.
+every public function against each of those 39 languages.
 
 ---
 [← API reference](api.md) · [Home](index.md) · [Adding a language →](adding-a-language.md)

@@ -26,7 +26,7 @@ LANGS = ("an", "ar", "ast", "az", "bg", "ca", "cs", "da", "de", "el", "en",
 
 #: backends with a scientific mode of their own
 SCIENTIFIC_MODE = ("ar", "az", "cs", "el", "en", "fa", "he", "hr", "id",
-                   "it", "ms", "pl", "ru", "sk")
+                   "it", "ms", "pl", "ru")
 
 
 def _minus(lang):
@@ -187,7 +187,6 @@ DEV_SCIENTIFIC = {
     ('ms', 1.602e-19): 'satu perpuluhan enam sifar dua kali sepuluh pangkat minus sembilan belas',
     ('pl', 1.602e-19): 'jeden przecinek sześć zero dwa razy dziesięć do potęgi minus dziewiętnaście',
     ('ru', 1.602e-19): 'один точка шесть ноль два на десять в степени минус девятнадцать',
-    ('sk', 1.602e-19): 'jeden celá šesť nula dva krát desať na mocninu mínus devätnásť',
     ('ar', 6.022e-23): 'ستة فاصلة صفر اثنان اثنان في عشرة أس سالب ثلاثة وعشرون',
     ('az', 6.022e-23): 'altı nöqtə sıfır iki iki vurulsun on üstü mənfi iyirmi üç',
     ('el', 6.022e-23): 'έξι κόμμα μηδέν δύο δύο επί δέκα στη δύναμη του μείον είκοσι τρία',
@@ -200,7 +199,6 @@ DEV_SCIENTIFIC = {
     ('ms', 6.022e-23): 'enam perpuluhan sifar dua dua kali sepuluh pangkat minus dua puluh tiga',
     ('pl', 6.022e-23): 'sześć przecinek zero dwa dwa razy dziesięć do potęgi minus dwadzieścia trzy',
     ('ru', 6.022e-23): 'шесть точка ноль два два на десять в степени минус двадцать три',
-    ('sk', 6.022e-23): 'šesť celá nula dva dva krát desať na mocninu mínus dvadsaťtri',
     ('ar', 0.00015): 'واحد فاصلة خمسة في عشرة أس سالب أربعة',
     ('az', 0.00015): 'bir nöqtə beş vurulsun on üstü mənfi dörd',
     ('el', 0.00015): 'ένα κόμμα πέντε επί δέκα στη δύναμη του μείον τέσσερα',
@@ -213,7 +211,6 @@ DEV_SCIENTIFIC = {
     ('ms', 0.00015): 'satu perpuluhan lima kali sepuluh pangkat minus empat',
     ('pl', 0.00015): 'jeden przecinek pięć razy dziesięć do potęgi minus cztery',
     ('ru', 0.00015): 'один точка пять на десять в степени минус четыре',
-    ('sk', 0.00015): 'jeden celá päť krát desať na mocninu mínus štyri',
 }
 
 

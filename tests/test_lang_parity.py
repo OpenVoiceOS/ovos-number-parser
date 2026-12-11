@@ -101,7 +101,8 @@ class TestPronounceFractionAnchors(unittest.TestCase):
         "da": [("1/2", "en halv")],
         "nl": [("1/2", "een half"), ("2/3", "twee derde")],
         "eu": [("1/2", "erdi bat"), ("2/3", "bi heren")],
-        "fa": [("1/2", "یک دوم"), ("2/3", "دو سوم")],
+        # Mace 2003, Persian Grammar, p. 174: "half" is نیم; ordinals serve as fractions from سوم upwards
+        "fa": [("1/2", "نیم"), ("2/3", "دو سوم")],
         "ca": [("1/2", "un mig")],
         "az": [("1/2", "yarım"), ("2/3", "üçdə iki")],
         "pt": [("1/2", "um meio"), ("2/3", "dois terços")],
@@ -109,7 +110,8 @@ class TestPronounceFractionAnchors(unittest.TestCase):
                ("3/4", "trei sferturi"), ("1/4", "un sfert")],
         "an": [("1/2", "un meyo"), ("2/3", "dos tercios"),
                ("3/4", "tres cuartos")],
-        "fy": [("1/2", "ien heal")],
+        # Taalportaal, Frisian «Fractions»: "twa en in heal two and a half"
+        "fy": [("1/2", "in heal")],
     }
 
     def test_anchors(self):

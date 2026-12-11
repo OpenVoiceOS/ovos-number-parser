@@ -23,7 +23,7 @@ _DECIMAL_WORD = {
     "ms": "perpuluhan",
     "pl": "przecinek",
     "ru": "точка",
-    "sk": "celá",
+    "sk": "čiarka",
     "sl": "cela",
     "tr": "virgül",
     "uk": "кома",
