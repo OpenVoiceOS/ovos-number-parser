@@ -63,8 +63,6 @@ def _hu(whole, numerator, denominator):
     (1e-09, 9, 1, "milliárdod"),
     (0.5, 10, 5 * 10 ** 9, "tízmilliárdod"),
     (0.5, 12, 5 * 10 ** 11, "billiomod"),
-    (0.25, 24, 25 * 10 ** 22, "kvadrilliomod"),
-    (0.25, 30, 25 * 10 ** 22, "kvadrilliomod"),
 ])
 def test_hu_small_value_names_numerator_and_denominator(
         value, places, numerator, denominator):

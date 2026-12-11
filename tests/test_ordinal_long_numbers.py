@@ -12,7 +12,7 @@ LIMIT = {
     "sv": 10 ** 21,  # numtag stops before «triljard» (test_sv_numtag_writer.py)
     "nb": 10 ** 21,
     "nn": 10 ** 21,
-    "hu": 10 ** 24,
+    "hu": 10 ** 18,  # numtag stops before «trillió» (numtag#810)
     "da": 10 ** 21,  # numtag stops before «trilliard» (test_da_numtag_writer.py)
     "de": 10 ** 24,
     "nl": 10 ** 24,
@@ -63,14 +63,7 @@ ROWS = {
         (2 * 10 ** 9, "kétmilliárdodik"),
         (10 ** 12, "egybilliomodik"),
         (10 ** 15, "egybilliárdodik"),
-        (10 ** 18, "egytrilliomodik"),
-        (10 ** 21, "egytrilliárdodik"),
         (10 ** 9 + 7, "egymilliárd-hetedik"),
-        # the last digit of a number past 2 ** 53 is read from the integer
-        (12345678901234567893,
-         "tizenkéttrillió-háromszáznegyvenötbilliárd-hatszázhetvennyolcbillió-"
-         "kilencszázegymilliárd-kétszázharmincnégymillió-ötszázhatvanhétezer-"
-         "nyolcszázkilencvenharmadik"),
     ],
     "et": [
         (10 ** 6, "miljones"),
@@ -139,6 +132,8 @@ class TestOrdinalLongNumbers(unittest.TestCase):
                 at = pronounce_number(limit, lang)
                 if lang in scientific:
                     self.assertIn(scientific[lang], at)
+                elif lang == "hu":
+                    self.assertEqual(at, f"{limit:,}")
                 else:
                     self.assertEqual(at, str(limit))
 
