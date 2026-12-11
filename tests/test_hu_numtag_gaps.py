@@ -32,12 +32,16 @@ class TestHuNumtagGaps(unittest.TestCase):
 
 
 class TestHuOddHalves(unittest.TestCase):
-    """An improper half reads with «és fél» or «másfél», never as the ordinal «második»."""
+    """An improper half reads «másfél» or «<whole> és fél»."""
 
-    def test_odd_halves_are_not_ordinals(self):
-        for fraction in ("3/2", "5/2", "7/2", "9/2", "11/2"):
+    def test_odd_halves(self):
+        # Beszéd és szöveg prints «kettő és fél»
+        cases = {"3/2": "másfél", "5/2": "kettő és fél", "7/2": "három és fél",
+                 "9/2": "négy és fél", "11/2": "öt és fél", "199/2": "kilencvenkilenc és fél",
+                 "201/2": "száz és fél", "1001/2": "ötszáz és fél"}
+        for fraction, expected in cases.items():
             with self.subTest(fraction=fraction):
-                self.assertNotIn("második", pronounce_fraction(fraction, "hu"))
+                self.assertEqual(pronounce_fraction(fraction, "hu"), expected)
 
 
 class TestHuWritesBelowTenToThe18(unittest.TestCase):
