@@ -22,7 +22,7 @@ class TestSlovakPronounce(unittest.TestCase):
                     123: 'stodvadsaťtri', 200: 'dvesto', 500: 'päťsto',
                     999: 'deväťstodeväťdesiatdeväť', 1000: 'tisíc',
                     2000: 'dvetisíc', 2023: 'dvetisícdvadsaťtri',
-                    5000: 'päťtisíc', 1000000: 'milión',
+                    5000: 'päťtisíc', 1000000: 'jeden milión',
                     2000000: 'dva milióny', 5000000: 'päť miliónov'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
@@ -30,8 +30,8 @@ class TestSlovakPronounce(unittest.TestCase):
 
     def test_pronounce_negative_and_decimal(self):
         expected = {-7: 'mínus sedem', -42: 'mínus štyridsaťdva',
-                    2.5: 'dva celá päť', 3.14: 'tri celá jeden štyri',
-                    -3.5: 'mínus tri celá päť', 0.5: 'nula celá päť'}
+                    2.5: 'dva čiarka päť', 3.14: 'tri čiarka jeden štyri',
+                    -3.5: 'mínus tri čiarka päť', 0.5: 'nula čiarka päť'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="sk"), spoken)
@@ -47,12 +47,12 @@ class TestSlovakPronounce(unittest.TestCase):
             with self.subTest(number=number):
                 self.assertEqual(pronounce_ordinal(number, lang="sk"), spoken)
 
-    def test_invalid_ordinal_raises(self):
-        with self.assertRaises(ValueError):
-            pronounce_ordinal(0, lang="sk")
+    def test_zero_ordinal(self):
+        # Dvonč et al. 1966, p. 342: "Číslovky nultý, miliónty, miliardtý ..."
+        self.assertEqual(pronounce_ordinal(0, lang="sk"), "nultý")
 
     def test_pronounce_fraction(self):
-        expected = {"1/2": "polovica", "2/3": "dve tretiny",
+        expected = {"1/2": "jedna polovica", "2/3": "dve tretiny",
                     "3/4": "tri štvrtiny", "2/5": "dve pätiny"}
         for frac, spoken in expected.items():
             with self.subTest(frac=frac):
@@ -71,7 +71,7 @@ class TestSlovakExtract(unittest.TestCase):
                     123: 'sto dvadsaťtri', 200: 'dvesto', 500: 'päťsto',
                     999: 'deväťsto deväťdesiatdeväť', 1000: 'tisíc',
                     2000: 'dva tisíce', 2023: 'dva tisíce dvadsaťtri',
-                    5000: 'päť tisíc', 1000000: 'milión',
+                    5000: 'päť tisíc', 1000000: 'jeden milión',
                     2000000: 'dva milióny', 5000000: 'päť miliónov'}
         for number, spoken in expected.items():
             with self.subTest(spoken=spoken):
@@ -85,8 +85,8 @@ class TestSlovakExtract(unittest.TestCase):
 
     def test_extract_negative_and_decimal(self):
         expected = {-7: 'mínus sedem', -42: 'mínus štyridsaťdva',
-                    2.5: 'dva celá päť', 3.14: 'tri celá jeden štyri',
-                    -3.5: 'mínus tri celá päť', 0.5: 'nula celá päť',
+                    2.5: 'dva čiarka päť', 3.14: 'tri čiarka jeden štyri',
+                    -3.5: 'mínus tri čiarka päť', 0.5: 'nula čiarka päť',
                     5.2: 'päť celá dva'}
         for number, spoken in expected.items():
             with self.subTest(spoken=spoken):

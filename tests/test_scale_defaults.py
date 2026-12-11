@@ -25,7 +25,7 @@ class TestCanonicalScaleWords(unittest.TestCase):
         "gl": ("mil millóns", "un billón"),      # Galician
         "cs": ("jedna miliarda", "jeden bilion"),  # Czech
         "sl": ("milijarda", "bilijon"),          # Slovene
-        "sk": ("miliarda", "bilión"),            # Slovak
+        "sk": ("jedna miliarda", "jeden bilión"),            # Slovak
         "hr": ("milijarda", "bilijun"),          # Croatian
         "hu": ("egymilliárd", "egybillió"),      # Hungarian
         "pl": ("miliard", "bilion"),             # Polish
