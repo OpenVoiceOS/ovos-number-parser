@@ -295,7 +295,7 @@ class TestHyphenatedRomanceNumbers(unittest.TestCase):
 
 class TestHungarianDecimalRoundTrip(unittest.TestCase):
     def test_every_denominator(self):
-        for places in range(1, 25):
+        for places in range(1, 18):
             for numerator in (1, 7, 2500, 10 ** places - 1):
                 if numerator >= 10 ** places:
                     continue

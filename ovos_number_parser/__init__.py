@@ -28,7 +28,6 @@ from ovos_number_parser.numbers_fy import pronounce_number_fy, pronounce_ordinal
 from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_he import pronounce_number_he, pronounce_ordinal_he, nice_number_he
-from ovos_number_parser.numbers_hu import (pronounce_number_hu, pronounce_ordinal_hu, nice_number_hu, pronounce_scientific_hu)
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
 from ovos_number_parser.numbers_oc import OC
@@ -83,19 +82,16 @@ _NICE_NUMBER_FNS = {
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
     "he": nice_number_he, "hr": nice_number_hr,
-    "hu": nice_number_hu,
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
     "ru": nice_number_ru,
 }
 
-# fraction nouns take feminine numerals in the Slavic languages and the
-# "két" allomorph in Hungarian
+# fraction nouns take feminine numerals in the Slavic languages
 _FRACTION_NUMERATOR_OVERRIDES = {
     "ru": {1: "одна", 2: "две"},
     "cs": {1: "jedna", 2: "dvě"},
     "hr": {2: "dvije"},
-    "hu": {2: "két"},
 }
 
 
@@ -508,8 +504,6 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
     # the sign rides on the mantissa so each language speaks its own minus
     # word ("menos dois...") instead of an English prefix
     mantissa, exponent = scientific_parts(number, places)
-    if _base_lang(lang) == "hu" and exponent < 0:
-        return pronounce_scientific_hu(mantissa, exponent)
     mantissa_words = pronounce_number(mantissa, lang=lang, places=places)
     exponent_words = pronounce_number(exponent, lang=lang)
     connective = _SCIENTIFIC_WORDS.get("ar" if _is_arabic(lang) else _base_lang(lang),
@@ -710,8 +704,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                    feminine=gender is GrammaticalGender.FEMININE)
     if lang2 == "hr":
         return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
-    if lang2 == "hu":
-        return pronounce_number_hu(number, places, short_scale, scientific, ordinals)
     if lang2 == "kab":
         return pronounce_number_kab(number, places, ordinals, gender)
     if lang2 == "fy":
@@ -1040,8 +1032,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_el(number)
     if lang2 == "he":
         return pronounce_ordinal_he(number)
-    if lang2 == "hu":
-        return pronounce_ordinal_hu(number)
     if lang2 == "fy":
         return pronounce_ordinal_fy(number)
     if lang2 == "nn":

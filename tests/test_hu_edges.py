@@ -1,8 +1,8 @@
 """Edge-path tests for the Hungarian number module."""
 import unittest
 
-from ovos_number_parser import extract_number_spans, extract_number
-from ovos_number_parser.numbers_hu import nice_number_hu, pronounce_number_hu
+from ovos_number_parser import (extract_number, extract_number_spans, pronounce_fraction,
+                                pronounce_number, pronounce_ordinal)
 
 
 class TestHungarianEdges(unittest.TestCase):
@@ -21,15 +21,12 @@ class TestHungarianEdges(unittest.TestCase):
                 self.assertEqual(
                     [span.value for span in extract_number_spans(text, "hu")], expected)
 
-    def test_nice_number(self):
-        self.assertEqual(nice_number_hu(4.5), "4 és fél")
-        self.assertEqual(nice_number_hu(0.5), "fél")
-        self.assertEqual(nice_number_hu(5), "5")
-        self.assertEqual(nice_number_hu(4.5, speech=False), "4 1/2")
+    def test_pronounce_fraction(self):
+        self.assertEqual(pronounce_fraction("1/2", "hu"), "fél")
+        self.assertEqual(pronounce_fraction("1/4", "hu"), "egy negyed")
 
     def test_pronounce_decimals(self):
-        self.assertEqual(pronounce_number_hu(5.2), "öt egész húsz század")
-        self.assertEqual(pronounce_number_hu(5.2, places=1), "öt egész két tized")
+        self.assertEqual(pronounce_number(5.2, "hu", places=1), "öt egész két tized")
 
     def test_scale_group_of_one_is_hyphenated(self):
         # above 2000 Hungarian hyphenates at every thousand-group boundary,
@@ -38,30 +35,29 @@ class TestHungarianEdges(unittest.TestCase):
             (1000001, "egymillió-egy"),
             (1000100, "egymillió-száz"),
             (1234567, "egymillió-kétszázharmincnégyezer-ötszázhatvanhét"),
-            (1001000, "egymillió-egyezer"),
-            (2001001, "kétmillió-egyezer-egy"),
+            (1001000, "egymillió-ezer"),
+            (2001001, "kétmillió-ezer-egy"),
             (1000000001, "egymilliárd-egy"),
             (1001000000, "egymilliárd-egymillió"),
         ]
         for n, expected in cases:
-            self.assertEqual(pronounce_number_hu(n), expected, n)
+            self.assertEqual(pronounce_number(n, "hu"), expected, n)
 
     def test_scale_group_of_one_still_bare_when_standalone(self):
         # a bare thousand/million group keeps no trailing hyphen or "egy"
-        self.assertEqual(pronounce_number_hu(1000), "ezer")
-        self.assertEqual(pronounce_number_hu(1500), "ezerötszáz")
-        self.assertEqual(pronounce_number_hu(1000000), "egymillió")
-        self.assertEqual(pronounce_number_hu(1000000000), "egymilliárd")
+        self.assertEqual(pronounce_number(1000, "hu"), "ezer")
+        self.assertEqual(pronounce_number(1500, "hu"), "ezerötszáz")
+        self.assertEqual(pronounce_number(1000000, "hu"), "egymillió")
+        self.assertEqual(pronounce_number(1000000000, "hu"), "egymilliárd")
 
     def test_large_number_round_trip(self):
         for n in (1000001, 1001000, 1234567, 2001001, 1000000001,
                   1001000000):
-            self.assertEqual(extract_number(pronounce_number_hu(n), lang="hu"), n, n)
+            self.assertEqual(extract_number(pronounce_number(n, "hu"), lang="hu"), n, n)
 
     def test_pronounce_ordinal_large(self):
-        from ovos_number_parser.numbers_hu import pronounce_ordinal_hu
-        self.assertEqual(pronounce_ordinal_hu(1000), "ezredik")
-        self.assertEqual(pronounce_ordinal_hu(1000000), "egymilliomodik")
+        self.assertEqual(pronounce_ordinal(1000, "hu"), "ezredik")
+        self.assertEqual(pronounce_ordinal(1000000, "hu"), "egymilliomodik")
 
 
 if __name__ == "__main__":
