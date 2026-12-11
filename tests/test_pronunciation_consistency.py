@@ -119,7 +119,7 @@ def test_hu_call_rounds_half_up(value, numerator):
     assert pronounce_number(value, "hu", places=3) == _hu(0, numerator, "ezred")
 
 
-@pytest.mark.parametrize("lang", ("et", "fi", "fy"))
+@pytest.mark.parametrize("lang", ("fi", "fy"))
 def test_ordinal_flag_on_a_non_ordinal_value_returns_words(lang):
     assert pronounce_number(-2.0, lang, ordinals=True) == \
         _minus(lang) + pronounce_number(2, lang, ordinals=True)

@@ -1515,9 +1515,6 @@
  "tests/test_number_parser_es.py::TestSpanishFractions::test_capitalized_input_does_not_crash": {
   "case='is_fractional(\"Centésimo\", lang=\"es\")'": "https://github.com/TigreGotico/numtag/issues/262"
  },
- "tests/test_number_parser_et.py::TestExtractNumberEt::test_ordinal_roundtrip_sweep": {
-  "n=1000000": "https://github.com/TigreGotico/numtag/issues/264"
- },
  "tests/test_number_parser_eu.py::TestBasqueFractions::test_basic": {
   "case='is_fractional(\"ehunen\", lang=\"eu\")'": "https://github.com/TigreGotico/numtag/issues/262"
  },
