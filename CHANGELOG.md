@@ -1,5 +1,13 @@
 # Changelog
 
+## [17.2.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.2.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.1.0a1...17.2.0a1)
+
+**Merged pull requests:**
+
+- feat: speak Azerbaijani with numtag and delete numbers\_az [\#692](https://github.com/OpenVoiceOS/ovos-number-parser/pull/692) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [17.1.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.1.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.0.0a1...17.1.0a1)
@@ -380,10 +388,6 @@
 ## [0.31.4a7](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a7) (2026-11-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a6...0.31.4a7)
-
-**Merged pull requests:**
-
-- test: strict xfail for the gl ordinal warning [\#582](https://github.com/OpenVoiceOS/ovos-number-parser/pull/582) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.4a6](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a6) (2026-11-24)
 
