@@ -17,7 +17,6 @@ from unicode_rbnf import RbnfEngine, FormatPurpose
 from ovos_number_parser.numbers_ast import AST
 from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
-from ovos_number_parser.numbers_az import pronounce_number_az, nice_number_az
 from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
@@ -79,7 +78,7 @@ def _resolve_scale(lang: str,
 # --- generic language fallbacks -------------------------------------------
 
 _NICE_NUMBER_FNS = {
-    "ar": nice_number_ar, "az": nice_number_az,
+    "ar": nice_number_ar,
     "el": nice_number_el,
     "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
@@ -521,7 +520,7 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
 #: languages whose backend reads ``scientific=True`` in a scientific form of
 #: its own, keyed by bare language code; Arabic lects are matched by _is_arabic
 _SCIENTIFIC_MODE = frozenset({
-    "az", "cs", "el", "en", "fa", "he", "hr", "id", "it", "ms", "pl",
+    "cs", "el", "en", "fa", "he", "hr", "id", "it", "ms", "pl",
     "ru"})
 
 #: a value below the quantum whose first significant digit lies further right
@@ -684,8 +683,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return engine.pronounce_number(number, places, scale, ordinals, digits, gender)
     if lang2 == "en":
         return pronounce_number_en(number, places, short_scale, scientific, ordinals)
-    if lang2 == "az":
-        return pronounce_number_az(number, places, short_scale, scientific, ordinals)
     if _is_arabic(lang):
         # a lect's default register applies to cardinals; an ordinal takes
         # the oblique only when the caller asks for it
@@ -1022,10 +1019,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
     lang2 = _base_lang(lang)
     if lang2 in _ENGINES:
         return _ENGINES[lang2].pronounce_ordinal(number, scale=scale, gender=gender)
-    if lang2 == "az" and (isinstance(number, int) or number.is_integer()) \
-            and abs(number) < 10 ** 24:
-        # the Azerbaijani engine has no ordinal scale word from 10**24 up
-        return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
     if _is_arabic(lang):
         return pronounce_ordinal_ar(number, gender=gender, case=case)
     if lang2 == "et":

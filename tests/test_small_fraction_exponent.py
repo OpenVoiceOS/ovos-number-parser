@@ -11,7 +11,8 @@ from ovos_number_parser import pronounce_number
 
 #: the word each language speaks for the decimal separator after a zero
 _DECIMAL_WORD = {
-    "az": "nöqtə",
+    # az.wikipedia, "Say (qrammatika)": "iki tam onda beş (2,5)"
+    "az": "tam",
     "bg": "цяло и",
     "en": "point",
     "et": "koma",

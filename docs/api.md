@@ -16,10 +16,10 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 27 of which have [no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 28 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
-The 39 languages with a writer module provide every public function. Where a
+The 38 languages with a writer module provide every public function. Where a
 language has no hand-written writer, a generic fallback fills in, as
 [Full function parity](languages.md#full-function-parity) describes. The
 [support table](languages.md#support-table) lists each language.
@@ -124,16 +124,16 @@ A whole number past the largest scale compound a language uses is read in scient
 Spoken ordinal form (`1 -> "first"`). `short_scale`, `scale` and `case` work
 as in `pronounce_number`.
 
-English ordinals come from unicode-rbnf. So do French 0 and French values from 10**15. Unicode-rbnf has no ordinal for some large values, and the call raises `NotImplementedError` for them. This is the case for Azerbaijani from 10**24. Russian has none from 10**96 on its default short scale.
+English ordinals come from unicode-rbnf. So do French 0 and French values from 10**15. Unicode-rbnf has no ordinal for some large values, and the call raises `NotImplementedError` for them. This is the case for Azerbaijani from 10**18. Russian has none from 10**96 on its default short scale.
 
 ```python
 >>> pronounce_ordinal(21, "en"), pronounce_ordinal(70, "fr-BE")
 ('twenty-first', 'septantième')
 
->>> pronounce_ordinal(10**24, "az")
+>>> pronounce_ordinal(10**18, "az")
 Traceback (most recent call last):
     ...
-NotImplementedError: 'az' has no spoken ordinal for 1000000000000000000000000
+NotImplementedError: 'az' has no spoken ordinal for 1000000000000000000
 
 ```
 
@@ -244,7 +244,7 @@ the text intact.
 ## Readers backed by numtag
 
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
-[support table](languages.md#support-table) lists them, and 27 of them are
+[support table](languages.md#support-table) lists them, and 28 of them are
 [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 ```python
