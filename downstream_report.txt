@@ -39,7 +39,7 @@ ovos-number-parser==0.32.2a2
     ├── ovos-skill-hello-world==0.6.1a1 [requires: ovos-workshop>=0.0.15]
     ├── ovos_skill_homescreen==3.0.4a2 [requires: ovos-workshop>=8.0.0,<9.0.0]
     ├── ovos-skill-icanhazdadjokes==0.27.0a1 [requires: ovos-workshop>=8.0.0,<10.0.0]
-    ├── ovos-skill-ip==0.9.0a6 [requires: ovos-workshop>=0.0.12,<10.0.0]
+    ├── ovos-skill-ip==0.9.1a1 [requires: ovos-workshop>=0.0.12,<10.0.0]
     ├── ovos-skill-iss-location==0.8.1a1 [requires: ovos-workshop>=8.0.0,<10.0.0]
     ├── ovos-skill-laugh==2.1.1a1 [requires: ovos-workshop>=0.0.15,<10.0.0]
     ├── ovos-skill-local-media==0.2.16a1 [requires: ovos-workshop>=2.4.0,<10.0.0]
