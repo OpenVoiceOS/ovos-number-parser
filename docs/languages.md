@@ -363,6 +363,7 @@ The writing gaps are:
 - With a feminine `gender`, a Bulgarian decimal puts the gender on the digits after the decimal mark: 3.142 is «три цяло и една четири две» ([numtag#759](https://github.com/TigreGotico/numtag/issues/759)).
 - The Slovak writer has no scientific form ([numtag#799](https://github.com/TigreGotico/numtag/issues/799)) and no word from 10**18: 10**18 reads «jeden krát desať na mocninu osemnásť» ([numtag#800](https://github.com/TigreGotico/numtag/issues/800)).
 - The Slovak fraction writer has no part word for a denominator past 10 and no improper half: 1/11 is «jeden jedenásty» and 5/2 is «päť druhý» ([numtag#801](https://github.com/TigreGotico/numtag/issues/801)).
+- A Slovak ordinal with a count before a scale word is two words, with no source: 2000000 is «dva miliónty» and 5000000 is «päť miliónty», while 2000 is the one word «dvojtisíci» ([numtag#802](https://github.com/TigreGotico/numtag/issues/802)).
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 - A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
 

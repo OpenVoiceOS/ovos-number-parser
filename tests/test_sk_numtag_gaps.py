@@ -2,7 +2,7 @@ import unittest
 
 import pytest
 
-from ovos_number_parser import pronounce_fraction, pronounce_number
+from ovos_number_parser import pronounce_fraction, pronounce_number, pronounce_ordinal
 
 
 class TestSkNumtagGaps(unittest.TestCase):
@@ -22,6 +22,11 @@ class TestSkNumtagGaps(unittest.TestCase):
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/801")
     def test_improper_half(self):
         self.assertEqual(pronounce_fraction("5/2", "sk"), "dve a polovica")
+
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/802")
+    def test_count_before_scale_ordinal_is_one_word(self):
+        self.assertEqual(pronounce_ordinal(2000000, "sk"), "dvojmiliónty")
 
 
 if __name__ == "__main__":
