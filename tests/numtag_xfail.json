@@ -465,21 +465,6 @@
   "spoken='mənfi üç nöqtə beş'": "https://github.com/TigreGotico/numtag/issues/163",
   "spoken='sıfır nöqtə beş'": "https://github.com/TigreGotico/numtag/issues/163"
  },
- "tests/test_number_parser_az.py::TestAzerbaijaniExtract::test_extract_number": {
-  "spoken='iki min, iyirmi üç'": "https://github.com/TigreGotico/numtag/issues/157"
- },
- "tests/test_number_parser_az.py::TestAzerbaijaniRoundTrip::test_round_trip": {
-  "number=1001": "https://github.com/TigreGotico/numtag/issues/157",
-  "number=1234": "https://github.com/TigreGotico/numtag/issues/157",
-  "number=2023": "https://github.com/TigreGotico/numtag/issues/157",
-  "number=9999": "https://github.com/TigreGotico/numtag/issues/157"
- },
- "tests/test_number_parser_az.py::TestAzerbaijaniRoundTrip::test_round_trip_negative_and_decimal": {
-  "number=2.5": "https://github.com/TigreGotico/numtag/issues/163",
-  "number=3.14": "https://github.com/TigreGotico/numtag/issues/163",
-  "number=-3.5": "https://github.com/TigreGotico/numtag/issues/163",
-  "number=0.5": "https://github.com/TigreGotico/numtag/issues/163"
- },
  "tests/test_number_parser_ca.py::TestCatalanLongScale::test_round_trip_both_directions": {
   "scale=<Scale.SHORT: 'short'>, number=1000000000000": "https://github.com/TigreGotico/numtag/issues/705"
  },

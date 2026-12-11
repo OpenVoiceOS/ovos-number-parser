@@ -1,4 +1,4 @@
-"""Azerbaijani ordinals: the native engine, and pronounce_ordinal through it.
+"""Azerbaijani ordinals: numtag, and unicode-rbnf from 10^12.
 
 Expected values:
 
@@ -17,17 +17,15 @@ Expected values:
 - CLDR RBNF ``az`` spellout-ordinal: ``0: sıfırıncı;`` and
   ``100: ←%spellout-numbering← yüz→%%uncu2→;`` with ``%%uncu2`` giving
   "üncü" on a round hundred, so 200 is "iki yüzüncü".
-- The last word takes the suffix and the words before it stay cardinal, so a
-  scale word keeps its count when other words come before it: 1100 is "min,
-  yüzüncü" ("min, yüz" as a cardinal) and 10^12 + 10^6 is "bir trilyon, bir
-  milyonuncu" ("bir trilyon, bir milyon"). On the long scale the same
-  number is "bir milyard, bir milyonuncu" ("bir milyard, bir milyon").
-- Open: a bare round scale word drops its count ("milyonuncu" for 10^6,
-  "trilyonuncu" for 10^12), as dev's tests/test_number_parser_az.py
-  expects. No source here rules on "bir milyonuncu" against "milyonuncu".
-- From 10^24 up the engine has no ordinal scale word and falls back to a
-  scientific cardinal, so pronounce_ordinal raises NotImplementedError
-  there, as it did before the route.
+- The last word takes the suffix and the words before it stay cardinal, so 1100
+  is "min yüzüncü" ("min yüz" as a cardinal). The words stand apart with no
+  comma: az.wikipedia, "Say (qrammatika)", "yüz iyirmi beşinci". The numtag writer
+  covers up to 999999999999999999 and ignores the scale, so 10^12 + 10^6 is
+  "bir trilyon bir milyonuncu".
+- A bare round scale word takes its count: "bir milyonuncu" for 10^6. numtag
+  marks the form as having no saved source (CLDR 48 RBNF rendering of 1000000).
+- From 10^18 up no writer has an ordinal scale word, so pronounce_ordinal
+  raises NotImplementedError there.
 """
 import unittest
 
@@ -50,10 +48,10 @@ class TestAzerbaijaniOrdinals(unittest.TestCase):
         (200, "iki yüzüncü"),
         (500, "beş yüzüncü"),
         (900, "doqquz yüzüncü"),
-        (1100, "min, yüzüncü"),
-        (1500, "min, beş yüzüncü"),
+        (1100, "min yüzüncü"),
+        (1500, "min beş yüzüncü"),
         (2000, "iki mininci"),
-        (10 ** 12 + 10 ** 6, "bir trilyon, bir milyonuncu"),
+        (10 ** 12 + 10 ** 6, "bir trilyon bir milyonuncu"),
     ]
 
     def test_native_ordinal(self):
@@ -68,10 +66,10 @@ class TestAzerbaijaniOrdinals(unittest.TestCase):
                 self.assertEqual(pronounce_ordinal(number, "az"), expected)
 
     def test_long_scale_marks_only_the_last_group(self):
-        # 1000500: "bir milyon, beş yüz" as a cardinal
+        # 1000500: "bir milyon beş yüz" as a cardinal
         self.assertEqual(
             pronounce_number(1000500, "az", ordinals=True, scale=Scale.LONG),
-            "bir milyon, beş yüzüncü")
+            "bir milyon beş yüzüncü")
 
     def test_long_scale_keeps_the_count_before_the_last_group(self):
         # 10^12 + 10^6 on the long scale ends in "bir milyon" plus the
@@ -82,7 +80,7 @@ class TestAzerbaijaniOrdinals(unittest.TestCase):
                                          ordinals=True, scale=Scale.LONG),
                 lambda: pronounce_ordinal(10 ** 12 + 10 ** 6, "az",
                                           scale=Scale.LONG)):
-            self.assertTrue(call().endswith(", bir milyonuncu"), call())
+            self.assertTrue(call().endswith(" bir milyonuncu"), call())
 
     def test_no_ordinal_from_ten_to_the_24(self):
         for number in (10 ** 24, 10 ** 30, -10 ** 24):

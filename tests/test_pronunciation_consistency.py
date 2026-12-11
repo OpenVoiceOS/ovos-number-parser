@@ -25,7 +25,7 @@ LANGS = ("an", "ar", "ast", "az", "bg", "ca", "cs", "da", "de", "el", "en",
          "pt-BR", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "af", "ja")
 
 #: backends with a scientific mode of their own
-SCIENTIFIC_MODE = ("ar", "az", "cs", "el", "en", "fa", "he", "hr", "id",
+SCIENTIFIC_MODE = ("ar", "cs", "el", "en", "fa", "he", "hr", "id",
                    "it", "ms", "pl", "ru")
 
 
@@ -176,7 +176,6 @@ def test_scientific_flag_changes_the_reading_only_in_scientific_mode(lang):
 #: change, which read every mantissa digit
 DEV_SCIENTIFIC = {
     ('ar', 1.602e-19): 'واحد فاصلة ستة صفر اثنان في عشرة أس سالب تسعة عشر',
-    ('az', 1.602e-19): 'bir nöqtə altı sıfır iki vurulsun on üstü mənfi on doqquz',
     ('el', 1.602e-19): 'ένα κόμμα έξι μηδέν δύο επί δέκα στη δύναμη του μείον δεκαεννέα',
     ('en', 1.602e-19): 'one point six zero two times ten to the power of negative nineteen',
     ('fa', 1.602e-19): 'یک و ششصد و دو هزارم ضرب در ده به توان منفی نوزده',
@@ -188,7 +187,6 @@ DEV_SCIENTIFIC = {
     ('pl', 1.602e-19): 'jeden przecinek sześć zero dwa razy dziesięć do potęgi minus dziewiętnaście',
     ('ru', 1.602e-19): 'один точка шесть ноль два на десять в степени минус девятнадцать',
     ('ar', 6.022e-23): 'ستة فاصلة صفر اثنان اثنان في عشرة أس سالب ثلاثة وعشرون',
-    ('az', 6.022e-23): 'altı nöqtə sıfır iki iki vurulsun on üstü mənfi iyirmi üç',
     ('el', 6.022e-23): 'έξι κόμμα μηδέν δύο δύο επί δέκα στη δύναμη του μείον είκοσι τρία',
     ('en', 6.022e-23): 'six point zero two two times ten to the power of negative twenty three',
     ('fa', 6.022e-23): 'شش و بیست و دو هزارم ضرب در ده به توان منفی بیست و سه',
@@ -200,7 +198,6 @@ DEV_SCIENTIFIC = {
     ('pl', 6.022e-23): 'sześć przecinek zero dwa dwa razy dziesięć do potęgi minus dwadzieścia trzy',
     ('ru', 6.022e-23): 'шесть точка ноль два два на десять в степени минус двадцать три',
     ('ar', 0.00015): 'واحد فاصلة خمسة في عشرة أس سالب أربعة',
-    ('az', 0.00015): 'bir nöqtə beş vurulsun on üstü mənfi dörd',
     ('el', 0.00015): 'ένα κόμμα πέντε επί δέκα στη δύναμη του μείον τέσσερα',
     ('en', 0.00015): 'one point five times ten to the power of negative four',
     ('fa', 0.00015): 'یک و نیم ضرب در ده به توان منفی چهار',
