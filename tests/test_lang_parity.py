@@ -110,7 +110,8 @@ class TestPronounceFractionAnchors(unittest.TestCase):
                ("3/4", "trei sferturi"), ("1/4", "un sfert")],
         "an": [("1/2", "un meyo"), ("2/3", "dos tercios"),
                ("3/4", "tres cuartos")],
-        "fy": [("1/2", "ien heal")],
+        # Taalportaal, Frisian «Fractions»: "twa en in heal two and a half"
+        "fy": [("1/2", "in heal")],
     }
 
     def test_anchors(self):
