@@ -3,7 +3,7 @@ import unittest
 
 import pytest
 
-from ovos_number_parser import pronounce_number, pronounce_ordinal
+from ovos_number_parser import pronounce_fraction, pronounce_number, pronounce_ordinal
 
 
 class TestHuNumtagGaps(unittest.TestCase):
@@ -31,6 +31,15 @@ class TestHuNumtagGaps(unittest.TestCase):
         self.assertNotIn("times", pronounce_number(5e-324, "hu"))
 
 
+class TestHuOddHalves(unittest.TestCase):
+    """An improper half reads with «és fél» or «másfél», never as the ordinal «második»."""
+
+    def test_odd_halves_are_not_ordinals(self):
+        for fraction in ("3/2", "5/2", "7/2", "9/2", "11/2"):
+            with self.subTest(fraction=fraction):
+                self.assertNotIn("második", pronounce_fraction(fraction, "hu"))
+
+
 class TestHuWritesBelowTenToThe18(unittest.TestCase):
     """Values that the numtag 4.14.1a1 writer owns, spelt by hand from the digit groups."""
 
@@ -48,7 +57,6 @@ class TestHuWritesBelowTenToThe18(unittest.TestCase):
         self.assertEqual(pronounce_ordinal(10 ** 15, "hu"), "egybilliárdodik")
 
     def test_part_words_past_ten(self):
-        from ovos_number_parser import pronounce_fraction
         self.assertEqual(pronounce_fraction("1/11", "hu"), "egy tizenegyed")
         self.assertEqual(pronounce_fraction("11/20", "hu"), "tizenegy huszad")
         self.assertEqual(pronounce_fraction("1/21", "hu"), "egy huszonegyed")
