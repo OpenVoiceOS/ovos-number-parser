@@ -13,8 +13,8 @@ class TestAzerbaijaniPronounce(unittest.TestCase):
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="az"), spoken)
 
-    def test_pronounce_negative(self):
-        expected = {-7: 'mənfi yeddi', -42: 'mənfi qırx iki'}
+    def test_pronounce_negative_and_decimal(self):
+        expected = {-7: 'mənfi yeddi', -42: 'mənfi qırx iki', 2.5: 'iki tam beş', 3.14: 'üç tam bir dörd', -3.5: 'mənfi üç tam beş', 0.5: 'sıfır tam beş'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="az"), spoken)

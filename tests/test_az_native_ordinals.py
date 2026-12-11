@@ -20,11 +20,11 @@ Expected values:
 - The last word takes the suffix and the words before it stay cardinal, so 1100
   is "min yüzüncü" ("min yüz" as a cardinal). The words stand apart with no
   comma: az.wikipedia, "Say (qrammatika)", "yüz iyirmi beşinci". The numtag writer
-  covers up to 999999999999 and ignores the scale; from 10^12 unicode-rbnf
-  writes the value, so 10^12 + 10^6 is "bir trilyon bir milyonuncu".
+  covers up to 999999999999999999 and ignores the scale, so 10^12 + 10^6 is
+  "bir trilyon bir milyonuncu".
 - A bare round scale word takes its count: "bir milyonuncu" for 10^6. numtag
   marks the form as having no saved source (CLDR 48 RBNF rendering of 1000000).
-- From 10^24 up unicode-rbnf has no ordinal scale word, so pronounce_ordinal
+- From 10^18 up no writer has an ordinal scale word, so pronounce_ordinal
   raises NotImplementedError there.
 """
 import unittest
