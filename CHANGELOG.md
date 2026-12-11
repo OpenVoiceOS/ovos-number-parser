@@ -1,5 +1,13 @@
 # Changelog
 
+## [17.1.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.1.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.0.0a1...17.1.0a1)
+
+**Merged pull requests:**
+
+- feat: speak Slovak with numtag and delete numbers\_sk [\#689](https://github.com/OpenVoiceOS/ovos-number-parser/pull/689) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [17.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.0.0a1) (2026-12-08)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/16.0.0a1...17.0.0a1)
