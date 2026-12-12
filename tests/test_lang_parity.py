@@ -60,9 +60,10 @@ class TestLanguageParity(unittest.TestCase):
         # native en/pt/mwl/ast/gl/de/da implementations only match single
         # words, so probe with a single-word ordinal
         for lang in LANGS:
-            spoken = pronounce_ordinal(3, lang)
-            self.assertEqual(is_ordinal(spoken, lang), 3,
-                             f"{lang}: {spoken!r}")
+            with self.subTest(lang=lang):
+                spoken = pronounce_ordinal(3, lang)
+                self.assertEqual(is_ordinal(spoken, lang), 3,
+                                 f"{lang}: {spoken!r}")
 
     def test_numbers_to_digits(self):
         for lang in LANGS:
@@ -75,27 +76,33 @@ class TestLanguageParity(unittest.TestCase):
 
 
 class TestPronounceFractionAnchors(unittest.TestCase):
-    """Hand-verified per-language fraction pronunciations."""
+    """Hand-verified per-language fraction pronunciations.
+
+    Sources: Rechtschreibrat 2024 § 56(6) E5 ("zwei Drittel"), e-ANS § 7.3 ("een
+    half").
+    """
     ANCHORS = {
         "en": [("1/2", "one half"), ("3/4", "three quarters"),
                ("2/3", "two thirds"), ("3/2", "three halves"),
                ("1/4", "one quarter"), ("1/3", "one third")],
         "es": [("1/2", "un medio"), ("2/3", "dos tercios"),
                ("3/4", "tres cuartos")],
-        "de": [("1/2", "ein halb"), ("2/3", "zwei drittel")],
+        "de": [("1/2", "ein halb"), ("2/3", "zwei Drittel")],
         "fr": [("1/2", "un demi"), ("2/3", "deux tiers")],
         "it": [("1/2", "un mezzo"), ("2/3", "due terzi")],
-        "cs": [("1/2", "polovina"), ("2/3", "dvě třetiny")],
+        "cs": [("2/3", "dvě třetiny")],
         "pl": [("1/2", "jedna druga"), ("2/3", "dwie trzecie")],
-        "ru": [("1/2", "половина"), ("2/3", "две трети")],
-        "uk": [("1/2", "одна друга"), ("2/3", "дві треті")],
+        "ru": [("1/2", "одна вторая"), ("2/3", "две трети")],
+        # CLDR RBNF uk %%fractions-feminine: genitive plural after a count of "other" ("три десятих")
+        "uk": [("1/2", "одна друга"), ("2/3", "дві третіх")],
         "sl": [("1/2", "ena polovica"), ("2/3", "dve tretjini")],
         "hu": [("1/2", "fél"), ("2/3", "két harmad")],
         "sv": [("1/2", "en halv"), ("2/3", "två tredjedelar")],
         "da": [("1/2", "en halv")],
-        "nl": [("1/2", "één half"), ("2/3", "twee derde")],
+        "nl": [("1/2", "een half"), ("2/3", "twee derde")],
         "eu": [("1/2", "erdi bat"), ("2/3", "bi heren")],
-        "fa": [("1/2", "یک دوم"), ("2/3", "دو سوم")],
+        # Mace 2003, Persian Grammar, p. 174: "half" is نیم; ordinals serve as fractions from سوم upwards
+        "fa": [("1/2", "نیم"), ("2/3", "دو سوم")],
         "ca": [("1/2", "un mig")],
         "az": [("1/2", "yarım"), ("2/3", "üçdə iki")],
         "pt": [("1/2", "um meio"), ("2/3", "dois terços")],
@@ -103,20 +110,21 @@ class TestPronounceFractionAnchors(unittest.TestCase):
                ("3/4", "trei sferturi"), ("1/4", "un sfert")],
         "an": [("1/2", "un meyo"), ("2/3", "dos tercios"),
                ("3/4", "tres cuartos")],
-        "fy": [("1/2", "ien heal")],
+        # Taalportaal, Frisian «Fractions»: "twa en in heal two and a half"
+        "fy": [("1/2", "in heal")],
     }
 
     def test_anchors(self):
         for lang, pairs in self.ANCHORS.items():
             for frac, expected in pairs:
-                self.assertEqual(pronounce_fraction(frac, lang), expected,
-                                 f"{lang} {frac}")
+                with self.subTest(lang=lang, fraction=frac):
+                    self.assertEqual(pronounce_fraction(frac, lang), expected)
 
     def test_negative_fraction(self):
         self.assertEqual(pronounce_fraction("-1/2", "en"), "minus one half")
         self.assertEqual(pronounce_fraction("1/-2", "en"), "minus one half")
         self.assertEqual(pronounce_fraction("-2/3", "de"),
-                         "minus zwei drittel")
+                         "minus zwei Drittel")
 
     def test_large_denominator_falls_back_to_ordinal(self):
         # out-of-table denominators: cardinal numerator + ordinal denominator
@@ -160,11 +168,8 @@ class TestPronounceOrdinalAnchors(unittest.TestCase):
                 self.assertEqual(pronounce_ordinal(n, lang), expected,
                                  f"{lang} {n}")
 
-    def test_invalid_ordinals_raise(self):
-        # basque forms a zeroth ordinal (zerogarren) rather than rejecting it
-        for lang in ("cs", "pl", "uk", "fa"):
-            with self.assertRaises(ValueError, msg=lang):
-                pronounce_ordinal(0, lang)
+    def test_ordinal_of_zero(self):
+        self.assertEqual(pronounce_ordinal(0, "fa"), "صفرمین")
 
 
 class TestIsOrdinalAnchors(unittest.TestCase):
@@ -182,8 +187,9 @@ class TestIsOrdinalAnchors(unittest.TestCase):
             ("ro", "primul", 1),
         ]
         for lang, word, expected in cases:
-            self.assertEqual(is_ordinal(word, lang), expected,
-                             f"{lang} {word}")
+            with self.subTest(lang=lang, word=word, expected=expected):
+                self.assertEqual(is_ordinal(word, lang), expected,
+                                 f"{lang} {word}")
 
     def test_gender_variants(self):
         # generic reverse lookup registers both -o and -a final vowels

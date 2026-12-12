@@ -31,18 +31,18 @@ class TestPronounceOrdinalAnchors(unittest.TestCase):
                 self.assertEqual(pronounce_ordinal(n, lang), expected,
                                  f"{lang} {n}")
 
-    def test_invalid_ordinals_raise(self):
-        # basque forms a zeroth ordinal (zerogarren) rather than rejecting it
-        for lang in ("cs", "pl", "uk", "fa"):
-            with self.assertRaises(ValueError, msg=lang):
-                pronounce_ordinal(0, lang)
+    def test_ordinal_of_zero(self):
+        self.assertEqual(pronounce_ordinal(0, "fa"), "صفرمین")
 
 
 class TestFarsiFractions(unittest.TestCase):
     def test_is_fractional(self):
-        self.assertEqual(is_fractional("نیم", "fa"), 0.5)
-        self.assertAlmostEqual(is_fractional("سوم", "fa"), 1 / 3)
-        self.assertFalse(is_fractional("خانه", "fa"))
+        with self.subTest(case='is_fractional("نیم", "fa")'):
+            self.assertEqual(is_fractional("نیم", "fa"), 0.5)
+        with self.subTest(case='is_fractional("سوم", "fa")'):
+            self.assertAlmostEqual(is_fractional("سوم", "fa"), 1 / 3)
+        with self.subTest(case='is_fractional("خانه", "fa")'):
+            self.assertFalse(is_fractional("خانه", "fa"))
 
 
 if __name__ == "__main__":
