@@ -77,6 +77,20 @@ class TestFractionsNumtagRefuses(unittest.TestCase):
             with self.subTest(fraction=fraction):
                 self.assertReadsBack(fraction, "he")
 
+    def test_a_large_numerator_keeps_its_digits(self):
+        # the reader returns a float, so the words are compared with the integer reading
+        whole = pronounce_number(41152263004115226, "he")
+        self.assertEqual(pronounce_fraction("123456789012345679/3", "he"), whole + " נקודה שלוש שלוש שלוש")
+        self.assertEqual(pronounce_fraction("-123456789012345679/3", "he"),
+                         "מינוס " + whole + " נקודה שלוש שלוש שלוש")
+
+    def test_a_remainder_that_rounds_up_carries_into_the_whole_part(self):
+        # 1999.9997 rounds to 2000.000: no decimal tail, and the whole part is 2000
+        self.assertEqual(pronounce_fraction("19999997/10000", "sk"), pronounce_number(2000, "sk"))
+
+    def test_persian_keeps_cardinal_and_ordinal_from_a_denominator_of_11(self):
+        self.assertEqual(pronounce_fraction("1/11", "fa"), "یک یازدهم")
+
     def test_he_large_odd_halves_keep_their_value(self):
         for fraction, value in (("2001/2", 1000.5), ("10001/2", 5000.5),
                                 ("-2001/2", -1000.5), ("1000000000001/2", 500000000000.5)):
@@ -127,3 +141,14 @@ class TestFractionWordsThatReadBackWrong(unittest.TestCase):
     def test_id_and_ms_2001_over_2(self):
         self.assertReadsBack("2001/2", "id")
         self.assertReadsBack("2001/2", "ms")
+
+
+class TestFractionGapsOfPersianAndUkrainian(unittest.TestCase):
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/841")
+    def test_fa_numtag_spells_one_eleventh(self):
+        import numtag
+        self.assertEqual(numtag.spell("1/11", "fa")[0].text, "یک یازدهم")
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/842")
+    def test_uk_decimal_with_a_zero_whole_part_reads_back(self):
+        self.assertAlmostEqual(extract_number("нуль кома нуль чотири вісім", "uk"), 0.048, delta=0.0005)

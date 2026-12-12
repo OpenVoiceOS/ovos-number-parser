@@ -92,20 +92,34 @@ _FRACTION_NUMERATOR_OVERRIDES = {
 }
 
 
-def _decimal_fraction(n1: int, n2: int, lang: str) -> str:
+#: numtag languages whose "cardinal numerator + ordinal denominator" reads as the fraction
+#: («یک یازدهم» is 1/11 in Persian), so they keep it for a denominator of 11 or more that numtag refuses
+_CARDINAL_ORDINAL_FRACTION = frozenset({"fa"})
+
+
+def _decimal_fraction(n1: int, n2: int, lang: str) -> Optional[str]:
     """Reading of a fraction that numtag refuses: never a wrong value.
 
-    An odd half reads the whole part and the tail of 0.5; any other fraction
-    reads its value as a decimal rounded to three places.
+    The whole part reads as an integer and the remainder as three decimal
+    places, so a large numerator keeps its digits. None where the language
+    composes cardinal and ordinal itself.
     """
     if n1 // n2 >= 10 ** 18:
         raise NotImplementedError(f"{n1}/{n2} is past the numtag maximum")
-    if n2 == 2 and n1 % 2:
-        tail = pronounce_number(0.5, lang).partition(" ")[2]
-        return f"{pronounce_number(n1 // 2, lang)} {tail}"
-    if n1 and n1 * 2000 < n2:
-        raise NotImplementedError(f"{n1}/{n2} is below the three decimal places")
-    return pronounce_number(Decimal(n1) / Decimal(n2), lang, places=3)
+    if n2 >= 11 and _base_lang(lang) in _CARDINAL_ORDINAL_FRACTION:
+        return None
+    whole, remainder = divmod(n1, n2)
+    tail = (Decimal(remainder) / Decimal(n2)).quantize(Decimal("0.001"), ROUND_HALF_UP)
+    if tail == 1:
+        whole, tail = whole + 1, Decimal(0)
+    if not tail:
+        if not whole:
+            raise NotImplementedError(f"{n1}/{n2} is below the three decimal places")
+        return pronounce_number(whole, lang)
+    decimal = pronounce_number(tail, lang, places=3)
+    if not whole:
+        return decimal
+    return f"{pronounce_number(whole, lang)} {decimal.partition(' ')[2]}"
 
 
 def _pronounce_fraction_generic(fraction_word: str, lang: str) -> str:
