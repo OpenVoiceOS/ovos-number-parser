@@ -18,7 +18,6 @@ from unicode_rbnf.engine import DEFAULT_TOLERANCE
 from ovos_number_parser.numbers_ast import AST
 from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
-from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
 from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
@@ -700,8 +699,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
     engine = _NUMBER_ENGINES.get(lang2)
     if engine:
         return engine.pronounce_number(number, places, scale, ordinals, digits, gender)
-    if lang2 == "en":
-        return pronounce_number_en(number, places, short_scale, scientific, ordinals)
     if _is_arabic(lang):
         # a lect's default register applies to cardinals; an ordinal takes
         # the oblique only when the caller asks for it
