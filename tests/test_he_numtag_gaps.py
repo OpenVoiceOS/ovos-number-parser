@@ -101,3 +101,29 @@ class TestFractionsNumtagRefuses(unittest.TestCase):
                 with self.subTest(lang=lang, fraction=fraction), \
                         self.assertRaises(NotImplementedError):
                     pronounce_fraction(fraction, lang)
+
+
+class TestFractionWordsThatReadBackWrong(unittest.TestCase):
+    """numtag writes these fractions, and its own words read back as another value."""
+
+    def assertReadsBack(self, fraction, lang):
+        numerator, denominator = map(int, fraction.split("/"))
+        spoken = pronounce_fraction(fraction, lang)
+        self.assertAlmostEqual(extract_number(spoken, lang), numerator / denominator, delta=0.0005)
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/836")
+    def test_sl_2001_over_2(self):
+        self.assertReadsBack("2001/2", "sl")
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/837")
+    def test_pt_3_over_2(self):
+        self.assertReadsBack("3/2", "pt")
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/838")
+    def test_tr_2001_over_2(self):
+        self.assertReadsBack("2001/2", "tr")
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/839")
+    def test_id_and_ms_2001_over_2(self):
+        self.assertReadsBack("2001/2", "id")
+        self.assertReadsBack("2001/2", "ms")
