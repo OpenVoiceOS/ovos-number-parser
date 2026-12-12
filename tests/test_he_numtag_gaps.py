@@ -152,3 +152,19 @@ class TestFractionGapsOfPersianAndUkrainian(unittest.TestCase):
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/842")
     def test_uk_decimal_with_a_zero_whole_part_reads_back(self):
         self.assertAlmostEqual(extract_number("нуль кома нуль чотири вісім", "uk"), 0.048, delta=0.0005)
+
+
+class TestFractionWordsTheReaderTakesForOrdinals(unittest.TestCase):
+    """A count plus an ordinal reads as a compound ordinal, not as a fraction."""
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/843")
+    def test_bg_10_over_3(self):
+        self.assertAlmostEqual(extract_number(pronounce_fraction("10/3", "bg"), "bg"), 10 / 3, delta=0.0005)
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/844")
+    def test_uk_10_over_2(self):
+        self.assertAlmostEqual(extract_number(pronounce_fraction("10/2", "uk"), "uk"), 5, delta=0.0005)
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/845")
+    def test_fa_100_over_2(self):
+        self.assertAlmostEqual(extract_number(pronounce_fraction("100/2", "fa"), "fa"), 50, delta=0.0005)
