@@ -25,7 +25,6 @@ from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
 from ovos_number_parser.numbers_fy import pronounce_number_fy, pronounce_ordinal_fy, nice_number_fy
 from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
-from ovos_number_parser.numbers_he import pronounce_number_he, pronounce_ordinal_he, nice_number_he
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
 from ovos_number_parser.numbers_oc import OC
@@ -79,7 +78,7 @@ _NICE_NUMBER_FNS = {
     "el": nice_number_el,
     "eu": nice_number_eu,
     "fr": nice_number_fr, "fy": nice_number_fy,
-    "he": nice_number_he, "hr": nice_number_hr,
+    "hr": nice_number_hr,
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
     "ru": nice_number_ru,
@@ -124,6 +123,10 @@ def _pronounce_fraction_generic(fraction_word: str, lang: str) -> str:
         # numtag refuses improper halves; the mixed reading agrees with "половина"
         whole = pronounce_number(n1 // 2, lang, gender=GrammaticalGender.FEMININE)
         result = f"{whole} и половина"
+    elif lang2 == "he" and n2 == 2 and n1 % 2:
+        # numtag refuses odd halves from 2001/2: read the whole part, then the decimal tail
+        tail = pronounce_number(0.5, lang).partition(" ")[2]
+        result = f"{pronounce_number(n1 // 2, lang)} {tail}"
     else:
         nice_fn = _NICE_NUMBER_FNS.get(lang2) or \
             (nice_number_ar if _is_arabic(lang) else None)
@@ -512,7 +515,7 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
 #: languages whose backend reads ``scientific=True`` in a scientific form of
 #: its own, keyed by bare language code; Arabic lects are matched by _is_arabic
 _SCIENTIFIC_MODE = frozenset({
-    "cs", "el", "en", "fa", "he", "hr", "id", "it", "ms", "pl",
+    "cs", "el", "en", "fa", "hr", "id", "it", "ms", "pl",
     "ru"})
 
 #: a value below the quantum whose first significant digit lies further right
@@ -691,9 +694,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         engine = {"fr_BE": FR_BE, "fr_CH": FR_CH}.get(_rbnf_locale(lang), FR)
         return engine.pronounce_number(number, places, scale, ordinals,
                                        digits, gender)
-    if lang2 == "he":
-        return pronounce_number_he(number, places, scientific, ordinals,
-                                   feminine=gender is GrammaticalGender.FEMININE)
     if lang2 == "hr":
         return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
     if lang2 == "kab":
@@ -1057,8 +1057,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_hr(number)
     if lang2 == "el":
         return pronounce_ordinal_el(number)
-    if lang2 == "he":
-        return pronounce_ordinal_he(number)
     if lang2 == "fy":
         return pronounce_ordinal_fy(number)
     if lang2 == "nn":
