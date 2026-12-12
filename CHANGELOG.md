@@ -1,5 +1,13 @@
 # Changelog
 
+## [23.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/23.0.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/22.0.1a1...23.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Greek numbers come from numtag [\#713](https://github.com/OpenVoiceOS/ovos-number-parser/pull/713) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [22.0.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/22.0.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/22.0.0a1...22.0.1a1)
