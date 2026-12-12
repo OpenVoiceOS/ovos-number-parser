@@ -490,9 +490,12 @@ def _has_unread_digits(spoken: str) -> bool:
     return bool(_DIGIT_RUN.search(spoken))
 
 
+_DEFAULT_GENDERS = {"he": GrammaticalGender.FEMININE, "el": GrammaticalGender.NEUTRAL}
+
+
 def _default_gender(lang: str) -> GrammaticalGender:
-    """Gender of a bare number: feminine in Hebrew, masculine elsewhere."""
-    return GrammaticalGender.FEMININE if _base_lang(lang) == "he" else GrammaticalGender.MASCULINE
+    """Gender of a bare number: feminine in Hebrew, neuter in Greek, masculine elsewhere."""
+    return _DEFAULT_GENDERS.get(_base_lang(lang), GrammaticalGender.MASCULINE)
 
 
 def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
