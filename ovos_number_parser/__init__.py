@@ -19,10 +19,7 @@ from ovos_number_parser.numbers_ast import AST
 from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
 from ovos_number_parser.numbers_en import pronounce_number_en
-from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
-from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
 from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
-from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
@@ -32,13 +29,12 @@ from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
 from ovos_number_parser import numtag_readers
-from ovos_number_parser.numtag_writers import NUMTAG_ONLY_ORDINALS, NUMTAG_WRITERS, spell_fraction, spell_number
+from ovos_number_parser.numtag_writers import NUMTAG_MINUS_ORDINALS, NUMTAG_ONLY_ORDINALS, NUMTAG_WRITERS, spell_fraction, spell_number
 
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
 #: bare language code; Galician has its own fraction and ordinal rules
 _ENGINES = {"an": AN, "ast": AST, "mwl": MWL, "oc": OC}
-_NUMBER_ENGINES = {**_ENGINES, "gl": GL}
 
 
 # Scale a language uses when the caller names none: 10^9 is "billion" on the
@@ -72,8 +68,6 @@ def _resolve_scale(lang: str,
 
 _NICE_NUMBER_FNS = {
     "ar": nice_number_ar,
-    "el": nice_number_el,
-    "eu": nice_number_eu,
     "fr": nice_number_fr,
     "hr": nice_number_hr,
     "nl": nice_number_nl,
@@ -491,9 +485,12 @@ def _has_unread_digits(spoken: str) -> bool:
     return bool(_DIGIT_RUN.search(spoken))
 
 
+_DEFAULT_GENDERS = {"he": GrammaticalGender.FEMININE, "el": GrammaticalGender.NEUTRAL}
+
+
 def _default_gender(lang: str) -> GrammaticalGender:
-    """Gender of a bare number: feminine in Hebrew, masculine elsewhere."""
-    return GrammaticalGender.FEMININE if _base_lang(lang) == "he" else GrammaticalGender.MASCULINE
+    """Gender of a bare number: feminine in Hebrew, neuter in Greek, masculine elsewhere."""
+    return _DEFAULT_GENDERS.get(_base_lang(lang), GrammaticalGender.MASCULINE)
 
 
 def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
@@ -697,7 +694,7 @@ def pronounce_number(number: Union[int, float], lang: str,
 def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                ordinals, digits, gender, scale, case=None):
     lang2 = _base_lang(lang)
-    engine = _NUMBER_ENGINES.get(lang2)
+    engine = _ENGINES.get(lang2)
     if engine:
         return engine.pronounce_number(number, places, scale, ordinals, digits, gender)
     if lang2 == "en":
@@ -710,10 +707,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_ar(number, places, scientific, ordinals,
                                    case=case, lect=resolve_ar_lect(lang),
                                    gender=gender)
-    if lang2 == "el":
-        return pronounce_number_el(number, places, scientific, ordinals)
-    if lang2 == "eu":
-        return pronounce_number_eu(number, places)
     if lang2 == "fr":
         engine = {"fr_BE": FR_BE, "fr_CH": FR_CH}.get(_rbnf_locale(lang), FR)
         return engine.pronounce_number(number, places, scale, ordinals,
@@ -727,19 +720,22 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
     if lang2 == "nl":
         return pronounce_number_nl(number, places, short_scale, scientific, ordinals)
     if lang2 in NUMTAG_WRITERS:
-        # ``digits`` only for bg, ca, es, id, ms, pt, ro, sk, sl and uk: unicode-rbnf read each decimal digit of the
+        # ``digits`` only for bg, ca, es, gl, id, ms, pt, ro, sk, sl and uk: unicode-rbnf read each decimal digit of the
         # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("bg", "ca", "es", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
+                              digits=digits if lang2 in ("bg", "ca", "es", "gl", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
             # past the numtag maximum: the caller reads it in scientific form
             raise OverflowError(number)
+        if ordinals and lang2 in NUMTAG_MINUS_ORDINALS:
+            return _ordinal_flag_fallback(number, lang, places, short_scale, scientific,
+                                          digits, gender, scale, case)
     # fallback to unicode RBNF
     try:
         return _pronounce_rbnf(number, lang, ordinals, gender)
@@ -1009,8 +1005,6 @@ def pronounce_fraction(fraction_word: str, lang: str, scale: Optional[Scale] = N
     if spoken is not None:
         return spoken
     lang2 = _base_lang(lang)
-    if lang2 == "gl":
-        return GL.pronounce_fraction(fraction_word, scale=scale)
     engine = _ENGINES.get(lang2)
     if engine:
         return engine.pronounce_fraction(fraction_word, scale=scale)
@@ -1079,22 +1073,18 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
     if lang2 == "hr":
         return pronounce_ordinal_hr(number)
-    if lang2 == "el":
-        return pronounce_ordinal_el(number)
     if lang2 == "nn":
         return pronounce_ordinal_nn(number)
     if lang2 == "nl":
         return pronounce_ordinal_nl(number)
-    if lang2 == "gl":
-        return GL.pronounce_ordinal(number, scale=scale, gender=gender)
-    if lang2 == "eu":
-        return pronounce_ordinal_eu(number)
     if lang2 == "kab":
         return pronounce_ordinal_kab(number, gender)
     if lang2 in NUMTAG_WRITERS:
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=True, gender=gender, scale=scale)
         if spoken is not None:
             return spoken
+        if lang2 in NUMTAG_MINUS_ORDINALS and number < 0 and number == int(number):
+            return _ordinal_flag_fallback(number, lang, 3, None, False, None, gender, scale, case)
         if lang2 in NUMTAG_ONLY_ORDINALS:
             raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
     # fallback to unicode RBNF

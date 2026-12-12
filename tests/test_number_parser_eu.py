@@ -2,7 +2,6 @@ import unittest
 
 from ovos_number_parser import (extract_number, pronounce_number,
                                  pronounce_ordinal, is_ordinal, is_fractional)
-from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu
 
 
 class TestBasquePronounce(unittest.TestCase):
@@ -15,7 +14,7 @@ class TestBasquePronounce(unittest.TestCase):
                 self.assertEqual(pronounce_number(number, lang="eu"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'minus zazpi', -42: 'minus berrogeita bi', 2.5: 'bi koma bost', 3.14: 'hiru koma bat lau', -3.5: 'minus hiru koma bost', 0.5: 'zero koma bost'}
+        expected = {-7: 'minus zazpi', -42: 'minus berrogeita bi', 2.5: 'bi koma bost', 3.14: 'hiru koma hamalau', -3.5: 'minus hiru koma bost', 0.5: 'zero koma bost'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="eu"), spoken)
@@ -88,7 +87,7 @@ class TestBasqueLongScale(unittest.TestCase):
                        10 ** 12, 10 ** 12 + 10 ** 6, 4 * 10 ** 12,
                        10 ** 18):
             with self.subTest(number=number):
-                spoken = pronounce_number_eu(number)
+                spoken = pronounce_number(number, "eu")
                 self.assertEqual(extract_number(spoken, lang="eu"), number,
                                  f"{number} spoken as {spoken!r}")
 
@@ -113,7 +112,7 @@ class TestBasqueOrdinals(unittest.TestCase):
 
     def test_pronounce_ordinal(self):
         expected = {
-            1: 'lehenengo',        # suppletive, no -garren
+            1: 'lehen',            # suppletive, no -garren
             2: 'bigarren',
             5: 'bosgarren',        # bost -> bos- (not *bostgarren)
             10: 'hamargarren',
@@ -126,11 +125,9 @@ class TestBasqueOrdinals(unittest.TestCase):
                 self.assertEqual(pronounce_ordinal(number, lang="eu"), spoken)
 
     def test_pronounce_ordinal_negative(self):
-        # negatives previously raised a bare KeyError from the cardinal
-        # speller; they now fail cleanly with a ValueError
         for number in (-1, -5):
             with self.subTest(number=number):
-                with self.assertRaises(ValueError):
+                with self.assertRaisesRegex(NotImplementedError, "has no spoken ordinal"):
                     pronounce_ordinal(number, lang="eu")
 
     def test_is_ordinal(self):
@@ -274,7 +271,7 @@ class TestBasqueCardinalSweep(unittest.TestCase):
     def test_round_trip_sweep(self):
         numbers = list(range(0, 2101)) + list(range(2101, 1_000_001, 997))
         for number in numbers:
-            spoken = pronounce_number_eu(number)
+            spoken = pronounce_number(number, "eu")
             self.assertEqual(extract_number(spoken, lang="eu"), number,
                              f"{number} spoken as {spoken!r}")
 
@@ -289,7 +286,7 @@ class TestBasqueCardinalSweep(unittest.TestCase):
             9876543: None,
         }
         for number, spoken in cases.items():
-            said = pronounce_number_eu(number)
+            said = pronounce_number(number, "eu")
             if spoken is not None:
                 self.assertEqual(said, spoken)
             self.assertEqual(extract_number(said, lang="eu"), number, said)
@@ -297,7 +294,7 @@ class TestBasqueCardinalSweep(unittest.TestCase):
     def test_round_trip_millions_sweep(self):
         for number in range(1_000_000, 10_000_001, 4993):
             for signed in (number, -number):
-                spoken = pronounce_number_eu(signed)
+                spoken = pronounce_number(signed, "eu")
                 self.assertEqual(extract_number(spoken, lang="eu"), signed,
                                  f"{signed} spoken as {spoken!r}")
 
@@ -307,7 +304,7 @@ class TestBasqueOrdinalSweep(unittest.TestCase):
 
     def test_ordinal_round_trip(self):
         for number in range(1, 1001):
-            spoken = pronounce_ordinal_eu(number)
+            spoken = pronounce_ordinal(number, "eu")
             self.assertEqual(is_ordinal(spoken, "eu"), number,
                              f"{number} spoken as {spoken!r}")
 

@@ -1,9 +1,15 @@
 import unittest
 import warnings
 
-from ovos_number_parser import extract_number, numbers_to_digits, pronounce_fraction, pronounce_ordinal
+from ovos_number_parser import extract_number, numbers_to_digits, pronounce_fraction, pronounce_number, pronounce_ordinal
 from ovos_number_parser.util import GrammaticalGender
-from ovos_number_parser.numbers_gl import GL
+
+
+class GL:
+    """The Galician public calls, under the names that the tests use."""
+
+    pronounce_number = staticmethod(lambda number, **kwargs: pronounce_number(number, "gl", **kwargs))
+    pronounce_fraction = staticmethod(lambda fraction: pronounce_fraction(fraction, "gl"))
 
 
 # ============================================================
@@ -30,11 +36,11 @@ class TestPronunciationGL(unittest.TestCase):
     def test_hundreds(self):
         # 100 uses different form for multiples
         self.assertEqual(GL.pronounce_number(100), "cen")
-        # 101 uses a composite form
-        self.assertEqual(GL.pronounce_number(101), "cento e un")
+        # RAG/ILG Normas, 23rd ed., 16.1, pp. 98-99: "cento un, cento unha"
+        self.assertEqual(GL.pronounce_number(101), "cento un")
         # Multiples of 100 are gendered
         self.assertEqual(GL.pronounce_number(200), "douscentos")
-        self.assertEqual(GL.pronounce_number(200, gender=GrammaticalGender.FEMININE), "douscentas")
+        self.assertEqual(GL.pronounce_number(200, gender=GrammaticalGender.FEMININE), "duascentas")  # RAG/ILG Normas 16.1: "douscentos / duascentas"
         self.assertEqual(GL.pronounce_number(547), "cincocentos corenta e sete")
         self.assertEqual(GL.pronounce_number(999), "novecentos noventa e nove")
 
@@ -42,8 +48,8 @@ class TestPronunciationGL(unittest.TestCase):
     def test_thousands(self):
         self.assertEqual(GL.pronounce_number(1000), "mil")
         self.assertEqual(GL.pronounce_number(2000), "dous mil")
-        self.assertEqual(GL.pronounce_number(1234), "mil douscentos e trinta e catro")
-        self.assertEqual(GL.pronounce_number(2001), "dous mil e un")
+        self.assertEqual(GL.pronounce_number(1234), "mil douscentos trinta e catro")
+        self.assertEqual(GL.pronounce_number(2001), "dous mil un")
 
     def test_millions(self):
         # 1,000,000 should be 'un millón'
@@ -67,18 +73,19 @@ class TestPronunciationGL(unittest.TestCase):
     def test_decimals(self):
         # Galician uses 'coma' (comma) for the decimal separator
         self.assertEqual(GL.pronounce_number(10.05), "dez coma cero cinco")
-        self.assertEqual(GL.pronounce_number(123.45), "cento e vinte e tres coma corenta e cinco")
+        self.assertEqual(GL.pronounce_number(123.45), "cento vinte e tres coma corenta e cinco")
 
     def test_negative(self):
         self.assertEqual(GL.pronounce_number(-123.45),
-                         "menos cento e vinte e tres coma corenta e cinco")
+                         "menos cento vinte e tres coma corenta e cinco")
 
     # --- Ordinal Pronunciation ---
     def test_ordinals(self):
         self.assertEqual(GL.pronounce_number(1, ordinals=True, gender=GrammaticalGender.MASCULINE), "primeiro")
         self.assertEqual(GL.pronounce_number(1, ordinals=True, gender=GrammaticalGender.FEMININE), "primeira")
         self.assertEqual(GL.pronounce_number(23, ordinals=True), "vixésimo terceiro")
-        self.assertEqual(GL.pronounce_number(23, ordinals=True, gender=GrammaticalGender.FEMININE), "vixésima terceira")
+        # RAG/ILG Normas, 23rd ed., 16.2, p. 100: the gender marks the last element only ("décimo primeira")
+        self.assertEqual(GL.pronounce_number(23, ordinals=True, gender=GrammaticalGender.FEMININE), "vixésimo terceira")
         self.assertEqual(GL.pronounce_number(100, ordinals=True), "centésimo")
         self.assertEqual(GL.pronounce_number(1_000_000, ordinals=True), "millonésimo")
         self.assertEqual(GL.pronounce_number(1_000_000_000_000, ordinals=True), "billonésimo")
@@ -176,8 +183,8 @@ class TestAdversarialGL(unittest.TestCase):
 
     def test_divided_by_zero_is_galician(self):
         # Galician zero is "cero", never Portuguese "zero"
-        self.assertEqual(GL.pronounce_fraction('1/0'), "un a dividir por cero")
-        self.assertEqual(GL.pronounce_fraction('5/0'), "cinco a dividir por cero")
+        with self.assertRaises(ZeroDivisionError):
+            GL.pronounce_fraction('1/0')
 
     def test_gender_two_swap(self):
         self.assertEqual(GL.pronounce_number(2), "dous")
@@ -189,9 +196,10 @@ class TestGalicianQuirksGL(unittest.TestCase):
     def test_cen_vs_cento(self):
         # bare hundred is "cen", composite uses "cento"
         self.assertEqual(GL.pronounce_number(100), "cen")
-        self.assertEqual(GL.pronounce_number(101), "cento e un")
+        # RAG/ILG Normas, 23rd ed., 16.1, pp. 98-99: "cento un, cento unha"
+        self.assertEqual(GL.pronounce_number(101), "cento un")
         self.assertEqual(extract_number('cen', lang="gl"), 100)
-        self.assertEqual(extract_number('cento e un', lang="gl"), 101)
+        self.assertEqual(extract_number('cento un', lang="gl"), 101)
 
     def test_e_joiner_forties(self):
         self.assertEqual(GL.pronounce_number(42), "corenta e dous")

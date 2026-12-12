@@ -1,6 +1,6 @@
 # Language notes
 <!-- agent-hint
-covers: the 51 languages that read through numtag, the 15 that have a writer module, how their codes route, and the rules of single languages
+covers: the 51 languages that read through numtag, the 12 that have a writer module, how their codes route, and the rules of single languages
 source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py, docs/support_table.py
 generated: the support table, by docs/support_table.py
 verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin && diff <(.venv/bin/python -I docs/support_table.py) <(sed -n '/^| Tag /,/^$/p' docs/languages.md | sed '$d')
@@ -44,15 +44,15 @@ its first subtag, with regional forms where the language has them.
 | `bg` | Bulgarian | yes | numtag | yes | yes | yes |
 | `ca` | Catalan | yes | numtag | yes | yes | yes |
 | `cs` | Czech | yes | numtag | yes | yes | yes |
-| `el` | Greek | yes | module | yes | yes | yes |
+| `el` | Greek | yes | numtag | yes | yes | yes |
 | `en` | English | yes | module | yes | yes | yes |
 | `eo` | Esperanto | yes | unicode-rbnf | yes | yes | yes |
 | `et` | Estonian | yes | numtag | yes | yes | yes |
-| `eu` | Basque | yes | module | yes | yes | yes |
+| `eu` | Basque | yes | numtag | yes | yes | yes |
 | `fa` | Persian | yes | numtag | yes | yes | yes |
 | `fi` | Finnish | yes | numtag | yes | yes | yes |
 | `fy` | West Frisian | yes | numtag | yes | yes | yes |
-| `gl` | Galician | yes | module | yes | yes | yes |
+| `gl` | Galician | yes | numtag | yes | yes | yes |
 | `he` | Hebrew | yes | numtag | yes | yes | yes |
 | `hr` | Croatian | yes | module | yes | yes | yes |
 | `hu` | Hungarian | yes | numtag | yes | yes | yes |
@@ -88,14 +88,14 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no writer module for 35 of the 51 languages. The command prints
+This package has no writer module for 38 of the 51 languages. The command prints
 them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'eo', 'es', 'et', 'fa', 'fi', 'fy', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
+['az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fy', 'gl', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
 
 ```
 
@@ -106,7 +106,7 @@ The writer modules and the languages without one add up to the 51 languages. Mal
 >>> import ovos_number_parser
 >>> modules = list(Path(ovos_number_parser.__file__).parent.glob("numbers_*.py"))
 >>> len(modules), len(NUMTAG_LANGS) - len(modules) - 1
-(15, 35)
+(12, 38)
 
 ```
 
@@ -230,9 +230,9 @@ extracting: `hogeita bat` (20 + 1 = 21), `berrogeita hamar` (40 + 10 = 50),
 
 ```
 
-## Romance languages (pt, gl, mwl, ast, an)
+## Romance languages (pt, mwl, ast, an)
 
-Portuguese, Galician, Mirandese, Asturian and Aragonese share a declarative `NumberVocabulary` + `RomanceNumberExtractor` implementation in `ovos_number_parser.util`. Each language is described by its vocabulary (units, tens, hundreds, scales, ordinals, fractions, gender rules and joiner placement). The shared engine does the speaking for all of them. Numtag reads their numbers.
+Portuguese, Mirandese, Asturian and Aragonese share a declarative `NumberVocabulary` + `RomanceNumberExtractor` implementation in `ovos_number_parser.util`. Each language is described by its vocabulary (units, tens, hundreds, scales, ordinals, fractions, gender rules and joiner placement). The shared engine does the speaking for all of them. Numtag reads their numbers.
 
 Portuguese distinguishes European and Brazilian variants (`pt-PT` reads
 16 as `dezasseis`, `pt-BR` as `dezesseis`) and inflects `um/uma`,
@@ -402,6 +402,7 @@ The writing gaps are:
 - The Frisian writer writes no ordinal below 0 and none of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
 - numtag refuses a Frisian fraction with a numerator above 19 or a denominator above 100, because its reader takes a round numerator before a part word for an ordinal ([numtag#796](https://github.com/TigreGotico/numtag/issues/796), [numtag#797](https://github.com/TigreGotico/numtag/issues/797)). `pronounce_fraction` then reads the value as a decimal: 20/3 is «seis komma seis seis sân».
 - The Russian writer stops at 10**18 - 1: an ordinal from 10**18 raises `NotImplementedError`.
+- The numtag reader does not read a Basque count before a part word of 13 to 19 as a fraction: «bi hamahiruren» (2/13) reads as 2 ([numtag#864](https://github.com/TigreGotico/numtag/issues/864)).
 - The numtag reader does not read back a Russian decimal with a thousands word in the numerator ([numtag#848](https://github.com/TigreGotico/numtag/issues/848)) or a decimal in the dative or instrumental case ([numtag#849](https://github.com/TigreGotico/numtag/issues/849)).
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 - A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
