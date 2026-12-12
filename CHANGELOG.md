@@ -1,5 +1,13 @@
 # Changelog
 
+## [21.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/21.0.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/20.0.0a1...21.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Frisian numbers come from numtag [\#707](https://github.com/OpenVoiceOS/ovos-number-parser/pull/707) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [20.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/20.0.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/19.0.0a1...20.0.0a1)
@@ -369,17 +377,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.5a4...0.31.5a5)
 
-**Merged pull requests:**
-
-- refactor: remove dead Azerbaijani, Turkish, Norwegian and Slovenian code [\#596](https://github.com/OpenVoiceOS/ovos-number-parser/pull/596) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.31.5a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a4) (2026-11-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.5a3...0.31.5a4)
-
-**Merged pull requests:**
-
-- refactor: remove dead helpers from util and make Token a NamedTuple [\#595](https://github.com/OpenVoiceOS/ovos-number-parser/pull/595) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.5a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a3) (2026-11-26)
 
