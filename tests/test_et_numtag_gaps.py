@@ -49,6 +49,18 @@ class TestEtRefusedOrdinals(unittest.TestCase):
                 pronounce_ordinal(number, "et")
 
 
+class TestEtOrdinalFlag(unittest.TestCase):
+    """numtag and RBNF have no et ordinal for a negative or a fractional value."""
+
+    def test_negative_whole_value_is_minus_and_the_ordinal(self):
+        self.assertEqual(pronounce_number(-2, "et", ordinals=True), "miinus teine")
+        self.assertEqual(pronounce_number(-21, "et", ordinals=True), "miinus kahekümne esimene")
+
+    def test_fractional_value_reads_as_a_cardinal(self):
+        self.assertEqual(pronounce_number(3.5, "et", ordinals=True), "kolm koma viis")
+        self.assertEqual(pronounce_number(-3.5, "et", ordinals=True), "miinus kolm koma viis")
+
+
 class TestEtWritesBelowTenToThe18(unittest.TestCase):
     def test_ordinal_zero(self):
         self.assertEqual(pronounce_ordinal(0, "et"), "nullis")

@@ -730,7 +730,38 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
             # past the numtag maximum: the caller reads it in scientific form
             raise OverflowError(number)
     # fallback to unicode RBNF
-    return _pronounce_rbnf(number, lang, ordinals, gender)
+    try:
+        return _pronounce_rbnf(number, lang, ordinals, gender)
+    except NotImplementedError:
+        if not (ordinals and lang2 in NUMTAG_WRITERS):
+            raise
+        return _ordinal_flag_fallback(number, lang, places, short_scale, scientific,
+                                      digits, gender, scale, case)
+
+
+def _ordinal_flag_fallback(number, lang, places, short_scale, scientific, digits,
+                           gender, scale, case):
+    """``ordinals=True`` for a value that a numtag writer and RBNF have no ordinal for.
+
+    A value with a fractional part reads as a cardinal. A negative whole value
+    is the minus word of the language, taken as the reading of -1 less the reading
+    of 1, and the ordinal of its magnitude. Any other value stays unsupported.
+    """
+    if not math.isfinite(number):
+        raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
+    if number != int(number):
+        return pronounce_number(number, lang, places, short_scale, scientific,
+                                False, digits, gender, scale, case)
+    if number < 0:
+        minus_one = pronounce_number(-1, lang, gender=gender, case=case)
+        one = pronounce_number(1, lang, gender=gender, case=case)
+        magnitude = pronounce_number(-number, lang, places, short_scale, scientific,
+                                     True, digits, gender, scale, case)
+        if minus_one.endswith(one):
+            return minus_one[:-len(one)] + magnitude
+        if minus_one.startswith(one):
+            return magnitude + minus_one[len(one):]
+    raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
 
 
 #: the word an ICU RBNF rule set name uses for each grammatical gender,
