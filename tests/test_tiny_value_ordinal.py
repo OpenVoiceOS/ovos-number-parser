@@ -28,5 +28,24 @@ class TestTinyValueOrdinal(unittest.TestCase):
                         pronounce_ordinal(value, lang)
 
 
+class TestValueWithinTheEngineTolerance(unittest.TestCase):
+    """unicode-rbnf reads a value within 1e-8 of an integer as that integer."""
+
+    def test_swahili_negative_tiny_value_raises(self):
+        for value in (-1e-10, -1e-20):
+            with self.subTest(value=value), self.assertRaises(NotImplementedError):
+                pronounce_ordinal(value, "sw")
+
+    def test_value_next_to_an_integer_is_no_ordinal_of_it(self):
+        for lang in ("en", "de", "ja"):
+            for value in (1.999999995, 1.000000005):
+                with self.subTest(lang=lang, value=value), self.assertRaises(NotImplementedError):
+                    pronounce_ordinal(value, lang)
+
+    def test_swahili_negative_fraction_still_reads_a_cardinal(self):
+        self.assertEqual(pronounce_ordinal(-0.5, "sw"), "wa kasoro sifuri nukta tano")
+        self.assertTrue(pronounce_ordinal(-1e-7, "sw").startswith("wa kasoro sifuri nukta"))
+
+
 if __name__ == "__main__":
     unittest.main()

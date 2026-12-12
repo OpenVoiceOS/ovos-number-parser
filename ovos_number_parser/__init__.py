@@ -13,6 +13,7 @@ from typing import Union
 
 from linguatag import closest_lang, default_region, is_arabic_variety, standardize_lang
 from unicode_rbnf import RbnfEngine, FormatPurpose
+from unicode_rbnf.engine import DEFAULT_TOLERANCE
 
 from ovos_number_parser.numbers_ast import AST
 from ovos_number_parser.numbers_an import AN
@@ -895,6 +896,10 @@ def _pronounce_rbnf(number, lang, ordinals, gender):
     the longest power the rule set names. A value below 1e-6 has no "." in
     ``str(Decimal)``: it is read with five zeros after the point and one more
     zero for each further zero.
+
+    An ordinal of a fractional value within ``DEFAULT_TOLERANCE`` (1e-8) of an
+    integer raises ``NotImplementedError``: the engine reads such a value as the
+    integer.
     """
     if (not ordinals and math.isfinite(number) and number < 0
             and number != int(number)):
@@ -916,6 +921,10 @@ def _pronounce_rbnf(number, lang, ordinals, gender):
         cut = len(commonprefix([longer, shorter]))
         zero = longer[cut:cut + len(longer) - len(shorter)]
         return longer[:cut] + zero * (zeros - 5) + longer[cut:]
+    if (ordinals and math.isfinite(number) and number != int(number)
+            and abs(number - round(number)) <= DEFAULT_TOLERANCE):
+        # the engine reads a value within its tolerance of an integer as that integer
+        raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
     form = FormatPurpose.ORDINAL if ordinals else FormatPurpose.CARDINAL
     base = _base_lang(lang)
     locale = _rbnf_locale(lang)
@@ -969,12 +978,7 @@ def _pronounce_rbnf(number, lang, ordinals, gender):
     for wrong, right in _RBNF_SCRIPT_FIXES.get(base, {}).items():
         text = text.replace(wrong, right)
     fixes = _RBNF_WORD_FIXES.get(locale, {})
-    spoken = " ".join(fixes.get(word, word) for word in text.split(" "))
-    if (ordinals and math.isfinite(number) and 0 < abs(number) < 1 and number != int(number)
-            and spoken.endswith(_pronounce_rbnf(0, lang, True, gender))):
-        # below 1e-6 str() has no ".", so the rule set truncates the value to 0
-        raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
-    return spoken
+    return " ".join(fixes.get(word, word) for word in text.split(" "))
 
 
 def pronounce_fraction(fraction_word: str, lang: str, scale: Optional[Scale] = None) -> str:
