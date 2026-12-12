@@ -1,5 +1,13 @@
 # Changelog
 
+## [17.4.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.4.1a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.4.0a1...17.4.1a1)
+
+**Merged pull requests:**
+
+- fix: no ordinal for a value between 0 and 1e-6 in an rbnf language [\#698](https://github.com/OpenVoiceOS/ovos-number-parser/pull/698) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [17.4.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.4.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.3.0a1...17.4.0a1)
