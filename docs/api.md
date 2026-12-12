@@ -16,7 +16,7 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 35 of which have [no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 36 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
 The 40 languages of the parity test provide every public function. Where a
@@ -95,18 +95,19 @@ Convert a numeric value to its spoken form.
 
 - `gender`: `GrammaticalGender` value for numerals that inflect, such as
   Portuguese `"uma hora"` vs `"um minuto"`. `None` gives the form of the
-  language: `GrammaticalGender.FEMININE` for Hebrew and
-  `GrammaticalGender.MASCULINE` for every other language.
+  language: `GrammaticalGender.FEMININE` for Hebrew,
+  `GrammaticalGender.NEUTRAL` for Greek and `GrammaticalGender.MASCULINE`
+  for every other language.
 
   The dispatcher passes `gender` to the writers of these languages: Arabic
-  (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Hebrew (`he`), Italian
+  (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Greek (`el`), Hebrew (`he`), Italian
   (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese
   (`pt`), Romanian (`ro`), Russian (`ru`), Slovenian (`sl`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
   with its Belgian and Swiss variants). The engines of `an`, `ast`,
   `gl`, `mwl` and `oc` receive it too. For Hebrew, `FEMININE` selects the
   feminine form and every other value selects the masculine form.
 
-  The writers of Azerbaijani, Bulgarian, Greek, English, Basque,
+  The writers of Azerbaijani, Bulgarian, English, Basque,
   Croatian, Hungarian, Indonesian, Dutch, Nynorsk,
   Turkish and Malay take no `gender`. A language with no
   writer module passes `gender` to the Unicode RBNF rule set for that gender.
@@ -123,6 +124,8 @@ A whole number past the largest scale compound a language uses is read in scient
 
 Spoken ordinal form (`1 -> "first"`). `short_scale`, `scale` and `case` work
 as in `pronounce_number`.
+
+The default `gender` is masculine for every language. `pronounce_number(..., ordinals=True)` uses the default gender of the language instead: feminine for Hebrew and neuter for Greek.
 
 English ordinals come from unicode-rbnf. So do French 0 and French values from 10**15. Unicode-rbnf has no ordinal for some large values, and the call raises `NotImplementedError` for them. This is the case for Azerbaijani from 10**18. Russian has none from 10**96 on its default short scale.
 
@@ -244,7 +247,7 @@ the text intact.
 ## Readers backed by numtag
 
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
-[support table](languages.md#support-table) lists them, and 35 of them are
+[support table](languages.md#support-table) lists them, and 36 of them are
 [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 ```python
