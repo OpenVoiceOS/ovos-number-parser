@@ -16,7 +16,6 @@ class TestEtNumtagGaps(unittest.TestCase):
                      for d in MULTI_WORD_DENOMINATORS]
         self.assertFalse(any(fallbacks), fallbacks)
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/818")
     def test_even_half_is_not_an_ordinal(self):
         fallbacks = [pronounce_fraction(f"{n}/2", "et") == f"{pronounce_number(n, 'et')} {pronounce_ordinal(2, 'et')}"
                      for n in (2, 4, 200)]
