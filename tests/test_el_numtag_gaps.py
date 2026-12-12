@@ -8,6 +8,10 @@ from ovos_number_parser.util import GrammaticalGender
 
 
 class TestElNumtagGaps(unittest.TestCase):
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/862")
+    def test_a_millionth_has_a_part_word(self):
+        self.assertEqual(pronounce_fraction("1/1000000", "el"), "ένα εκατομμυριοστό")
+
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/860")
     def test_a_compound_part_word_reads_back(self):
         spoken = pronounce_fraction("2/13", "el")
@@ -36,10 +40,6 @@ class TestElWritesWithNumtag(unittest.TestCase):
     def test_ordinals_of_zero_and_of_a_negative(self):
         self.assertEqual(pronounce_ordinal(0, "el"), "μηδενικός")
         self.assertEqual(pronounce_ordinal(-1, "el"), "μείον πρώτος")
-
-    def test_a_fraction_below_the_three_decimal_places_raises(self):
-        with self.assertRaises(NotImplementedError):
-            pronounce_fraction("1/1000000", "el")
 
     def test_halves_and_thirds_read_back(self):
         self.assertEqual(pronounce_fraction("1/2", "el"), "μισό")
