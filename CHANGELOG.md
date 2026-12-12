@@ -1,5 +1,13 @@
 # Changelog
 
+## [20.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/20.0.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/19.0.0a1...20.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Hebrew numbers come from numtag [\#705](https://github.com/OpenVoiceOS/ovos-number-parser/pull/705) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [19.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/19.0.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/18.0.0a1...19.0.0a1)
@@ -377,10 +385,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.5a2...0.31.5a3)
 
-**Merged pull requests:**
-
-- test: strict xfail for the Bosnian sixteen \(\#589\) [\#594](https://github.com/OpenVoiceOS/ovos-number-parser/pull/594) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.31.5a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a2) (2026-11-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.5a1...0.31.5a2)
@@ -388,10 +392,6 @@
 ## [0.31.5a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a1) (2026-11-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a10...0.31.5a1)
-
-**Merged pull requests:**
-
-- fix: top-level Galician fractions and ordinals call the GL engine without a warning [\#593](https://github.com/OpenVoiceOS/ovos-number-parser/pull/593) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.4a10](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a10) (2026-11-25)
 
