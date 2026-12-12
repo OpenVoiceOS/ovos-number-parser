@@ -1,5 +1,13 @@
 # Changelog
 
+## [22.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/22.0.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/21.0.0a1...22.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Russian numbers come from numtag [\#709](https://github.com/OpenVoiceOS/ovos-number-parser/pull/709) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [21.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/21.0.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/20.0.0a1...21.0.0a1)
@@ -368,10 +376,6 @@
 ## [0.31.5a6](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a6) (2026-11-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.5a5...0.31.5a6)
-
-**Merged pull requests:**
-
-- refactor: dispatch vocabulary engines through one table [\#597](https://github.com/OpenVoiceOS/ovos-number-parser/pull/597) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.5a5](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a5) (2026-11-26)
 
