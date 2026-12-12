@@ -27,7 +27,6 @@ from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
 from ovos_number_parser.numbers_oc import OC
-from ovos_number_parser.numbers_nb import nice_number_nb, pronounce_number_nb, pronounce_ordinal_nb
 from ovos_number_parser.numbers_nn import nice_number_nn, pronounce_number_nn, pronounce_ordinal_nn
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
@@ -77,7 +76,7 @@ _NICE_NUMBER_FNS = {
     "eu": nice_number_eu,
     "fr": nice_number_fr,
     "hr": nice_number_hr,
-    "nb": nice_number_nb, "nl": nice_number_nl,
+    "nl": nice_number_nl,
     "nn": nice_number_nn,
 }
 
@@ -725,9 +724,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_kab(number, places, ordinals, gender)
     if lang2 == "nn":
         return pronounce_number_nn(number, places, short_scale, scientific, ordinals)
-    if lang2 == "nb":
-        return pronounce_number_nb(number, places, short_scale, scientific, ordinals,
-                                   gender=gender)
     if lang2 == "nl":
         return pronounce_number_nl(number, places, short_scale, scientific, ordinals)
     if lang2 in NUMTAG_WRITERS:
@@ -984,6 +980,8 @@ def _pronounce_rbnf(number, lang, ordinals, gender):
         else:
             text = engine.format_number(number, form).text
     except Exception as err:
+        if base in NUMTAG_WRITERS and ordinals:
+            raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}") from err
         if base in NUMTAG_WRITERS:
             raise NotImplementedError(f"'{lang}' cannot speak {number}: the value is out of range") from err
         try:
@@ -1085,8 +1083,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_el(number)
     if lang2 == "nn":
         return pronounce_ordinal_nn(number)
-    if lang2 == "nb":
-        return pronounce_ordinal_nb(number)
     if lang2 == "nl":
         return pronounce_ordinal_nl(number)
     if lang2 == "gl":
