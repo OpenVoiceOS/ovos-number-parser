@@ -40,7 +40,7 @@ class TestFiNumtagGaps(unittest.TestCase):
 
 
 class TestFiRefusedOrdinals(unittest.TestCase):
-    """numtag writes no ordinal of a fraction and none below 10**18 - 1 beyond its maximum."""
+    """numtag writes no ordinal of a fraction."""
 
     def test_fractional_ordinals_raise(self):
         for number in (0.5, 3.14, 1e-10, 1.999999995):
@@ -70,7 +70,7 @@ class TestFiWritesWithNumtag(unittest.TestCase):
         self.assertEqual(pronounce_fraction("1/1000000", "fi"), "yksi miljoonasosa")
 
     def test_thousands_stand_apart_from_the_rest(self):
-        # Kotus prints «kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolmeen»; numtag#822
+        # spaced first by the ruling of the numtag owner; Kotus prints 3006 solid (numtag#822)
         self.assertEqual(pronounce_number(1001, "fi"), "tuhat yksi")
         self.assertEqual(pronounce_ordinal(1001, "fi"), "tuhannes ensimmäinen")
 

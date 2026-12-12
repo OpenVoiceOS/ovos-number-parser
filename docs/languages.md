@@ -377,7 +377,7 @@ The writing gaps are:
 - The Finnish writer refuses a part word for the denominators 21, 22, 101 to 999, 10**4 and 10**5: 1/21 reads «yksi kahdeskymmenesensimmäinen», the cardinal and the ordinal of the denominator ([numtag#823](https://github.com/TigreGotico/numtag/issues/823)).
 - The Finnish writer refuses an even half: 4/2 reads «neljä toinen» ([numtag#824](https://github.com/TigreGotico/numtag/issues/824)).
 - The Finnish writer puts a space after «tuhat» and «tuhannes»: 1001 reads «tuhat yksi», where the joined «tuhatyksi» is a variant ([numtag#822](https://github.com/TigreGotico/numtag/issues/822)).
-- The Finnish writer writes no ordinal below 0 and none of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
+- The Finnish writer writes no ordinal of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 - A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
 
