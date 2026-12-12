@@ -1,7 +1,6 @@
 import unittest
 
-from ovos_number_parser.numbers_fa import pronounce_number_fa
-from ovos_number_parser import extract_number
+from ovos_number_parser import extract_number, pronounce_number
 
 
 class TestFarsiBareScale(unittest.TestCase):
@@ -21,7 +20,7 @@ class TestFarsiBareScale(unittest.TestCase):
         for number in [1001710, 4001978, 7001935, -1001710, 1001000,
                        1000001, 1234567, 1000000000000]:
             with self.subTest(number=number):
-                spoken = pronounce_number_fa(number)
+                spoken = pronounce_number(number, lang="fa")
                 self.assertEqual(extract_number(spoken, lang="fa"), number)
 
 

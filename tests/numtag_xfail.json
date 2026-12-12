@@ -1524,9 +1524,6 @@
  "tests/test_number_parser_fa.py::TestPersianFractional::test_third": {
   "case='is_fractional(\"سوم\", \"fa\")'": "https://github.com/TigreGotico/numtag/issues/262"
  },
- "tests/test_number_parser_fa.py::TestPersianOrdinalsUnderTheFlag::test_is_ordinal_fa_reads_back_every_single_word_ordinal": {
-  "case='wrong'": "https://github.com/TigreGotico/numtag/issues/264"
- },
  "tests/test_number_parser_fr.py::TestNumberParserFr::test_is_fractional": {
   "case='is_fractional(\"quart\", \"fr\")'": "https://github.com/TigreGotico/numtag/issues/262",
   "case='is_fractional(\"quarts\", \"fr\")'": "https://github.com/TigreGotico/numtag/issues/262",
