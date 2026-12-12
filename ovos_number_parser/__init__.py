@@ -22,7 +22,6 @@ from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
 from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
-from ovos_number_parser.numbers_fy import pronounce_number_fy, pronounce_ordinal_fy, nice_number_fy
 from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
@@ -77,7 +76,7 @@ _NICE_NUMBER_FNS = {
     "ar": nice_number_ar,
     "el": nice_number_el,
     "eu": nice_number_eu,
-    "fr": nice_number_fr, "fy": nice_number_fy,
+    "fr": nice_number_fr,
     "hr": nice_number_hr,
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
@@ -726,8 +725,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
     if lang2 == "kab":
         return pronounce_number_kab(number, places, ordinals, gender)
-    if lang2 == "fy":
-        return pronounce_number_fy(number, places, short_scale, scientific, ordinals)
     if lang2 == "nn":
         return pronounce_number_nn(number, places, short_scale, scientific, ordinals)
     if lang2 == "nb":
@@ -1085,8 +1082,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_hr(number)
     if lang2 == "el":
         return pronounce_ordinal_el(number)
-    if lang2 == "fy":
-        return pronounce_ordinal_fy(number)
     if lang2 == "nn":
         return pronounce_ordinal_nn(number)
     if lang2 == "nb":
