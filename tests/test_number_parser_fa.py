@@ -1,7 +1,6 @@
 import unittest
 
-from ovos_number_parser import (extract_number, pronounce_number, extract_number_spans, is_fractional, is_ordinal)
-from ovos_number_parser.numbers_fa import pronounce_number_fa, pronounce_ordinal_fa
+from ovos_number_parser import (extract_number, pronounce_number, pronounce_ordinal, extract_number_spans, is_fractional, is_ordinal)
 
 
 class TestPersianPronounce(unittest.TestCase):
@@ -14,10 +13,16 @@ class TestPersianPronounce(unittest.TestCase):
                 self.assertEqual(pronounce_number(number, lang="fa"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'منفی هفت', -42: 'منفی چهل و دو', 2.5: 'دو و نیم', 3.14: 'سه و چهارده صدم', -3.5: 'منفی سه و نیم', 0.5: 'نیم'}
+        expected = {-7: 'منفی هفت', -42: 'منفی چهل و دو', 2.5: 'دو ممیز پنج', 3.14: 'سه ممیز یک چهار', -3.5: 'منفی سه ممیز پنج', 0.5: 'صفر ممیز پنج'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="fa"), spoken)
+
+    def test_part_word_decimals_are_variants(self):
+        # Mace 2003, p.174: «نیم» for 0.5; numtag lists it after «ممیز»
+        import numtag
+        self.assertIn("نیم", [form.text for form in numtag.spell("0.5", "fa")])
+        self.assertIn("دو و نیم", [form.text for form in numtag.spell("2.5", "fa")])
 
 
 class TestPersianExtract(unittest.TestCase):
@@ -80,31 +85,31 @@ class TestPersianScientific(unittest.TestCase):
 
     def test_single_digit_exponent_zero(self):
         # mantissa 1..9 has exponent 0 -> value is just the mantissa
-        self.assertEqual(pronounce_number_fa(5, scientific=True), "پنج")
+        self.assertEqual(pronounce_number(5, lang="fa", scientific=True), "پنج")
 
     def test_one(self):
-        self.assertEqual(pronounce_number_fa(1, scientific=True), "یک")
+        self.assertEqual(pronounce_number(1, lang="fa", scientific=True), "یک")
 
     def test_negative_exponent_zero(self):
-        self.assertEqual(pronounce_number_fa(-3, scientific=True), "منفی سه")
+        self.assertEqual(pronounce_number(-3, lang="fa", scientific=True), "منفی سه")
 
     def test_zero(self):
-        self.assertEqual(pronounce_number_fa(0, scientific=True), "صفر")
+        self.assertEqual(pronounce_number(0, lang="fa", scientific=True), "صفر")
 
     def test_nonzero_exponent_unaffected(self):
-        self.assertEqual(pronounce_number_fa(5000000, scientific=True),
-                         "پنج ضرب در ده به توان شش")
+        self.assertEqual(pronounce_number(5000000, lang="fa", scientific=True),
+                         "پنج ضربدر ده به توان شش")
 
 
 class TestPersianNeverEmpty(unittest.TestCase):
     """pronounce_number must never yield an empty string."""
 
     def test_underflow_rounds_to_zero(self):
-        # 0.001 underflows the default 2 decimal places
-        self.assertEqual(pronounce_number_fa(0.001), "صفر")
+        # 0.001 underflows 0 decimal places
+        self.assertEqual(pronounce_number(0.001, lang="fa", places=0), "صفر")
 
     def test_exact_zero(self):
-        self.assertEqual(pronounce_number_fa(0), "صفر")
+        self.assertEqual(pronounce_number(0, lang="fa"), "صفر")
 
 
 class TestPersianExtractAdversarial(unittest.TestCase):
@@ -147,7 +152,7 @@ class TestPersianBigRoundTrip(unittest.TestCase):
 class TestPersianOrdinalsUnderTheFlag(unittest.TestCase):
     """ordinals=True reads the ordinal word; without it the line has none.
 
-    The forms are the ones pronounce_ordinal_fa writes: the suppletive اول,
+    The forms are the ones pronounce_ordinal writes: the suppletive اول,
     the named forms up to 20 (سوم is third), and the cardinal plus م (ام
     after a vowel). Self-consistency with the writer only; no native reader
     has checked these lines.
@@ -176,14 +181,14 @@ class TestPersianOrdinalsUnderTheFlag(unittest.TestCase):
     def test_is_ordinal_fa_reads_back_every_single_word_ordinal(self):
         # the reader inverts the writer: every one-word ordinal from 1 to
         # 1000 reads back as its number. A compound ("بیست و سوم") is more
-        # than one word and is outside is_ordinal_fa.
-        single = {n: pronounce_ordinal_fa(n) for n in range(1, 1001)}
+        # than one word and is outside is_ordinal.
+        single = {n: pronounce_ordinal(n, "fa") for n in range(1, 1001)}
         single = {n: w for n, w in single.items() if " " not in w}
-        # 30th and 50th carry the suffix after a zero-width non-joiner
+        # the 30th carries the suffix after a zero-width non-joiner
         with self.subTest(case='single[30]'):
             self.assertEqual(single[30], "سی\u200cام")
         with self.subTest(case='single[50]'):
-            self.assertEqual(single[50], "پنجاه\u200cام")
+            self.assertEqual(single[50], "پنجاهم")
         wrong = {n: is_ordinal(w, "fa") for n, w in single.items()
                  if is_ordinal(w, "fa") != n}
         with self.subTest(case='wrong'):

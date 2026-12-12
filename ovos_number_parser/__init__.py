@@ -512,7 +512,7 @@ def _pronounce_bignum_fallback(number: Union[int, float, Decimal, Fraction],
 #: languages whose backend reads ``scientific=True`` in a scientific form of
 #: its own, keyed by bare language code; Arabic lects are matched by _is_arabic
 _SCIENTIFIC_MODE = frozenset({
-    "cs", "el", "en", "he", "hr", "id", "it", "ms", "pl",
+    "cs", "el", "en", "fa", "he", "hr", "id", "it", "ms", "pl",
     "ru"})
 
 #: a value below the quantum whose first significant digit lies further right

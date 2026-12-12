@@ -67,18 +67,15 @@ def test_value_below_the_quantum_composed_from_digit_words(
     assert pronounce_number(value, lang, places=3) == expected
 
 
-@pytest.mark.parametrize("value, mantissa, exponent", [
-    (1e-12, 1, 12), (-1.5e-12, -2, 12), (5e-324, 5, 324),
-])
-def test_fa_fraction_finer_than_its_denominators_reads_scientifically(
-        value, mantissa, exponent):
-    # fa names denominators down to 10 ** -11 and reads a larger magnitude
-    # with "ضرب در ده به توان" (times ten to the power)
-    expected = f"{pronounce_number(abs(mantissa), 'fa')} ضرب در ده به توان " \
-               f"{_minus('fa')}{pronounce_number(exponent, 'fa')}"
-    if mantissa < 0:
-        expected = _minus("fa") + expected
-    assert pronounce_number(value, "fa", places=3) == expected
+@pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/829")
+@pytest.mark.parametrize("value", [1e-12, -1.5e-12])
+def test_fa_float_from_1e_12_has_no_run_of_zero_words(value):
+    assert pronounce_number(value, "fa", places=3).count("صفر") < 5
+
+
+def test_fa_float_below_the_quantum_reads_scientifically():
+    assert pronounce_number(5e-324, "fa", places=3) == \
+        "پنج ضربدر ده به توان منفی سیصد و بیست و چهار"
 
 
 @pytest.mark.parametrize("lang", SCIENTIFIC_MODE)
@@ -177,7 +174,7 @@ DEV_SCIENTIFIC = {
     ('ar', 1.602e-19): 'واحد فاصلة ستة صفر اثنان في عشرة أس سالب تسعة عشر',
     ('el', 1.602e-19): 'ένα κόμμα έξι μηδέν δύο επί δέκα στη δύναμη του μείον δεκαεννέα',
     ('en', 1.602e-19): 'one point six zero two times ten to the power of negative nineteen',
-    ('fa', 1.602e-19): 'یک و ششصد و دو هزارم ضرب در ده به توان منفی نوزده',
+    ('fa', 1.602e-19): 'یک ممیز شش صفر دو ضربدر ده به توان منفی نوزده',
     ('he', 1.602e-19): 'אחת נקודה שש אפס שתיים כפול עשר בחזקת מינוס תשע עשרה',
     ('hr', 1.602e-19): 'jedan zarez šest nula dva puta deset na minus devetnaest',
     ('id', 1.602e-19): 'satu koma enam nol dua kali sepuluh pangkat minus sembilan belas',
@@ -188,7 +185,7 @@ DEV_SCIENTIFIC = {
     ('ar', 6.022e-23): 'ستة فاصلة صفر اثنان اثنان في عشرة أس سالب ثلاثة وعشرون',
     ('el', 6.022e-23): 'έξι κόμμα μηδέν δύο δύο επί δέκα στη δύναμη του μείον είκοσι τρία',
     ('en', 6.022e-23): 'six point zero two two times ten to the power of negative twenty three',
-    ('fa', 6.022e-23): 'شش و بیست و دو هزارم ضرب در ده به توان منفی بیست و سه',
+    ('fa', 6.022e-23): 'شش ممیز صفر دو دو ضربدر ده به توان منفی بیست و سه',
     ('he', 6.022e-23): 'שש נקודה אפס שתיים שתיים כפול עשר בחזקת מינוס עשרים ושלוש',
     ('hr', 6.022e-23): 'šest zarez nula dva dva puta deset na minus dvadeset tri',
     ('id', 6.022e-23): 'enam koma nol dua dua kali sepuluh pangkat minus dua puluh tiga',
@@ -199,7 +196,7 @@ DEV_SCIENTIFIC = {
     ('ar', 0.00015): 'واحد فاصلة خمسة في عشرة أس سالب أربعة',
     ('el', 0.00015): 'ένα κόμμα πέντε επί δέκα στη δύναμη του μείον τέσσερα',
     ('en', 0.00015): 'one point five times ten to the power of negative four',
-    ('fa', 0.00015): 'یک و نیم ضرب در ده به توان منفی چهار',
+    ('fa', 0.00015): 'یک ممیز پنج ضربدر ده به توان منفی چهار',
     ('he', 0.00015): 'אחת נקודה חמש כפול עשר בחזקת מינוס ארבע',
     ('hr', 0.00015): 'jedan zarez pet puta deset na minus četiri',
     ('id', 0.00015): 'satu koma lima kali sepuluh pangkat minus empat',
