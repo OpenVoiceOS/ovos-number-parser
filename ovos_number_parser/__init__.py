@@ -984,6 +984,8 @@ def _pronounce_rbnf(number, lang, ordinals, gender):
         else:
             text = engine.format_number(number, form).text
     except Exception as err:
+        if base in NUMTAG_WRITERS and ordinals:
+            raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}") from err
         if base in NUMTAG_WRITERS:
             raise NotImplementedError(f"'{lang}' cannot speak {number}: the value is out of range") from err
         try:
