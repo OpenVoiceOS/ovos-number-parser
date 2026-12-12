@@ -20,7 +20,6 @@ from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
 from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
-from ovos_number_parser.numbers_gl import GL
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
@@ -37,7 +36,6 @@ from ovos_number_parser.numtag_writers import NUMTAG_MINUS_ORDINALS, NUMTAG_ONLY
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
 #: bare language code; Galician has its own fraction and ordinal rules
 _ENGINES = {"an": AN, "ast": AST, "mwl": MWL, "oc": OC}
-_NUMBER_ENGINES = {**_ENGINES, "gl": GL}
 
 
 # Scale a language uses when the caller names none: 10^9 is "billion" on the
@@ -697,7 +695,7 @@ def pronounce_number(number: Union[int, float], lang: str,
 def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                ordinals, digits, gender, scale, case=None):
     lang2 = _base_lang(lang)
-    engine = _NUMBER_ENGINES.get(lang2)
+    engine = _ENGINES.get(lang2)
     if engine:
         return engine.pronounce_number(number, places, scale, ordinals, digits, gender)
     if lang2 == "en":
@@ -726,14 +724,14 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
     if lang2 == "nl":
         return pronounce_number_nl(number, places, short_scale, scientific, ordinals)
     if lang2 in NUMTAG_WRITERS:
-        # ``digits`` only for bg, ca, es, id, ms, pt, ro, sk, sl and uk: unicode-rbnf read each decimal digit of the
+        # ``digits`` only for bg, ca, es, gl, id, ms, pt, ro, sk, sl and uk: unicode-rbnf read each decimal digit of the
         # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("bg", "ca", "es", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
+                              digits=digits if lang2 in ("bg", "ca", "es", "gl", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
@@ -1011,8 +1009,6 @@ def pronounce_fraction(fraction_word: str, lang: str, scale: Optional[Scale] = N
     if spoken is not None:
         return spoken
     lang2 = _base_lang(lang)
-    if lang2 == "gl":
-        return GL.pronounce_fraction(fraction_word, scale=scale)
     engine = _ENGINES.get(lang2)
     if engine:
         return engine.pronounce_fraction(fraction_word, scale=scale)
@@ -1087,8 +1083,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_nb(number)
     if lang2 == "nl":
         return pronounce_ordinal_nl(number)
-    if lang2 == "gl":
-        return GL.pronounce_ordinal(number, scale=scale, gender=gender)
     if lang2 == "kab":
         return pronounce_ordinal_kab(number, gender)
     if lang2 in NUMTAG_WRITERS:

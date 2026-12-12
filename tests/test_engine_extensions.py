@@ -9,7 +9,7 @@ import unittest
 from dataclasses import replace
 
 from ovos_number_parser import numbers_to_digits
-from ovos_number_parser.numbers_gl import _GL
+from tests.engine_vocabulary_gl import _GL
 from ovos_number_parser.util import (GrammaticalGender, RomanceNumberExtractor)
 
 
