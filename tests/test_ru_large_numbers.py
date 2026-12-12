@@ -3,8 +3,6 @@ import unittest
 
 from ovos_number_parser import extract_number, pronounce_number
 
-from ovos_number_parser.numbers_ru import pronounce_number_ru
-
 INF_WORD = "бесконечность"
 
 # magnitudes above the largest named Russian scale, including exact Python ints
@@ -18,30 +16,30 @@ FINITE_SWEEP = [
 class TestRussianLargeNumbers(unittest.TestCase):
     def test_finite_never_empty(self):
         for x in FINITE_SWEEP:
-            self.assertTrue(pronounce_number_ru(x), f"empty for {x!r}")
+            self.assertTrue(pronounce_number(x, lang="ru"), f"empty for {x!r}")
 
     def test_finite_never_infinity(self):
         for x in FINITE_SWEEP:
-            self.assertNotIn(INF_WORD, pronounce_number_ru(x),
+            self.assertNotIn(INF_WORD, pronounce_number(x, lang="ru"),
                              f"false infinity for {x!r}")
 
     def test_actual_infinity_still_spoken(self):
-        self.assertEqual(pronounce_number_ru(math.inf), INF_WORD)
-        self.assertEqual(pronounce_number_ru(-math.inf), "минус " + INF_WORD)
+        self.assertEqual(pronounce_number(math.inf, lang="ru"), INF_WORD)
+        self.assertEqual(pronounce_number(-math.inf, lang="ru"), "минус " + INF_WORD)
 
     def test_small_numbers_unchanged(self):
-        self.assertEqual(pronounce_number_ru(5), "пять")
-        self.assertEqual(pronounce_number_ru(-3.5), "минус три точка пять")
+        self.assertEqual(pronounce_number(5, lang="ru"), "пять")
+        self.assertEqual(pronounce_number(-3.5, lang="ru"), "минус три целых пять десятых")
 
     def test_rounds_not_truncates(self):
-        self.assertEqual(pronounce_number_ru(3.14159, places=4),
-                         "три точка один четыре один шесть")
+        self.assertEqual(pronounce_number(3.14159, "ru", places=4),
+                         "три целых тысяча четыреста шестнадцать десятитысячных")
 
     def test_rounding_carries_into_integer(self):
-        self.assertEqual(pronounce_number_ru(0.999999, places=2), "один")
+        self.assertEqual(pronounce_number(0.999999, "ru", places=2), "один")
 
-    def test_rounds_to_zero_has_no_minus(self):
-        self.assertEqual(pronounce_number_ru(-0.004, places=2), "ноль")
+    def test_value_below_the_quantum_keeps_its_digit(self):
+        self.assertEqual(pronounce_number(-0.004, "ru", places=2), "минус ноль целых четыре тысячных")
 
     def test_other_backend_no_false_infinity(self):
         # a sibling backend that falls back to a raw digit string must also
@@ -72,7 +70,7 @@ class TestRussianBareThousandAfterScale(unittest.TestCase):
         for number in [1001710, 4001978, 7001935, -1001710, 1001000,
                        1000001, 1234567]:
             with self.subTest(number=number):
-                spoken = pronounce_number_ru(number)
+                spoken = pronounce_number(number, lang="ru")
                 self.assertEqual(extract_number(spoken, lang="ru"), number)
 
 

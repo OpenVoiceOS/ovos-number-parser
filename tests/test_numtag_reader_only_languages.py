@@ -98,8 +98,7 @@ class TestNumtagWriters(unittest.TestCase):
     def test_a_value_past_the_numtag_maximum_still_raises(self):
         for lang in ("bn", "mwr"):
             with self.subTest(lang=lang):
-                with self.assertRaisesRegex(NotImplementedError,
-                                            f"Unsupported language: '{lang}'"):
+                with self.assertRaisesRegex(NotImplementedError, "the value is out of range"):
                     pronounce_number(10 ** 20, lang)
 
     def test_unicode_rbnf_still_speaks_esperanto(self):

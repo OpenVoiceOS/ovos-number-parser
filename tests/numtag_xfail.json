@@ -548,12 +548,6 @@
   "spoken='минус три точка пять'": "https://github.com/TigreGotico/numtag/issues/163",
   "spoken='ноль точка пять'": "https://github.com/TigreGotico/numtag/issues/163"
  },
- "tests/test_number_parser_ru.py::TestRussianRoundTrip::test_round_trip_negative_and_decimal": {
-  "number=2.5": "https://github.com/TigreGotico/numtag/issues/163",
-  "number=3.14": "https://github.com/TigreGotico/numtag/issues/163",
-  "number=-3.5": "https://github.com/TigreGotico/numtag/issues/163",
-  "number=0.5": "https://github.com/TigreGotico/numtag/issues/163"
- },
  "tests/test_number_parser_uk.py::TestUkrainianExtract::test_extract_negative_and_decimal": {
   "spoken=\"два крапка п'ять\"": "https://github.com/TigreGotico/numtag/issues/163",
   "spoken='три крапка один чотири'": "https://github.com/TigreGotico/numtag/issues/163",
@@ -1800,9 +1794,6 @@
  "tests/test_ordinal_scale_words.py::TestOrdinalScaleWords::test_pronounce_ordinal": {
   "lang='cs', number=25000": "https://github.com/TigreGotico/numtag/issues/734",
   "lang='cs', number=100000": "https://github.com/TigreGotico/numtag/issues/734"
- },
- "tests/test_pronunciation_consistency.py::test_scientific_mantissa_rounds_once[1.2345-1.235-cs]": {
-  "": "https://github.com/TigreGotico/numtag/issues/728"
  },
  "tests/test_cs_numtag_writer.py::TestCzechNumtagWriter::test_the_ordinal_of_a_trilion": {
   "": "https://github.com/TigreGotico/numtag/issues/730"

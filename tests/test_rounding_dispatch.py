@@ -32,7 +32,7 @@ _ROUND_LANGS = {
     "sl": ("ena", "dve"),
     "sk": ("jeden", "dva"),
     "en": ("one", "two"),
-    "ru": ("один", "два"),
+    "ru": ("одна", "две"),
 }
 
 

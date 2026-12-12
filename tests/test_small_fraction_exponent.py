@@ -23,7 +23,6 @@ _DECIMAL_WORD = {
     # numtag lexicon ms.json: CLDR 48 RBNF (ICU 78) ms %spellout-cardinal "x.x: << perpuluhan >>;"
     "ms": "perpuluhan",
     "pl": "przecinek",
-    "ru": "точка",
     "sk": "čiarka",
     "sl": "cela",
     "tr": "virgül",

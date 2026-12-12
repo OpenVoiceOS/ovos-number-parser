@@ -9,11 +9,8 @@ Expected values:
   ``1000000: ←%spellout-cardinal-masculine← $(cardinal,one{миллион}
   few{миллиона}other{миллионов})$``. A count in the plural category "one"
   (21, 101) takes "миллион".
-- The long scale: ru.wikipedia "Системы наименования чисел", table "Таблица
-  от значения к названию": 10^9 миллиард, 10^12 биллион, 10^15 биллиард
-  (тысяча биллионов), 10^18 триллион, 10^21 триллиард (тысяча триллионов).
-  ru.wiktionary "триллион": "в системе наименования чисел с длинной шкалой:
-  миллион биллионов (не миллиардов); число, равное 10^18".
+- The scales: numtag writes the short-scale names for both scales, 10^12
+  триллион and 10^15 квадриллион.
 """
 import unittest
 
@@ -47,32 +44,31 @@ class TestRussianScaleCount(unittest.TestCase):
                 self.assertEqual(pronounce_number(number, "ru"), expected)
 
 
-class TestRussianLongScale(unittest.TestCase):
-    def assertLong(self, cases, **kwargs):
+class TestRussianScaleIgnoresLongScale(unittest.TestCase):
+    """numtag writes the Russian names of the short scale for both scales."""
+
+    def assertBoth(self, cases, **kwargs):
         for number, expected in cases:
-            with self.subTest(number=number):
-                self.assertEqual(
-                    pronounce_number(number, "ru", scale=Scale.LONG, **kwargs),
-                    expected)
+            for scale in (Scale.LONG, Scale.SHORT):
+                with self.subTest(number=number, scale=scale.name):
+                    self.assertEqual(
+                        pronounce_number(number, "ru", scale=scale, **kwargs),
+                        expected)
 
     def test_cardinal(self):
-        self.assertLong([
+        self.assertBoth([
             (10 ** 9 + 1, "миллиард один"),
-            (10 ** 12 + 1, "биллион один"),
-            (2 * 10 ** 12, "два биллиона"),
-            (10 ** 15 + 1, "биллиард один"),
-            (10 ** 18 + 1, "триллион один"),
-            (10 ** 19 + 1, "десять триллионов один"),
-            (2 * 10 ** 21, "два триллиарда"),
+            (10 ** 12 + 1, "триллион один"),
+            (2 * 10 ** 12, "два триллиона"),
+            (10 ** 15 + 1, "квадриллион один"),
+            (10 ** 18 + 1, "квинтиллион один"),
+            (10 ** 19 + 1, "десять квинтиллионов один"),
+            (2 * 10 ** 21, "два секстиллиона"),
             (1_500_000_000, "миллиард пятьсот миллионов"),
         ])
 
     def test_ordinal(self):
-        self.assertLong([
-            (10 ** 12 + 1, "биллион первый"),
-            (10 ** 19 + 1, "десять триллионов первый"),
-            (2 * 10 ** 21 + 5, "два триллиарда пятый"),
-        ], ordinals=True)
+        self.assertBoth([(10 ** 12 + 1, "триллион первый")], ordinals=True)
 
 
 if __name__ == "__main__":

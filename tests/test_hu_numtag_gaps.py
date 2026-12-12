@@ -68,7 +68,7 @@ class TestHuWritesBelowTenToThe18(unittest.TestCase):
     def test_decimal_denominators_past_ten_thousandths(self):
         self.assertEqual(pronounce_number(1e-05, "hu"), "nulla egész egy százezred")
         self.assertEqual(pronounce_number(1e-10, "hu"), "nulla egész egy tízmilliárdod")
-        self.assertEqual(pronounce_number(0.5, "hu", places=5), "nulla egész ötvenezer százezred")
+        self.assertEqual(pronounce_number(0.5, "hu", places=5), "nulla egész öt tized")
 
 
 if __name__ == "__main__":

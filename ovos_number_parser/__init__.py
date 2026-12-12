@@ -379,6 +379,7 @@ _INFINITY_WORDS = {
     "it": ("infinito", "meno infinito"),
     "fr": ("infini", "moins infini"),
     "de": ("unendlich", "minus unendlich"),
+    "ru": ("бесконечность", "минус бесконечность"),
 }
 
 
@@ -983,7 +984,13 @@ def _pronounce_rbnf(number, lang, ordinals, gender):
         else:
             text = engine.format_number(number, form).text
     except Exception as err:
-        raise NotImplementedError(f"Unsupported language: '{lang}'") from err
+        if base in NUMTAG_WRITERS:
+            raise NotImplementedError(f"'{lang}' cannot speak {number}: the value is out of range") from err
+        try:
+            _rbnf_engine(locale)
+        except Exception:
+            raise NotImplementedError(f"Unsupported language: '{lang}'") from err
+        raise NotImplementedError(f"'{lang}' cannot speak {number}: the value is out of range") from err
     if ordinals and any(char.isdigit() for char in text):
         raise NotImplementedError(
             f"'{lang}' has no spoken ordinal for {number}")

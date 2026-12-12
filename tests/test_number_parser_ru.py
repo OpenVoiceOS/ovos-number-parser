@@ -13,7 +13,7 @@ class TestRussianPronounce(unittest.TestCase):
                 self.assertEqual(pronounce_number(number, lang="ru"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'минус семь', -42: 'минус сорок два', 2.5: 'два точка пять', 3.14: 'три точка один четыре', -3.5: 'минус три точка пять', 0.5: 'ноль точка пять'}
+        expected = {-7: 'минус семь', -42: 'минус сорок два', 2.5: 'две целых пять десятых', 3.14: 'три целых четырнадцать сотых', -3.5: 'минус три целых пять десятых', 0.5: 'ноль целых пять десятых'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="ru"), spoken)

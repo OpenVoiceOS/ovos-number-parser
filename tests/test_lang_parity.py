@@ -92,7 +92,7 @@ class TestPronounceFractionAnchors(unittest.TestCase):
         "it": [("1/2", "un mezzo"), ("2/3", "due terzi")],
         "cs": [("2/3", "dvě třetiny")],
         "pl": [("1/2", "jedna druga"), ("2/3", "dwie trzecie")],
-        "ru": [("1/2", "половина"), ("2/3", "две трети")],
+        "ru": [("1/2", "одна вторая"), ("2/3", "две трети")],
         # CLDR RBNF uk %%fractions-feminine: genitive plural after a count of "other" ("три десятих")
         "uk": [("1/2", "одна друга"), ("2/3", "дві третіх")],
         "sl": [("1/2", "ena polovica"), ("2/3", "dve tretjini")],
