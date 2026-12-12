@@ -7,7 +7,7 @@ LANGS = ("et", "fi", "sv", "nb", "nn", "hu", "da", "de", "nl", "fy")
 
 # (language, first number whose ordinal is not read in words)
 LIMIT = {
-    "et": 10 ** 15,
+    "et": 10 ** 18,  # numtag stops before «triljon»
     "fi": 10 ** 15,
     "sv": 10 ** 21,  # numtag stops before «triljard» (test_sv_numtag_writer.py)
     "nb": 10 ** 21,
@@ -67,7 +67,7 @@ ROWS = {
     ],
     "et": [
         (10 ** 6, "miljones"),
-        (2 * 10 ** 6, "kahemiljones"),
+        (2 * 10 ** 6, "kahe miljones"),
         (10 ** 9, "miljardes"),
         (10 ** 12, "biljones"),
         (10 ** 6 + 7, "miljoni seitsmes"),
@@ -132,7 +132,7 @@ class TestOrdinalLongNumbers(unittest.TestCase):
                 at = pronounce_number(limit, lang)
                 if lang in scientific:
                     self.assertIn(scientific[lang], at)
-                elif lang == "hu":
+                elif lang in ("hu", "et"):
                     self.assertEqual(at, f"{limit:,}")
                 else:
                     self.assertEqual(at, str(limit))

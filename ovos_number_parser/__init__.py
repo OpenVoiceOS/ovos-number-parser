@@ -20,7 +20,6 @@ from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordina
 from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
-from ovos_number_parser.numbers_et import pronounce_number_et, pronounce_ordinal_et, nice_number_et
 from ovos_number_parser.numbers_fa import pronounce_number_fa, pronounce_ordinal_fa, nice_number_fa
 from ovos_number_parser.numbers_fi import pronounce_number_fi, pronounce_ordinal_fi, nice_number_fi
 from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
@@ -79,7 +78,7 @@ def _resolve_scale(lang: str,
 _NICE_NUMBER_FNS = {
     "ar": nice_number_ar,
     "el": nice_number_el,
-    "et": nice_number_et, "eu": nice_number_eu, "fa": nice_number_fa,
+    "eu": nice_number_eu, "fa": nice_number_fa,
     "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
     "he": nice_number_he, "hr": nice_number_hr,
     "nb": nice_number_nb, "nl": nice_number_nl,
@@ -689,8 +688,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_el(number, places, scientific, ordinals)
     if lang2 == "eu":
         return pronounce_number_eu(number, places)
-    if lang2 == "et":
-        return pronounce_number_et(number, places, short_scale, scientific, ordinals)
     if lang2 == "fa":
         return pronounce_number_fa(number, places, scientific, ordinals)
     if lang2 == "fi":
@@ -733,7 +730,38 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
             # past the numtag maximum: the caller reads it in scientific form
             raise OverflowError(number)
     # fallback to unicode RBNF
-    return _pronounce_rbnf(number, lang, ordinals, gender)
+    try:
+        return _pronounce_rbnf(number, lang, ordinals, gender)
+    except NotImplementedError:
+        if not (ordinals and lang2 in NUMTAG_WRITERS):
+            raise
+        return _ordinal_flag_fallback(number, lang, places, short_scale, scientific,
+                                      digits, gender, scale, case)
+
+
+def _ordinal_flag_fallback(number, lang, places, short_scale, scientific, digits,
+                           gender, scale, case):
+    """``ordinals=True`` for a value that a numtag writer and RBNF have no ordinal for.
+
+    A value with a fractional part reads as a cardinal. A negative whole value
+    is the minus word of the language, taken as the reading of -1 less the reading
+    of 1, and the ordinal of its magnitude. Any other value stays unsupported.
+    """
+    if not math.isfinite(number):
+        raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
+    if number != int(number):
+        return pronounce_number(number, lang, places, short_scale, scientific,
+                                False, digits, gender, scale, case)
+    if number < 0:
+        minus_one = pronounce_number(-1, lang, gender=gender, case=case)
+        one = pronounce_number(1, lang, gender=gender, case=case)
+        magnitude = pronounce_number(-number, lang, places, short_scale, scientific,
+                                     True, digits, gender, scale, case)
+        if minus_one.endswith(one):
+            return minus_one[:-len(one)] + magnitude
+        if minus_one.startswith(one):
+            return magnitude + minus_one[len(one):]
+    raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
 
 
 #: the word an ICU RBNF rule set name uses for each grammatical gender,
@@ -1013,8 +1041,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return _ENGINES[lang2].pronounce_ordinal(number, scale=scale, gender=gender)
     if _is_arabic(lang):
         return pronounce_ordinal_ar(number, gender=gender, case=case)
-    if lang2 == "et":
-        return pronounce_ordinal_et(number)
     if lang2 == "es" and (isinstance(number, int) or number.is_integer()) \
             and abs(number) < (10 ** 18 if scale == Scale.SHORT else 10 ** 24):
         # the Castilian engine's last ordinal scale word is "trillonésimo":
