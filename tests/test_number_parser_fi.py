@@ -2,8 +2,7 @@ import unittest
 
 from ovos_number_parser import (extract_number, extract_number_spans, is_fractional,
                                 is_ordinal, numbers_to_digits, pronounce_number,
-                                pronounce_ordinal)
-from ovos_number_parser.numbers_fi import nice_number_fi
+                                pronounce_fraction, pronounce_ordinal)
 
 
 class TestPronounceNumberFi(unittest.TestCase):
@@ -16,9 +15,9 @@ class TestPronounceNumberFi(unittest.TestCase):
                  (100, "sata"), (101, "satayksi"), (200, "kaksisataa"),
                  (222, "kaksisataakaksikymmentäkaksi"),
                  (345, "kolmesataaneljäkymmentäviisi"),
-                 (1000, "tuhat"), (1001, "tuhatyksi"),
-                 (2500, "kaksituhattaviisisataa"),
-                 (12345, "kaksitoistatuhattakolmesataaneljäkymmentäviisi"),
+                 (1000, "tuhat"), (1001, "tuhat yksi"),
+                 (2500, "kaksituhatta viisisataa"),
+                 (12345, "kaksitoistatuhatta kolmesataaneljäkymmentäviisi"),
                  (1000000, "miljoona"), (2000000, "kaksi miljoonaa"),
                  (2300000, "kaksi miljoonaa kolmesataatuhatta"),
                  (1000000000, "miljardi")]
@@ -50,9 +49,9 @@ class TestPronounceNumberFi(unittest.TestCase):
         cases = [(2000, "kahdestuhannes"), (3000, "kolmastuhannes"),
                  (12000, "kahdestoistatuhannes"),
                  (200000, "kahdessadastuhannes"),
-                 (2000000, "kahdesmiljoonas"),
-                 (3000000, "kolmasmiljoonas"),
-                 (25000000, "kahdeskymmenesviidesmiljoonas")]
+                 (2000000, "kahdes miljoonas"),
+                 (3000000, "kolmas miljoonas"),
+                 (25000000, "kahdeskymmenesviides miljoonas")]
         for n, expected in cases:
             self.assertEqual(pronounce_ordinal(n, "fi"), expected, n)
 
@@ -63,9 +62,9 @@ class TestPronounceNumberFi(unittest.TestCase):
         self.assertEqual(pronounce_ordinal(10 ** 9, "fi"), "miljardis")
         self.assertEqual(
             pronounce_ordinal(999999999999, "fi"),
-            "yhdeksässadasyhdeksäskymmenesyhdeksäsmiljardis"
-            "yhdeksässadasyhdeksäskymmenesyhdeksäsmiljoonas"
-            "yhdeksässadasyhdeksäskymmenesyhdeksästuhannes"
+            "yhdeksässadasyhdeksäskymmenesyhdeksäs miljardis "
+            "yhdeksässadasyhdeksäskymmenesyhdeksäs miljoonas "
+            "yhdeksässadasyhdeksäskymmenesyhdeksästuhannes "
             "yhdeksässadasyhdeksäskymmenesyhdeksäs")
 
 
@@ -182,11 +181,9 @@ class TestLongScaleFi(unittest.TestCase):
             self.assertEqual(extract_number(spoken, "fi"), n, spoken)
 
     def test_boundary_beyond_scale(self):
-        # 10^15 exceeds the supported scale words and falls back to digits
-        self.assertEqual(pronounce_number(10 ** 15, "fi"), str(10 ** 15))
-        # just below the cap still pronounces
-        self.assertNotEqual(pronounce_number(10 ** 15 - 1, "fi"),
-                            str(10 ** 15 - 1))
+        # numtag writes words to 10^18 - 1 and digit groups from 10^18
+        self.assertEqual(pronounce_number(10 ** 18, "fi"), f"{10 ** 18:,}")
+        self.assertNotEqual(pronounce_number(10 ** 18 - 1, "fi"), f"{10 ** 18 - 1:,}")
 
     def test_negative_trillion(self):
         self.assertEqual(pronounce_number(-10 ** 12, "fi"), "miinus biljoona")
@@ -211,11 +208,12 @@ class TestMiscFi(unittest.TestCase):
         self.assertEqual(is_fractional("neljännes", "fi"), 0.25)
         self.assertFalse(is_fractional("kissa", "fi"))
 
-    def test_nice_number(self):
-        self.assertEqual(nice_number_fi(4.5), "4 ja puoli")
-        self.assertEqual(nice_number_fi(0.75), "kolme neljäsosaa")
-        self.assertEqual(nice_number_fi(1 / 3), "kolmasosa")
-        self.assertEqual(nice_number_fi(4.5, speech=False), "4 1/2")
+    def test_fractions(self):
+        # Kotus: "kaksi ja puoli senttimetriä", "puolitoista"
+        self.assertEqual(pronounce_fraction("9/2", "fi"), "neljä ja puoli")
+        self.assertEqual(pronounce_fraction("3/2", "fi"), "puolitoista")
+        self.assertEqual(pronounce_fraction("3/4", "fi"), "kolme neljäsosaa")
+        self.assertEqual(pronounce_fraction("1/3", "fi"), "yksi kolmasosa")
 
     def test_numbers_to_digits(self):
         self.assertEqual(

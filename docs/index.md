@@ -10,7 +10,7 @@ see: ../README.md, uses.md, api.md, languages.md, adding-a-language.md
 `ovos-number-parser` reads spoken numbers as digits and speaks digits as
 words, for 51 languages.
 
-Read 51 languages, speak 36 with a writer of their own: the
+Read 51 languages, speak 35 with a writer of their own: the
 [support table](languages.md#support-table) lists each language.
 
 ## Quickstart
