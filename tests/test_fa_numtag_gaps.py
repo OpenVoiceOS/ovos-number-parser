@@ -3,7 +3,7 @@ import unittest
 
 import pytest
 
-from ovos_number_parser import pronounce_number, pronounce_ordinal
+from ovos_number_parser import extract_number, pronounce_number, pronounce_ordinal
 
 
 class TestFaNumtagGaps(unittest.TestCase):
@@ -17,7 +17,7 @@ class TestFaNumtagGaps(unittest.TestCase):
         self.assertEqual(is_ordinal(pronounce_ordinal(10 ** 15 + 1, "fa"), "fa"), 10 ** 15 + 1)
 
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/829")
-    def test_tiny_float_has_no_run_of_zero_words(self):
+    def test_float_smaller_than_1e_11_has_no_run_of_zero_words(self):
         self.assertLess(pronounce_number(1.5e-25, "fa").count("صفر"), 5)
 
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/830")
@@ -52,8 +52,10 @@ class TestFaWritesWithNumtag(unittest.TestCase):
     def test_scale_words_from_ten_to_the_12(self):
         self.assertEqual(pronounce_number(10 ** 12, "fa"), "یک هزار میلیارد")
 
-    def test_largest_cardinal_has_no_digit(self):
-        self.assertIsNone(re.search(r"\d", pronounce_number(10 ** 18 - 1, "fa")))
+    def test_large_cardinals_read_back(self):
+        for number in (10 ** 15 + 1, 10 ** 16 + 7, 10 ** 18 - 1):
+            with self.subTest(number=number):
+                self.assertEqual(extract_number(pronounce_number(number, "fa"), "fa"), number)
 
     def test_scientific_form(self):
         self.assertEqual(pronounce_number(1500000, "fa", scientific=True),

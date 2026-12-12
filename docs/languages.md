@@ -379,7 +379,7 @@ The writing gaps are:
 - The Finnish writer puts a space after «tuhat» and «tuhannes»: 1001 reads «tuhat yksi», where the joined «tuhatyksi» is a variant ([numtag#822](https://github.com/TigreGotico/numtag/issues/822)).
 - The Finnish writer writes no ordinal of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
 - The Persian writer has no ordinal from 10**15: `pronounce_ordinal` raises `NotImplementedError` ([numtag#828](https://github.com/TigreGotico/numtag/issues/828)).
-- The Persian writer reads a float of 1e-12 or smaller as a run of «صفر» words, not in scientific form ([numtag#829](https://github.com/TigreGotico/numtag/issues/829)).
+- The Persian writer reads a float smaller than 1e-11 as a run of «صفر» words, not in scientific form ([numtag#829](https://github.com/TigreGotico/numtag/issues/829)).
 - The Persian ordinal of 10**6 is the bare «میلیونم»; the former writer said «یک میلیونم» ([numtag#830](https://github.com/TigreGotico/numtag/issues/830)).
 - The Persian writer writes no ordinal below 0 and none of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).

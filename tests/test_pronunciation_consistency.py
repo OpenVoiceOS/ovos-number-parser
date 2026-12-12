@@ -69,7 +69,7 @@ def test_value_below_the_quantum_composed_from_digit_words(
 
 @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/829")
 @pytest.mark.parametrize("value", [1e-12, -1.5e-12])
-def test_fa_float_from_1e_12_has_no_run_of_zero_words(value):
+def test_fa_float_smaller_than_1e_11_has_no_run_of_zero_words(value):
     assert pronounce_number(value, "fa", places=3).count("صفر") < 5
 
 
