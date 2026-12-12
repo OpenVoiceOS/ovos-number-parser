@@ -1,5 +1,13 @@
 # Changelog
 
+## [17.4.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.4.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.3.0a1...17.4.0a1)
+
+**Merged pull requests:**
+
+- feat: speak Estonian with numtag and delete numbers\_et [\#696](https://github.com/OpenVoiceOS/ovos-number-parser/pull/696) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [17.3.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.3.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.2.0a1...17.3.0a1)
@@ -292,10 +300,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.6a2...0.31.6a3)
 
-**Closed issues:**
-
-- pronounce\_number misspells de "einstausend", it "centootto" and sv "etttusen " [\#585](https://github.com/OpenVoiceOS/ovos-number-parser/issues/585)
-
 **Merged pull requests:**
 
 - ci: release on a merged fork pull request too \(pull\_request\_target\) [\#614](https://github.com/OpenVoiceOS/ovos-number-parser/pull/614) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
@@ -384,10 +388,6 @@
 ## [0.31.4a9](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a9) (2026-11-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a8...0.31.4a9)
-
-**Merged pull requests:**
-
-- refactor: read language tags through linguatag [\#586](https://github.com/OpenVoiceOS/ovos-number-parser/pull/586) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.4a8](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a8) (2026-11-24)
 
