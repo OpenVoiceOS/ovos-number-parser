@@ -1,5 +1,13 @@
 # Changelog
 
+## [18.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/18.0.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.4.1a1...18.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Finnish numbers come from numtag [\#701](https://github.com/OpenVoiceOS/ovos-number-parser/pull/701) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [17.4.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/17.4.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/17.4.0a1...17.4.1a1)
@@ -268,10 +276,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.7a3...0.31.8a1)
 
-**Closed issues:**
-
-- Bosnian 11 and 16 are spelled "jedenaest" and "šestnaest"; the words are "jedanaest" and "šesnaest" [\#589](https://github.com/OpenVoiceOS/ovos-number-parser/issues/589)
-
 **Merged pull requests:**
 
 - fix\(bs\): spell 11 and 16 as jedanaest and šesnaest [\#621](https://github.com/OpenVoiceOS/ovos-number-parser/pull/621) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
@@ -388,10 +392,6 @@
 ## [0.31.4a10](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a10) (2026-11-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.4a9...0.31.4a10)
-
-**Merged pull requests:**
-
-- test: strict xfail for the Bosnian eleven \(\#589\) [\#590](https://github.com/OpenVoiceOS/ovos-number-parser/pull/590) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.4a9](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.4a9) (2026-11-25)
 
