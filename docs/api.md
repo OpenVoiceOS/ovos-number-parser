@@ -16,10 +16,10 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 32 of which have [no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 33 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
-The 34 languages with a writer module provide every public function. Where a
+The 33 languages with a writer module provide every public function. Where a
 language has no hand-written writer, a generic fallback fills in, as
 [Full function parity](languages.md#full-function-parity) describes. The
 [support table](languages.md#support-table) lists each language.
@@ -244,7 +244,7 @@ the text intact.
 ## Readers backed by numtag
 
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
-[support table](languages.md#support-table) lists them, and 32 of them are
+[support table](languages.md#support-table) lists them, and 33 of them are
 [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 ```python

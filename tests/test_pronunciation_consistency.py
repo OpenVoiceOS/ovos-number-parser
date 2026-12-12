@@ -24,7 +24,7 @@ LANGS = ("an", "ar", "ast", "az", "bg", "ca", "cs", "da", "de", "el", "en",
          "pt-BR", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "af", "ja")
 
 #: backends with a scientific mode of their own
-SCIENTIFIC_MODE = ("ar", "cs", "el", "en", "fa", "he", "hr", "id",
+SCIENTIFIC_MODE = ("ar", "cs", "el", "en", "fa", "hr", "id",
                    "it", "ms", "pl", "ru")
 
 
@@ -175,7 +175,6 @@ DEV_SCIENTIFIC = {
     ('el', 1.602e-19): 'ένα κόμμα έξι μηδέν δύο επί δέκα στη δύναμη του μείον δεκαεννέα',
     ('en', 1.602e-19): 'one point six zero two times ten to the power of negative nineteen',
     ('fa', 1.602e-19): 'یک ممیز شش صفر دو ضربدر ده به توان منفی نوزده',
-    ('he', 1.602e-19): 'אחת נקודה שש אפס שתיים כפול עשר בחזקת מינוס תשע עשרה',
     ('hr', 1.602e-19): 'jedan zarez šest nula dva puta deset na minus devetnaest',
     ('id', 1.602e-19): 'satu koma enam nol dua kali sepuluh pangkat minus sembilan belas',
     ('it', 1.602e-19): 'uno virgola sei zero due per dieci elevato alla meno diciannove',
@@ -186,7 +185,6 @@ DEV_SCIENTIFIC = {
     ('el', 6.022e-23): 'έξι κόμμα μηδέν δύο δύο επί δέκα στη δύναμη του μείον είκοσι τρία',
     ('en', 6.022e-23): 'six point zero two two times ten to the power of negative twenty three',
     ('fa', 6.022e-23): 'شش ممیز صفر دو دو ضربدر ده به توان منفی بیست و سه',
-    ('he', 6.022e-23): 'שש נקודה אפס שתיים שתיים כפול עשר בחזקת מינוס עשרים ושלוש',
     ('hr', 6.022e-23): 'šest zarez nula dva dva puta deset na minus dvadeset tri',
     ('id', 6.022e-23): 'enam koma nol dua dua kali sepuluh pangkat minus dua puluh tiga',
     ('it', 6.022e-23): 'sei virgola zero due due per dieci elevato alla meno ventitré',
@@ -197,7 +195,6 @@ DEV_SCIENTIFIC = {
     ('el', 0.00015): 'ένα κόμμα πέντε επί δέκα στη δύναμη του μείον τέσσερα',
     ('en', 0.00015): 'one point five times ten to the power of negative four',
     ('fa', 0.00015): 'یک ممیز پنج ضربدر ده به توان منفی چهار',
-    ('he', 0.00015): 'אחת נקודה חמש כפול עשר בחזקת מינוס ארבע',
     ('hr', 0.00015): 'jedan zarez pet puta deset na minus četiri',
     ('id', 0.00015): 'satu koma lima kali sepuluh pangkat minus empat',
     ('it', 0.00015): 'uno virgola cinque per dieci elevato alla meno quattro',
