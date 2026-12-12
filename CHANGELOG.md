@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.0.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/23.0.0a1...24.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: Basque numbers come from numtag [\#715](https://github.com/OpenVoiceOS/ovos-number-parser/pull/715) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [23.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/23.0.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/22.0.1a1...23.0.0a1)
@@ -376,10 +384,6 @@
 ## [0.31.6a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.6a1) (2026-11-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.5a7...0.31.6a1)
-
-**Merged pull requests:**
-
-- fix\(ar\): drop bbz, retired by ISO 639-3 \(CR 2019-013\) [\#605](https://github.com/OpenVoiceOS/ovos-number-parser/pull/605) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.5a7](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a7) (2026-11-27)
 
