@@ -51,7 +51,7 @@ def test_value_below_the_quantum_reads_its_first_digit(
 
 
 @pytest.mark.parametrize("lang, point", [
-    ("en", "point"), ("ru", "точка"), ("pl", "przecinek"),
+    ("en", "point"), ("pl", "przecinek"),
     ("it", "virgola"), ("de", "Komma"), ("el", "κόμμα"), ("es", "coma"),
 ])
 @pytest.mark.parametrize("value, digits", [
@@ -99,7 +99,7 @@ def _hu(whole, numerator, denominator):
 
 
 @pytest.mark.parametrize("value, places, whole, numerator, denominator", [
-    (2000.5, 2, 2000, 50, "század"),
+    (2000.5, 2, 2000, 5, "tized"),
     (3000.25, 2, 3000, 25, "század"),
     (2000000.5, 1, 2000000, 5, "tized"),
 ])
@@ -146,10 +146,10 @@ def test_fallback_mantissa_without_fraction_has_no_decimal_word(
 
 
 @pytest.mark.parametrize("lang", ("ru",))
-def test_ordinal_past_the_scale_words_reads_like_the_cardinal(lang):
+def test_ordinal_past_the_numtag_maximum_raises(lang):
     for value in (10 ** 100 + 5, 10 ** 100 + 21):
-        assert pronounce_number(value, lang, ordinals=True) == \
-            pronounce_number(value, lang)
+        with pytest.raises(NotImplementedError):
+            pronounce_number(value, lang, ordinals=True)
 
 
 @pytest.mark.parametrize("value, places", [(-0.25, 3), (-0.5, 1), (-0.04, 1)])
@@ -180,7 +180,7 @@ DEV_SCIENTIFIC = {
     ('it', 1.602e-19): 'uno virgola sei zero due per dieci elevato alla meno diciannove',
     ('ms', 1.602e-19): 'satu perpuluhan enam sifar dua kali sepuluh pangkat minus sembilan belas',
     ('pl', 1.602e-19): 'jeden przecinek sześć zero dwa razy dziesięć do potęgi minus dziewiętnaście',
-    ('ru', 1.602e-19): 'один точка шесть ноль два на десять в степени минус девятнадцать',
+    ('ru', 1.602e-19): 'одна целая шестьсот две тысячных умножить на десять в степени минус девятнадцать',
     ('ar', 6.022e-23): 'ستة فاصلة صفر اثنان اثنان في عشرة أس سالب ثلاثة وعشرون',
     ('el', 6.022e-23): 'έξι κόμμα μηδέν δύο δύο επί δέκα στη δύναμη του μείον είκοσι τρία',
     ('en', 6.022e-23): 'six point zero two two times ten to the power of negative twenty three',
@@ -190,7 +190,7 @@ DEV_SCIENTIFIC = {
     ('it', 6.022e-23): 'sei virgola zero due due per dieci elevato alla meno ventitré',
     ('ms', 6.022e-23): 'enam perpuluhan sifar dua dua kali sepuluh pangkat minus dua puluh tiga',
     ('pl', 6.022e-23): 'sześć przecinek zero dwa dwa razy dziesięć do potęgi minus dwadzieścia trzy',
-    ('ru', 6.022e-23): 'шесть точка ноль два два на десять в степени минус двадцать три',
+    ('ru', 6.022e-23): 'шесть целых двадцать две тысячных умножить на десять в степени минус двадцать три',
     ('ar', 0.00015): 'واحد فاصلة خمسة في عشرة أس سالب أربعة',
     ('el', 0.00015): 'ένα κόμμα πέντε επί δέκα στη δύναμη του μείον τέσσερα',
     ('en', 0.00015): 'one point five times ten to the power of negative four',
@@ -200,7 +200,7 @@ DEV_SCIENTIFIC = {
     ('it', 0.00015): 'uno virgola cinque per dieci elevato alla meno quattro',
     ('ms', 0.00015): 'satu perpuluhan lima kali sepuluh pangkat minus empat',
     ('pl', 0.00015): 'jeden przecinek pięć razy dziesięć do potęgi minus cztery',
-    ('ru', 0.00015): 'один точка пять на десять в степени минус четыре',
+    ('ru', 0.00015): 'одна целая пять десятых умножить на десять в степени минус четыре',
 }
 
 

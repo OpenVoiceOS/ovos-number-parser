@@ -30,7 +30,6 @@ from ovos_number_parser.numbers_oc import OC
 from ovos_number_parser.numbers_nb import nice_number_nb, pronounce_number_nb, pronounce_ordinal_nb
 from ovos_number_parser.numbers_nn import nice_number_nn, pronounce_number_nn, pronounce_ordinal_nn
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
-from ovos_number_parser.numbers_ru import pronounce_number_ru, _ordinal_ru, nice_number_ru
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
 from ovos_number_parser import numtag_readers
@@ -80,12 +79,10 @@ _NICE_NUMBER_FNS = {
     "hr": nice_number_hr,
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
-    "ru": nice_number_ru,
 }
 
 # fraction nouns take feminine numerals in the Slavic languages
 _FRACTION_NUMERATOR_OVERRIDES = {
-    "ru": {1: "одна", 2: "две"},
     "cs": {1: "jedna", 2: "dvě"},
     "hr": {2: "dvije"},
 }
@@ -382,6 +379,7 @@ _INFINITY_WORDS = {
     "it": ("infinito", "meno infinito"),
     "fr": ("infini", "moins infini"),
     "de": ("unendlich", "minus unendlich"),
+    "ru": ("бесконечность", "минус бесконечность"),
 }
 
 
@@ -732,9 +730,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                    gender=gender)
     if lang2 == "nl":
         return pronounce_number_nl(number, places, short_scale, scientific, ordinals)
-    if lang2 == "ru":
-        return pronounce_number_ru(number, places, short_scale, scientific, ordinals,
-                                   gender=gender)
     if lang2 in NUMTAG_WRITERS:
         # ``digits`` only for bg, ca, es, id, ms, pt, ro, sk, sl and uk: unicode-rbnf read each decimal digit of the
         # other languages, and numtag does so by default
@@ -989,7 +984,13 @@ def _pronounce_rbnf(number, lang, ordinals, gender):
         else:
             text = engine.format_number(number, form).text
     except Exception as err:
-        raise NotImplementedError(f"Unsupported language: '{lang}'") from err
+        if base in NUMTAG_WRITERS:
+            raise NotImplementedError(f"'{lang}' cannot speak {number}: the value is out of range") from err
+        try:
+            _rbnf_engine(locale)
+        except Exception:
+            raise NotImplementedError(f"Unsupported language: '{lang}'") from err
+        raise NotImplementedError(f"'{lang}' cannot speak {number}: the value is out of range") from err
     if ordinals and any(char.isdigit() for char in text):
         raise NotImplementedError(
             f"'{lang}' has no spoken ordinal for {number}")
@@ -1094,11 +1095,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_ordinal_eu(number)
     if lang2 == "kab":
         return pronounce_ordinal_kab(number, gender)
-    if lang2 == "ru" and (
-            isinstance(number, int) or isinstance(number, float) and number.is_integer()) \
-            and _ordinal_ru(abs(int(number)), short_scale) is not None:
-        # past the scale words of the Russian engine there is no ordinal
-        return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
     if lang2 in NUMTAG_WRITERS:
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=True, gender=gender, scale=scale)
         if spoken is not None:

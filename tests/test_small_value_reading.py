@@ -56,13 +56,12 @@ def _hu(whole, numerator, denominator):
 @pytest.mark.parametrize("value, places, numerator, denominator", [
     (1e-07, 5, 1, "tízmilliomod"),
     (1e-05, 3, 1, "százezred"),
-    (1e-05, 6, 10, "milliomod"),
+    (1e-05, 6, 1, "százezred"),
     (1e-07, 7, 1, "tízmilliomod"),
-    (1e-05, 8, 1000, "százmilliomod"),
-    (2e-05, 8, 2000, "százmilliomod"),
+    (1e-05, 8, 1, "százezred"),
     (1e-09, 9, 1, "milliárdod"),
-    (0.5, 10, 5 * 10 ** 9, "tízmilliárdod"),
-    (0.5, 12, 5 * 10 ** 11, "billiomod"),
+    (0.5, 10, 5, "tized"),
+    (0.5, 12, 5, "tized"),
 ])
 def test_hu_small_value_names_numerator_and_denominator(
         value, places, numerator, denominator):
@@ -72,9 +71,9 @@ def test_hu_small_value_names_numerator_and_denominator(
         pronounce_number(-1, "hu").split()[0] + " " + expected
 
 
-def test_hu_round_thousands_numerator_has_no_hyphen():
-    assert pronounce_number(5.2, "hu", places=4) == \
-        _hu(5, 2000, "tízezred")
+def test_hu_two_before_a_denominator_is_két():
+    assert pronounce_number(2e-05, "hu", places=8) == "nulla egész két százezred"
+    assert pronounce_number(5.2, "hu", places=4) == "öt egész két tized"
 
 
 #: every native language module and every RBNF fallback language

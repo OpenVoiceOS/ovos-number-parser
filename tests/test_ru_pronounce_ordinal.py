@@ -59,13 +59,10 @@ class TestRussianPronounceOrdinal(unittest.TestCase):
         # CLDR RBNF ru "spellout-ordinal": 0 is "нулевой"
         self.assertEqual(pronounce_ordinal(0, "ru"), "нулевой")
 
-    def test_scale_reaches_the_russian_engine(self):
-        # 10**12 is "триллион" in the short scale and "биллион" in the long
-        long_reading = pronounce_number(10 ** 12, "ru", ordinals=True, scale=Scale.LONG)
-        short_reading = pronounce_number(10 ** 12, "ru", ordinals=True, scale=Scale.SHORT)
-        self.assertNotEqual(long_reading, short_reading)
-        self.assertEqual(pronounce_ordinal(10 ** 12, "ru", scale=Scale.LONG), long_reading)
-        self.assertEqual(pronounce_ordinal(10 ** 12, "ru", scale=Scale.SHORT), short_reading)
+    def test_scale_does_not_change_the_reading(self):
+        # numtag writes the short-scale names for both scales
+        self.assertEqual(pronounce_ordinal(10 ** 12, "ru", scale=Scale.LONG), "триллионный")
+        self.assertEqual(pronounce_ordinal(10 ** 12, "ru", scale=Scale.SHORT), "триллионный")
 
     def test_zero_in_each_gender(self):
         # ru.wiktionary "нулевой" declines as an adjective of type 1b
@@ -76,22 +73,13 @@ class TestRussianPronounceOrdinal(unittest.TestCase):
                                  expected)
         self.assertEqual(pronounce_ordinal(0.0, "ru"), "нулевой")
 
-    def test_round_scale_names_by_scale(self):
-        # ru.wikipedia "Системы наименования чисел", "Таблица от значения к
-        # названию": 10^12 триллион (short) / биллион (long), 10^18
-        # квинтиллион / триллион, 10^24 септиллион / квадриллион
-        for scale, cases in (
-                (Scale.SHORT, [(10 ** 12, "триллионный"),
-                               (10 ** 18, "квинтиллионный"),
-                               (10 ** 24, "септиллионный"),
-                               (-10 ** 24, "минус септиллионный"),
-                               (10 ** 30, "нониллионный")]),
-                (Scale.LONG, [(10 ** 12, "биллионный"),
-                              (10 ** 18, "триллионный"),
-                              (10 ** 24, "квадриллионный")])):
-            self.assertReads(cases, scale=scale)
-        self.assertReads([(10 ** 24, "септиллионная")],
-                         gender=GrammaticalGender.FEMININE)
+    def test_round_scale_names(self):
+        self.assertReads([(10 ** 12, "триллионный"),
+                          (10 ** 15, "квадриллионный"),
+                          (-10 ** 12, "минус триллионный")])
+        for number in (10 ** 18, 10 ** 24, -10 ** 24):
+            with self.subTest(number=number), self.assertRaises(NotImplementedError):
+                pronounce_ordinal(number, "ru")
 
     def test_no_ordinal_past_the_scale_words(self):
         # the engine names no power 10^96 or above in the short scale, and
