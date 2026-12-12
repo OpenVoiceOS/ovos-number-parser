@@ -371,11 +371,11 @@ The writing gaps are:
 - The Hungarian writer has no scientific form: `scientific=True` gives the plain number, and 5e-324 reads with the English connective «times ten to the power of» ([numtag#811](https://github.com/TigreGotico/numtag/issues/811)).
 - The Estonian writer has no word for 10**18: a cardinal reads as a digit string with commas and an ordinal raises `NotImplementedError`. `scientific=True` gives the plain number, and 1.5e-25 reads with 25 words «null» ([numtag#819](https://github.com/TigreGotico/numtag/issues/819)).
 - The Estonian writer refuses a part word of several words: 1/21 reads «üks kahekümne esimene», the cardinal and the ordinal of the denominator ([numtag#815](https://github.com/TigreGotico/numtag/issues/815)).
-- The Estonian writer refuses an even half: 4/2 reads «neli teine» ([numtag#818](https://github.com/TigreGotico/numtag/issues/818)).
+- The Estonian writer refuses an even half: 4/2 reads «kaks», the value, through the fraction fallback ([numtag#818](https://github.com/TigreGotico/numtag/issues/818)).
 - The Estonian writer writes no ordinal below 0 and none of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
 - The Finnish writer has no word for 10**18: a cardinal reads as a digit string with commas and an ordinal raises `NotImplementedError`. `scientific=True` gives the plain number, and 1.5e-25 reads with 25 words «nolla» ([numtag#825](https://github.com/TigreGotico/numtag/issues/825)).
 - The Finnish writer refuses a part word for the denominators 21, 22, 101 to 999, 10**4 and 10**5: 1/21 reads «yksi kahdeskymmenesensimmäinen», the cardinal and the ordinal of the denominator ([numtag#823](https://github.com/TigreGotico/numtag/issues/823)).
-- The Finnish writer refuses an even half: 4/2 reads «neljä toinen» ([numtag#824](https://github.com/TigreGotico/numtag/issues/824)).
+- The Finnish writer refuses an even half: 4/2 reads «kaksi», the value, through the fraction fallback ([numtag#824](https://github.com/TigreGotico/numtag/issues/824)).
 - The Finnish writer puts a space after «tuhat» and «tuhannes»: 1001 reads «tuhat yksi», where the joined «tuhatyksi» is a variant ([numtag#822](https://github.com/TigreGotico/numtag/issues/822)).
 - The Finnish writer writes no ordinal of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
 - The Persian writer stops at 10**18 - 1: a cardinal from 10**18 reads in scientific form («یک ضربدر ده به توان هجده») and an ordinal raises `NotImplementedError`.
@@ -384,7 +384,7 @@ The writing gaps are:
 - The Persian writer writes no ordinal below 0 and none of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
 - The Hebrew writer has no scientific form: `scientific=True` reads the plain number, and a cardinal from 10**18 reads in a rounded scientific form ([numtag#835](https://github.com/TigreGotico/numtag/issues/835)).
 - The Hebrew writer stops at 10**18 - 1: an ordinal from 10**18 raises `NotImplementedError`.
-- numtag refuses an odd half from 2001/2, so `pronounce_fraction("2001/2", "he")` reads the whole part and «נקודה חמש» («אלף נקודה חמש»).
+- When numtag refuses a fraction, `pronounce_fraction` reads an odd half as the whole part and the tail of 0.5 («אלף נקודה חמש» for 2001/2 in Hebrew) and any other fraction as its decimal value rounded to three places. It raises `NotImplementedError` from 10**18 and below 0.0005. Where numtag speaks the fraction, its words stay.
 - The Hebrew reader takes the masculine ordinal «שני» for the cardinal 2 ([numtag#782](https://github.com/TigreGotico/numtag/issues/782)).
 - The Hebrew writer writes no ordinal of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).

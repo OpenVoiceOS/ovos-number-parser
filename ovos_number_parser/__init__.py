@@ -92,6 +92,22 @@ _FRACTION_NUMERATOR_OVERRIDES = {
 }
 
 
+def _decimal_fraction(n1: int, n2: int, lang: str) -> str:
+    """Reading of a fraction that numtag refuses: never a wrong value.
+
+    An odd half reads the whole part and the tail of 0.5; any other fraction
+    reads its value as a decimal rounded to three places.
+    """
+    if n1 // n2 >= 10 ** 18:
+        raise NotImplementedError(f"{n1}/{n2} is past the numtag maximum")
+    if n2 == 2 and n1 % 2:
+        tail = pronounce_number(0.5, lang).partition(" ")[2]
+        return f"{pronounce_number(n1 // 2, lang)} {tail}"
+    if n1 and n1 * 2000 < n2:
+        raise NotImplementedError(f"{n1}/{n2} is below the three decimal places")
+    return pronounce_number(Decimal(n1) / Decimal(n2), lang, places=3)
+
+
 def _pronounce_fraction_generic(fraction_word: str, lang: str) -> str:
     """Fallback pronunciation of a "n/m" fraction string.
 
@@ -123,10 +139,8 @@ def _pronounce_fraction_generic(fraction_word: str, lang: str) -> str:
         # numtag refuses improper halves; the mixed reading agrees with "половина"
         whole = pronounce_number(n1 // 2, lang, gender=GrammaticalGender.FEMININE)
         result = f"{whole} и половина"
-    elif lang2 == "he" and n2 == 2 and n1 % 2:
-        # numtag refuses odd halves from 2001/2: read the whole part, then the decimal tail
-        tail = pronounce_number(0.5, lang).partition(" ")[2]
-        result = f"{pronounce_number(n1 // 2, lang)} {tail}"
+    elif lang2 in NUMTAG_WRITERS:
+        result = _decimal_fraction(n1, n2, lang)
     else:
         nice_fn = _NICE_NUMBER_FNS.get(lang2) or \
             (nice_number_ar if _is_arabic(lang) else None)

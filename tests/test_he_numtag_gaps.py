@@ -64,10 +64,20 @@ class TestHeWritesWithNumtag(unittest.TestCase):
         self.assertEqual(pronounce_fraction("23/2", "he"), "אחת עשרה וחצי")
 
 
-class TestHeLargeOddHalves(unittest.TestCase):
-    """numtag refuses an odd half from 2001/2, so onp reads whole part and decimal tail."""
+class TestFractionsNumtagRefuses(unittest.TestCase):
+    """numtag refuses some fractions; onp reads the value, never a wrong one."""
 
-    def test_the_half_keeps_its_value(self):
+    def assertReadsBack(self, fraction, lang):
+        numerator, denominator = map(int, fraction.split("/"))
+        spoken = pronounce_fraction(fraction, lang)
+        self.assertAlmostEqual(extract_number(spoken, lang), numerator / denominator, delta=0.0005)
+
+    def test_he_fractions_with_a_two_digit_numerator_over_3_and_4(self):
+        for fraction in ("32/3", "42/4", "43/4", "332/3", "442/4", "443/4"):
+            with self.subTest(fraction=fraction):
+                self.assertReadsBack(fraction, "he")
+
+    def test_he_large_odd_halves_keep_their_value(self):
         for fraction, value in (("2001/2", 1000.5), ("10001/2", 5000.5),
                                 ("-2001/2", -1000.5), ("1000000000001/2", 500000000000.5)):
             with self.subTest(fraction=fraction):
@@ -75,6 +85,19 @@ class TestHeLargeOddHalves(unittest.TestCase):
                 self.assertTrue(spoken.endswith("נקודה חמש"))
                 self.assertEqual(extract_number(spoken, "he"), value)
 
-    def test_the_half_of_a_number_above_float_precision_keeps_its_digits(self):
+    def test_he_half_above_float_precision_keeps_its_digits(self):
         spoken = pronounce_fraction("123456789012345679/2", "he")
         self.assertEqual(extract_number(spoken, "he"), 61728394506172839.5)
+
+    def test_halves_and_fractions_of_other_numtag_languages_read_back(self):
+        for lang in ("sk", "et", "fi", "hu"):
+            for fraction in ("3/2", "4/2", "2001/2", "101/2", "7/22", "1/21"):
+                with self.subTest(lang=lang, fraction=fraction):
+                    self.assertReadsBack(fraction, lang)
+
+    def test_a_fraction_past_the_maximum_or_below_three_decimals_raises(self):
+        for lang in ("sk", "fi"):
+            for fraction in ("10000000000000000001/2", "1/3000"):
+                with self.subTest(lang=lang, fraction=fraction), \
+                        self.assertRaises(NotImplementedError):
+                    pronounce_fraction(fraction, lang)
