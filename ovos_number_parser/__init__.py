@@ -32,7 +32,7 @@ from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
 from ovos_number_parser import numtag_readers
-from ovos_number_parser.numtag_writers import NUMTAG_ONLY_ORDINALS, NUMTAG_WRITERS, spell_fraction, spell_number
+from ovos_number_parser.numtag_writers import NUMTAG_MINUS_ORDINALS, NUMTAG_ONLY_ORDINALS, NUMTAG_WRITERS, spell_fraction, spell_number
 
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
@@ -743,6 +743,9 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
             # past the numtag maximum: the caller reads it in scientific form
             raise OverflowError(number)
+        if ordinals and lang2 in NUMTAG_MINUS_ORDINALS:
+            return _ordinal_flag_fallback(number, lang, places, short_scale, scientific,
+                                          digits, gender, scale, case)
     # fallback to unicode RBNF
     try:
         return _pronounce_rbnf(number, lang, ordinals, gender)
@@ -1098,6 +1101,8 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=True, gender=gender, scale=scale)
         if spoken is not None:
             return spoken
+        if lang2 in NUMTAG_MINUS_ORDINALS and number < 0 and number == int(number):
+            return _ordinal_flag_fallback(number, lang, 3, None, False, None, gender, scale, case)
         if lang2 in NUMTAG_ONLY_ORDINALS:
             raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
     # fallback to unicode RBNF

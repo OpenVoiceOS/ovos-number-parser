@@ -40,6 +40,10 @@ NUMTAG_WRITERS = frozenset({"az", "bg", "bn", "ca", "cs", "da", "de", "el", "es"
 #: and bg the cardinal «нула» for 0
 NUMTAG_ONLY_ORDINALS = frozenset({"bg", "id", "ms"})
 
+#: the writers whose negative ordinal is the minus word and the numtag ordinal: unicode-rbnf writes the
+#: el neuter «όγδο» for «όγδοο»
+NUMTAG_MINUS_ORDINALS = frozenset({"el"})
+
 
 def _digit_string(value: Union[int, float, Decimal]) -> str:
     """The canonical digit string of ``value``: "21", "-2.5"."""

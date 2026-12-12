@@ -37,6 +37,22 @@ class TestElWritesWithNumtag(unittest.TestCase):
         self.assertEqual(pronounce_number(1, "el", gender=GrammaticalGender.MASCULINE), "ένας")
         self.assertEqual(pronounce_number(1, "el", gender=GrammaticalGender.FEMININE), "μία")
 
+    def test_negative_ordinals_use_numtag_ogdoo(self):
+        for number, spoken in ((-8, "μείον όγδοο"), (-18, "μείον δέκατο όγδοο")):
+            for gender in (GrammaticalGender.NEUTRAL, None):
+                with self.subTest(number=number, gender=gender):
+                    kwargs = {} if gender is None else {"gender": gender}
+                    self.assertEqual(pronounce_number(number, "el", ordinals=True, **kwargs), spoken)
+            self.assertEqual(pronounce_ordinal(number, "el", gender=GrammaticalGender.NEUTRAL), spoken)
+            self.assertEqual(extract_number(spoken, "el", ordinals=True), number)
+
+    def test_every_negative_ordinal_to_1000_reads_back(self):
+        for number in range(-1000, 0):
+            for gender in GrammaticalGender:
+                for spoken in (pronounce_ordinal(number, "el", gender=gender),
+                               pronounce_number(number, "el", ordinals=True, gender=gender)):
+                    self.assertEqual(extract_number(spoken, "el", ordinals=True), number, spoken)
+
     def test_ordinals_of_zero_and_of_a_negative(self):
         self.assertEqual(pronounce_ordinal(0, "el"), "μηδενικός")
         self.assertEqual(pronounce_ordinal(-1, "el"), "μείον πρώτος")

@@ -125,6 +125,8 @@ A whole number past the largest scale compound a language uses is read in scient
 Spoken ordinal form (`1 -> "first"`). `short_scale`, `scale` and `case` work
 as in `pronounce_number`.
 
+The default `gender` is masculine for every language. `pronounce_number(..., ordinals=True)` uses the default gender of the language instead: feminine for Hebrew and neuter for Greek.
+
 English ordinals come from unicode-rbnf. So do French 0 and French values from 10**15. Unicode-rbnf has no ordinal for some large values, and the call raises `NotImplementedError` for them. This is the case for Azerbaijani from 10**18. Russian has none from 10**96 on its default short scale.
 
 ```python
