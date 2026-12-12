@@ -969,7 +969,12 @@ def _pronounce_rbnf(number, lang, ordinals, gender):
     for wrong, right in _RBNF_SCRIPT_FIXES.get(base, {}).items():
         text = text.replace(wrong, right)
     fixes = _RBNF_WORD_FIXES.get(locale, {})
-    return " ".join(fixes.get(word, word) for word in text.split(" "))
+    spoken = " ".join(fixes.get(word, word) for word in text.split(" "))
+    if (ordinals and math.isfinite(number) and 0 < abs(number) < 1 and number != int(number)
+            and spoken.endswith(_pronounce_rbnf(0, lang, True, gender))):
+        # below 1e-6 str() has no ".", so the rule set truncates the value to 0
+        raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
+    return spoken
 
 
 def pronounce_fraction(fraction_word: str, lang: str, scale: Optional[Scale] = None) -> str:
