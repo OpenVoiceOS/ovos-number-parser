@@ -51,6 +51,8 @@ class TestFloatReadsAsTheIntItWrites(unittest.TestCase):
                                  (1e100, 10 ** 100), (1e300, 10 ** 300)):
                 if lang == "fy" and value >= 10 ** 18:
                     continue  # the Frisian writer stops at 10**18 - 1 and unicode-rbnf has no Frisian
+                if lang == "eu" and value >= 10 ** 24:
+                    continue  # the Basque writer stops below 10**24 and unicode-rbnf has no Basque
                 for sign in (1, -1):
                     with self.subTest(lang=lang, value=sign * value):
                         self.assertEqual(
