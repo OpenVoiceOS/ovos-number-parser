@@ -22,7 +22,6 @@ from ovos_number_parser.numbers_en import pronounce_number_en
 from ovos_number_parser.numbers_el import pronounce_number_el, pronounce_ordinal_el, nice_number_el
 from ovos_number_parser.numbers_eu import pronounce_number_eu, pronounce_ordinal_eu, nice_number_eu
 from ovos_number_parser.numbers_fa import pronounce_number_fa, pronounce_ordinal_fa, nice_number_fa
-from ovos_number_parser.numbers_fi import pronounce_number_fi, pronounce_ordinal_fi, nice_number_fi
 from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
 from ovos_number_parser.numbers_fy import pronounce_number_fy, pronounce_ordinal_fy, nice_number_fy
 from ovos_number_parser.numbers_gl import GL
@@ -80,7 +79,7 @@ _NICE_NUMBER_FNS = {
     "ar": nice_number_ar,
     "el": nice_number_el,
     "eu": nice_number_eu, "fa": nice_number_fa,
-    "fi": nice_number_fi, "fr": nice_number_fr, "fy": nice_number_fy,
+    "fr": nice_number_fr, "fy": nice_number_fy,
     "he": nice_number_he, "hr": nice_number_hr,
     "nb": nice_number_nb, "nl": nice_number_nl,
     "nn": nice_number_nn,
@@ -691,8 +690,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_eu(number, places)
     if lang2 == "fa":
         return pronounce_number_fa(number, places, scientific, ordinals)
-    if lang2 == "fi":
-        return pronounce_number_fi(number, places, short_scale, scientific, ordinals)
     if lang2 == "fr":
         engine = {"fr_BE": FR_BE, "fr_CH": FR_CH}.get(_rbnf_locale(lang), FR)
         return engine.pronounce_number(number, places, scale, ordinals,
@@ -1055,8 +1052,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         # the Castilian engine's last ordinal scale word is "trillonésimo":
         # 10**18 on the long scale, 10**12 on the short scale
         return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
-    if lang2 == "fi":
-        return pronounce_ordinal_fi(number)
     if lang2 == "fr" and number and (isinstance(number, int) or number.is_integer()) \
             and abs(number) < 10 ** 15:
         # from 10 ** 15 the French engine reads the cardinal scientifically
