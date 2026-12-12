@@ -33,7 +33,7 @@ _LANG_CARDINAL_GENDERS = {
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"az", "bg", "bn", "ca", "cs", "da", "de", "es", "et", "fa", "fi", "fy", "he", "hi", "hu", "id", "it", "ms", "mwr", "ne", "pl", "pt", "ro", "sk", "sl", "sv", "tr", "uk"})
+NUMTAG_WRITERS = frozenset({"az", "bg", "bn", "ca", "cs", "da", "de", "es", "et", "fa", "fi", "fy", "he", "hi", "hu", "id", "it", "ms", "mwr", "ne", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk"})
 
 #: the writers whose ordinal that numtag refuses has no unicode-rbnf reading either: unicode-rbnf
 #: gives id and ms «kenol» and «negatif ketiga» for 0 and -3, against the cardinals «nol» and «minus tiga»,
@@ -75,7 +75,7 @@ def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool 
 
 
 #: languages whose numtag fraction forms are worse than onp's: TigreGotico/numtag#696
-_OWN_FRACTIONS = frozenset({"ru", "nb", "nn", "kab"})
+_OWN_FRACTIONS = frozenset({"nb", "nn", "kab"})
 
 
 def spell_fraction(fraction: str, lang: str, scale: Optional[Scale] = None) -> Optional[str]:
