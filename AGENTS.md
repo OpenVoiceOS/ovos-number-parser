@@ -8,7 +8,7 @@ see: docs/index.md, docs/api.md, docs/languages.md, docs/adding-a-language.md
 -->
 
 `ovos-number-parser` reads spoken numbers as digits and speaks digits as
-words. numtag reads 51 languages. The `pronounce_*` writers live here, for 33
+words. numtag reads 51 languages. The `pronounce_*` writers live here, for 32
 of them. Read this file before you change anything. The documentation index is
 [docs/index.md](docs/index.md).
 

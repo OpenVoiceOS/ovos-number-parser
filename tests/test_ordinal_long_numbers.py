@@ -16,7 +16,7 @@ LIMIT = {
     "da": 10 ** 21,  # numtag stops before «trilliard» (test_da_numtag_writer.py)
     "de": 10 ** 24,
     "nl": 10 ** 24,
-    "fy": 10 ** 24,
+    "fy": 10 ** 18,  # numtag stops at 10**18 - 1
 }
 
 ROWS = {
@@ -129,6 +129,10 @@ class TestOrdinalLongNumbers(unittest.TestCase):
             with self.subTest(lang=lang):
                 below = pronounce_number(limit - 1, lang)
                 self.assertFalse(any(c.isdigit() for c in below), below)
+                if lang == "fy":  # numtag and unicode-rbnf have no Frisian reading from 10**18
+                    with self.assertRaises(NotImplementedError):
+                        pronounce_number(limit, lang)
+                    continue
                 at = pronounce_number(limit, lang)
                 if lang in scientific:
                     self.assertIn(scientific[lang], at)

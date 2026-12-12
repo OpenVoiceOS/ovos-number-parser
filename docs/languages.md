@@ -1,6 +1,6 @@
 # Language notes
 <!-- agent-hint
-covers: the 51 languages that read through numtag, the 33 that have a writer module, how their codes route, and the rules of single languages
+covers: the 51 languages that read through numtag, the 32 that have a writer module, how their codes route, and the rules of single languages
 source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py, docs/support_table.py
 generated: the support table, by docs/support_table.py
 verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin && diff <(.venv/bin/python -I docs/support_table.py) <(sed -n '/^| Tag /,/^$/p' docs/languages.md | sed '$d')
@@ -51,7 +51,7 @@ its first subtag, with regional forms where the language has them.
 | `eu` | Basque | yes | module | yes | yes | yes |
 | `fa` | Persian | yes | numtag | yes | yes | yes |
 | `fi` | Finnish | yes | numtag | yes | yes | yes |
-| `fy` | West Frisian | yes | module | yes | yes | yes |
+| `fy` | West Frisian | yes | numtag | yes | yes | yes |
 | `gl` | Galician | yes | module | yes | yes | yes |
 | `he` | Hebrew | yes | numtag | yes | yes | yes |
 | `hr` | Croatian | yes | module | yes | yes | yes |
@@ -88,14 +88,14 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no writer for 33 of the 51 languages. The command prints
+This package has no writer for 34 of the 51 languages. The command prints
 them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'eo', 'es', 'et', 'fa', 'fi', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
+['az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'eo', 'es', 'et', 'fa', 'fi', 'fy', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
 
 ```
 
@@ -110,7 +110,7 @@ The five reading functions read these languages.
 
 ```
 
-numtag answers `pronounce_number` and `pronounce_ordinal` for `az`, `bg`, `bn`, `ca`, `cs`, `da`, `de`, `es`, `et`, `fa`, `fi`, `he`, `hi`, `hu`, `id`, `it`,
+numtag answers `pronounce_number` and `pronounce_ordinal` for `az`, `bg`, `bn`, `ca`, `cs`, `da`, `de`, `es`, `et`, `fa`, `fi`, `fy`, `he`, `hi`, `hu`, `id`, `it`,
 `ms`, `mwr`, `ne`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `tr` and `uk`. For a value that numtag refuses, Hindi, Italian and Nepali fall back to
 unicode-rbnf, and Bengali and Marwari raise `NotImplementedError`. An Indonesian or Malay ordinal that numtag refuses (0, a negative number, a fraction) raises it too, and so does a Bulgarian ordinal that numtag refuses (0, a fraction, a value past the maximum), and so does an Azerbaijani ordinal from 10**18 (neither numtag nor unicode-rbnf has one), and so does a Czech, Danish, German, Polish, Portuguese, Romanian, Slovak, Slovenian, Swedish, Turkish or Ukrainian ordinal that numtag refuses (a fraction, and for Czech, Danish, German, Portuguese, Romanian, Slovak, Slovenian, Swedish, Turkish and Ukrainian a value past the maximum, and for Romanian 0 and a negative number). Bulgarian, Catalan, Czech, Danish, German, Spanish, Italian, Polish, Portuguese, Romanian, Slovak, Slovenian, Swedish, Turkish and Ukrainian read
 a number past the numtag maximum in scientific form. Azerbaijani reads a cardinal from 10**18 in scientific form. unicode-rbnf answers
@@ -387,6 +387,9 @@ The writing gaps are:
 - When numtag refuses a fraction, `pronounce_fraction` reads an odd half as the whole part and the tail of 0.5 («אלף נקודה חמש» for 2001/2 in Hebrew) and any other fraction as its decimal value rounded to three places. It raises `NotImplementedError` from 10**18 and below 0.0005. Where numtag speaks the fraction, its words stay.
 - The Hebrew reader takes the masculine ordinal «שני» for the cardinal 2 ([numtag#782](https://github.com/TigreGotico/numtag/issues/782)).
 - The Hebrew writer writes no ordinal of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
+- The Frisian writer stops at 10**18 - 1: a cardinal or an ordinal from 10**18 raises `NotImplementedError`, because unicode-rbnf has no Frisian rule set.
+- The Frisian writer writes no ordinal below 0 and none of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
+- numtag refuses a Frisian fraction with a numerator above 19 or a denominator above 100, because its reader takes a round numerator before a part word for an ordinal ([numtag#796](https://github.com/TigreGotico/numtag/issues/796), [numtag#797](https://github.com/TigreGotico/numtag/issues/797)). `pronounce_fraction` then reads the value as a decimal: 20/3 is «seis komma seis seis sân».
 - Some rbnf values come back as digits ([ovos-number-parser#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544)).
 - A `Decimal` with more digits than a `float` holds speaks wrong last digits ([ovos-number-parser#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409)).
 
@@ -413,7 +416,7 @@ The writing gaps are:
 
 ## Full function parity
 
-Each of the 33 languages with a writer module provides every public function. Where a language
+Each of the 32 languages with a writer module provides every public function. Where a language
 has no hand-written implementation, a generic fallback fills in:
 
 - `pronounce_fraction` reuses the language's `nice_number` fraction wording (which carries its plural/declension rules) and spells out any digits. The Slavic languages use feminine numerators (`dvě třetiny`, `две трети`). Denominators outside the language's fraction vocabulary fall back to "cardinal numerator + ordinal denominator".
@@ -426,7 +429,7 @@ has no hand-written implementation, a generic fallback fills in:
   `'eins mal zehn hoch einhundert'`.
 
 The parity guarantee is enforced by `tests/test_lang_parity.py`, which runs
-every public function against each of those 33 languages.
+every public function against each of those 32 languages.
 
 ---
 [← API reference](api.md) · [Home](index.md) · [Adding a language →](adding-a-language.md)
