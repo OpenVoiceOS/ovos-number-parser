@@ -7,15 +7,6 @@ from ovos_number_parser import extract_number, pronounce_number, pronounce_ordin
 
 
 class TestFaNumtagGaps(unittest.TestCase):
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/828")
-    def test_ordinal_of_ten_to_the_15_does_not_raise(self):
-        self.assertIsInstance(pronounce_ordinal(10 ** 15, "fa"), str)
-
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/828")
-    def test_ordinal_below_ten_to_the_18_reads_back(self):
-        from ovos_number_parser import is_ordinal
-        self.assertEqual(is_ordinal(pronounce_ordinal(10 ** 15 + 1, "fa"), "fa"), 10 ** 15 + 1)
-
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/829")
     def test_float_smaller_than_1e_11_has_no_run_of_zero_words(self):
         self.assertLess(pronounce_number(1.5e-25, "fa").count("صفر"), 5)
@@ -41,10 +32,22 @@ class TestFaWritesWithNumtag(unittest.TestCase):
         self.assertEqual(pronounce_ordinal(0, "fa"), "صفرمین")
         self.assertEqual(pronounce_ordinal(2000, "fa"), "دو هزارمین")
 
-    def test_ordinal_below_ten_to_the_15(self):
-        spoken = pronounce_ordinal(10 ** 15 - 1, "fa")
-        self.assertIsNone(re.search(r"\d", spoken))
-        self.assertTrue(spoken.startswith("نهصد و نود و نه هزار میلیارد"), spoken)
+    def test_ordinals_to_ten_to_the_18_read_back(self):
+        from ovos_number_parser import is_ordinal
+        for number in (10 ** 15 + 1, 10 ** 16 + 7, 10 ** 18 - 1):
+            with self.subTest(number=number):
+                spoken = pronounce_ordinal(number, "fa")
+                self.assertIsNone(re.search(r"\d", spoken))
+                self.assertEqual(is_ordinal(spoken, "fa"), number)
+
+    def test_maximum_is_ten_to_the_18_minus_1(self):
+        self.assertEqual(pronounce_number(10 ** 18, "fa"), "یک ضربدر ده به توان هجده")
+        with self.assertRaises(NotImplementedError):
+            pronounce_ordinal(10 ** 18, "fa")
+
+    def test_ten_to_the_15_is_the_short_scale_quadrillion(self):
+        # the source text marks «کادریلیون» as ambiguous with the long scale
+        self.assertEqual(pronounce_number(10 ** 15, "fa"), "یک کادریلیون")
 
     def test_ordinal_with_a_minus_flag(self):
         self.assertEqual(pronounce_number(-2, "fa", ordinals=True), "منفی دوم")

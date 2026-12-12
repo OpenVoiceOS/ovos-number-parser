@@ -378,7 +378,7 @@ The writing gaps are:
 - The Finnish writer refuses an even half: 4/2 reads «neljä toinen» ([numtag#824](https://github.com/TigreGotico/numtag/issues/824)).
 - The Finnish writer puts a space after «tuhat» and «tuhannes»: 1001 reads «tuhat yksi», where the joined «tuhatyksi» is a variant ([numtag#822](https://github.com/TigreGotico/numtag/issues/822)).
 - The Finnish writer writes no ordinal of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
-- The Persian writer has no ordinal from 10**15: `pronounce_ordinal` raises `NotImplementedError` ([numtag#828](https://github.com/TigreGotico/numtag/issues/828)).
+- The Persian writer stops at 10**18 - 1: a cardinal from 10**18 reads in scientific form («یک ضربدر ده به توان هجده») and an ordinal raises `NotImplementedError`.
 - The Persian writer reads a float smaller than 1e-11 as a run of «صفر» words, not in scientific form ([numtag#829](https://github.com/TigreGotico/numtag/issues/829)).
 - The Persian ordinal of 10**6 is the bare «میلیونم»; the former writer said «یک میلیونم» ([numtag#830](https://github.com/TigreGotico/numtag/issues/830)).
 - The Persian writer writes no ordinal below 0 and none of a fraction: `pronounce_ordinal` raises `NotImplementedError`.
