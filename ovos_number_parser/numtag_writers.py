@@ -79,7 +79,7 @@ def spell_number(value: Union[int, float, Decimal], lang: str, *, ordinal: bool 
 
 
 #: languages whose numtag fraction forms are worse than onp's: TigreGotico/numtag#696
-_OWN_FRACTIONS = frozenset({"nb", "nn", "kab"})
+_OWN_FRACTIONS = frozenset({"kab"})
 
 
 def spell_fraction(fraction: str, lang: str, scale: Optional[Scale] = None) -> Optional[str]:

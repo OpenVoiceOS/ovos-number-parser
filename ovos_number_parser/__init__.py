@@ -24,7 +24,6 @@ from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
 from ovos_number_parser.numbers_oc import OC
-from ovos_number_parser.numbers_nn import nice_number_nn, pronounce_number_nn, pronounce_ordinal_nn
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
@@ -71,7 +70,6 @@ _NICE_NUMBER_FNS = {
     "fr": nice_number_fr,
     "hr": nice_number_hr,
     "nl": nice_number_nl,
-    "nn": nice_number_nn,
 }
 
 # fraction nouns take feminine numerals in the Slavic languages
@@ -715,8 +713,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
     if lang2 == "kab":
         return pronounce_number_kab(number, places, ordinals, gender)
-    if lang2 == "nn":
-        return pronounce_number_nn(number, places, short_scale, scientific, ordinals)
     if lang2 == "nl":
         return pronounce_number_nl(number, places, short_scale, scientific, ordinals)
     if lang2 in NUMTAG_WRITERS:
@@ -1073,8 +1069,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
     if lang2 == "hr":
         return pronounce_ordinal_hr(number)
-    if lang2 == "nn":
-        return pronounce_ordinal_nn(number)
     if lang2 == "nl":
         return pronounce_ordinal_nl(number)
     if lang2 == "kab":
