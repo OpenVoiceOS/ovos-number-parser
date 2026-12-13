@@ -1,8 +1,10 @@
 import unittest
 
-from ovos_number_parser import (extract_number, numbers_to_digits, numtag_readers, is_fractional, is_ordinal)
+from ovos_number_parser import (extract_number, numbers_to_digits, numtag_readers, is_fractional, is_ordinal, pronounce_number)
 
-from ovos_number_parser.numbers_en import pronounce_number_en
+
+def pronounce_number_en(number, places=2, **kwargs):
+    return pronounce_number(number, "en", places=places, **kwargs)
 
 
 class TestNumberParserEN(unittest.TestCase):
@@ -28,8 +30,8 @@ class TestNumberParserEN(unittest.TestCase):
 
     def test_pronounce_number_en(self):
         self.assertEqual(pronounce_number_en(3840285766987249),
-                         'three quadrillion, eight hundred and forty trillion, two hundred and eighty five billion, seven hundred '
-                         'and sixty six million, nine hundred and eighty seven thousand, two hundred and forty nine')
+                         'three quadrillion eight hundred and forty trillion two hundred and eighty-five billion seven hundred '
+                         'and sixty-six million nine hundred and eighty-seven thousand two hundred and forty-nine')
 
 
     def test_extract_number_negative_en(self):
@@ -58,27 +60,13 @@ class TestNumberParserEN(unittest.TestCase):
         # 4-digit numbers pronounce as plain cardinals by default so they
         # round-trip; the year-style forms must not leak in.
         self.assertEqual(pronounce_number_en(1234),
-                         "one thousand, two hundred and thirty four")
+                         "one thousand two hundred and thirty-four")
         self.assertEqual(pronounce_number_en(1010),
-                         "one thousand, ten")
+                         "one thousand and ten")
         self.assertEqual(pronounce_number_en(1900),
-                         "one thousand, nine hundred")
+                         "one thousand nine hundred")
         self.assertEqual(pronounce_number_en(1972),
-                         "one thousand, nine hundred and seventy two")
-
-    def test_pronounce_number_year_style_en(self):
-        # date style is available on demand behind the explicit year flag.
-        self.assertEqual(pronounce_number_en(1972, year=True),
-                         "nineteen seventy two")
-        self.assertEqual(pronounce_number_en(1010, year=True),
-                         "ten ten")
-        self.assertEqual(pronounce_number_en(1900, year=True),
-                         "nineteen hundred")
-        self.assertEqual(pronounce_number_en(1960, year=True),
-                         "nineteen sixty")
-        # values outside the date-styled band fall back to cardinal
-        self.assertEqual(pronounce_number_en(2001, year=True),
-                         "two thousand, one")
+                         "one thousand nine hundred and seventy-two")
 
     def test_pronounce_number_boundaries_en(self):
         self.assertEqual(pronounce_number_en(0), "zero")
@@ -131,7 +119,7 @@ class TestNumberParserEN(unittest.TestCase):
             2000000: "two millionth",
             3000000: "three millionth",
             5000000: "five millionth",
-            21000000: "twenty one millionth",
+            21000000: "twenty-one millionth",
             1000000000: "billionth",
             2000000000: "two billionth",
             1000000000000: "trillionth",

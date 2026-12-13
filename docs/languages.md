@@ -1,6 +1,6 @@
 # Language notes
 <!-- agent-hint
-covers: the 51 languages that read through numtag, the 10 that have a writer module, how their codes route, and the rules of single languages
+covers: the 51 languages that read through numtag, the 9 that have a writer module, how their codes route, and the rules of single languages
 source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py, docs/support_table.py
 generated: the support table, by docs/support_table.py
 verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin && diff <(.venv/bin/python -I docs/support_table.py) <(sed -n '/^| Tag /,/^$/p' docs/languages.md | sed '$d')
@@ -45,7 +45,7 @@ its first subtag, with regional forms where the language has them.
 | `ca` | Catalan | yes | numtag | yes | yes | yes |
 | `cs` | Czech | yes | numtag | yes | yes | yes |
 | `el` | Greek | yes | numtag | yes | yes | yes |
-| `en` | English | yes | module | yes | yes | yes |
+| `en` | English | yes | numtag | yes | yes | yes |
 | `eo` | Esperanto | yes | unicode-rbnf | yes | yes | yes |
 | `et` | Estonian | yes | numtag | yes | yes | yes |
 | `eu` | Basque | yes | numtag | yes | yes | yes |
@@ -88,14 +88,14 @@ as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no writer module for 40 of the 51 languages. The command prints
+This package has no writer module for 41 of the 51 languages. The command prints
 them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fy', 'gl', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'nb', 'ne', 'nn', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
+['az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fy', 'gl', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'nb', 'ne', 'nn', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
 
 ```
 
@@ -106,7 +106,7 @@ The writer modules and the languages without one add up to the 51 languages. Mal
 >>> import ovos_number_parser
 >>> modules = list(Path(ovos_number_parser.__file__).parent.glob("numbers_*.py"))
 >>> len(modules), len(NUMTAG_LANGS) - len(modules) - 1
-(10, 40)
+(9, 41)
 
 ```
 
