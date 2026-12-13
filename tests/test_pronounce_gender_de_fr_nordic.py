@@ -34,6 +34,8 @@ class TestCardinalGenderMatchesRbnf(unittest.TestCase):
             with self.subTest(lang=lang, gender=gender, number=number):
                 expected = engine.format_number(
                     number, ruleset_names=[ruleset]).text
+                if lang == "fr":  # numtag writes "et" between spaces, as TLFi "unième" does
+                    expected = expected.replace("-et-", " et ")
                 self.assertEqual(pronounce_number(number, lang, gender=gender),
                                  expected)
 
@@ -69,7 +71,7 @@ class TestGenderLiterals(unittest.TestCase):
 
     def test_french_count_before_mille_stays(self):
         self.assertEqual(pronounce_number(21000, "fr", gender=F),
-                         "vingt-et-un mille")
+                         "vingt et un mille")
         self.assertEqual(pronounce_number(1000001, "fr", gender=F),
                          "un million une")
 

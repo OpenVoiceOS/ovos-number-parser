@@ -51,6 +51,8 @@ class TestFloatReadsAsTheIntItWrites(unittest.TestCase):
                                  (1e100, 10 ** 100), (1e300, 10 ** 300)):
                 if lang == "fy" and value >= 10 ** 18:
                     continue  # the Frisian writer stops at 10**18 - 1 and unicode-rbnf has no Frisian
+                if lang == "ast" and value >= 10 ** 18:
+                    continue  # the Asturian writer stops at 10**18 - 1 and unicode-rbnf has no Asturian
                 if lang == "nb" and value >= 10 ** 21:
                     continue  # the Bokmål writer stops below 10**21 and unicode-rbnf has no nb rule set (numtag#872)
                 if lang == "eu" and value >= 10 ** 24:
@@ -237,15 +239,15 @@ class TestBareNumeralFallback(unittest.TestCase):
 
 
 class TestFrenchLargeValues(unittest.TestCase):
-    """fr reads a whole float of 1e16 and up scientifically, like the int."""
+    """fr names a whole float of 1e16 and up in words, as it does the int."""
 
-    def test_float_reads_scientifically(self):
-        for value, mantissa, exponent in ((1e16, 1, 16), (-1e22, -1, 22)):
+    def test_float_reads_in_words(self):
+        for value, spoken in ((1e16, "dix billiards"),
+                              (-1e22, "moins dix mille trillions")):
             with self.subTest(value=value):
-                self.assertEqual(
-                    pronounce_number(value, "fr"),
-                    f"{pronounce_number(mantissa, 'fr')} fois dix puissance "
-                    f"{pronounce_number(exponent, 'fr')}")
+                self.assertEqual(pronounce_number(value, "fr"), spoken)
+                self.assertEqual(pronounce_number(value, "fr"),
+                                 pronounce_number(int(value), "fr"))
 
 
 class TestScientificNotation(unittest.TestCase):

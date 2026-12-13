@@ -110,9 +110,9 @@ class TestLegacyRoutedLanguagesStillCorrect(unittest.TestCase):
     """
 
     def test_french_vigesimal_tens(self):
-        self.assertEqual(pronounce_number(71, "fr"), "soixante-et-onze")
+        self.assertEqual(pronounce_number(71, "fr"), "soixante et onze")
         self.assertEqual(pronounce_number(80, "fr"), "quatre-vingts")
-        self.assertEqual(pronounce_number(21, "fr"), "vingt-et-un")
+        self.assertEqual(pronounce_number(21, "fr"), "vingt et un")
 
     def test_italian_elides_tens(self):
         self.assertEqual(pronounce_number(21, "it"), "ventuno")

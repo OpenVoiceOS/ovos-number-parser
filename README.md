@@ -8,7 +8,7 @@ see: docs/index.md, docs/uses.md, docs/api.md, docs/languages.md, docs/adding-a-
 -->
 
 `ovos-number-parser` turns spoken numbers into digits and digits into spoken
-words. It reads 51 languages and speaks 9 of them with writer modules of their own.
+words. It reads 51 languages and speaks 7 of them with writer modules of their own.
 It needs no voice assistant.
 
 ```text

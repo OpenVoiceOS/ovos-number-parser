@@ -24,7 +24,10 @@ N = GrammaticalGender.NEUTRAL
 #: languages that numtag writes: CLDR RBNF drops the chandrabindu of the
 #: Hindi feminine ordinal, which ends in -वीं (Kendriya Hindi Nideshalaya 2016,
 #: §3.6.2.3 p. 26)
-_NUMTAG_ORDINALS = {("hi", F, 21): "इक्कीसवीं"}
+#: French "vingt et unième" has no hyphens (TLFi "unième": "vingt et unième")
+_NUMTAG_ORDINALS = {("hi", F, 21): "इक्कीसवीं",
+                    ("fr", M, 21): "vingt et unième",
+                    ("fr", F, 21): "vingt et unième"}
 
 
 def _rbnf(lang, number, ruleset):

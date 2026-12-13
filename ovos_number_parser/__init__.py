@@ -15,10 +15,8 @@ from linguatag import closest_lang, default_region, is_arabic_variety, standardi
 from unicode_rbnf import RbnfEngine, FormatPurpose
 from unicode_rbnf.engine import DEFAULT_TOLERANCE
 
-from ovos_number_parser.numbers_ast import AST
 from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
-from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
@@ -31,7 +29,7 @@ from ovos_number_parser.numtag_writers import NUMTAG_MINUS_ORDINALS, NUMTAG_ONLY
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
 #: bare language code; Galician has its own fraction and ordinal rules
-_ENGINES = {"an": AN, "ast": AST, "mwl": MWL}
+_ENGINES = {"an": AN, "mwl": MWL}
 
 
 # Scale a language uses when the caller names none: 10^9 is "billion" on the
@@ -65,7 +63,6 @@ def _resolve_scale(lang: str,
 
 _NICE_NUMBER_FNS = {
     "ar": nice_number_ar,
-    "fr": nice_number_fr,
     "hr": nice_number_hr,
     "nl": nice_number_nl,
 }
@@ -436,9 +433,11 @@ def _is_brazilian(lang: str) -> bool:
 
 
 def _writer_tag(lang: str, lang2: str) -> str:
-    """The tag numtag writes: Portuguese keeps its region, every other language its code."""
+    """The tag numtag writes: Portuguese and the Belgian and Swiss French keep their region, every other language its code."""
     if lang2 == "pt":
         return "pt-BR" if _is_brazilian(lang) else "pt-PT"
+    if lang2 == "fr" and _rbnf_locale(lang) in ("fr_BE", "fr_CH"):
+        return _rbnf_locale(lang).replace("_", "-")
     return lang2
 
 
@@ -701,10 +700,6 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_ar(number, places, scientific, ordinals,
                                    case=case, lect=resolve_ar_lect(lang),
                                    gender=gender)
-    if lang2 == "fr":
-        engine = {"fr_BE": FR_BE, "fr_CH": FR_CH}.get(_rbnf_locale(lang), FR)
-        return engine.pronounce_number(number, places, scale, ordinals,
-                                       digits, gender)
     if lang2 == "hr":
         return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
     if lang2 == "kab":
@@ -1058,10 +1053,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
             and abs(number) < (10 ** 18 if scale == Scale.SHORT else 10 ** 24):
         # the Castilian engine's last ordinal scale word is "trillonésimo":
         # 10**18 on the long scale, 10**12 on the short scale
-        return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
-    if lang2 == "fr" and number and (isinstance(number, int) or number.is_integer()) \
-            and abs(number) < 10 ** 15:
-        # from 10 ** 15 the French engine reads the cardinal scientifically
         return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
     if lang2 == "hr":
         return pronounce_ordinal_hr(number)

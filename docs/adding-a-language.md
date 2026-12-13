@@ -71,9 +71,9 @@ hand, follow these steps.
    expected form from a grammar or from native usage, never from the output
    of the code under test.
 
-For a Romance language with unit, ten, hundred and scale words and joiner words, describe the language with `NumberVocabulary` and `RomanceNumberExtractor` from `ovos_number_parser/util.py`. `numbers_ast.py` is a worked example.
+For a Romance language with unit, ten, hundred and scale words and joiner words, describe the language with `NumberVocabulary` and `RomanceNumberExtractor` from `ovos_number_parser/util.py`. `numbers_mwl.py` is a worked example.
 
-Use a module of the same family as a template: `numbers_nl.py` for compound words, `numbers_ru.py` for declension, `numbers_ast.py` for plain summing.
+Use a module of the same family as a template: `numbers_nl.py` for compound words, `numbers_ar.py` for declension, `numbers_mwl.py` for plain summing.
 
 ## Check the result
 

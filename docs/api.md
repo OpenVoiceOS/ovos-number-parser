@@ -16,7 +16,7 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 41 of which have [no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 43 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
 The 40 languages of the parity test provide every public function. Where a
@@ -100,10 +100,10 @@ Convert a numeric value to its spoken form.
   for every other language.
 
   The dispatcher passes `gender` to the writers of these languages: Arabic
-  (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Galician (`gl`), Greek (`el`), Hebrew (`he`), Italian
+  (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Asturian (`ast`), Galician (`gl`), Greek (`el`), Hebrew (`he`), Italian
   (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Norwegian Nynorsk (`nn`), Polish (`pl`), Portuguese
   (`pt`), Romanian (`ro`), Russian (`ru`), Slovenian (`sl`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
-  with its Belgian and Swiss variants). The engines of `an`, `ast`,
+  with its Belgian and Swiss variants). The engines of `an`,
   `mwl` and `oc` receive it too. For Hebrew, `FEMININE` selects the
   feminine form and every other value selects the masculine form.
 
@@ -127,7 +127,7 @@ as in `pronounce_number`.
 
 The default `gender` is masculine for every language. `pronounce_number(..., ordinals=True)` uses the default gender of the language instead: feminine for Hebrew and neuter for Greek.
 
-English ordinals come from unicode-rbnf. So do French 0 and French values from 10**15. Unicode-rbnf has no ordinal for some large values, and the call raises `NotImplementedError` for them. This is the case for Azerbaijani from 10**18. Russian has none from 10**96 on its default short scale.
+English ordinals come from unicode-rbnf. Unicode-rbnf has no ordinal for some large values, and the call raises `NotImplementedError` for them. This is the case for Azerbaijani from 10**18. Russian has none from 10**96 on its default short scale.
 
 ```python
 >>> pronounce_ordinal(21, "en"), pronounce_ordinal(70, "fr-BE")
@@ -146,7 +146,7 @@ are Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-pa
 ## `pronounce_fraction(fraction_word, lang, scale=None)`
 
 Speak a fraction string such as `"3/4"`. numtag speaks it for every language
-that has a numtag fraction form. For the other languages, Portuguese, Asturian,
+that has a numtag fraction form. For the other languages, Portuguese,
 Occitan, Aragonese and Mirandese have their own
 writers, and every remaining language uses the generic one.
 
@@ -247,7 +247,7 @@ the text intact.
 ## Readers backed by numtag
 
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
-[support table](languages.md#support-table) lists them, and 41 of them are
+[support table](languages.md#support-table) lists them, and 43 of them are
 [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 ```python
