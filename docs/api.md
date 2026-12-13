@@ -68,7 +68,7 @@ Convert a numeric value to its spoken form.
 >>> pronounce_number(21, "cs")
 'dvacet jedna'
 >>> pronounce_number(2023, "gl")
-'dous mil e vinte e tres'
+'dous mil vinte e tres'
 
 ```
 
@@ -100,11 +100,11 @@ Convert a numeric value to its spoken form.
   for every other language.
 
   The dispatcher passes `gender` to the writers of these languages: Arabic
-  (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Greek (`el`), Hebrew (`he`), Italian
+  (`ar`), Czech (`cs`), Danish (`da`), German (`de`), Galician (`gl`), Greek (`el`), Hebrew (`he`), Italian
   (`it`), Kabyle (`kab`), Norwegian Bokmål (`nb`), Polish (`pl`), Portuguese
   (`pt`), Romanian (`ro`), Russian (`ru`), Slovenian (`sl`), Swedish (`sv`), Ukrainian (`uk`), and French (`fr`,
   with its Belgian and Swiss variants). The engines of `an`, `ast`,
-  `gl`, `mwl` and `oc` receive it too. For Hebrew, `FEMININE` selects the
+  `mwl` and `oc` receive it too. For Hebrew, `FEMININE` selects the
   feminine form and every other value selects the masculine form.
 
   The writers of Azerbaijani, Bulgarian, English, Basque,
@@ -147,7 +147,7 @@ are Turkish hundreds such as 200 and 500, and the Croatian 1000 ([ovos-number-pa
 
 Speak a fraction string such as `"3/4"`. numtag speaks it for every language
 that has a numtag fraction form. For the other languages, Portuguese, Asturian,
-Occitan, Aragonese, Mirandese and Galician have their own
+Occitan, Aragonese and Mirandese have their own
 writers, and every remaining language uses the generic one.
 
 ```python

@@ -52,7 +52,7 @@ its first subtag, with regional forms where the language has them.
 | `fa` | Persian | yes | numtag | yes | yes | yes |
 | `fi` | Finnish | yes | numtag | yes | yes | yes |
 | `fy` | West Frisian | yes | numtag | yes | yes | yes |
-| `gl` | Galician | yes | module | yes | yes | yes |
+| `gl` | Galician | yes | numtag | yes | yes | yes |
 | `he` | Hebrew | yes | numtag | yes | yes | yes |
 | `hr` | Croatian | yes | module | yes | yes | yes |
 | `hu` | Hungarian | yes | numtag | yes | yes | yes |
@@ -95,7 +95,7 @@ them. It skips Malay, which numtag speaks.
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fy', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
+['az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fy', 'gl', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'ne', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
 
 ```
 
@@ -230,9 +230,9 @@ extracting: `hogeita bat` (20 + 1 = 21), `berrogeita hamar` (40 + 10 = 50),
 
 ```
 
-## Romance languages (pt, gl, mwl, ast, an)
+## Romance languages (pt, mwl, ast, an)
 
-Portuguese, Galician, Mirandese, Asturian and Aragonese share a declarative `NumberVocabulary` + `RomanceNumberExtractor` implementation in `ovos_number_parser.util`. Each language is described by its vocabulary (units, tens, hundreds, scales, ordinals, fractions, gender rules and joiner placement). The shared engine does the speaking for all of them. Numtag reads their numbers.
+Portuguese, Mirandese, Asturian and Aragonese share a declarative `NumberVocabulary` + `RomanceNumberExtractor` implementation in `ovos_number_parser.util`. Each language is described by its vocabulary (units, tens, hundreds, scales, ordinals, fractions, gender rules and joiner placement). The shared engine does the speaking for all of them. Numtag reads their numbers.
 
 Portuguese distinguishes European and Brazilian variants (`pt-PT` reads
 16 as `dezasseis`, `pt-BR` as `dezesseis`) and inflects `um/uma`,

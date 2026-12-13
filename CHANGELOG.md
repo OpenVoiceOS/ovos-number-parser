@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.1.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.1.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.0.0a1...24.1.0a1)
+
+**Merged pull requests:**
+
+- feat: route Galician to numtag and drop numbers\_gl [\#718](https://github.com/OpenVoiceOS/ovos-number-parser/pull/718) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.0.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/23.0.0a1...24.0.0a1)
@@ -388,10 +396,6 @@
 ## [0.31.5a7](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a7) (2026-11-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.5a6...0.31.5a7)
-
-**Merged pull requests:**
-
-- test: sync the Arabic numtag xfail rows with numtag 0.46.0a1 [\#606](https://github.com/OpenVoiceOS/ovos-number-parser/pull/606) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.5a6](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.5a6) (2026-11-26)
 
