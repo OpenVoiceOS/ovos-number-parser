@@ -239,6 +239,18 @@ class TestCroatianNumtagRulings(unittest.TestCase):
         self.assertEqual(pronounce_fraction("1/11", "hr"), "jedna jedanaestina")
         self.assertEqual(pronounce_fraction("1/1000000", "hr"), "jedna milijuntina")
 
-    @pytest.mark.xfail(strict=True, reason="numtag writes «tisuću» after «dvadeset jedna»; the earlier «tisuća» is unsourced")
     def test_thousand_after_a_numerator_ending_in_one(self):
         self.assertEqual(pronounce_number(21000, "hr"), "dvadeset jedna tisuća")
+
+    def test_scientific_form_is_the_ordinal_power(self):
+        # numtag's first spelling (HJP, «potencija»); its variant "kratko" is "četiri puta deset na jedan"
+        self.assertEqual(pronounce_number(40, "hr", scientific=True), "četiri puta deset na prvu potenciju")
+        self.assertEqual(pronounce_number(0.00015, "hr", scientific=True),
+                         "jedan zarez pet puta deset na minus četvrtu potenciju")
+        self.assertEqual(pronounce_number(-1234, "hr", scientific=True),
+                         "minus jedan zarez dva tri četiri puta deset na treću potenciju")
+
+    def test_values_from_ten_to_the_fifteen_read_in_words(self):
+        self.assertEqual(pronounce_number(10 ** 15, "hr"), "bilijarda")
+        self.assertEqual(pronounce_number(10 ** 17, "hr"), "sto bilijardi")
+        self.assertEqual(pronounce_number(10 ** 18, "hr"), "jedan puta deset na osamnaestu potenciju")

@@ -119,6 +119,10 @@ class TestBeyondTheStringLimit:
             reading = _reading(pronounce_number, value, lang)
             assert isinstance(reading, str), (lang, exponent, reading)
             assert reading.startswith(expected + " "), (lang, reading)
+            if lang == "hr":
+                # numtag's first Croatian form: "puta deset na četiri tisuće četiristotu potenciju"
+                assert reading.endswith(" potenciju"), (lang, reading)
+                continue
             assert reading.endswith(" " + pronounce_number(exponent, lang)), \
                 (lang, reading)
 
