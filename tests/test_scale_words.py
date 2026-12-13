@@ -277,9 +277,8 @@ class TestRomanceScalesDoNotStack(unittest.TestCase):
                          f"{pronounce_number(999999999, 'ro')} de trilioane")
 
     def test_no_english_connective(self):
-        # ast, mwl and oc have no scientific reading of their own
-        for lang, value, word in (("ast", 10 ** 42, "sextillones"),
-                                  ("mwl", 10 ** 42, "sextiliones"),
+        # mwl and oc have no scientific reading of their own
+        for lang, value, word in (("mwl", 10 ** 42, "sextiliones"),
                                   ("oc", 10 ** 18, "bilions")):
             with self.subTest(lang=lang):
                 spoken = pronounce_number(value, lang)

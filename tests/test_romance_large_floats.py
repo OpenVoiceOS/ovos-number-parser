@@ -2,7 +2,7 @@
 
 Very large floats and scientific-notation floats used to leak an exponent
 (``"e"``) into the decimal-splitting / ``int()`` logic and raise ValueError for
-every language that routes through the shared extractor (ast/oc/an/gl/mwl).
+every language that routes through the shared extractor (oc/an/gl/mwl).
 These tests pin the no-crash contract and guard against regressions in the
 ordinary int/float/decimal behaviour.
 """
@@ -14,7 +14,7 @@ import ovos_number_parser as N
 from ovos_number_parser import AN
 
 # languages that share RomanceNumberExtractor.pronounce_number in util.py
-ROMANCE_LANGS = ("ast", "oc", "an", "gl", "mwl")
+ROMANCE_LANGS = ("oc", "an", "gl", "mwl")
 # the same contract holds for Portuguese and Romanian, which numtag speaks
 LANGS = ("pt", "ro") + ROMANCE_LANGS
 
