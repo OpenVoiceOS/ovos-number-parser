@@ -209,7 +209,7 @@ class TestLocalizedConnective(unittest.TestCase):
 
     def test_croatian_cardinal_exponent(self):
         # The exponent is an ordinal in the accusative before "potenciju", the
-        # first numtag spelling (HJP, «potencija»); numtag's variant "kratko"
+        # first numtag spelling (HJP, Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt line 34: «broj 10 na šestu potenciju»); numtag's variant "kratko"
         # is the cardinal form "puta deset na sedam".
         for value, spoken, kwargs in (
                 (10 ** 30, "jedan puta deset na tridesetu potenciju", {}),

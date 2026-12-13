@@ -243,7 +243,7 @@ class TestCroatianNumtagRulings(unittest.TestCase):
         self.assertEqual(pronounce_number(21000, "hr"), "dvadeset jedna tisuća")
 
     def test_scientific_form_is_the_ordinal_power(self):
-        # numtag's first spelling (HJP, «potencija»); its variant "kratko" is "četiri puta deset na jedan"
+        # numtag's first spelling (HJP, Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt line 34: «broj 10 na šestu potenciju»); its variant "kratko" is "četiri puta deset na jedan"
         self.assertEqual(pronounce_number(40, "hr", scientific=True), "četiri puta deset na prvu potenciju")
         self.assertEqual(pronounce_number(0.00015, "hr", scientific=True),
                          "jedan zarez pet puta deset na minus četvrtu potenciju")
