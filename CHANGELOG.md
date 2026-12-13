@@ -1,5 +1,21 @@
 # Changelog
 
+## [24.3.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.3.1a1) (2026-12-13)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.3.0a1...24.3.1a1)
+
+**Merged pull requests:**
+
+- fix: docs example for English 1234.56 and a test that runs the docs examples [\#725](https://github.com/OpenVoiceOS/ovos-number-parser/pull/725) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [24.3.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.3.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.2.0a1...24.3.0a1)
+
+**Merged pull requests:**
+
+- feat: route English to numtag and drop numbers\_en [\#717](https://github.com/OpenVoiceOS/ovos-number-parser/pull/717) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.2.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.2.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.1.0a1...24.2.0a1)
@@ -376,22 +392,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.6a3...0.31.7a1)
 
-**Closed issues:**
-
-- de: pronounce\_number gives "einhunderteins Millionen" [\#612](https://github.com/OpenVoiceOS/ovos-number-parser/issues/612)
-
-**Merged pull requests:**
-
-- fix\(de\): einhundertein Millionen, not einhunderteins \(\#612\) [\#613](https://github.com/OpenVoiceOS/ovos-number-parser/pull/613) ([mamoun123121314](https://github.com/mamoun123121314))
-
 ## [0.31.6a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.6a3) (2026-11-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.6a2...0.31.6a3)
-
-**Merged pull requests:**
-
-- ci: release on a merged fork pull request too \(pull\_request\_target\) [\#614](https://github.com/OpenVoiceOS/ovos-number-parser/pull/614) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: German ein before tausend and Swedish ettusen joining \(\#585\) [\#611](https://github.com/OpenVoiceOS/ovos-number-parser/pull/611) ([mamoun123121314](https://github.com/mamoun123121314))
 
 ## [0.31.6a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.6a2) (2026-11-27)
 

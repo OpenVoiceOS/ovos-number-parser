@@ -8,11 +8,11 @@ see: docs/index.md, docs/uses.md, docs/api.md, docs/languages.md, docs/adding-a-
 -->
 
 `ovos-number-parser` turns spoken numbers into digits and digits into spoken
-words. It reads 51 languages and speaks 9 of them with writer modules of their own.
+words. It reads 51 languages and speaks 8 of them with writer modules of their own.
 It needs no voice assistant.
 
 ```text
-   "two thousand twenty three"  →  2023  →  "two thousand, twenty three"
+   "two thousand twenty three"  →  2023  →  "two thousand and twenty-three"
 ```
 
 Words to digits (`extract_number`, `numbers_to_digits`) serves speech
@@ -37,7 +37,7 @@ from ovos_number_parser import pronounce_number, pronounce_ordinal, extract_numb
 
 # digits -> words
 print(pronounce_number(3.5, "en"))  # three point five
-print(pronounce_number(2023, "en"))  # two thousand, twenty three
+print(pronounce_number(2023, "en"))  # two thousand and twenty-three
 print(pronounce_ordinal(21, "en"))  # twenty-first
 
 # words -> digits
