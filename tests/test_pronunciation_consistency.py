@@ -175,7 +175,7 @@ DEV_SCIENTIFIC = {
     ('el', 1.602e-19): 'ένα κόμμα έξι μηδέν δύο επί δέκα στη δύναμη του μείον δεκαεννέα',
     ('en', 1.602e-19): 'one point six zero two times ten to the power of minus nineteen',
     ('fa', 1.602e-19): 'یک ممیز شش صفر دو ضربدر ده به توان منفی نوزده',
-    ('hr', 1.602e-19): 'jedan zarez šest nula dva puta deset na minus devetnaest',
+    ('hr', 1.602e-19): 'jedan zarez šest nula dva puta deset na minus devetnaestu potenciju',
     ('id', 1.602e-19): 'satu koma enam nol dua kali sepuluh pangkat minus sembilan belas',
     ('it', 1.602e-19): 'uno virgola sei zero due per dieci elevato alla meno diciannove',
     ('ms', 1.602e-19): 'satu perpuluhan enam sifar dua kali sepuluh pangkat minus sembilan belas',
@@ -185,7 +185,7 @@ DEV_SCIENTIFIC = {
     ('el', 6.022e-23): 'έξι κόμμα μηδέν δύο δύο επί δέκα στη δύναμη του μείον είκοσι τρία',
     ('en', 6.022e-23): 'six point zero two two times ten to the power of minus twenty-three',
     ('fa', 6.022e-23): 'شش ممیز صفر دو دو ضربدر ده به توان منفی بیست و سه',
-    ('hr', 6.022e-23): 'šest zarez nula dva dva puta deset na minus dvadeset tri',
+    ('hr', 6.022e-23): 'šest zarez nula dva dva puta deset na minus dvadeset treću potenciju',
     ('id', 6.022e-23): 'enam koma nol dua dua kali sepuluh pangkat minus dua puluh tiga',
     ('it', 6.022e-23): 'sei virgola zero due due per dieci elevato alla meno ventitré',
     ('ms', 6.022e-23): 'enam perpuluhan sifar dua dua kali sepuluh pangkat minus dua puluh tiga',
@@ -195,7 +195,7 @@ DEV_SCIENTIFIC = {
     ('el', 0.00015): 'ένα κόμμα πέντε επί δέκα στη δύναμη του μείον τέσσερα',
     ('en', 0.00015): 'one point five times ten to the power of minus four',
     ('fa', 0.00015): 'یک ممیز پنج ضربدر ده به توان منفی چهار',
-    ('hr', 0.00015): 'jedan zarez pet puta deset na minus četiri',
+    ('hr', 0.00015): 'jedan zarez pet puta deset na minus četvrtu potenciju',
     ('id', 0.00015): 'satu koma lima kali sepuluh pangkat minus empat',
     ('it', 0.00015): 'uno virgola cinque per dieci elevato alla meno quattro',
     ('ms', 0.00015): 'satu perpuluhan lima kali sepuluh pangkat minus empat',
@@ -341,6 +341,13 @@ def test_places_zero_rounds_half_away_from_zero(lang, value, rounded, kind):
         pronounce_number(rounded, lang)
 
 
+HR_POWER = {
+    324: "tristo dvadeset četvrtu potenciju",
+    400: "četiristotu potenciju",
+    5000: "pet tisućitu potenciju",
+}
+
+
 def _scientific_form(lang, mantissa, exponent):
     """
     The backend's own scientific reading of ``mantissa`` times ten to the
@@ -349,6 +356,12 @@ def _scientific_form(lang, mantissa, exponent):
     """
     reading = pronounce_number(mantissa * 10.0 ** (5 if exponent > 0 else -5),
                                lang, scientific=True)
+    if lang == "hr":
+        # the exponent is an ordinal in the accusative before "potenciju",
+        # the first numtag spelling (HJP, «potencija»)
+        five = "petu potenciju"
+        assert reading.endswith(five)
+        return reading[:-len(five)] + HR_POWER[abs(exponent)]
     five = pronounce_number(5, lang)
     assert reading.endswith(five)
     return reading[:-len(five)] + pronounce_number(abs(exponent), lang)

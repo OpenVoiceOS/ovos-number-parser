@@ -17,7 +17,7 @@ from unicode_rbnf.engine import DEFAULT_TOLERANCE
 
 from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
-from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
+from ovos_number_parser.nice_number_hr import nice_number_hr
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
@@ -453,6 +453,7 @@ _DEFAULT_DIGIT_PRONUNCIATION = {
     "es": DigitPronunciation.DIGIT_BY_DIGIT,
     "ca": DigitPronunciation.DIGIT_BY_DIGIT,
     "fr": DigitPronunciation.DIGIT_BY_DIGIT,
+    "hr": DigitPronunciation.DIGIT_BY_DIGIT,
     "id": DigitPronunciation.DIGIT_BY_DIGIT,
     "ms": DigitPronunciation.DIGIT_BY_DIGIT,
     "sk": DigitPronunciation.DIGIT_BY_DIGIT,
@@ -700,21 +701,19 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         return pronounce_number_ar(number, places, scientific, ordinals,
                                    case=case, lect=resolve_ar_lect(lang),
                                    gender=gender)
-    if lang2 == "hr":
-        return pronounce_number_hr(number, places, short_scale, scientific, ordinals)
     if lang2 == "kab":
         return pronounce_number_kab(number, places, ordinals, gender)
     if lang2 == "nl":
         return pronounce_number_nl(number, places, short_scale, scientific, ordinals)
     if lang2 in NUMTAG_WRITERS:
-        # ``digits`` only for bg, ca, es, gl, id, ms, pt, ro, sk, sl and uk: unicode-rbnf read each decimal digit of the
+        # ``digits`` only for bg, ca, es, gl, hr, id, ms, pt, ro, sk, sl and uk: unicode-rbnf read each decimal digit of the
         # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
         spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("bg", "ca", "es", "gl", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
+                              digits=digits if lang2 in ("bg", "ca", "es", "gl", "hr", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
@@ -1054,8 +1053,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
         # the Castilian engine's last ordinal scale word is "trillonésimo":
         # 10**18 on the long scale, 10**12 on the short scale
         return pronounce_number(number, lang, ordinals=True, gender=gender, scale=scale)
-    if lang2 == "hr":
-        return pronounce_ordinal_hr(number)
     if lang2 == "nl":
         return pronounce_ordinal_nl(number)
     if lang2 == "kab":
