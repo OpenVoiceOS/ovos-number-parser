@@ -42,7 +42,7 @@ class TestBokmaal(unittest.TestCase):
 
 class TestNynorsk(unittest.TestCase):
     def test_one_is_ein(self):
-        self.assertEqual(pronounce_number(1, lang="nn"), 'éin')
+        self.assertEqual(pronounce_number(1, lang="nn"), 'ein')
         self.assertEqual(pronounce_number(21, lang="nn"), 'tjueein')
 
     def test_shared_core(self):
