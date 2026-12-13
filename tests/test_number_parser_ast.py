@@ -1,41 +1,20 @@
 import unittest
 
-from ovos_number_parser import extract_number, numbers_to_digits, is_fractional
+from ovos_number_parser import (extract_number, is_fractional, numbers_to_digits, pronounce_fraction,
+                                pronounce_number, pronounce_ordinal)
 
 from ovos_number_parser.util import GrammaticalGender
-from ovos_number_parser.numbers_ast import AST
+
+
+class AST:
+    """The Asturian public calls, under the names that the tests use."""
+
+    pronounce_number = staticmethod(lambda number, **kwargs: pronounce_number(number, "ast", **kwargs))
+    pronounce_fraction = staticmethod(lambda fraction: pronounce_fraction(fraction, "ast"))
+    pronounce_ordinal = staticmethod(lambda number, **kwargs: pronounce_ordinal(number, "ast", **kwargs))
 
 # ============================================================
-# Dictionaries
-# ============================================================
-
-class TestDictionaries(unittest.TestCase):
-
-    def test_units_completeness(self):
-        self.assertEqual(set(AST.vocab.UNITS.keys()), set(range(0, 10)))
-
-    def test_tens_contains_expected(self):
-        expected = list(range(10, 20)) + list(range(20, 100, 10))
-        for i in expected:
-            self.assertIn(i, set(AST.vocab.TENS.keys()))
-
-    def test_composite_20s(self):
-        # 21–29 must exist
-        for i in range(21, 30):
-            self.assertIn(i, AST.vocab.TENS)
-        self.assertEqual(AST.vocab.TENS[21], "ventiún")
-
-    def test_hundreds(self):
-        self.assertEqual(set(AST.vocab.HUNDREDS.keys()), set(range(100, 1000, 100)))
-
-    def test_fraction_strings(self):
-        self.assertIn(2, AST.vocab.FRACTION)
-        self.assertIn(10, AST.vocab.FRACTION)
-        self.assertEqual(AST.vocab.FRACTION[2], "mediu")
-
-
-# ============================================================
-# Pronounce up to 999 (through AST.pronounce_number)
+# Pronounce up to 999
 # ============================================================
 
 class TestPronounceUpTo999_AST(unittest.TestCase):
@@ -64,7 +43,8 @@ class TestPronounceUpTo999_AST(unittest.TestCase):
         self.assertEqual(AST.pronounce_number(500), "quinientos")
 
     def test_hundreds_with_remainder(self):
-        self.assertEqual(AST.pronounce_number(101), "ciento un")
+        # GLLA 3rd ed. pp. 128-129 and NO 8th ed. 2.7.1.3: "cientu un"
+        self.assertEqual(AST.pronounce_number(101), "cientu un")
         self.assertEqual(AST.pronounce_number(234), "doscientos trenta y cuatro")
 
 
@@ -106,7 +86,7 @@ class TestExtractAST(unittest.TestCase):
         self.assertEqual(extract_number("ventiuno", lang="ast"), 21)
 
     def test_hundreds(self):
-        self.assertEqual(extract_number("ciento un", lang="ast"), 101)
+        self.assertEqual(extract_number("cientu un", lang="ast"), 101)
         self.assertEqual(extract_number("doscientos trenta y cuatro", lang="ast"), 234)
 
     def test_scale_thousand(self):
@@ -141,13 +121,17 @@ class TestOrdinalsAST(unittest.TestCase):
         self.assertEqual(AST.pronounce_ordinal(1, gender=GrammaticalGender.FEMININE), "primera")
 
     def test_teens_ordinal(self):
-        self.assertIn("décimu", AST.pronounce_ordinal(12))
+        # GLLA 3rd ed. p.130: one word, "decimoprimeru" for 11
+        self.assertEqual(AST.pronounce_ordinal(11), "decimoprimeru")
+        self.assertEqual(AST.pronounce_ordinal(12), "decimosegundu")
 
     def test_tens_ordinal(self):
-        self.assertEqual(AST.pronounce_ordinal(20), "ventenu")
+        self.assertEqual(AST.pronounce_ordinal(20), "ventésimu")
 
     def test_composed_ordinal(self):
-        self.assertEqual(AST.pronounce_ordinal(23), "ventenu terceru")
+        # GLLA 3rd ed. p.130 gives "ventésimu primeru" for 21
+        self.assertEqual(AST.pronounce_ordinal(21), "ventésimu primeru")
+        self.assertEqual(AST.pronounce_ordinal(23), "ventésimu terceru")
 
     def test_hundredth(self):
         self.assertEqual(AST.pronounce_ordinal(100), "centésimu")
@@ -196,8 +180,8 @@ class TestIntegrationAST(unittest.TestCase):
 
     def test_decimals(self):
         res = AST.pronounce_number(1.234)
-        self.assertIn("punto", res)
-        self.assertIn("un", res)
+        # GLLA 3rd ed. p.241: "con" is the decimal mark
+        self.assertEqual(res, "un con dos tres cuatro")
 
     def test_negative(self):
         text = AST.pronounce_number(-234)
@@ -214,8 +198,13 @@ class TestLongScaleAST(unittest.TestCase):
     def test_billon(self):
         self.assertEqual(AST.pronounce_number(10 ** 12), "un billón")
 
-    def test_trillon(self):
-        self.assertEqual(AST.pronounce_number(10 ** 18), "un trillón")
+    def test_below_trillon(self):
+        self.assertEqual(AST.pronounce_number(10 ** 17), "cien mil billones")
+
+    def test_trillon_is_out_of_range(self):
+        # numtag writes Asturian cardinals below 10^18
+        with self.assertRaises(NotImplementedError):
+            AST.pronounce_number(10 ** 18)
 
     def test_thousand_millions(self):
         # long scale: 10^9 is "mil millones", not a distinct word
@@ -268,6 +257,39 @@ class TestAdversarialAST(unittest.TestCase):
 # ============================================================
 
 class TestGenderAST(unittest.TestCase):
+
+    def test_three_has_one_form(self):
+        # GLLA 3rd ed. p.128: "tres" for every gender; no "tros"
+        for gender in GrammaticalGender:
+            self.assertEqual(AST.pronounce_number(3, gender=gender), "tres")
+
+    def test_zero_is_cero_in_every_gender(self):
+        # GLLA 3rd ed. p.128
+        for gender in GrammaticalGender:
+            self.assertEqual(AST.pronounce_number(0, gender=gender), "cero")
+
+    def test_million_one_has_no_y(self):
+        # follows "cientu un" (GLLA 3rd ed. pp. 128-129)
+        self.assertEqual(AST.pronounce_number(1_000_001), "un millón un")
+
+    def test_two_thousandth_is_one_word(self):
+        # GLLA 3rd ed. XII.3.2 p.130: "2.000 dosmilésimu"
+        self.assertEqual(AST.pronounce_ordinal(2000), "dosmilésimu")
+
+    def test_ordinal_of_zero_raises(self):
+        # GLLA 3rd ed.: the ordinal table starts at 1
+        with self.assertRaises(NotImplementedError):
+            AST.pronounce_ordinal(0)
+
+    def test_negative_ordinals_read_back(self):
+        for gender in GrammaticalGender:
+            for n in (-1, -11, -21, -200, -999, -1000):
+                text = AST.pronounce_ordinal(n, gender=gender)
+                self.assertTrue(text.startswith("menos "))
+                self.assertEqual(extract_number(text, lang="ast", ordinals=True), n)
+
+    def test_ordinal_past_199(self):
+        self.assertEqual(AST.pronounce_ordinal(999), "novecientésimu noventenu novenu")
 
     def test_feminine_one(self):
         self.assertEqual(

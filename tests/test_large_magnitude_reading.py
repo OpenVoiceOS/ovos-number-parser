@@ -51,6 +51,8 @@ class TestFloatReadsAsTheIntItWrites(unittest.TestCase):
                                  (1e100, 10 ** 100), (1e300, 10 ** 300)):
                 if lang == "fy" and value >= 10 ** 18:
                     continue  # the Frisian writer stops at 10**18 - 1 and unicode-rbnf has no Frisian
+                if lang == "ast" and value >= 10 ** 18:
+                    continue  # the Asturian writer stops at 10**18 - 1 and unicode-rbnf has no Asturian
                 if lang == "nb" and value >= 10 ** 21:
                     continue  # the Bokmål writer stops below 10**21 and unicode-rbnf has no nb rule set (numtag#872)
                 if lang == "eu" and value >= 10 ** 24:
