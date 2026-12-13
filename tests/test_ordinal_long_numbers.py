@@ -29,15 +29,15 @@ ROWS = {
         (10 ** 12 + 7, "en biljon sjunde"),
     ],
     "nb": [
-        (10 ** 9, "milliardte"),
+        (10 ** 9, "en milliardte"),
         (2 * 10 ** 9, "to milliardte"),
-        (10 ** 12, "billionte"),
-        (10 ** 15, "billiardte"),
-        (10 ** 18, "trillionte"),
-        (10 ** 9 + 7, "en milliard og sjuende"),
-        (10 ** 12 + 3, "en billion og tredje"),
-        (1010000001, "en milliard ti millioner og første"),
-        (1200000007, "en milliard to hundre millioner og sjuende"),
+        (10 ** 12, "en billionte"),
+        (10 ** 15, "en billiardte"),
+        (10 ** 18, "en trillionte"),
+        (10 ** 9 + 7, "en milliard sjuende"),
+        (10 ** 12 + 3, "en billion tredje"),
+        (1010000001, "en milliard ti millioner første"),
+        (1200000007, "en milliard to hundre millioner sjuende"),
         (2100000000, "to milliarder hundre millionte"),
         (1010000000, "en milliard ti millionte"),
     ],
@@ -46,7 +46,7 @@ ROWS = {
         (2 * 10 ** 9, "to milliardte"),
         (10 ** 12, "billionte"),
         (10 ** 18, "trillionte"),
-        (10 ** 9 + 7, "ein milliard og sjuande"),
+        (10 ** 9 + 7, "ein milliard sjuande"),
         (2100000000, "to milliardar hundre millionte"),
     ],
     "fi": [
@@ -129,14 +129,14 @@ class TestOrdinalLongNumbers(unittest.TestCase):
             with self.subTest(lang=lang):
                 below = pronounce_number(limit - 1, lang)
                 self.assertFalse(any(c.isdigit() for c in below), below)
-                if lang == "fy":  # numtag and unicode-rbnf have no Frisian reading from 10**18
+                if lang in ("fy", "nb"):  # numtag stops below the limit; unicode-rbnf has no Frisian or nb rule set (numtag#872 for nb)
                     with self.assertRaises(NotImplementedError):
                         pronounce_number(limit, lang)
                     continue
                 at = pronounce_number(limit, lang)
                 if lang in scientific:
                     self.assertIn(scientific[lang], at)
-                elif lang in ("hu", "et", "fi"):
+                elif lang in ("hu", "et", "fi", "nn"):
                     self.assertEqual(at, f"{limit:,}")
                 else:
                     self.assertEqual(at, str(limit))

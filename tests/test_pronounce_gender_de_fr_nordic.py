@@ -60,10 +60,8 @@ class TestGenderLiterals(unittest.TestCase):
         self.assertEqual(pronounce_number(1, "nb", gender=F), "ei")
         self.assertEqual(pronounce_number(1, "nb", gender=N), "ett")
         self.assertEqual(pronounce_number(-1, "nb", gender=N), "minus ett")
-        for gender in (F, N):
-            with self.subTest(gender=gender):
-                self.assertEqual(pronounce_number(101, "nb", gender=gender),
-                                 pronounce_number(101, "nb"))
+        self.assertEqual(pronounce_number(101, "nb", gender=F), "hundre og ei")
+        self.assertEqual(pronounce_number(101, "nb", gender=N), "hundre og ett")
 
     def test_german_literals(self):
         self.assertEqual(pronounce_number(1, "de", gender=F), "eine")
