@@ -237,15 +237,15 @@ class TestBareNumeralFallback(unittest.TestCase):
 
 
 class TestFrenchLargeValues(unittest.TestCase):
-    """fr reads a whole float of 1e16 and up scientifically, like the int."""
+    """fr names a whole float of 1e16 and up in words, as it does the int."""
 
-    def test_float_reads_scientifically(self):
-        for value, mantissa, exponent in ((1e16, 1, 16), (-1e22, -1, 22)):
+    def test_float_reads_in_words(self):
+        for value, spoken in ((1e16, "dix billiards"),
+                              (-1e22, "moins dix mille trillions")):
             with self.subTest(value=value):
-                self.assertEqual(
-                    pronounce_number(value, "fr"),
-                    f"{pronounce_number(mantissa, 'fr')} fois dix puissance "
-                    f"{pronounce_number(exponent, 'fr')}")
+                self.assertEqual(pronounce_number(value, "fr"), spoken)
+                self.assertEqual(pronounce_number(value, "fr"),
+                                 pronounce_number(int(value), "fr"))
 
 
 class TestScientificNotation(unittest.TestCase):

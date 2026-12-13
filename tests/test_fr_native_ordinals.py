@@ -31,14 +31,11 @@ des noms et non des adjectifs numéraux". "millionième" is an adjective numeral
 "millions" keeps its -s before another number ("deux millions cent
 millième").
 
-The ordinal keeps the spelling of the engine's own cardinal ("vingt-et-un",
-"cent un"), so "vingt et unième" reads "vingt-et-unième" here. That is the
-spelling of the 1990 rectifications: OQLF, Banque de dépannage
-linguistique, "Rectifications liées aux nombres composés" (fiche 23163):
-"Les nombres composés et les adjectifs ordinaux composés sont
-systématiquement reliés par des traits d'union [...] cent-deuxième". The
-same fiche hyphenates "cent-deuxième", while the engine keeps the space in
-"cent unième", the traditional spelling the TLFi gives.
+The numtag writer spells "et" between spaces ("vingt et unième", "septante et
+unième"), as the TLFi entry above does, and puts no "et" in "cent unième".
+For 1001 it writes "mille et unième": TLFi "unième" has "La Mille et unième
+Nuit", and the Académie, 9e édition, "unième" has "mille et unième nuit" and
+says "et" often precedes "un" after cent and mille.
 """
 import unittest
 
@@ -71,10 +68,10 @@ class TestFrenchNativeOrdinals(unittest.TestCase):
     def test_unieme_in_compounds(self):
         # "le vingt et unième siècle", "la quatre-vingt-unième minute"
         self.assertOrdinal([
-            (21, "vingt-et-unième"),
+            (21, "vingt et unième"),
             (81, "quatre-vingt-unième"),
             (101, "cent unième"),
-            (1001, "mille unième"),
+            (1001, "mille et unième"),
         ])
 
     def test_stem_changes(self):
@@ -112,15 +109,15 @@ class TestFrenchNativeOrdinals(unittest.TestCase):
         self.assertOrdinal([
             (1, "première"),
             (2, "deuxième"),
-            (21, "vingt-et-unième"),
+            (21, "vingt et unième"),
         ], gender=FEMININE)
 
     def test_regional_tens(self):
-        self.assertOrdinal([(71, "septante-et-unième"),
+        self.assertOrdinal([(71, "septante et unième"),
                             (81, "quatre-vingt-unième"),
-                            (91, "nonante-et-unième"),
+                            (91, "nonante et unième"),
                             (10 ** 6, "millionième")], lang="fr-BE")
-        self.assertOrdinal([(81, "huitante-et-unième"),
+        self.assertOrdinal([(81, "huitante et unième"),
                             (1, "première")], lang="fr-CH", gender=FEMININE)
 
 

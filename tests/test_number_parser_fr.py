@@ -2,7 +2,13 @@ import unittest
 
 from ovos_number_parser import extract_number, is_fractional
 
-from ovos_number_parser.numbers_fr import FR, nice_number_fr
+from ovos_number_parser import pronounce_number
+
+
+class FR:
+    @staticmethod
+    def pronounce_number(number, places=2):
+        return pronounce_number(number, "fr", places=places)
 
 
 class TestNumberParserFr(unittest.TestCase):
@@ -97,8 +103,8 @@ class TestNumberParserFr(unittest.TestCase):
         self.assertFalse(extract_number("plus", lang="fr"))
 
     def test_pronounce_vigesimal(self):
-        self.assertEqual(FR.pronounce_number(21, 2), "vingt-et-un")
-        self.assertEqual(FR.pronounce_number(71, 2), "soixante-et-onze")
+        self.assertEqual(FR.pronounce_number(21, 2), "vingt et un")
+        self.assertEqual(FR.pronounce_number(71, 2), "soixante et onze")
         self.assertEqual(FR.pronounce_number(80, 2), "quatre-vingts")
         self.assertEqual(FR.pronounce_number(81, 2), "quatre-vingt-un")
         self.assertEqual(FR.pronounce_number(91, 2), "quatre-vingt-onze")
@@ -133,16 +139,6 @@ class TestNumberParserFr(unittest.TestCase):
             self.assertEqual(is_fractional("millième", "fr"), 0.001)
         with self.subTest(case='is_fractional("bonjour", "fr")'):
             self.assertFalse(is_fractional("bonjour", "fr"))
-
-    def test_nice_number_speech(self):
-        self.assertEqual(nice_number_fr(4.5), "4 et demi")
-        self.assertEqual(nice_number_fr(0.5), "un demi")
-        self.assertEqual(nice_number_fr(6.75), "6 et 3 quarts")
-        self.assertEqual(nice_number_fr(2.0), "2")
-
-    def test_nice_number_text(self):
-        self.assertEqual(nice_number_fr(4.5, speech=False), "4 1/2")
-        self.assertEqual(nice_number_fr(6.75, speech=False), "6 3/4")
 
     def test_long_scale_billion_words(self):
         # French is long scale: milliard = 10^9, billion = 10^12.

@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.4.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.4.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.3.1a1...24.4.0a1)
+
+**Merged pull requests:**
+
+- feat: route French to numtag and drop numbers\_fr [\#723](https://github.com/OpenVoiceOS/ovos-number-parser/pull/723) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.3.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.3.1a1) (2026-12-13)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.3.0a1...24.3.1a1)

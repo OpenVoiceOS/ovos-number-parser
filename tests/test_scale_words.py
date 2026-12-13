@@ -309,8 +309,9 @@ class TestFrenchLargeFloats(unittest.TestCase):
             with self.subTest(value=value):
                 spoken = pronounce_number(value, "fr")
                 self.assertIsNone(re.search(r"\d", spoken), spoken)
-                self.assertEqual(spoken,
-                                 _pronounce_bignum_fallback(value, "fr", 3))
+                self.assertEqual(
+                    spoken,
+                    pronounce_number(int(value), "fr") + " virgule cinq")
 
     def test_non_whole_float_from_a_thousand_reads_in_words(self):
         for value, whole, decimals in [(1234.5, 1234, "5"),
@@ -337,7 +338,7 @@ class TestRegionalFrenchCardinals(unittest.TestCase):
                     continue
                 word = tens[ten * 10]
                 if unit == 1:
-                    word += "-et-un"
+                    word += " et un"
                 elif unit:
                     word += "-" + pronounce_number(unit, "fr")
                 with self.subTest(lang=lang, n=n):
@@ -361,6 +362,8 @@ class TestRegionalFrenchCardinals(unittest.TestCase):
                                       "quatre-vingt-", expected)
                     expected = expected.replace("quatre-vingts mille",
                                                 "quatre-vingt mille")
+                # numtag puts the "et" between spaces
+                expected = expected.replace("-et-", " et ")
                 with self.subTest(lang=lang, value=value):
                     self.assertEqual(pronounce_number(value, lang), expected)
 
@@ -408,8 +411,8 @@ class TestRegionalFrenchOrdinals(unittest.TestCase):
                 expected = engine.format_number(
                     value, FormatPurpose.ORDINAL).text_by_ruleset[
                     "spellout-ordinal-masculine"]
-                expected = re.sub(r"\b(cent|mille)-et-(?=un|onz)", r"\1 ",
-                                  expected)
+                expected = re.sub(r"\bcent-et-(?=un|onz)", "cent ", expected)
+                expected = re.sub(r"\bmille-et-(?=onz)", "mille ", expected)
                 expected = expected.replace("quatre-vingt-et-", "quatre-vingt-")
                 expected = re.sub(r"quatre-vingt (?=\w+ième$)",
                                   "quatre-vingt-", expected)
@@ -418,6 +421,7 @@ class TestRegionalFrenchOrdinals(unittest.TestCase):
                 # TLFi "millionième": "Adj. numéral ordinal. Qui occupe le
                 # rang marqué par le nombre d'un million", with no "un"
                 expected = re.sub(r"^un (?=milli\w+ième$)", "", expected)
+                expected = expected.replace("-et-", " et ")
                 with self.subTest(lang=lang, value=value):
                     self.assertEqual(
                         pronounce_number(value, lang, ordinals=True), expected)
