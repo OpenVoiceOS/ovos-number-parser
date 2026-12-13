@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.6.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.6.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.5.0a1...24.6.0a1)
+
+**Merged pull requests:**
+
+- feat: route Occitan to numtag and drop numbers\_oc [\#730](https://github.com/OpenVoiceOS/ovos-number-parser/pull/730) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.5.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.5.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.4.0a1...24.5.0a1)
@@ -391,10 +399,6 @@
 ## [0.31.7a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.7a3) (2026-11-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.7a2...0.31.7a3)
-
-**Merged pull requests:**
-
-- test\(kab\): drop two xfails that numtag fixes \(afkṛad, afkuẓ\) [\#619](https://github.com/OpenVoiceOS/ovos-number-parser/pull/619) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.7a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.7a2) (2026-11-28)
 
