@@ -20,7 +20,6 @@ from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordina
 from ovos_number_parser.numbers_hr import pronounce_number_hr, pronounce_ordinal_hr, nice_number_hr
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
-from ovos_number_parser.numbers_oc import OC
 from ovos_number_parser.numbers_nl import pronounce_number_nl, pronounce_ordinal_nl, nice_number_nl
 from ovos_number_parser.util import Scale, GrammaticalGender, DigitPronunciation, \
     scientific_parts, round_half_up
@@ -30,7 +29,7 @@ from ovos_number_parser.numtag_writers import NUMTAG_MINUS_ORDINALS, NUMTAG_ONLY
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
 #: bare language code; Galician has its own fraction and ordinal rules
-_ENGINES = {"an": AN, "mwl": MWL, "oc": OC}
+_ENGINES = {"an": AN, "mwl": MWL}
 
 
 # Scale a language uses when the caller names none: 10^9 is "billion" on the
