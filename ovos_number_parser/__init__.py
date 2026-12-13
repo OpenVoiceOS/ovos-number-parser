@@ -15,7 +15,6 @@ from linguatag import closest_lang, default_region, is_arabic_variety, standardi
 from unicode_rbnf import RbnfEngine, FormatPurpose
 from unicode_rbnf.engine import DEFAULT_TOLERANCE
 
-from ovos_number_parser.numbers_ast import AST
 from ovos_number_parser.numbers_an import AN
 from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
 from ovos_number_parser.numbers_fr import FR, FR_BE, FR_CH, nice_number_fr
@@ -32,7 +31,7 @@ from ovos_number_parser.numtag_writers import NUMTAG_MINUS_ORDINALS, NUMTAG_ONLY
 
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
 #: bare language code; Galician has its own fraction and ordinal rules
-_ENGINES = {"an": AN, "ast": AST, "mwl": MWL, "oc": OC}
+_ENGINES = {"an": AN, "mwl": MWL, "oc": OC}
 
 
 # Scale a language uses when the caller names none: 10^9 is "billion" on the
