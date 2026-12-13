@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.7.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.6.0a1...24.7.0a1)
+
+**Merged pull requests:**
+
+- feat: route Croatian to numtag and drop numbers\_hr [\#732](https://github.com/OpenVoiceOS/ovos-number-parser/pull/732) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.6.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.6.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.5.0a1...24.6.0a1)
@@ -391,10 +399,6 @@
 ## [0.31.8a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.8a1) (2026-11-30)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.31.7a3...0.31.8a1)
-
-**Merged pull requests:**
-
-- fix\(bs\): spell 11 and 16 as jedanaest and šesnaest [\#621](https://github.com/OpenVoiceOS/ovos-number-parser/pull/621) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.7a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.31.7a3) (2026-11-28)
 
