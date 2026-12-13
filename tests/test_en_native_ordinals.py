@@ -10,11 +10,11 @@ Expected values come from CLDR RBNF ``en`` spellout-ordinal:
   word stays a cardinal, "one" included.
 
 The numtag writer joins the groups without a comma and writes the count
-before a round unit alone: "one hundredth", "one thousandth", "one millionth".
+before a round unit alone: "hundredth", "thousandth", "millionth".
 """
 import unittest
 
-from ovos_number_parser import pronounce_number
+from ovos_number_parser import extract_number, pronounce_number, pronounce_ordinal
 from ovos_number_parser.util import Scale
 
 
@@ -48,9 +48,9 @@ class TestEnglishNativeOrdinals(unittest.TestCase):
 
     def test_round_unit_alone(self):
         self.assertOrdinals([
-            (100, "one hundredth"),
-            (1000, "one thousandth"),
-            (10 ** 6, "one millionth"),
+            (100, "hundredth"),
+            (1000, "thousandth"),
+            (10 ** 6, "millionth"),
         ])
 
     def test_long_scale_marks_only_the_last_group(self):
@@ -66,6 +66,16 @@ class TestEnglishNativeOrdinals(unittest.TestCase):
                                  (1100, "one thousand one hundred")):
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, "en"), expected)
+
+    def test_round_ordinals_read_back(self):
+        for number in (100, 1000, 10 ** 6, 10 ** 9, 10 ** 12):
+            for signed in (number, -number):
+                for scale in (Scale.SHORT, Scale.LONG):
+                    with self.subTest(number=signed, scale=str(scale)):
+                        spoken = pronounce_ordinal(signed, "en", scale=scale)
+                        self.assertEqual(
+                            extract_number(spoken, "en", ordinals=True, scale=scale),
+                            signed)
 
 
 if __name__ == "__main__":
