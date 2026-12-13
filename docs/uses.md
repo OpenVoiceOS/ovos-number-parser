@@ -35,7 +35,7 @@ not "one two three four dot five six"
 ```python
 >>> from ovos_number_parser import pronounce_number, pronounce_ordinal
 >>> pronounce_number(1234.56, "en", places=2)
-'one thousand, two hundred and thirty four point five six'
+'one thousand two hundred and thirty-four point five six'
 >>> pronounce_number(-3.5, "en")
 'minus three point five'
 >>> pronounce_ordinal(21, "en")
