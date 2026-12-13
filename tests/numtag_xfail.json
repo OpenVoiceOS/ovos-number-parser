@@ -951,9 +951,6 @@
   "number=98": "https://github.com/TigreGotico/numtag/issues/263",
   "number=99": "https://github.com/TigreGotico/numtag/issues/263"
  },
- "tests/test_number_parser_hr.py::TestCroatianOrdinals::test_the_thousandth_reads_back": {
-  "": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/559"
- },
  "tests/test_dispatch_fixes.py::TestDispatchFixes::test_nl_is_fractional_uses_dutch": {
   "case='is_fractional(\"derde\", \"nl\")'": "https://github.com/TigreGotico/numtag/issues/262",
   "case='is_fractional(\"kwart\", \"nl\")'": "https://github.com/TigreGotico/numtag/issues/262"
