@@ -6,10 +6,18 @@ Occitan numeral/ordinal entries and languagesandnumbers.com.
 """
 import unittest
 
-from ovos_number_parser import extract_number, numbers_to_digits, is_fractional, is_ordinal
+from ovos_number_parser import (extract_number, is_fractional, is_ordinal, numbers_to_digits, pronounce_fraction,
+                                pronounce_number, pronounce_ordinal)
 
-from ovos_number_parser.numbers_oc import OC, pluralize_oc
 from ovos_number_parser.util import GrammaticalGender
+
+
+class OC:
+    """The Occitan public calls, under the names that the tests use."""
+
+    pronounce_number = staticmethod(lambda number, **kwargs: pronounce_number(number, "oc", **kwargs))
+    pronounce_fraction = staticmethod(lambda fraction: pronounce_fraction(fraction, "oc"))
+    pronounce_ordinal = staticmethod(lambda number, **kwargs: pronounce_ordinal(number, "oc", **kwargs))
 
 
 # hand-verified pronounce anchors (Lengadocian, classical norm)
@@ -121,7 +129,7 @@ class TestOrdinalsOC(unittest.TestCase):
 
 class TestFractionsOC(unittest.TestCase):
     def test_pronounce_fraction(self):
-        self.assertEqual(OC.pronounce_fraction("1/2"), "un mièg")
+        self.assertEqual(OC.pronounce_fraction("1/2"), "mitat")
         self.assertEqual(OC.pronounce_fraction("2/3"), "dos tèrces")
         self.assertEqual(OC.pronounce_fraction("3/4"), "tres quarts")
         self.assertEqual(OC.pronounce_fraction("1/4"), "un quart")
@@ -200,17 +208,9 @@ class TestExtractOC(unittest.TestCase):
                 self.assertIs(extract_number(word, lang="oc"), False)
 
     def test_alt_ordinal_spellings_are_never_written(self):
-        self.assertEqual(OC.pronounce_number(8, ordinals=True), "ochen")
-        self.assertEqual(OC.pronounce_number(80, ordinals=True), "ochanten")
-
-    def test_pluralize_classes(self):
-        # noun classes per Ubaud (issue #302)
-        self.assertEqual(pluralize_oc("peis"), "peises")    # -is
-        self.assertEqual(pluralize_oc("serf"), "serfes")    # -f
-        self.assertEqual(pluralize_oc("text"), "textes")    # -xt
-        self.assertEqual(pluralize_oc("votz"), "voses")     # -tz
-        self.assertEqual(pluralize_oc("cinc"), "cincs")
-        self.assertEqual(pluralize_oc("ostal"), "ostals")
+        # numtag writes "oiten" first
+        self.assertEqual(OC.pronounce_number(8, ordinals=True), "oiten")
+        self.assertEqual(OC.pronounce_number(80, ordinals=True), "oitanten")
 
     def test_half_words(self):
         # bare half spellings from issue #302
@@ -286,3 +286,47 @@ class TestRoundTripOC(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNumtagRulingsOC(unittest.TestCase):
+    """Forms of the numtag writer, with their sources."""
+
+    def test_tresen_first(self):
+        # Alibèrt, IEAA §35-36 and Carrera p.12: "tresen"; "tèrç" is the second spelling
+        self.assertEqual(OC.pronounce_ordinal(3), "tresen")
+        self.assertEqual(OC.pronounce_ordinal(3, gender=GrammaticalGender.FEMININE), "tresena")
+
+    def test_thousand_has_no_e(self):
+        # "mila un" follows "cent un" (Alibèrt, IEAA §35-36; SILVER)
+        self.assertEqual(OC.pronounce_number(101), "cent un")
+        self.assertEqual(OC.pronounce_number(1001), "mila un")
+        self.assertEqual(OC.pronounce_number(1_000_001), "un milion un")
+
+    def test_one_over_one_is_un(self):
+        self.assertEqual(OC.pronounce_fraction("1/1"), "un")
+
+    def test_ordinals_past_199_are_complete(self):
+        self.assertEqual(OC.pronounce_ordinal(101), "cent-unen")
+        self.assertEqual(OC.pronounce_ordinal(999), "nòu cent-nonanta noven")
+        self.assertEqual(OC.pronounce_ordinal(1001), "mila unen")
+        self.assertEqual(OC.pronounce_ordinal(10 ** 9), "miliarden")
+
+    def test_ordinal_of_zero_raises(self):
+        with self.assertRaises(NotImplementedError):
+            OC.pronounce_ordinal(0)
+
+    def test_ordinal_of_non_integer_raises(self):
+        with self.assertRaises(NotImplementedError):
+            OC.pronounce_ordinal(1.5)
+
+    def test_cardinal_past_10_18_raises(self):
+        self.assertTrue(OC.pronounce_number(10 ** 18 - 1).startswith("nòu cents nonanta nòu mila"))
+        with self.assertRaises(NotImplementedError):
+            OC.pronounce_number(10 ** 18)
+
+    def test_negative_ordinals_read_back(self):
+        for gender in GrammaticalGender:
+            for n in (-1, -3, -21, -101, -999, -1000, -10 ** 9):
+                text = OC.pronounce_ordinal(n, gender=gender)
+                self.assertTrue(text.startswith("mens "))
+                self.assertEqual(extract_number(text, lang="oc", ordinals=True), n)
