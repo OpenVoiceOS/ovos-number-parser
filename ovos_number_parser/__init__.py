@@ -421,6 +421,9 @@ _SERVED_LANGS = sorted(numtag_readers.NUMTAG_LANGS | {
 def _base_lang(lang: str) -> str:
     """Bare code of the language ``lang`` names, as this module serves it:
     "pt-BR", "pt_BR" and "PT" are "pt" and "azj" is "az"."""
+    if _is_arabic(lang):
+        # linguatag names every Arabic lect; closest_lang matches some of them (acy, pga) to no language
+        return "ar"
     language = standardize_lang(lang.strip()).partition("-")[0]
     return closest_lang(language, _SERVED_LANGS) or language
 
