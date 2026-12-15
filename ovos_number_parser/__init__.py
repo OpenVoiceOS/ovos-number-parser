@@ -12,11 +12,11 @@ from typing import Optional
 from typing import Union
 
 from linguatag import closest_lang, default_region, is_arabic_variety, standardize_lang
+from numtag import capabilities as numtag_capabilities
 from unicode_rbnf import RbnfEngine, FormatPurpose
 from unicode_rbnf.engine import DEFAULT_TOLERANCE
 
 from ovos_number_parser.numbers_an import AN
-from ovos_number_parser.numbers_ar import (pronounce_number_ar, pronounce_ordinal_ar, nice_number_ar, resolve_ar_lang, resolve_ar_lect)
 from ovos_number_parser.nice_number_hr import nice_number_hr
 from ovos_number_parser.numbers_kab import pronounce_number_kab, pronounce_ordinal_kab
 from ovos_number_parser.numbers_mwl import MWL
@@ -62,7 +62,6 @@ def _resolve_scale(lang: str,
 # --- generic language fallbacks -------------------------------------------
 
 _NICE_NUMBER_FNS = {
-    "ar": nice_number_ar,
     "hr": nice_number_hr,
     "nl": nice_number_nl,
 }
@@ -138,8 +137,7 @@ def _pronounce_fraction_generic(fraction_word: str, lang: str) -> str:
     elif lang2 in NUMTAG_WRITERS:
         result = _decimal_fraction(n1, n2, lang)
     else:
-        nice_fn = _NICE_NUMBER_FNS.get(lang2) or \
-            (nice_number_ar if _is_arabic(lang) else None)
+        nice_fn = _NICE_NUMBER_FNS.get(lang2)
         if nice_fn and 2 <= n2 <= 20:
             spoken = nice_fn(n1 / n2, speech=True, denominators=[n2])
             tokens = spoken.split()
@@ -438,7 +436,34 @@ def _writer_tag(lang: str, lang2: str) -> str:
         return "pt-BR" if _is_brazilian(lang) else "pt-PT"
     if lang2 == "fr" and _rbnf_locale(lang) in ("fr_BE", "fr_CH"):
         return _rbnf_locale(lang).replace("_", "-")
+    if lang2 == "ar":
+        return _arabic_lexicon(lang)
     return lang2
+
+
+@lru_cache(maxsize=4096)
+def _arabic_lexicon(lang: str) -> str:
+    """The numtag lexicon of an Arabic tag: "apc" for Levantine, "ar" for every other lect."""
+    return numtag_capabilities(lang.strip())["lang"]
+
+
+#: the codes of the literary standard; a cardinal of any other Arabic code, a spoken lect,
+#: defaults to the oblique case («اثنين», «خمسين»): Omar 1975 (Hijazi), Qafisheh 1970 (Gulf),
+#: Dirr 1904 (Egyptian) and Ingham 1994 p. 56 (Najdi) give only the -een/-iin forms
+_LITERARY_ARABIC = frozenset({"ar", "arb"})
+#: the case names an Arabic reading takes; the oblique is the genitive and the accusative together
+_ARABIC_CASES = {None: None, "nominative": "nominative", "genitive": "genitive",
+                 "accusative": "accusative", "oblique": "genitive"}
+
+
+def _arabic_case(lang: str, case: Optional[str], ordinal: bool) -> Optional[str]:
+    """The numtag case of an Arabic reading. Raises ValueError for an unknown case name."""
+    if case not in _ARABIC_CASES:
+        raise ValueError(f"Arabic case must be one of {', '.join(map(repr, _ARABIC_CASES))}; got {case!r}")
+    if case is None and not ordinal and \
+            standardize_lang(lang.strip()).partition("-")[0] not in _LITERARY_ARABIC:
+        return "genitive"
+    return _ARABIC_CASES[case]
 
 
 @lru_cache(maxsize=4096)
@@ -449,6 +474,7 @@ def _is_arabic(lang: str) -> bool:
 #: languages that read the decimal part one digit at a time by convention.
 #: Everything else composes it. Keyed by bare language code.
 _DEFAULT_DIGIT_PRONUNCIATION = {
+    "ar": DigitPronunciation.DIGIT_BY_DIGIT,
     "bg": DigitPronunciation.DIGIT_BY_DIGIT,
     "es": DigitPronunciation.DIGIT_BY_DIGIT,
     "ca": DigitPronunciation.DIGIT_BY_DIGIT,
@@ -693,14 +719,14 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
     engine = _ENGINES.get(lang2)
     if engine:
         return engine.pronounce_number(number, places, scale, ordinals, digits, gender)
-    if _is_arabic(lang):
-        # a lect's default register applies to cardinals; an ordinal takes
-        # the oblique only when the caller asks for it
-        if case is None:
-            case = "nominative" if ordinals else resolve_ar_lang(lang) or "nominative"
-        return pronounce_number_ar(number, places, scientific, ordinals,
-                                   case=case, lect=resolve_ar_lect(lang),
-                                   gender=gender)
+    if lang2 == "ar" and scientific:
+        # the numtag Arabic lexicon has no scientific form
+        scientific = False
+        mantissa, power = scientific_parts(number, places) if number else (0, 0)
+        if power:
+            case = _arabic_case(lang, case, False)
+            return (f"{pronounce_number(mantissa, 'ar', places, case=case)} {_SCIENTIFIC_WORDS['ar']} "
+                    f"{pronounce_number(power, 'ar', case=case)}")
     if lang2 == "kab":
         return pronounce_number_kab(number, places, ordinals, gender)
     if lang2 == "nl":
@@ -710,10 +736,18 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         # other languages, and numtag does so by default
         scientific = scientific and _has_scientific_mode(lang)
         # a scientific mantissa is a bare number: it takes no gender
-        spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=ordinals,
+        tag = _writer_tag(lang, lang2)
+        if lang2 == "ar":
+            case = _arabic_case(lang, case, ordinals)
+        spoken = spell_number(number, tag, ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              digits=digits if lang2 in ("bg", "ca", "es", "gl", "hr", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
+                              case=case if tag == "ar" else None,
+                              digits=digits if lang2 in ("ar", "bg", "ca", "es", "gl", "hr", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
+        if spoken is None and lang2 == "ar" != tag:
+            # a lect lexicon with no ordinal or past its maximum: the literary words read the value
+            spoken = spell_number(number, "ar", ordinal=ordinals, gender=gender, places=places,
+                                  scale=scale, case=case, digits=digits)
         if spoken is not None:
             return spoken
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
@@ -988,6 +1022,9 @@ def pronounce_fraction(fraction_word: str, lang: str, scale: Optional[Scale] = N
         NotImplementedError: ``lang`` has no reading.
     """
     spoken = spell_fraction(fraction_word, lang, scale)
+    if spoken is None and _base_lang(lang) == "ar":
+        # the apc lexicon has no fraction form: the literary words read it
+        spoken = spell_fraction(fraction_word, "ar", scale)
     if spoken is not None:
         return spoken
     lang2 = _base_lang(lang)
@@ -1046,8 +1083,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
     lang2 = _base_lang(lang)
     if lang2 in _ENGINES:
         return _ENGINES[lang2].pronounce_ordinal(number, scale=scale, gender=gender)
-    if _is_arabic(lang):
-        return pronounce_ordinal_ar(number, gender=gender, case=case)
     if lang2 == "es" and (isinstance(number, int) or number.is_integer()) \
             and abs(number) < (10 ** 18 if scale == Scale.SHORT else 10 ** 24):
         # the Castilian engine's last ordinal scale word is "trillonésimo":
@@ -1058,7 +1093,12 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
     if lang2 == "kab":
         return pronounce_ordinal_kab(number, gender)
     if lang2 in NUMTAG_WRITERS:
-        spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=True, gender=gender, scale=scale)
+        if lang2 == "ar":
+            # every Arabic lect speaks the literary ordinals
+            spoken = spell_number(number, "ar", ordinal=True, gender=gender, scale=scale,
+                                  case=_arabic_case(lang, case, True))
+        else:
+            spoken = spell_number(number, _writer_tag(lang, lang2), ordinal=True, gender=gender, scale=scale)
         if spoken is not None:
             return spoken
         if lang2 in NUMTAG_MINUS_ORDINALS and number < 0 and number == int(number):
