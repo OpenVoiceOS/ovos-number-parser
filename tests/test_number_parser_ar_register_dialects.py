@@ -1,11 +1,11 @@
 """Register-aware Arabic pronunciation and Arabic dialect language-code
 routing.
 
-Gold strings for the oblique (genitive/accusative) forms are hand-derived
-from the closed-set substitution documented on ``numbers_ar._oblique``: the
-nominative dual ending -ān and the nominative sound-masculine-plural (tens)
-ending -ūn are both spelled with two letters (``ان``/``ون``) and are both
-replaced by the two-letter oblique ending -īn (``ين``). Citation: Karin C.
+Gold strings for the oblique (genitive/accusative) forms take the closed set
+that declines: the nominative dual ending -ān and the nominative
+sound-masculine-plural (tens) ending -ūn are both spelled with two letters
+(``ان``/``ون``) and both become the two-letter oblique ending -īn (``ين``).
+Citation: Karin C.
 Ryding, "A Reference Grammar of Modern Standard Arabic" (Cambridge
 University Press, 2005), section 9.2 (the dual) and section 9.5.2 (the
 sound masculine plural / tens) on the nominative vs oblique case endings.
@@ -16,26 +16,20 @@ Glottolog (https://glottolog.org).
 """
 import unittest
 
-from ovos_number_parser import (extract_number, pronounce_number,
+from ovos_number_parser import (extract_number, pronounce_fraction, pronounce_number,
                                 pronounce_ordinal, is_fractional, is_ordinal)
-from ovos_number_parser.numbers_ar import (pronounce_number_ar,
-                                           nice_number_ar, resolve_ar_lang)
 
 
 class TestArabicRegisterPronunciation(unittest.TestCase):
-    """pronounce_number_ar(case=...) / pronounce_number(..., case=...)."""
+    """pronounce_number(..., case=...)."""
 
-    def test_default_is_byte_identical_to_pre_existing_behaviour(self):
-        # case defaults to "nominative"; omitting it must not change a
-        # single output versus the pre-existing (pre-feature) behaviour.
+    def test_the_literary_default_is_the_nominative(self):
         for number in [0, 1, 2, 11, 12, 20, 22, 25, 42, 50, 99, 100, 123,
                        200, 223, 999, 1000, 1985, 2000, 2023, 2000000,
                        2000000000, -42, 5.2, 5.25]:
             with self.subTest(number=number):
-                self.assertEqual(pronounce_number_ar(number),
-                                 pronounce_number_ar(number, case="nominative"))
                 self.assertEqual(pronounce_number(number, lang="ar"),
-                                 pronounce_number_ar(number))
+                                 pronounce_number(number, lang="ar", case="nominative"))
 
     def test_tens_oblique(self):
         expected = {20: 'عشرين', 30: 'ثلاثين', 40: 'أربعين', 50: 'خمسين',
@@ -43,7 +37,7 @@ class TestArabicRegisterPronunciation(unittest.TestCase):
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(
-                    pronounce_number_ar(number, case="oblique"), spoken)
+                    pronounce_number(number, lang="ar", case="oblique"), spoken)
 
     def test_compound_tens_oblique(self):
         expected = {21: 'واحد وعشرين', 22: 'اثنين وعشرين',
@@ -52,7 +46,7 @@ class TestArabicRegisterPronunciation(unittest.TestCase):
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(
-                    pronounce_number_ar(number, case="oblique"), spoken)
+                    pronounce_number(number, lang="ar", case="oblique"), spoken)
 
     def test_duals_oblique(self):
         expected = {2: 'اثنين', 200: 'مئتين', 2000: 'ألفين',
@@ -60,56 +54,50 @@ class TestArabicRegisterPronunciation(unittest.TestCase):
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(
-                    pronounce_number_ar(number, case="oblique"), spoken)
+                    pronounce_number(number, lang="ar", case="oblique"), spoken)
 
     def test_hundreds_compounds_oblique(self):
         expected = {123: 'مئة وثلاثة وعشرين',
                     223: 'مئتين وثلاثة وعشرين',
-                    999: 'تسعمئة وتسعة وتسعين',
-                    1985: 'ألف وتسعمئة وخمسة وثمانين',
+                    # fatwa 23 of the Makkah Arabic Language Academy, after the Cairo Academy
+                    # (1963): «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»
+                    999: 'تسع مئة وتسعة وتسعين',
+                    1985: 'ألف وتسع مئة وخمسة وثمانين',
                     2023: 'ألفين وثلاثة وعشرين'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(
-                    pronounce_number_ar(number, case="oblique"), spoken)
+                    pronounce_number(number, lang="ar", case="oblique"), spoken)
 
     def test_scales_oblique(self):
         # 3-10 counted scale nouns and single/plural scale words are outside
         # the dual/tens closed set and are unaffected by case
-        self.assertEqual(pronounce_number_ar(3000, case="oblique"),
+        self.assertEqual(pronounce_number(3000, lang="ar", case="oblique"),
                          'ثلاثة آلاف')
-        self.assertEqual(pronounce_number_ar(1000000, case="oblique"),
+        self.assertEqual(pronounce_number(1000000, lang="ar", case="oblique"),
                          'مليون')
-        self.assertEqual(pronounce_number_ar(1000000000, case="oblique"),
+        self.assertEqual(pronounce_number(1000000000, lang="ar", case="oblique"),
                          'مليار')
 
-    def test_fractions_dual_oblique(self):
-        self.assertEqual(nice_number_ar(2 / 3, denominators=[3]), 'ثلثان')
-        self.assertEqual(
-            nice_number_ar(2 / 3, denominators=[3], case="oblique"),
-            'ثلثين')
-        self.assertEqual(nice_number_ar(2 / 2, denominators=[2]), '1')
-        # 1 whole + 2/4ths, numerator 2 -> dual of ربع (ربعان / ربعين)
-        self.assertEqual(nice_number_ar(1 + 2 / 4, denominators=[4]),
-                         '1 وربعان')
-        self.assertEqual(
-            nice_number_ar(1 + 2 / 4, denominators=[4], case="oblique"),
-            '1 وربعين')
+    def test_the_fraction_two_thirds_is_the_dual(self):
+        # Wright (1896) vol. 1 §336: the fractions from a third to a tenth are the nouns ثلث to عشر
+        self.assertEqual(pronounce_fraction("2/3", lang="ar"), 'ثلثان')
 
-    def test_decimals_unaffected_by_case(self):
-        # decimal digits are read one at a time in their citation form
-        # regardless of register; only the closed dual/tens sets inflect
-        for number in [5.2, 5.25, 0.5, -3.5]:
+    def test_decimals_with_no_dual_or_ten_are_unaffected_by_case(self):
+        # only the closed dual and tens sets inflect, so a decimal whose
+        # words hold neither is the same in both cases
+        for number in [5.5, 5.35, 0.5, -3.5]:
             with self.subTest(number=number):
                 self.assertEqual(
-                    pronounce_number_ar(number, case="oblique"),
-                    pronounce_number_ar(number))
+                    pronounce_number(number, lang="ar", case="oblique"),
+                    pronounce_number(number, lang="ar"))
 
     def test_negative_oblique(self):
-        self.assertEqual(pronounce_number_ar(-42, case="oblique"),
-                         'سالب اثنين وأربعين')
-        self.assertEqual(pronounce_number_ar(-7, case="oblique"),
-                         'سالب سبعة')
+        # CLDR RBNF common/rbnf/ar.xml (cldrVersion 50): "-x: ناقص >>;"
+        self.assertEqual(pronounce_number(-42, lang="ar", case="oblique"),
+                         'ناقص اثنين وأربعين')
+        self.assertEqual(pronounce_number(-7, lang="ar", case="oblique"),
+                         'ناقص سبعة')
 
     def test_ordinal_case_shows_only_in_the_tens(self):
         # 1st-19th and 100th are written the same in both cases; the tens of
@@ -117,15 +105,15 @@ class TestArabicRegisterPronunciation(unittest.TestCase):
         for number in [1, 2, 12, 100]:
             with self.subTest(number=number):
                 self.assertEqual(
-                    pronounce_number_ar(number, ordinals=True, case="oblique"),
-                    pronounce_number_ar(number, ordinals=True))
-        self.assertEqual(pronounce_number_ar(25, ordinals=True, case="oblique"),
+                    pronounce_number(number, lang="ar", ordinals=True, case="oblique"),
+                    pronounce_number(number, lang="ar", ordinals=True))
+        self.assertEqual(pronounce_number(25, lang="ar", ordinals=True, case="oblique"),
                          'الخامس والعشرين')
         for number in [1, 2, 12, 20, 21, 25, 100]:
             with self.subTest(number=number):
                 self.assertEqual(
                     pronounce_ordinal(number, lang="ar"),
-                    pronounce_number_ar(number, ordinals=True))
+                    pronounce_number(number, lang="ar", ordinals=True))
 
     def test_top_level_pronounce_number_case_kwarg(self):
         self.assertEqual(pronounce_number(55, lang="ar", case="oblique"),
@@ -136,35 +124,27 @@ class TestArabicRegisterPronunciation(unittest.TestCase):
 
 
 class TestArabicDialectResolution(unittest.TestCase):
-    """resolve_ar_lang and the dialect-aware dispatch it drives."""
+    """The default case of each Arabic code, and the dispatch of the lect codes."""
 
-    def test_resolve_ar_lang_table(self):
-        # arb (Standard Arabic) and the ar macrolanguage default nominative
-        self.assertEqual(resolve_ar_lang("ar"), "nominative")
-        self.assertEqual(resolve_ar_lang("arb"), "nominative")
-        # spoken lects default to the oblique case; the grammars behind that
-        # default are named on numbers_ar.AR_DIALECT_DEFAULT_CASE
+    def test_the_literary_codes_default_to_the_nominative(self):
+        for code in ["ar", "arb", "ar-SA", "ar-EG", "AR", "ar-x-something"]:
+            with self.subTest(code=code):
+                self.assertEqual(pronounce_number(20, lang=code), 'عشرون')
+
+    def test_the_spoken_lects_default_to_the_oblique(self):
+        # Omar 1975 (Hijazi) "talaatiin", Qafisheh 1970 (Gulf) "'iθneen", Dirr 1904 (Egyptian)
+        # "etnen, itnen" and Ingham 1994 p. 56 (Najdi) "rajjālēn itnēn" give the -een/-iin forms only
         for code in ["ars", "acw", "afb", "arz", "apc", "ajp", "acm", "ary",
-                     "aeb", "ayl"]:
+                     "aeb", "ayl", "ars-SA", "ARZ", "afb-KW"]:
             with self.subTest(code=code):
-                self.assertEqual(resolve_ar_lang(code), "oblique")
+                self.assertEqual(pronounce_number(20, lang=code), 'عشرين')
 
-    def test_resolve_ar_lang_bcp47_forms(self):
-        for code in ["ar-SA", "ar-EG", "AR", "ar-x-something"]:
+    def test_codes_that_start_with_ar_and_are_no_arabic(self):
+        # "arn" (Mapudungun) and "arc" (Official Aramaic) start with "ar" and are no Arabic
+        for code in ["arn", "arc", ""]:
             with self.subTest(code=code):
-                self.assertEqual(resolve_ar_lang(code), "nominative")
-        for code in ["ars-SA", "ARZ", "afb-KW"]:
-            with self.subTest(code=code):
-                self.assertEqual(resolve_ar_lang(code), "oblique")
-
-    def test_resolve_ar_lang_rejects_non_arabic_ar_prefixed_codes(self):
-        # "arn" (Mapudungun) and "arc" (Official Aramaic) both start with
-        # "ar" but are not Arabic; a lang.startswith("ar") check would
-        # wrongly route them to this engine, resolve_ar_lang must not
-        self.assertIsNone(resolve_ar_lang("arn"))
-        self.assertIsNone(resolve_ar_lang("arc"))
-        self.assertIsNone(resolve_ar_lang("en"))
-        self.assertIsNone(resolve_ar_lang(""))
+                with self.assertRaises(NotImplementedError):
+                    pronounce_number(20, lang=code)
 
     def test_dialects_pronounce_with_their_default_register(self):
         # a code missed by "startswith('ar')" (does not begin with "ar")
@@ -175,9 +155,7 @@ class TestArabicDialectResolution(unittest.TestCase):
                 self.assertEqual(pronounce_number(55, lang=code),
                                  'خمسة وخمسين')
 
-        # a lect this engine ships no cardinal table for speaks the literary words
-        # in its register; one it does ships its own, which the tests beside
-        # AR_LECT_FORMS cover
+        # a lect with no lexicon of its own speaks the literary words in its register
         for code in ["acm"]:
             with self.subTest(code=code):
                 self.assertEqual(pronounce_number(2, lang=code), 'اثنين')

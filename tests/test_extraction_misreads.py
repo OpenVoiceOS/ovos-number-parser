@@ -365,8 +365,10 @@ class TestScaleAfterScaleRoundTrip(unittest.TestCase):
             for x in self.VALUES:
                 if lang == "oc" and x >= 10 ** 18:
                     continue  # the Occitan writer stops at 10**18 - 1
-                if lang == "he" and x >= 10 ** 18:
-                    continue  # the Hebrew writer reads these in a rounded scientific form
+                if lang in ("he", "ar") and x >= 10 ** 18:
+                    # the Hebrew and Arabic writers read these in a scientific form; CLDR RBNF
+                    # common/rbnf/ar.xml spells no group from 10**18: "1000000000000000000: =#,##0=;"
+                    continue
                 spoken = pronounce_number(x, lang)
                 with self.subTest(lang=lang, spoken=spoken):
                     self.assertEqual(extract_number(spoken, lang), x)

@@ -10,22 +10,21 @@ external review of arbtok, which passes the case through to this parser.
 
 Eleven (أحد عشر) does not decline in either case, and the teens 13-19
 (ثلاثة عشر .. تسعة عشر) never decline for case in MSA -- only the closed
-dual/tens sets ``_oblique`` documents inflect.
+dual and tens sets inflect.
 """
 import unittest
 
 from ovos_number_parser import extract_number, pronounce_number
-from ovos_number_parser.numbers_ar import pronounce_number_ar
 
 
 class TestObliqueTwelve(unittest.TestCase):
 
     def test_twelve_oblique(self):
-        self.assertEqual(pronounce_number_ar(12, case="oblique"), 'اثني عشر')
+        self.assertEqual(pronounce_number(12, lang="ar", case="oblique"), 'اثني عشر')
 
     def test_twelve_nominative_unchanged(self):
-        self.assertEqual(pronounce_number_ar(12), 'اثنا عشر')
-        self.assertEqual(pronounce_number_ar(12, case="nominative"),
+        self.assertEqual(pronounce_number(12, lang="ar"), 'اثنا عشر')
+        self.assertEqual(pronounce_number(12, lang="ar", case="nominative"),
                          'اثنا عشر')
 
     def test_compound_hundreds_and_thousands_with_twelve_oblique(self):
@@ -34,26 +33,26 @@ class TestObliqueTwelve(unittest.TestCase):
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(
-                    pronounce_number_ar(number, case="oblique"), spoken)
+                    pronounce_number(number, lang="ar", case="oblique"), spoken)
 
     def test_compound_hundreds_and_thousands_with_twelve_nominative(self):
         expected = {112: 'مئة واثنا عشر', 212: 'مئتان واثنا عشر',
                     2012: 'ألفان واثنا عشر', 1012: 'ألف واثنا عشر'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
-                self.assertEqual(pronounce_number_ar(number), spoken)
+                self.assertEqual(pronounce_number(number, lang="ar"), spoken)
 
     def test_other_teens_unchanged_in_both_cases(self):
         # 11 and 13-19 do not carry the nominative/oblique distinction; the
         # oblique register must produce byte-identical output for them
         for number in [11, 13, 14, 15, 16, 17, 18, 19]:
             with self.subTest(number=number):
-                self.assertEqual(pronounce_number_ar(number, case="oblique"),
-                                 pronounce_number_ar(number))
+                self.assertEqual(pronounce_number(number, lang="ar", case="oblique"),
+                                 pronounce_number(number, lang="ar"))
 
     def test_eleven_both_cases(self):
-        self.assertEqual(pronounce_number_ar(11), 'أحد عشر')
-        self.assertEqual(pronounce_number_ar(11, case="oblique"), 'أحد عشر')
+        self.assertEqual(pronounce_number(11, lang="ar"), 'أحد عشر')
+        self.assertEqual(pronounce_number(11, lang="ar", case="oblique"), 'أحد عشر')
 
     def test_top_level_pronounce_number_twelve_oblique(self):
         self.assertEqual(pronounce_number(12, lang="ar", case="oblique"),

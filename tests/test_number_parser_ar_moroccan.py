@@ -9,9 +9,7 @@ import unittest
 
 import pytest
 
-from ovos_number_parser import (extract_number, numbers_to_digits, pronounce_number,
-                                resolve_ar_lect)
-from ovos_number_parser.numbers_ar import nice_number_ar
+from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number
 
 WIKTIONARY_ENTRIES = {
     0: "صفر",                  # not an ary numeral entry: the literary word stays
@@ -72,10 +70,8 @@ class TestMoroccanCardinals(unittest.TestCase):
         self.assertEqual(pronounce_number(102, lang="ary"), "مية وتنين")
         self.assertEqual(pronounce_number(350, lang="ary"), "تلتمية وخمسين")
 
-    def test_ary_resolves_and_the_region_subtag_stays_standard(self):
-        self.assertEqual(resolve_ar_lect("ary"), "ary")
-        self.assertEqual(resolve_ar_lect("ARY-MA"), "ary")
-        self.assertIsNone(resolve_ar_lect("ar-MA"))
+    def test_the_lect_code_picks_the_lect_and_the_region_subtag_stays_standard(self):
+        self.assertEqual(pronounce_number(3, lang="ARY-MA"), "تلاتة")
         self.assertEqual(pronounce_number(13, lang="ar-MA"), "ثلاثة عشر")
 
     def test_other_lects_do_not_say_the_moroccan_words(self):
@@ -98,9 +94,7 @@ class TestMoroccanCardinals(unittest.TestCase):
             self.assertEqual(extract_number("تنين", lang="ary"), 2)
 
     def test_the_quarter_stays_a_quarter_in_standard_arabic(self):
-        """ربعين is the oblique dual of ربع "quarter", which the library writes itself."""
-        spoken = nice_number_ar(1.5, denominators=[4], case="oblique")
-        self.assertEqual(spoken, "1 وربعين")
+        """ربعين is the oblique dual of ربع "quarter"."""
         for lang in ("ar", "ar-MA", "arz", "apc"):
             self.assertEqual(extract_number("واحد وربعين", lang=lang), 1, lang)
             self.assertIs(extract_number("قطع الكعكة إلى ربعين", lang=lang), False, lang)

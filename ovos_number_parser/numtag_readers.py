@@ -14,7 +14,7 @@ from functools import lru_cache
 from typing import List, Optional, Tuple, Union
 
 from linguatag import closest_lang, is_arabic_variety, standardize_lang
-from numtag import Form, Kind, NumberMention, tag_numbers
+from numtag import Form, Kind, NumberMention, capabilities, tag_numbers
 from numtag import Scale as NumtagScale
 
 from ovos_number_parser.util import Scale
@@ -51,11 +51,14 @@ def _base(lang: str) -> Optional[str]:
     return closest_lang(standardize_lang(lang).partition("-")[0], sorted(NUMTAG_LANGS))
 
 
+@lru_cache(maxsize=4096)
 def _numtag_lang(lang: str) -> str:
-    """The tag numtag reads: "pt-BR" stays, "no" is "nb"."""
+    """The tag numtag reads: "pt-BR" stays, "no" is "nb", "arz-EG" is "arz"."""
     base = _base(lang)
     if base == "ar":
-        return base
+        # the numtag lexicon of the lect; the literary one for a lect that numtag cannot read
+        found = capabilities(lang.strip())
+        return found["lang"] if found["reader"] else base
     tag = standardize_lang(lang.strip())
     return tag if tag.partition("-")[0] in NUMTAG_LANGS else base
 

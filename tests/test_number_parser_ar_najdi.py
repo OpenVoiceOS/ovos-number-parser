@@ -49,7 +49,9 @@ class TestNajdiCardinals(unittest.TestCase):
         for code in ("ar", "ar-SA", "arb"):
             with self.subTest(code=code):
                 self.assertEqual(pronounce_number(12, lang=code), "اثنا عشر")
-                self.assertEqual(pronounce_number(300, lang=code), "ثلاثمئة")
+                # Makkah Arabic Language Academy fatwa 23, after the Cairo Academy (1963):
+                # «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»
+                self.assertEqual(pronounce_number(300, lang=code), "ثلاث مئة")
 
     def test_every_whole_number_to_ten_thousand_reads_back(self):
         for number in range(10001):
