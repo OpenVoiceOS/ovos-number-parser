@@ -446,7 +446,7 @@ def _writer_tag(lang: str, lang2: str) -> str:
 
 @lru_cache(maxsize=4096)
 def _arabic_lexicon(lang: str) -> str:
-    """The numtag lexicon of an Arabic tag: "apc" for Levantine, "ar" for every other lect."""
+    """The numtag lexicon of an Arabic tag: "arz" for "arz-EG", "ar" for "ar-EG" and "acm"."""
     return numtag_capabilities(lang.strip())["lang"]
 
 
@@ -745,7 +745,7 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
         spoken = spell_number(number, tag, ordinal=ordinals,
                               gender=None if scientific else gender, places=places,
                               scale=scale, scientific=scientific,
-                              case=case if tag == "ar" else None,
+                              case=case if lang2 == "ar" else None,
                               digits=digits if lang2 in ("ar", "bg", "ca", "es", "gl", "hr", "id", "ms", "pt", "ro", "sk", "sl", "uk") else None)
         if spoken is None and lang2 == "ar" != tag:
             # a lect lexicon with no ordinal or past its maximum: the literary words read the value
