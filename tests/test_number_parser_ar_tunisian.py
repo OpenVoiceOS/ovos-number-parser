@@ -9,7 +9,7 @@ there, or a form from the paragraph on the numbers 11 to 19 in "Tunisian Arabic"
 """
 import unittest
 
-from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number, resolve_ar_lect
+from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number
 
 TABLE_CELLS = {
     0: "صفر",                  # ṣfir صفر
@@ -58,13 +58,13 @@ class TestTunisianCardinals(unittest.TestCase):
             "مية وثلاثة وعشرين مليون وأربعة مية وستة وخمسين ألف وسبعة مية وتسعة وثمانين")
 
     def test_a_hundred_the_table_does_not_give_keeps_the_literary_word(self):
-        for number, said in ((500, "خمسمئة"), (600, "ستمئة"), (800, "ثمانمئة")):
+        # the literary hundreds are two words: Makkah Arabic Language Academy fatwa 23, after the Cairo
+        # Academy (1963): «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»; 800 is Wright (1896) vol. 1 §325 «ثمانى مائة»
+        for number, said in ((500, "خمس مئة"), (600, "ست مئة"), (800, "ثماني مئة")):
             self.assertEqual(pronounce_number(number, lang="aeb"), said, number)
 
-    def test_aeb_resolves_and_the_region_subtag_stays_standard(self):
-        self.assertEqual(resolve_ar_lect("aeb"), "aeb")
-        self.assertEqual(resolve_ar_lect("AEB-TN"), "aeb")
-        self.assertIsNone(resolve_ar_lect("ar-TN"))
+    def test_the_lect_code_picks_the_lect_and_the_region_subtag_stays_standard(self):
+        self.assertEqual(pronounce_number(11, lang="AEB-TN"), "احداش")
         self.assertEqual(pronounce_number(13, lang="ar-TN"), "ثلاثة عشر")
 
     def test_other_lects_do_not_say_the_tunisian_words(self):

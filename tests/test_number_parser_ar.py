@@ -27,8 +27,10 @@ class TestArabicPronounce(unittest.TestCase):
             101: 'مئة وواحد', 123: 'مئة وثلاثة وعشرون',
             # duals
             200: 'مئتان', 2000: 'ألفان', 2000000: 'مليونان',
-            300: 'ثلاثمئة', 500: 'خمسمئة', 999: 'تسعمئة وتسعة وتسعون',
-            1000: 'ألف', 1985: 'ألف وتسعمئة وخمسة وثمانون',
+            # the hundreds 300-900 as two words: Makkah Arabic Language Academy fatwa 23,
+            # after the Cairo Academy (session 29, 1963): «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»
+            300: 'ثلاث مئة', 500: 'خمس مئة', 999: 'تسع مئة وتسعة وتسعون',
+            1000: 'ألف', 1985: 'ألف وتسع مئة وخمسة وثمانون',
             2023: 'ألفان وثلاثة وعشرون',
             # scale nouns are masculine, 3-10 take the ة-marked numeral
             3000: 'ثلاثة آلاف', 10000: 'عشرة آلاف', 100000: 'مئة ألف',
@@ -40,11 +42,12 @@ class TestArabicPronounce(unittest.TestCase):
                 self.assertEqual(pronounce_number(number, lang="ar"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'سالب سبعة', -42: 'سالب اثنان وأربعون',
-                    5.2: 'خمسة فاصلة اثنان',
-                    5.25: 'خمسة فاصلة اثنان خمسة',
-                    0.5: 'صفر فاصلة خمسة',
-                    -3.5: 'سالب ثلاثة فاصلة خمسة'}
+        # CLDR RBNF common/rbnf/ar.xml (cldrVersion 50): "-x: ناقص >>;" and "x.x: << فاصل >>;"
+        expected = {-7: 'ناقص سبعة', -42: 'ناقص اثنان وأربعون',
+                    5.2: 'خمسة فاصل اثنان',
+                    5.25: 'خمسة فاصل اثنان خمسة',
+                    0.5: 'صفر فاصل خمسة',
+                    -3.5: 'ناقص ثلاثة فاصل خمسة'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="ar"), spoken)

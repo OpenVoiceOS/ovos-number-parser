@@ -1,6 +1,6 @@
 # Language notes
 <!-- agent-hint
-covers: the 51 languages that read through numtag, the 5 that have a writer module, how their codes route, and the rules of single languages
+covers: the 51 languages that read through numtag, the 4 that have a writer module, how their codes route, and the rules of single languages
 source: ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, ovos_number_parser/__init__.py (dispatchers), ovos_number_parser/numbers_<code>.py, docs/support_table.py
 generated: the support table, by docs/support_table.py
 verify: sed '/^\x60\x60\x60/d' docs/languages.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin && diff <(.venv/bin/python -I docs/support_table.py) <(sed -n '/^| Tag /,/^$/p' docs/languages.md | sed '$d')
@@ -38,7 +38,7 @@ its first subtag, with regional forms where the language has them.
 | `bn-IN` | Bengali | yes | numtag | yes | yes | yes |
 | `mwr` | Marwari | yes | numtag | yes | yes | yes |
 | `an` | Aragonese | yes | module | yes | yes | yes |
-| `ar` | Arabic | yes | module | yes | yes | yes |
+| `ar` | Arabic | yes | numtag | yes | yes | yes |
 | `ast` | Asturian | yes | numtag | yes | yes | yes |
 | `az` | Azerbaijani | yes | numtag | yes | yes | yes |
 | `bg` | Bulgarian | yes | numtag | yes | yes | yes |
@@ -83,19 +83,21 @@ Run `python docs/support_table.py` to print the table again.
 A tag with a region uses the language of its first subtag. `no` reads as `nb`,
 `azj` as `az`, `ekk` as `et` and `pes` as `fa`. Every tag for which linguatag's
 `is_arabic_variety` is true (`arb`, `ars`, `acw`, `afb`, `arz`, `apc`, `ajp`,
-`acm`, `ary`, `aeb`, `ayl`, `acy`, `pga` and the other Arabic varieties) reads
-as `ar`, and `zsm` reads as `ms`. linguatag decides which language a tag names.
+`acm`, `ary`, `aeb`, `ayl`, `acy`, `pga` and the other Arabic varieties) is
+Arabic. It reads and speaks with the numtag lexicon of its code: `ars`, `acw`,
+`afb`, `arz`, `apc` (and `ajp`), `ary`, `aeb` and `arq` have a lexicon of their
+own, and every other variety uses `ar`. `zsm` reads as `ms`. linguatag decides which language a tag names.
 
 ## Languages with no writer module
 
-This package has no writer module for 45 of the 51 languages. The command prints
+This package has no writer module for 46 of the 51 languages. The command prints
 them. It skips Malay, which numtag speaks.
 
 ```python
 >>> from importlib.util import find_spec
 >>> from ovos_number_parser.numtag_readers import NUMTAG_LANGS
 >>> sorted(code for code in NUMTAG_LANGS if code != "ms" and not find_spec(f"ovos_number_parser.numbers_{code}"))
-['ast', 'az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'gl', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'nb', 'ne', 'nn', 'oc', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
+['ar', 'ast', 'az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'gl', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', 'lt', 'mt', 'mwr', 'nb', 'ne', 'nn', 'oc', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'zh']
 
 ```
 
@@ -106,7 +108,7 @@ The writer modules and the languages without one add up to the 51 languages. Mal
 >>> import ovos_number_parser
 >>> modules = list(Path(ovos_number_parser.__file__).parent.glob("numbers_*.py"))
 >>> len(modules), len(NUMTAG_LANGS) - len(modules) - 1
-(5, 45)
+(4, 46)
 
 ```
 
@@ -361,8 +363,10 @@ tracks it. The examples that follow show the real output.
 - Danish `fire og tyve` reads as 4
   ([numtag#253](https://github.com/TigreGotico/numtag/issues/253)).
 
-- The Arabic variety codes have no lexicon of their own
-  ([numtag#266](https://github.com/TigreGotico/numtag/issues/266)).
+- An Arabic variety with no lexicon of its own reads only the colloquial words
+  that `ar` has ([numtag#266](https://github.com/TigreGotico/numtag/issues/266)).
+  The `apc` and `ary` lexicons read `تنين` ("dragon") and `التنين` as 2 out of a
+  number context ([numtag#907](https://github.com/TigreGotico/numtag/issues/907)).
   A homograph such as `ميتين` reads as a number
   ([ovos-number-parser#553](https://github.com/OpenVoiceOS/ovos-number-parser/issues/553)).
 
