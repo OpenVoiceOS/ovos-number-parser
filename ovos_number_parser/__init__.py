@@ -753,6 +753,9 @@ def _pronounce_number_dispatch(number, lang, places, short_scale, scientific,
                                   scale=scale, case=case, digits=digits)
         if spoken is not None:
             return spoken
+        if ordinals and lang2 == "ar":
+            # unicode-rbnf reads 0.5 as «صفر فاصل الخامس» and -3 as «ناقص الثالث»
+            raise NotImplementedError(f"'{lang}' has no spoken ordinal for {number}")
         if not ordinals and abs(number) >= 10 ** 15 and lang2 in _SCIENTIFIC_WORDS:
             # past the numtag maximum: the caller reads it in scientific form
             raise OverflowError(number)

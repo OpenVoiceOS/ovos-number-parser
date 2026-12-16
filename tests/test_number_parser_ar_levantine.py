@@ -122,9 +122,11 @@ class TestLevantineCardinals(unittest.TestCase):
             self.assertEqual(numbers_to_digits("عندي تنين ريال", lang="apc"), "عندي 2 ريال")
         with self.subTest(case='numbers_to_digits("رأيت تنين في الفيلم", lang="apc")'):
             self.assertEqual(numbers_to_digits("رأيت تنين في الفيلم", lang="apc"), "رأيت تنين في الفيلم")
+        with self.subTest(case='numbers_to_digits("رأيت تنين في الفيلم", lang="ary")'):
+            self.assertEqual(numbers_to_digits("رأيت تنين في الفيلم", lang="ary"), "رأيت تنين في الفيلم")
 
     def test_the_definite_dragon_is_no_number_in_any_lect(self):
-        for lang in ("ar", "ar-EG", "arz", "apc"):
+        for lang in ("ar", "ar-EG", "arz", "apc", "ary"):
             for text in ("التنين الصيني رمز القوة", "ثم ظهر التنين", "بالتنين", "والتنين الأحمر"):
                 with self.subTest(lang=lang, text=text):
                     self.assertIs(extract_number(text, lang=lang), False)

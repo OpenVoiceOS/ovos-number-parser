@@ -22,7 +22,8 @@ AS_WRITTEN = (
     "مية شخص", "مية كاش", "الموعد يوم التلات الجاي", "يوم الاثنين",
     "يوم الاتنين", "ويوم التلاتة", "الست سيارات", "المية", "الميتين",
     "رجل ميت", "حي وميت", "الست مية", "ميت مية", "مية وميت",
-    "التلات مية ريال", "الست مية ريال", "التلات مئة")
+    "التلات مية ريال", "الست مية ريال", "التلات مئة", "ذكرني يوم الاتنين",
+    "موعدنا يوم التلاتة")
 
 LICENSED = (
     ("مية ريال", [100], "100 ريال"),
@@ -66,6 +67,14 @@ class TestLeftAsWritten(unittest.TestCase):
                 self.assertEqual(digits(text), text)
         self.assertEqual(digits("شربت مية ودفعت مية ريال"),
                          "شربت مية ودفعت 100 ريال")
+
+    def test_no_number_in_the_lects(self):
+        # the lects that write these words: Egyptian, Hijazi, Levantine and Moroccan
+        for lang in ("arz", "acw", "apc", "ary"):
+            for text in AS_WRITTEN:
+                with self.subTest(lang=lang, text=text):
+                    self.assertEqual([span.value for span in extract_number_spans(text, lang)], [])
+                    self.assertEqual(numbers_to_digits(text, lang=lang), text)
 
     def test_or_joins_nothing(self):
         # او is "or": the number after it is read, the homograph is not.

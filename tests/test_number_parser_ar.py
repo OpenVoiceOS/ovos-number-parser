@@ -520,5 +520,24 @@ class TestArabicColloquialExtract(unittest.TestCase):
         self.assertEqual(extract_number_ar("25."), 25)
 
 
+class TestArabicOrdinalsWithNoForm(unittest.TestCase):
+    """The Arabic ordinal ranks a whole count from 1. 0, a negative and a
+    non-integer value have no ordinal, and both ordinal paths raise for them."""
+
+    def test_ordinals_true_raises_as_pronounce_ordinal_does(self):
+        for lang in ("ar", "arz", "acw"):
+            for number in (0, -3, 0.5, 5.2):
+                with self.subTest(lang=lang, number=number):
+                    with self.assertRaises(NotImplementedError):
+                        pronounce_number(number, lang=lang, ordinals=True)
+                    with self.assertRaises(NotImplementedError):
+                        pronounce_ordinal(number, lang=lang)
+
+    def test_an_ordinal_past_the_largest_group_raises(self):
+        # CLDR RBNF common/rbnf/ar.xml spells no group from 10**18: "1000000000000000000: =#,##0=;"
+        with self.assertRaises(NotImplementedError):
+            pronounce_number(10 ** 18, lang="ar", ordinals=True)
+
+
 if __name__ == "__main__":
     unittest.main()
