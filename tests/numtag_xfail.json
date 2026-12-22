@@ -217,12 +217,10 @@
   "text='الميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "text='المية سخنة'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='شربت مية'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='الاثنين الجاي'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='دفعت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='مية سيارة'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='مية شخص'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='مية كاش'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='يوم الاثنين'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='المية'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='الست مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='ميت مية'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -233,9 +231,7 @@
   "": "https://github.com/TigreGotico/numtag/issues/160",
   "text='ناس ميتين'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/553",
   "text='الناس دول ميتين'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/553",
-  "text='الميتين'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/553",
-  "text='يوم التلات'": "https://github.com/TigreGotico/numtag/issues/413",
-  "text='الموعد يوم التلات الجاي'": "https://github.com/TigreGotico/numtag/issues/413"
+  "text='الميتين'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/553"
  },
  "tests/test_number_parser_ar_homographs.py::TestLeftAsWritten::test_or_joins_nothing": {
   "text='مية او اثنين'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -248,8 +244,7 @@
   "text='الست'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='الست ساعات'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='ميت الف'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='ميت ريال'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='يوم التلات مية ريال'": "https://github.com/TigreGotico/numtag/issues/413"
+  "text='ميت ريال'": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_homographs.py::TestLicensed::test_numbers": {
   "text='مية بالمية'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -258,8 +253,7 @@
   "text='الست'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='الست ساعات'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='ميت الف'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='ميت ريال'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='يوم التلات مية ريال'": "https://github.com/TigreGotico/numtag/issues/413"
+  "text='ميت ريال'": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_hundred_units.py::TestHundredUnits::test_a_unit_after_a_filled_hundred_joins_it": {
   "text='كم سعره؟ مية و اربعة مية و اربعة'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -315,9 +309,6 @@
  "tests/test_number_parser_ar_natural_language.py::test_literary_sentence[\\u062e\\u0644\\u0627\\u0644 \\u062b\\u0627\\u0646\\u064a\\u062a\\u064a\\u0646 \\u064a\\u0635\\u0644\\u0643 \\u0627\\u0644\\u0631\\u0645\\u0632-2]": {
   "": "https://github.com/TigreGotico/numtag/issues/160"
  },
- "tests/test_number_parser_ar_natural_language.py::test_literary_sentence[\\u0645\\u0648\\u0639\\u062f\\u0643 \\u064a\\u0648\\u0645 \\u0627\\u0644\\u0627\\u062b\\u0646\\u064a\\u0646 \\u0627\\u0644\\u0633\\u0627\\u0639\\u0629 \\u0639\\u0634\\u0631\\u0629-10]": {
-  "": "https://github.com/TigreGotico/numtag/issues/160"
- },
  "tests/test_number_parser_ar_natural_language.py::test_literary_to_digits[\\u0627\\u0634\\u0631\\u0628 \\u0645\\u064a\\u0629 \\u0643\\u062b\\u064a\\u0631 \\u0641\\u064a \\u0627\\u0644\\u0635\\u064a\\u0641-\\u0627\\u0634\\u0631\\u0628 \\u0645\\u064a\\u0629 \\u0643\\u062b\\u064a\\u0631 \\u0641\\u064a \\u0627\\u0644\\u0635\\u064a\\u0641]": {
   "": "https://github.com/TigreGotico/numtag/issues/160"
  },
@@ -325,9 +316,6 @@
   "": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_natural_language.py::test_literary_to_digits[\\u0627\\u0644\\u062e\\u0635\\u0645 \\u0639\\u0634\\u0631\\u0629 \\u0628\\u0627\\u0644\\u0645\\u0626\\u0629-\\u0627\\u0644\\u062e\\u0635\\u0645 10 \\u0628\\u0627\\u0644\\u0645\\u0626\\u0629]": {
-  "": "https://github.com/TigreGotico/numtag/issues/160"
- },
- "tests/test_number_parser_ar_natural_language.py::test_literary_to_digits[\\u0645\\u0648\\u0639\\u062f\\u0643 \\u064a\\u0648\\u0645 \\u0627\\u0644\\u0627\\u062b\\u0646\\u064a\\u0646 \\u0627\\u0644\\u0633\\u0627\\u0639\\u0629 \\u0639\\u0634\\u0631\\u0629-\\u0645\\u0648\\u0639\\u062f\\u0643 \\u064a\\u0648\\u0645 \\u0627\\u0644\\u0627\\u062b\\u0646\\u064a\\u0646 \\u0627\\u0644\\u0633\\u0627\\u0639\\u0629 10]": {
   "": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_natural_language.py::test_ordinal_sentence[\\u0627\\u0646\\u062a\\u0638\\u0631 \\u062b\\u0627\\u0646\\u064a\\u0629 \\u0648\\u0627\\u062d\\u062f\\u0629-1-ar]": {
@@ -1288,16 +1276,10 @@
   "lang='arz', text='شربت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='arz', text='ناس ميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "lang='arz', text='الناس دول ميتين'": "https://github.com/TigreGotico/numtag/issues/261",
-  "lang='arz', text='يوم التلات'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='arz', text='الاثنين الجاي'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='arz', text='دفعت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='arz', text='مية سيارة'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='arz', text='مية شخص'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='arz', text='مية كاش'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='arz', text='الموعد يوم التلات الجاي'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='arz', text='يوم الاثنين'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='arz', text='يوم الاتنين'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='arz', text='ويوم التلاتة'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='arz', text='المية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='arz', text='الميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "lang='arz', text='الست مية'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -1306,23 +1288,15 @@
   "lang='arz', text='التلات مية ريال'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='arz', text='الست مية ريال'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='arz', text='التلات مئة'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='arz', text='ذكرني يوم الاتنين'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='arz', text='موعدنا يوم التلاتة'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='acw', text='كباية مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='المية سخنة'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='شربت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='ناس ميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "lang='acw', text='الناس دول ميتين'": "https://github.com/TigreGotico/numtag/issues/261",
-  "lang='acw', text='يوم التلات'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='acw', text='الاثنين الجاي'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='acw', text='دفعت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='مية سيارة'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='مية شخص'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='مية كاش'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='acw', text='الموعد يوم التلات الجاي'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='acw', text='يوم الاثنين'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='acw', text='يوم الاتنين'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='acw', text='ويوم التلاتة'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='acw', text='المية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='الميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "lang='acw', text='الست مية'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -1331,22 +1305,15 @@
   "lang='acw', text='التلات مية ريال'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='الست مية ريال'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='acw', text='التلات مئة'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='acw', text='ذكرني يوم الاتنين'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='acw', text='موعدنا يوم التلاتة'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='apc', text='كباية مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='المية سخنة'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='شربت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='ناس ميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "lang='apc', text='الناس دول ميتين'": "https://github.com/TigreGotico/numtag/issues/261",
-  "lang='apc', text='يوم التلات'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='apc', text='الاثنين الجاي'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='apc', text='دفعت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='مية سيارة'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='مية شخص'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='مية كاش'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='apc', text='الموعد يوم التلات الجاي'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='apc', text='يوم الاثنين'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='apc', text='ويوم التلاتة'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='apc', text='المية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='الميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "lang='apc', text='الست مية'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -1355,21 +1322,15 @@
   "lang='apc', text='التلات مية ريال'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='الست مية ريال'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='apc', text='التلات مئة'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='apc', text='موعدنا يوم التلاتة'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='ary', text='كباية مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='المية سخنة'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='شربت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='ناس ميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "lang='ary', text='الناس دول ميتين'": "https://github.com/TigreGotico/numtag/issues/261",
-  "lang='ary', text='يوم التلات'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='ary', text='الاثنين الجاي'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='ary', text='دفعت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='مية سيارة'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='مية شخص'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='مية كاش'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='ary', text='الموعد يوم التلات الجاي'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='ary', text='يوم الاثنين'": "https://github.com/TigreGotico/numtag/issues/413",
-  "lang='ary', text='ويوم التلاتة'": "https://github.com/TigreGotico/numtag/issues/413",
   "lang='ary', text='المية'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='الميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "lang='ary', text='الست مية'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -1377,7 +1338,6 @@
   "lang='ary', text='مية وميت'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='التلات مية ريال'": "https://github.com/TigreGotico/numtag/issues/160",
   "lang='ary', text='الست مية ريال'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='ary', text='التلات مئة'": "https://github.com/TigreGotico/numtag/issues/160",
-  "lang='ary', text='موعدنا يوم التلاتة'": "https://github.com/TigreGotico/numtag/issues/413"
+  "lang='ary', text='التلات مئة'": "https://github.com/TigreGotico/numtag/issues/160"
  }
 }
