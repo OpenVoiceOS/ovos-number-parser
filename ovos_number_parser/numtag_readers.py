@@ -36,6 +36,15 @@ NUMTAG_LANGS = frozenset({
 #: "0.3333333333333333")
 _FRACTION_WORDS_KEPT = frozenset({"pt"})
 
+#: the word for half an hour. A fraction that ends in it keeps its words, for
+#: the date reader ("cinq heures et demie" is "5 heures et demie")
+_HALF_HOUR_WORD = {"fr": "demie", "gl": "media", "mwl": "meia"}
+
+#: one-letter Hebrew prefixes glued to a number word: ב "in", ל "to", מ
+#: "from", כ "about", ה "the", ש "that". numtag keeps the letter in the span
+#: of the number
+_HE_PREFIXES = frozenset("בלמכהש")
+
 
 def routed(lang: str) -> bool:
     """Whether numtag reads the numbers of ``lang``."""
@@ -187,6 +196,26 @@ def _fraction_words(text: str, lang: str, scale: Optional[Scale]) -> str:
     return " ".join(out)
 
 
+def _keeps_words(mention: NumberMention, words: str, base: str) -> bool:
+    """Whether numbers_to_digits keeps the fraction words of ``words``."""
+    if mention.kind is not Kind.FRACTION or Fraction(mention.value).denominator == 1:
+        return False
+    words = words.lower()
+    if base in _FRACTION_WORDS_KEPT:
+        return True
+    # French "midi et demi" has the masculine word, with no count before it
+    return words.split()[-1] == _HALF_HOUR_WORD.get(base) or (base == "fr" and words == "demi")
+
+
+def _prefix(mention: NumberMention, words: str, lang: str, scale: Optional[Scale]) -> str:
+    """The Hebrew prefix letter glued to ``words``, when the words after it
+    are the same number; else no letter."""
+    if _base(lang) != "he" or words[0] not in _HE_PREFIXES:
+        return ""
+    rest = _one(words[1:], lang, scale, mention.kind)
+    return words[0] if rest and rest.value == mention.value else ""
+
+
 def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
                       ordinals: bool = False) -> str:
     """``utterance`` with each number written in words put in digits.
@@ -203,11 +232,16 @@ def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
             written = words.translate(_WRITTEN_DIGITS)
         elif mention.kind is Kind.ORDINAL and not ordinals:
             continue
-        elif mention.kind is Kind.FRACTION and base in _FRACTION_WORDS_KEPT \
-                and Fraction(mention.value).denominator != 1:
-            written = _fraction_words(words, lang, scale)
         else:
-            written = str(value)
+            prefix = _prefix(mention, words, lang, scale)
+            words = words[len(prefix):]
+            if _keeps_words(mention, words, base):
+                written = _fraction_words(words, lang, scale)
+            elif "/" in mention.value:
+                written = str(value)
+            else:
+                written = mention.value
+            written = prefix + written
         out += [utterance[at:start], written]
         at = end
     out.append(utterance[at:])

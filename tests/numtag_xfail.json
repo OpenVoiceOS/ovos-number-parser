@@ -682,11 +682,6 @@
   "power=60": "https://github.com/TigreGotico/numtag/issues/161",
   "power=63": "https://github.com/TigreGotico/numtag/issues/161"
  },
- "tests/test_consumer_calls.py::TestClockTimeKeepsItsHalfHour::test_numbers_to_digits": {
-  "lang='fr-FR', text='à cinq heures et demie'": "https://github.com/TigreGotico/numtag/issues/180",
-  "lang='fr-FR', text='dans deux heures et demie'": "https://github.com/TigreGotico/numtag/issues/180",
-  "lang='gl-ES', text='ás cinco e media'": "https://github.com/TigreGotico/numtag/issues/180"
- },
  "tests/test_consumer_calls.py::TestPronouncedThousands::test_a_thousand_and_its_rest": {
   "lang='en-US', text='one thousand, one'": "https://github.com/TigreGotico/numtag/issues/157",
   "lang='en-US', text='two thousand, twenty three'": "https://github.com/TigreGotico/numtag/issues/157"

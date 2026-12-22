@@ -21,7 +21,22 @@ class TestClockTimeKeepsItsHalfHour(unittest.TestCase):
                 ("weck mich um halb drei", "de-DE", "weck mich um halb 3"),
                 ("à cinq heures et demie", "fr-FR", "à 5 heures et demie"),
                 ("dans deux heures et demie", "fr-FR", "dans 2 heures et demie"),
-                ("ás cinco e media", "gl-ES", "ás 5 e media")):
+                ("ás cinco e media", "gl-ES", "ás 5 e media"),
+                ("dentro de dúas horas e media", "gl-ES",
+                 "dentro de 2 horas e media"),
+                ("a las cinco i meia", "mwl", "a las 5 i meia"),
+                ("rendez-vous à midi et demi", "fr-FR",
+                 "rendez-vous à midi et demi")):
+            with self.subTest(lang=lang, text=text):
+                self.assertEqual(numbers_to_digits(text, lang), expected)
+
+
+class TestOtherFractionsAreValues(unittest.TestCase):
+    def test_numbers_to_digits(self):
+        for text, lang, expected in (
+                ("trois quarts", "fr-FR", "0.75"),
+                ("deux et demi", "fr-FR", "2.5"),
+                ("tres cuartos", "gl-ES", "0.75")):
             with self.subTest(lang=lang, text=text):
                 self.assertEqual(numbers_to_digits(text, lang), expected)
 

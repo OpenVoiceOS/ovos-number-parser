@@ -83,6 +83,28 @@ class TestConjunctionBeforeANewNumber(unittest.TestCase):
                 self.assertEqual(numbers_to_digits(text, lang="he"), expected)
 
 
+class TestPrefixGluedToANumber(unittest.TestCase):
+    """A one-letter preposition or article glued to a number word stays in
+    the text: ב "in", ל "to", כ "about", מ "from", ה "the", ש "that"."""
+
+    CASES = [("בשלושה ימים", "ב3 ימים"),
+             ("ובשלושה ימים", "וב3 ימים"),
+             ("לשלושה אנשים", "ל3 אנשים"),
+             ("כשלושה אנשים", "כ3 אנשים"),
+             ("משלושה ימים", "מ3 ימים"),
+             ("ששלושה אנשים", "ש3 אנשים"),
+             ("בעשרים ושלושה ימים", "ב23 ימים"),
+             # מ is the first letter of "מאה" (100), no prefix
+             ("מאה ספרים", "100 ספרים"),
+             ("מאתיים ספרים", "200 ספרים"),
+             ("שש דקות", "6 דקות")]
+
+    def test_the_prefix_stays(self):
+        for text, expected in self.CASES:
+            with self.subTest(text=text):
+                self.assertEqual(numbers_to_digits(text, lang="he"), expected)
+
+
 class TestComponentsDescend(unittest.TestCase):
     #: text, the numbers it holds (hand-read: a component that is not smaller
     #: than the place left open starts a new number)

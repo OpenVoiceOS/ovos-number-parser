@@ -258,6 +258,21 @@ class TestRomanceDecimalAboveFloatPrecision(unittest.TestCase):
                     self.assertEqual(extract_number(text, lang), expected)
 
 
+class TestNumbersToDigitsKeepsEveryDigit(unittest.TestCase):
+    """A ``float`` holds about 17 significant digits; the text holds more."""
+
+    def test_every_digit_stays(self):
+        big = str(12 * 10 ** 18 + 345)
+        for text, expected in (
+                ("twelve quintillion three hundred forty five point two five",
+                 big + ".25"),
+                ("zero point one two three four five six seven eight nine zero "
+                 "one two three four five six seven", "0.12345678901234567"),
+                ("zero point zero zero zero zero zero zero one", "0.0000001")):
+            with self.subTest(text=text):
+                self.assertEqual(numbers_to_digits(text, "en"), expected)
+
+
 class TestFrenchExponentIsNoOrdinal(unittest.TestCase):
     def test_exponent_strings(self):
         none = extract_number("zzz", "fr")

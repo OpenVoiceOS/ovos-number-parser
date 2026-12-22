@@ -269,8 +269,9 @@ row. [Known gaps](languages.md#known-gaps) lists the limits with their issues.
 
 ### Values
 
-numtag gives each value as an exact digit string. The readers convert it to
-the `int` or `float` that the API returns.
+numtag gives each value as an exact digit string. `extract_number`,
+`extract_number_spans`, `is_fractional` and `is_ordinal` convert it to the
+`int` or `float` that the API returns.
 
 - A value with a fraction is a `float`.
 
@@ -295,6 +296,23 @@ line, ordinal or cardinal. In Danish, `"tre femte"` is 3 and `"femte tre"` is
 `"007"`) and writes digits of other scripts as Western digits (`"٠٠٧"` is
 `"007"`). A sign word before digits becomes the sign: `"minus 5"` is `"-5"`.
 An ordinal stays as written.
+
+A number in words is written with every digit that numtag gives, so a long
+decimal is not cut to the precision of a `float`. A clock time keeps the word
+for its half hour, because the date reader reads the words: French "demie" (and
+a lone "demi", as in "midi et demi"), Galician "media" and Mirandese "meia".
+Portuguese keeps the words of each fraction. A one-letter Hebrew prefix on a
+number word stays in the text.
+
+```python
+>>> numbers_to_digits("à cinq heures et demie", "fr")
+'à 5 heures et demie'
+>>> numbers_to_digits("בשלושה ימים", "he")
+'ב3 ימים'
+>>> numbers_to_digits("zero point zero zero zero zero zero zero one", "en")
+'0.0000001'
+
+```
 
 `numtag_readers.numbers_to_digits` writes an ordinal as the digits of its value
 when it gets `ordinals=True`. In German, a clock time written with a point

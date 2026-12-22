@@ -81,7 +81,6 @@ class TestDigitStringsBeyondIntLimit(unittest.TestCase):
 
 
 class TestSpelledDecimalBeyondAFloat(unittest.TestCase):
-    @pytest.mark.xfail(strict=True, reason="https://github.com/OpenVoiceOS/ovos-number-parser/issues/409")
     def test_numbers_to_digits_keeps_the_fraction_of_a_big_spelled_number(self):
         # 12 x 10**18 + 345 + 0.25
         text = "twelve quintillion three hundred forty five point two five"
