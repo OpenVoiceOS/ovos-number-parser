@@ -217,12 +217,10 @@
   "text='الميتين'": "https://github.com/TigreGotico/numtag/issues/261",
   "text='المية سخنة'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='شربت مية'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='الاثنين الجاي'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='دفعت مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='مية سيارة'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='مية شخص'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='مية كاش'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='يوم الاثنين'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='المية'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='الست مية'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='ميت مية'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -233,9 +231,7 @@
   "": "https://github.com/TigreGotico/numtag/issues/160",
   "text='ناس ميتين'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/553",
   "text='الناس دول ميتين'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/553",
-  "text='الميتين'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/553",
-  "text='يوم التلات'": "https://github.com/TigreGotico/numtag/issues/413",
-  "text='الموعد يوم التلات الجاي'": "https://github.com/TigreGotico/numtag/issues/413"
+  "text='الميتين'": "https://github.com/OpenVoiceOS/ovos-number-parser/issues/553"
  },
  "tests/test_number_parser_ar_homographs.py::TestLeftAsWritten::test_or_joins_nothing": {
   "text='مية او اثنين'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -248,8 +244,7 @@
   "text='الست'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='الست ساعات'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='ميت الف'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='ميت ريال'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='يوم التلات مية ريال'": "https://github.com/TigreGotico/numtag/issues/413"
+  "text='ميت ريال'": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_homographs.py::TestLicensed::test_numbers": {
   "text='مية بالمية'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -258,8 +253,7 @@
   "text='الست'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='الست ساعات'": "https://github.com/TigreGotico/numtag/issues/160",
   "text='ميت الف'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='ميت ريال'": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='يوم التلات مية ريال'": "https://github.com/TigreGotico/numtag/issues/413"
+  "text='ميت ريال'": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_hundred_units.py::TestHundredUnits::test_a_unit_after_a_filled_hundred_joins_it": {
   "text='كم سعره؟ مية و اربعة مية و اربعة'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -315,9 +309,6 @@
  "tests/test_number_parser_ar_natural_language.py::test_literary_sentence[\\u062e\\u0644\\u0627\\u0644 \\u062b\\u0627\\u0646\\u064a\\u062a\\u064a\\u0646 \\u064a\\u0635\\u0644\\u0643 \\u0627\\u0644\\u0631\\u0645\\u0632-2]": {
   "": "https://github.com/TigreGotico/numtag/issues/160"
  },
- "tests/test_number_parser_ar_natural_language.py::test_literary_sentence[\\u0645\\u0648\\u0639\\u062f\\u0643 \\u064a\\u0648\\u0645 \\u0627\\u0644\\u0627\\u062b\\u0646\\u064a\\u0646 \\u0627\\u0644\\u0633\\u0627\\u0639\\u0629 \\u0639\\u0634\\u0631\\u0629-10]": {
-  "": "https://github.com/TigreGotico/numtag/issues/160"
- },
  "tests/test_number_parser_ar_natural_language.py::test_literary_to_digits[\\u0627\\u0634\\u0631\\u0628 \\u0645\\u064a\\u0629 \\u0643\\u062b\\u064a\\u0631 \\u0641\\u064a \\u0627\\u0644\\u0635\\u064a\\u0641-\\u0627\\u0634\\u0631\\u0628 \\u0645\\u064a\\u0629 \\u0643\\u062b\\u064a\\u0631 \\u0641\\u064a \\u0627\\u0644\\u0635\\u064a\\u0641]": {
   "": "https://github.com/TigreGotico/numtag/issues/160"
  },
@@ -325,9 +316,6 @@
   "": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_natural_language.py::test_literary_to_digits[\\u0627\\u0644\\u062e\\u0635\\u0645 \\u0639\\u0634\\u0631\\u0629 \\u0628\\u0627\\u0644\\u0645\\u0626\\u0629-\\u0627\\u0644\\u062e\\u0635\\u0645 10 \\u0628\\u0627\\u0644\\u0645\\u0626\\u0629]": {
-  "": "https://github.com/TigreGotico/numtag/issues/160"
- },
- "tests/test_number_parser_ar_natural_language.py::test_literary_to_digits[\\u0645\\u0648\\u0639\\u062f\\u0643 \\u064a\\u0648\\u0645 \\u0627\\u0644\\u0627\\u062b\\u0646\\u064a\\u0646 \\u0627\\u0644\\u0633\\u0627\\u0639\\u0629 \\u0639\\u0634\\u0631\\u0629-\\u0645\\u0648\\u0639\\u062f\\u0643 \\u064a\\u0648\\u0645 \\u0627\\u0644\\u0627\\u062b\\u0646\\u064a\\u0646 \\u0627\\u0644\\u0633\\u0627\\u0639\\u0629 10]": {
   "": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_natural_language.py::test_ordinal_sentence[\\u0627\\u0646\\u062a\\u0638\\u0631 \\u062b\\u0627\\u0646\\u064a\\u0629 \\u0648\\u0627\\u062d\\u062f\\u0629-1-ar]": {
@@ -723,9 +711,7 @@
   "text='دفعت ميت الف', scale='الف', factor=1000, word='ميت', value=100": "https://github.com/TigreGotico/numtag/issues/160",
   "text='دفعت ميت مليون', scale='مليون', factor=1000000, word='ميت', value=100": "https://github.com/TigreGotico/numtag/issues/160",
   "text='دفعت الاتنين الف', scale='الف', factor=1000, word='الاتنين', value=2": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='دفعت الاتنين مليون', scale='مليون', factor=1000000, word='الاتنين', value=2": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='دفعت الست الف', scale='الف', factor=1000, word='الست', value=6": "https://github.com/TigreGotico/numtag/issues/160",
-  "text='دفعت الست مليون', scale='مليون', factor=1000000, word='الست', value=6": "https://github.com/TigreGotico/numtag/issues/160"
+  "text='دفعت الاتنين مليون', scale='مليون', factor=1000000, word='الاتنين', value=2": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_number_parser_ar_hundred_units.py::TestHundredUnits::test_a_ten_before_a_hundred_starts_a_second_number": {
   "text='تلاتين مية وعشرين'": "https://github.com/TigreGotico/numtag/issues/160",
@@ -1759,13 +1745,6 @@
  },
  "tests/test_de_numtag_writer.py::TestGermanNumtagWriter::test_a_count_before_millions_stays_ein": {
   "": "https://github.com/TigreGotico/numtag/issues/720"
- },
- "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_og_before_a_final_one_after_a_million": {
-  "": "https://github.com/TigreGotico/numtag/issues/726"
- },
- "tests/test_da_og_before_last_group.py::TestDanishOgBeforeLastGroup::test_cardinals": {
-  "value=1000001": "https://github.com/TigreGotico/numtag/issues/726",
-  "value=2000024": "https://github.com/TigreGotico/numtag/issues/726"
  },
  "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_a_trilliard_is_a_word": {
   "": "https://github.com/TigreGotico/numtag/issues/727"
