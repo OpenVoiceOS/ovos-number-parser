@@ -302,13 +302,13 @@ decimal is not cut to the precision of a `float`. A clock time keeps the word
 for its half hour, because the date reader reads the words: French "demie" (and
 a lone "demi", as in "midi et demi"), Galician "media" and Mirandese "meia".
 Portuguese keeps the words of each fraction. A one-letter Hebrew prefix on a
-number word stays in the text.
+number word stays in the text, with a hyphen before the digits.
 
 ```python
 >>> numbers_to_digits("à cinq heures et demie", "fr")
 'à 5 heures et demie'
 >>> numbers_to_digits("בשלושה ימים", "he")
-'ב3 ימים'
+'ב-3 ימים'
 >>> numbers_to_digits("zero point zero zero zero zero zero zero one", "en")
 '0.0000001'
 

@@ -6,6 +6,7 @@ section "אבני יסוד", shows: "שלושת־אלפים שש־מאות וש�
 a component that does not fit that order starts a new number, and
 numbers_to_digits keeps it.
 """
+import re
 import unittest
 
 from ovos_number_parser import extract_number, extract_number_spans, numbers_to_digits
@@ -85,15 +86,16 @@ class TestConjunctionBeforeANewNumber(unittest.TestCase):
 
 class TestPrefixGluedToANumber(unittest.TestCase):
     """A one-letter preposition or article glued to a number word stays in
-    the text: ב "in", ל "to", כ "about", מ "from", ה "the", ש "that"."""
+    the text: ב "in", ל "to", כ "about", מ "from", ה "the", ש "that". A
+    hyphen joins it to the digits (he.wikipedia, "מקף": "ב־1948")."""
 
-    CASES = [("בשלושה ימים", "ב3 ימים"),
-             ("ובשלושה ימים", "וב3 ימים"),
-             ("לשלושה אנשים", "ל3 אנשים"),
-             ("כשלושה אנשים", "כ3 אנשים"),
-             ("משלושה ימים", "מ3 ימים"),
-             ("ששלושה אנשים", "ש3 אנשים"),
-             ("בעשרים ושלושה ימים", "ב23 ימים"),
+    CASES = [("בשלושה ימים", "ב-3 ימים"),
+             ("ובשלושה ימים", "וב-3 ימים"),
+             ("לשלושה אנשים", "ל-3 אנשים"),
+             ("כשלושה אנשים", "כ-3 אנשים"),
+             ("משלושה ימים", "מ-3 ימים"),
+             ("ששלושה אנשים", "ש-3 אנשים"),
+             ("בעשרים ושלושה ימים", "ב-23 ימים"),
              # מ is the first letter of "מאה" (100), no prefix
              ("מאה ספרים", "100 ספרים"),
              ("מאתיים ספרים", "200 ספרים"),
@@ -103,6 +105,12 @@ class TestPrefixGluedToANumber(unittest.TestCase):
         for text, expected in self.CASES:
             with self.subTest(text=text):
                 self.assertEqual(numbers_to_digits(text, lang="he"), expected)
+
+    def test_the_output_reads_as_the_same_number(self):
+        for text, _ in self.CASES:
+            with self.subTest(text=text):
+                digits = numbers_to_digits(text, lang="he")
+                self.assertEqual(extract_number(digits, lang="he"), int(re.search(r"\d+", digits)[0]))
 
 
 class TestComponentsDescend(unittest.TestCase):

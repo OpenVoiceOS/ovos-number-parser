@@ -241,7 +241,8 @@ def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
                 written = str(value)
             else:
                 written = mention.value
-            written = prefix + written
+            # the readers cannot read "ב3", and Hebrew writes "ב-3"
+            written = f"{prefix}-{written}" if prefix else written
         out += [utterance[at:start], written]
         at = end
     out.append(utterance[at:])
