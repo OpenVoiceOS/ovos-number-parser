@@ -7,9 +7,6 @@ Appendix:Danish numerals: "tre tusinde to hundrede og fireoghalvtreds"
 "tusinde" ("over tusind", "tusind gange"), and Nyt fra Sprognævnet 1999/1
 writes "to tusind og to"; the cardinals below use "tusind".
 
-The rows 1000001 and 2000024 name a numtag defect (numtag_xfail.json): numtag
-writes no "og" before the last group after a million.
-
 Ordinals: the cardinal head stays and "og" precedes the last ordinal
 (Politikens sprogklumme on sproget.dk: "hundred(e) (og) syttende"). Den
 Danske Ordbog lists "hundrede" and "tusinde" as the ordinals of 100 and 1000
