@@ -90,7 +90,7 @@ class TestValues(unittest.TestCase):
         with routed("es"):
             self.assertEqual(extract_number(nines + " y medio", "es"), 10 ** 400)
             self.assertEqual(extract_number(nines + ".5", "es"), 10 ** 400)
-            self.assertEqual(len(numbers_to_digits(nines + " y medio", "es")), 401)
+            self.assertEqual(numbers_to_digits(nines + " y medio", "es"), nines + ".5")
 
     def test_a_digit_run_str_cannot_write_is_no_number_and_never_raises(self):
         for text in ("0." + "9" * 5000, "0," + "9" * 5000, "1/" + "9" * 5000):
