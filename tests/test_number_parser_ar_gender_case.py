@@ -10,13 +10,18 @@ the code under test:
   sections 319 to 330.
 - English Wikipedia, "Arabic grammar", section Numerals.
 - Arabic Wikipedia, "العدد والمعدود".
+- Makkah Arabic Language Academy, fatwa 2091: the ordinal "يأتي على صيغة اسم الفاعل
+  ما عدا ألفاظ العقود وما فوقها من مئةٍ وألفٍ ونحو ذلك فتبقى على هيئتها", so
+  "الصفحة المئة والثالثة والعشرون": above 99 the hundred keeps the cardinal form and the
+  unit takes the ordinal form.
+- CLDR RBNF common/rbnf/ar.xml (cldrVersion 50): "-x: ناقص >>;".
+- Margaret K. Omar, "Saudi Arabic Basic Course: Urban Hijazi Dialect" (FSI, 1975),
+  the Arabic column of p. 59 (1-12) and p. 68 (13-200).
 """
 import unittest
 
 from ovos_number_parser import (extract_number, is_ordinal, pronounce_number,
                                 pronounce_ordinal)
-from ovos_number_parser.numbers_ar import (pronounce_number_ar,
-                                           pronounce_ordinal_ar)
 from ovos_number_parser.util import GrammaticalGender
 
 M = GrammaticalGender.MASCULINE
@@ -62,7 +67,7 @@ CARDINALS = {
     },
 }
 
-# (gender, case) -> number -> ordinal; None means no cited form, so it raises
+# (gender, case) -> number -> ordinal
 ORDINALS = {
     (M, "nominative"): {
         1: "الأول", 2: "الثاني", 3: "الثالث", 4: "الرابع", 5: "الخامس",
@@ -80,7 +85,7 @@ ORDINALS = {
         14: "الرابع عشر", 15: "الخامس عشر", 16: "السادس عشر",
         17: "السابع عشر", 18: "الثامن عشر", 19: "التاسع عشر",
         20: "العشرين", 21: "الحادي والعشرين", 30: "الثلاثين",
-        100: "المئة", 103: None, 1000: "الألف",
+        100: "المئة", 103: "المئة والثالث", 1000: "الألف",
     },
     (F, "nominative"): {
         1: "الأولى", 2: "الثانية", 3: "الثالثة", 4: "الرابعة",
@@ -89,7 +94,7 @@ ORDINALS = {
         12: "الثانية عشرة", 13: "الثالثة عشرة", 14: "الرابعة عشرة",
         15: "الخامسة عشرة", 16: "السادسة عشرة", 17: "السابعة عشرة",
         18: "الثامنة عشرة", 19: "التاسعة عشرة", 20: "العشرون",
-        21: "الحادية والعشرون", 30: "الثلاثون", 100: "المئة", 103: None,
+        21: "الحادية والعشرون", 30: "الثلاثون", 100: "المئة", 103: "المئة والثالثة",
         1000: "الألف",
     },
     (F, "oblique"): {
@@ -99,7 +104,7 @@ ORDINALS = {
         12: "الثانية عشرة", 13: "الثالثة عشرة", 14: "الرابعة عشرة",
         15: "الخامسة عشرة", 16: "السادسة عشرة", 17: "السابعة عشرة",
         18: "الثامنة عشرة", 19: "التاسعة عشرة", 20: "العشرين",
-        21: "الحادية والعشرين", 30: "الثلاثين", 100: "المئة", 103: None,
+        21: "الحادية والعشرين", 30: "الثلاثين", 100: "المئة", 103: "المئة والثالثة",
         1000: "الألف",
     },
 }
@@ -117,9 +122,6 @@ class TestArabicCardinalGenderCase(unittest.TestCase):
                     self.assertEqual(
                         pronounce_number(number, lang="ar", gender=gender,
                                          case=case), table[number])
-                    self.assertEqual(
-                        pronounce_number_ar(number, gender=gender, case=case),
-                        table[number])
 
     def test_genitive_and_accusative_are_the_oblique(self):
         for gender in (M, F):
@@ -145,12 +147,12 @@ class TestArabicCardinalGenderCase(unittest.TestCase):
                          "اثنتين وعشرين")
 
     def test_plain_strings_select_the_gender(self):
-        self.assertEqual(pronounce_number_ar(3, gender="feminine"), "ثلاث")
-        self.assertEqual(pronounce_number_ar(3, gender="masculine"), "ثلاثة")
+        self.assertEqual(pronounce_number(3, lang="ar", gender="feminine"), "ثلاث")
+        self.assertEqual(pronounce_number(3, lang="ar", gender="masculine"), "ثلاثة")
 
     def test_negative_feminine(self):
         self.assertEqual(pronounce_number(-3, lang="ar", gender=F),
-                         "سالب ثلاث")
+                         "ناقص ثلاث")
 
 
 class TestArabicOrdinalGenderCase(unittest.TestCase):
@@ -159,28 +161,16 @@ class TestArabicOrdinalGenderCase(unittest.TestCase):
         for (gender, case), table in ORDINALS.items():
             for number, spoken in table.items():
                 with self.subTest(gender=gender, case=case, number=number):
-                    if spoken is None:
-                        with self.assertRaises(NotImplementedError):
-                            pronounce_ordinal(number, lang="ar",
-                                              gender=gender, case=case)
-                        with self.assertRaises(NotImplementedError):
-                            pronounce_number(number, lang="ar", ordinals=True,
-                                             gender=gender, case=case)
-                        continue
                     self.assertEqual(
                         pronounce_ordinal(number, lang="ar", gender=gender,
                                           case=case), spoken)
                     self.assertEqual(
                         pronounce_number(number, lang="ar", ordinals=True,
                                          gender=gender, case=case), spoken)
-                    self.assertEqual(
-                        pronounce_ordinal_ar(number, gender=gender, case=case),
-                        spoken)
 
-    def test_masculine_nominative_above_99_is_unchanged(self):
-        # the module's reading above 99 is the definite cardinal; the
-        # masculine nominative of it stays as it is
-        self.assertEqual(pronounce_ordinal(103, lang="ar"), "المئة وثلاثة")
+    def test_above_99_the_unit_is_an_ordinal(self):
+        # fatwa 2091: "الصفحة المئة والثالثة والعشرون"
+        self.assertEqual(pronounce_ordinal(123, lang="ar", gender=F), "المئة والثالثة والعشرون")
 
     def test_ordinal_aliases(self):
         for alias in ("genitive", "accusative"):
@@ -221,35 +211,26 @@ class TestArabicCaseAndGenderValidation(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         pronounce_ordinal(12, lang=code, case=bad)
 
-    def test_unknown_case_raises_in_the_module_functions(self):
-        with self.assertRaises(ValueError):
-            pronounce_number_ar(12, case="banana")
-        with self.assertRaises(ValueError):
-            pronounce_ordinal_ar(12, case="banana")
-
     def test_none_case_is_accepted(self):
-        self.assertEqual(pronounce_number_ar(12, case=None), "اثنا عشر")
-        self.assertEqual(pronounce_number(12, lang="ar", case=None),
-                         "اثنا عشر")
+        self.assertEqual(pronounce_number(12, lang="ar", case=None), "اثنا عشر")
 
-    def test_neutral_gender_raises(self):
-        for code in ARABIC_CODES:
+    def test_the_neutral_gender_speaks_the_counting_form(self):
+        # Arabic has no neuter; the counting form is the one with ة (Wright §319)
+        for code in ("ar", "arb", "ar-SA", "acm"):
             with self.subTest(code=code):
-                with self.assertRaises(ValueError):
-                    pronounce_number(3, lang=code,
-                                     gender=GrammaticalGender.NEUTRAL)
-                with self.assertRaises(ValueError):
-                    pronounce_ordinal(3, lang=code,
-                                      gender=GrammaticalGender.NEUTRAL)
+                self.assertEqual(pronounce_number(3, lang=code, gender=GrammaticalGender.NEUTRAL),
+                                 "ثلاثة")
+                self.assertEqual(pronounce_ordinal(3, lang=code, gender=GrammaticalGender.NEUTRAL),
+                                 "الثالث")
 
 
 class TestArabicLectFeminine(unittest.TestCase):
-    """The lect tables cite masculine forms. The feminine of 1 to 19 falls
-    back to the literary forms; the tens and hundreds have one form for both
-    genders and keep the lect word."""
+    """The lect lexicons cite masculine forms. The feminine of 1 to 19 is the
+    literary form; the tens and hundreds have one form for both genders and
+    keep the lect word."""
 
     def test_masculine_keeps_the_lect_form(self):
-        self.assertEqual(pronounce_number(3, lang="acw"), "تلاتة")
+        self.assertEqual(pronounce_number(3, lang="acw"), "ثلاثة")  # Omar 1975 p. 59
         self.assertEqual(pronounce_number(12, lang="arz"), "اتناشر")
         self.assertEqual(pronounce_number(15, lang="afb"), "خمسطعش")
 
@@ -264,16 +245,16 @@ class TestArabicLectFeminine(unittest.TestCase):
 
     def test_feminine_keeps_gender_free_lect_words(self):
         self.assertEqual(pronounce_number(30, lang="acw", gender=F),
-                         "تلاتين")
+                         "ثلاثين")  # Omar 1975 p. 68
         self.assertEqual(pronounce_number(100, lang="arz", gender=F), "مية")
         self.assertEqual(pronounce_number(115, lang="afb", gender=F),
                          "مية وخمس عشرة")
         self.assertEqual(pronounce_number(33, lang="acw", gender=F),
-                         "ثلاث وتلاتين")
+                         "ثلاث وثلاثين")
 
 
 class TestArabicRoundTrip(unittest.TestCase):
-    """Every form this module can now write extracts back to its number."""
+    """Every form that pronounce_number writes extracts back to its number."""
 
     def test_cardinals(self):
         for (gender, case), table in CARDINALS.items():
@@ -297,8 +278,7 @@ class TestArabicRoundTrip(unittest.TestCase):
                     self.assertEqual(
                         extract_number(spoken, lang="ar", ordinals=True),
                         number)
-                    # above 99 the ordinal is the definite cardinal (المئة),
-                    # which is_ordinal does not claim as an ordinal
+                    # is_ordinal does not claim a definite hundred (المئة) as an ordinal
                     if number < 100:
                         self.assertEqual(is_ordinal(spoken, lang="ar"), number)
 

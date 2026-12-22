@@ -168,10 +168,11 @@ def test_scientific_flag_changes_the_reading_only_in_scientific_mode(lang):
     assert changed == (lang in SCIENTIFIC_MODE)
 
 
-#: the scientific readings of values below the default quantum before the
-#: change, which read every mantissa digit
+#: the scientific readings of values below the default quantum, which read every
+#: mantissa digit; the Arabic minus and decimal words are CLDR RBNF common/rbnf/ar.xml
+#: (cldrVersion 50): "-x: ناقص >>;", "x.x: << فاصل >>;"
 DEV_SCIENTIFIC = {
-    ('ar', 1.602e-19): 'واحد فاصلة ستة صفر اثنان في عشرة أس سالب تسعة عشر',
+    ('ar', 1.602e-19): 'واحد فاصل ستة صفر اثنان في عشرة أس ناقص تسعة عشر',
     ('el', 1.602e-19): 'ένα κόμμα έξι μηδέν δύο επί δέκα στη δύναμη του μείον δεκαεννέα',
     ('en', 1.602e-19): 'one point six zero two times ten to the power of minus nineteen',
     ('fa', 1.602e-19): 'یک ممیز شش صفر دو ضربدر ده به توان منفی نوزده',
@@ -181,7 +182,7 @@ DEV_SCIENTIFIC = {
     ('ms', 1.602e-19): 'satu perpuluhan enam sifar dua kali sepuluh pangkat minus sembilan belas',
     ('pl', 1.602e-19): 'jeden przecinek sześć zero dwa razy dziesięć do potęgi minus dziewiętnaście',
     ('ru', 1.602e-19): 'одна целая шестьсот две тысячных умножить на десять в степени минус девятнадцать',
-    ('ar', 6.022e-23): 'ستة فاصلة صفر اثنان اثنان في عشرة أس سالب ثلاثة وعشرون',
+    ('ar', 6.022e-23): 'ستة فاصل صفر اثنان اثنان في عشرة أس ناقص ثلاثة وعشرون',
     ('el', 6.022e-23): 'έξι κόμμα μηδέν δύο δύο επί δέκα στη δύναμη του μείον είκοσι τρία',
     ('en', 6.022e-23): 'six point zero two two times ten to the power of minus twenty-three',
     ('fa', 6.022e-23): 'شش ممیز صفر دو دو ضربدر ده به توان منفی بیست و سه',
@@ -191,7 +192,7 @@ DEV_SCIENTIFIC = {
     ('ms', 6.022e-23): 'enam perpuluhan sifar dua dua kali sepuluh pangkat minus dua puluh tiga',
     ('pl', 6.022e-23): 'sześć przecinek zero dwa dwa razy dziesięć do potęgi minus dwadzieścia trzy',
     ('ru', 6.022e-23): 'шесть целых двадцать две тысячных умножить на десять в степени минус двадцать три',
-    ('ar', 0.00015): 'واحد فاصلة خمسة في عشرة أس سالب أربعة',
+    ('ar', 0.00015): 'واحد فاصل خمسة في عشرة أس ناقص أربعة',
     ('el', 0.00015): 'ένα κόμμα πέντε επί δέκα στη δύναμη του μείον τέσσερα',
     ('en', 0.00015): 'one point five times ten to the power of minus four',
     ('fa', 0.00015): 'یک ممیز پنج ضربدر ده به توان منفی چهار',

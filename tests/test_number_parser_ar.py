@@ -27,8 +27,10 @@ class TestArabicPronounce(unittest.TestCase):
             101: 'مئة وواحد', 123: 'مئة وثلاثة وعشرون',
             # duals
             200: 'مئتان', 2000: 'ألفان', 2000000: 'مليونان',
-            300: 'ثلاثمئة', 500: 'خمسمئة', 999: 'تسعمئة وتسعة وتسعون',
-            1000: 'ألف', 1985: 'ألف وتسعمئة وخمسة وثمانون',
+            # the hundreds 300-900 as two words: Makkah Arabic Language Academy fatwa 23,
+            # after the Cairo Academy (session 29, 1963): «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»
+            300: 'ثلاث مئة', 500: 'خمس مئة', 999: 'تسع مئة وتسعة وتسعون',
+            1000: 'ألف', 1985: 'ألف وتسع مئة وخمسة وثمانون',
             2023: 'ألفان وثلاثة وعشرون',
             # scale nouns are masculine, 3-10 take the ة-marked numeral
             3000: 'ثلاثة آلاف', 10000: 'عشرة آلاف', 100000: 'مئة ألف',
@@ -40,11 +42,12 @@ class TestArabicPronounce(unittest.TestCase):
                 self.assertEqual(pronounce_number(number, lang="ar"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'سالب سبعة', -42: 'سالب اثنان وأربعون',
-                    5.2: 'خمسة فاصلة اثنان',
-                    5.25: 'خمسة فاصلة اثنان خمسة',
-                    0.5: 'صفر فاصلة خمسة',
-                    -3.5: 'سالب ثلاثة فاصلة خمسة'}
+        # CLDR RBNF common/rbnf/ar.xml (cldrVersion 50): "-x: ناقص >>;" and "x.x: << فاصل >>;"
+        expected = {-7: 'ناقص سبعة', -42: 'ناقص اثنان وأربعون',
+                    5.2: 'خمسة فاصل اثنان',
+                    5.25: 'خمسة فاصل اثنان خمسة',
+                    0.5: 'صفر فاصل خمسة',
+                    -3.5: 'ناقص ثلاثة فاصل خمسة'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="ar"), spoken)
@@ -515,6 +518,25 @@ class TestArabicColloquialExtract(unittest.TestCase):
         self.assertEqual(extract_number_ar("عشرين"), 20)
         self.assertAlmostEqual(extract_number_ar("٢٠٢٤،") or 0, 2024)
         self.assertEqual(extract_number_ar("25."), 25)
+
+
+class TestArabicOrdinalsWithNoForm(unittest.TestCase):
+    """The Arabic ordinal ranks a whole count from 1. 0, a negative and a
+    non-integer value have no ordinal, and both ordinal paths raise for them."""
+
+    def test_ordinals_true_raises_as_pronounce_ordinal_does(self):
+        for lang in ("ar", "arz", "acw"):
+            for number in (0, -3, 0.5, 5.2):
+                with self.subTest(lang=lang, number=number):
+                    with self.assertRaises(NotImplementedError):
+                        pronounce_number(number, lang=lang, ordinals=True)
+                    with self.assertRaises(NotImplementedError):
+                        pronounce_ordinal(number, lang=lang)
+
+    def test_an_ordinal_past_the_largest_group_raises(self):
+        # CLDR RBNF common/rbnf/ar.xml spells no group from 10**18: "1000000000000000000: =#,##0=;"
+        with self.assertRaises(NotImplementedError):
+            pronounce_number(10 ** 18, lang="ar", ordinals=True)
 
 
 if __name__ == "__main__":

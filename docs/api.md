@@ -16,7 +16,7 @@ Two engines answer the functions.
 
 | Functions | Answered by |
 |---|---|
-| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 45 of which have [no writer module](languages.md#languages-with-no-writer-module) |
+| `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional`, `is_ordinal` | [numtag](https://github.com/TigreGotico/numtag), for the 51 languages in `NUMTAG_LANGS`, 46 of which have [no writer module](languages.md#languages-with-no-writer-module) |
 | `pronounce_number`, `pronounce_ordinal`, `pronounce_fraction`, `nice_number_<code>` | The writers in this package. [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf) writes a value or a language that no writer covers |
 
 The 40 languages of the parity test provide every public function. Where a
@@ -85,7 +85,9 @@ Convert a numeric value to its spoken form.
 - `case`: `"nominative"` or `"oblique"` (also `"genitive"`, `"accusative"`) for
   Arabic. Other languages ignore it. Arabic raises `ValueError` for any other
   value. `pronounce_number(2, "ar", case="genitive")` is `'اثنين'`, and the
-  default is `'اثنان'`.
+  default is `'اثنان'`. The default is the nominative for `ar` and `arb`, and
+  the oblique for every spoken variety: `pronounce_number(20, "arz")` is
+  `'عشرين'`.
 
 - `scientific`: read `5e-6` style notation aloud.
 
@@ -247,7 +249,7 @@ the text intact.
 ## Readers backed by numtag
 
 `extract_number`, `extract_number_spans`, `numbers_to_digits`, `is_fractional` and `is_ordinal` read a language through [numtag](https://github.com/TigreGotico/numtag) when its language code is in `ovos_number_parser.numtag_readers.NUMTAG_LANGS`. The set holds every language numtag reads, 51 codes. The
-[support table](languages.md#support-table) lists them, and 45 of them are
+[support table](languages.md#support-table) lists them, and 46 of them are
 [languages with no writer module](languages.md#languages-with-no-writer-module).
 
 ```python
@@ -258,10 +260,10 @@ the text intact.
 ```
 
 The ISO 639-3 codes of the Arabic varieties (`arb`, `arz`, `apc`, `ary` and the
-others in `AR_DIALECT_DEFAULT_CASE`) read as `ar`, and `zsm` reads as `ms`.
-numtag has no lexicon per Arabic variety, so the colloquial words of a variety
-read only when `ar` has them
-([numtag#266](https://github.com/TigreGotico/numtag/issues/266)).
+others) read with the numtag lexicon of the code: `ars`, `acw`, `afb`, `arz`,
+`apc`, `ary`, `aeb` and `arq` have one of their own, and every other variety
+reads as `ar`, so its colloquial words read only when `ar` has them
+([numtag#266](https://github.com/TigreGotico/numtag/issues/266)). `zsm` reads as `ms`.
 
 A test row that numtag reads wrongly is a strict xfail in
 `tests/numtag_xfail.json`. Its reason is the URL of the issue that tracks the

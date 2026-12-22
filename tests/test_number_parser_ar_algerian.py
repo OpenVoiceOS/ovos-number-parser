@@ -9,7 +9,7 @@ tables.
 """
 import unittest
 
-from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number, resolve_ar_lect
+from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number
 
 BEN_SEDIRA = {
     1: "واحد",             # ouah'ad
@@ -48,13 +48,13 @@ class TestAlgerianCardinals(unittest.TestCase):
             self.assertEqual(pronounce_number(number, lang="arq"), form, number)
 
     def test_a_number_the_page_does_not_give_keeps_the_literary_word(self):
-        self.assertEqual(pronounce_number(500, lang="arq"), "خمسمئة")
+        # the literary hundreds are two words: Makkah Arabic Language Academy fatwa 23, after the Cairo
+        # Academy (1963): «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»; 800 is Wright (1896) vol. 1 §325 «ثمانى مائة»
+        self.assertEqual(pronounce_number(500, lang="arq"), "خمس مئة")
         self.assertEqual(pronounce_number(3000, lang="arq"), "ثلاثة آلاف")
 
-    def test_arq_resolves_and_the_region_subtag_stays_standard(self):
-        self.assertEqual(resolve_ar_lect("arq"), "arq")
-        self.assertEqual(resolve_ar_lect("ARQ-DZ"), "arq")
-        self.assertIsNone(resolve_ar_lect("ar-DZ"))
+    def test_the_lect_code_picks_the_lect_and_the_region_subtag_stays_standard(self):
+        self.assertEqual(pronounce_number(13, lang="ARQ-DZ"), "ثلثاش")
         self.assertEqual(pronounce_number(13, lang="ar-DZ"), "ثلاثة عشر")
 
     def test_other_lects_do_not_say_the_algerian_words(self):

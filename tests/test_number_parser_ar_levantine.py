@@ -8,7 +8,7 @@ Every expected string is a cell of a published table, copied from its raw wikite
 """
 import unittest
 
-from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number, resolve_ar_lect
+from ovos_number_parser import extract_number, numbers_to_digits, pronounce_number
 
 # number -> the Arabic cell, with the table it comes from
 WIKIPEDIA_CELLS = {
@@ -98,12 +98,10 @@ class TestLevantineCardinals(unittest.TestCase):
     def test_a_number_no_source_gives_keeps_the_literary_word(self):
         self.assertEqual(pronounce_number(1000000, lang="apc"), "مليون")
 
-    def test_apc_resolves_and_a_region_subtag_does_not_pick_the_lect(self):
-        self.assertEqual(resolve_ar_lect("apc"), "apc")
-        self.assertEqual(resolve_ar_lect("APC-LB"), "apc")
+    def test_the_lect_code_picks_the_lect_and_a_region_subtag_does_not(self):
+        self.assertEqual(pronounce_number(13, lang="APC-LB"), "تلتعش")
         for code in ("ar", "ar-EG", "ar-LB", "ar-SY"):
-            self.assertIsNone(resolve_ar_lect(code), code)
-            self.assertEqual(pronounce_number(13, lang=code), "ثلاثة عشر")
+            self.assertEqual(pronounce_number(13, lang=code), "ثلاثة عشر", code)
 
     def test_other_lects_do_not_change(self):
         self.assertEqual(pronounce_number(13, lang="arz"), "تلتاشر")
@@ -124,12 +122,15 @@ class TestLevantineCardinals(unittest.TestCase):
             self.assertEqual(numbers_to_digits("عندي تنين ريال", lang="apc"), "عندي 2 ريال")
         with self.subTest(case='numbers_to_digits("رأيت تنين في الفيلم", lang="apc")'):
             self.assertEqual(numbers_to_digits("رأيت تنين في الفيلم", lang="apc"), "رأيت تنين في الفيلم")
+        with self.subTest(case='numbers_to_digits("رأيت تنين في الفيلم", lang="ary")'):
+            self.assertEqual(numbers_to_digits("رأيت تنين في الفيلم", lang="ary"), "رأيت تنين في الفيلم")
 
     def test_the_definite_dragon_is_no_number_in_any_lect(self):
-        for lang in ("ar", "ar-EG", "arz", "apc"):
+        for lang in ("ar", "ar-EG", "arz", "apc", "ary"):
             for text in ("التنين الصيني رمز القوة", "ثم ظهر التنين", "بالتنين", "والتنين الأحمر"):
-                self.assertIs(extract_number(text, lang=lang), False, (lang, text))
-                self.assertEqual(numbers_to_digits(text, lang=lang), text, (lang, text))
+                with self.subTest(lang=lang, text=text):
+                    self.assertIs(extract_number(text, lang=lang), False)
+                    self.assertEqual(numbers_to_digits(text, lang=lang), text)
 
     def test_the_lect_words_are_not_read_in_standard_arabic(self):
         """Standard Arabic keeps its vocabulary: تنين is the dragon and تلته is
@@ -175,8 +176,13 @@ class TestLevantineCardinals(unittest.TestCase):
         with self.subTest(case='extract_number("تنعشر ألف", lang="ar")'):
             self.assertEqual(extract_number("تنعشر ألف", lang="ar"), 12000)
 
-    def test_feminine_keeps_the_literary_words_below_twenty(self):
-        self.assertEqual(pronounce_number(3, lang="apc", gender="feminine"), "ثلاث")
+    def test_a_feminine_noun_changes_only_one(self):
+        """Haddad & Albright, Spoken Arabic of Palestine (1927), p. 20 §2-3: "Cardinal numbers have
+        except in the case of "one" and "two" only one form in colloquial Arabic which serves for
+        both masculine and feminine genders"; "واحد "one" has, however, preserved a feminine form
+        واحدة"."""
+        self.assertEqual(pronounce_number(1, lang="apc", gender="feminine"), "واحدة")
+        self.assertEqual(pronounce_number(3, lang="apc", gender="feminine"), "تلاتة")
         self.assertEqual(pronounce_number(100, lang="apc", gender="feminine"), "مية")
 
 class TestRetiredAjpCode(unittest.TestCase):
