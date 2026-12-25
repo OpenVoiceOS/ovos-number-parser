@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.7.1a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.1a4) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.1a3...24.7.1a4)
+
+**Merged pull requests:**
+
+- test: drop the xfails that numtag 4.41.2a1 repairs [\#745](https://github.com/OpenVoiceOS/ovos-number-parser/pull/745) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.7.1a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.1a3) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.1a2...24.7.1a3)
@@ -395,10 +403,6 @@
 ## [0.32.0a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.0a4) (2026-12-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.0a3...0.32.0a4)
-
-**Merged pull requests:**
-
-- fix\(he\): pronounce\_number honours the gender argument [\#633](https://github.com/OpenVoiceOS/ovos-number-parser/pull/633) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.0a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.0a3) (2026-12-02)
 
