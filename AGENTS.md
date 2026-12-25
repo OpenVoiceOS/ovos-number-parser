@@ -29,7 +29,9 @@ numtag replaces it for new code. Read
 ## Setup and tests
 
 `.github/workflows/unit_tests.yml` installs the package and runs `pytest` on a
-pull request to `dev`. The same steps with uv:
+pull request to `dev`. The first three commands are the same steps with uv. No
+workflow runs `docs/check_examples.py`, so run it after a change to the docs or
+to a table in the code:
 
 ```bash
 uv venv .venv

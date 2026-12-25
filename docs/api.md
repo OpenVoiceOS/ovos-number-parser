@@ -227,8 +227,9 @@ and for a decimal. A language that no engine speaks raises
 
 Each writer has a largest value. Above it, a cardinal in a language other than
 Kabyle reads in scientific form or as digits, or the function raises
-`NotImplementedError`. West Frisian raises it from 10**18. Bengali and Marwari
-also raise it for a value that is too large. See the
+`NotImplementedError`. Asturian, Occitan and West Frisian raise it from 10**18,
+Bengali from 10**12 and Marwari from 10**14. Basque and Norwegian Bokmål also
+raise it for a value that is too large. See the
 [known limits](languages.md#known-limits) for the open issues about large
 values.
 
@@ -269,7 +270,8 @@ NotImplementedError: 'az' has no spoken ordinal for 1000000000000000000
 ```
 
 - A large value can have no ordinal. The function then raises
-  `NotImplementedError`.
+  `NotImplementedError`. Two languages raise `OverflowError` instead: Kabyle
+  above 9999, and Aragonese from 10**15.
 - Many languages have no ordinal for a negative number or a decimal, and
   `pronounce_ordinal` raises `NotImplementedError`. Where no engine has such an
   ordinal in a language of `NUMTAG_WRITERS`,
