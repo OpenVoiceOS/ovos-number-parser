@@ -1,18 +1,14 @@
 import unittest
 
-import pytest
-
 from ovos_number_parser import (extract_number, pronounce_fraction,
                                 pronounce_number, pronounce_ordinal)
 from ovos_number_parser.util import GrammaticalGender
 
 
 class TestElNumtagGaps(unittest.TestCase):
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/862")
     def test_a_millionth_has_a_part_word(self):
         self.assertEqual(pronounce_fraction("1/1000000", "el"), "ένα εκατομμυριοστό")
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/860")
     def test_a_compound_part_word_reads_back(self):
         spoken = pronounce_fraction("2/13", "el")
         self.assertAlmostEqual(extract_number(spoken, "el"), 2 / 13, delta=0.0005)

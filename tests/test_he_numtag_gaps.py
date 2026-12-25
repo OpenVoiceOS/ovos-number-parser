@@ -16,7 +16,6 @@ class TestHeNumtagGaps(unittest.TestCase):
     def test_small_value_reads_the_exponent_with_the_flag(self):
         self.assertIn("מינוס", pronounce_number(0.00015, "he", scientific=True).split("בחזקת")[-1])
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/782")
     def test_the_second_with_its_article_is_an_ordinal(self):
         self.assertTrue(is_ordinal("השני", "he"))
 
@@ -137,7 +136,6 @@ class TestFractionWordsThatReadBackWrong(unittest.TestCase):
     def test_tr_2001_over_2(self):
         self.assertReadsBack("2001/2", "tr")
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/839")
     def test_id_and_ms_2001_over_2(self):
         self.assertReadsBack("2001/2", "id")
         self.assertReadsBack("2001/2", "ms")
@@ -204,10 +202,8 @@ class TestFyNumtagWritesAndRefuses(unittest.TestCase):
             with self.subTest(number=number), self.assertRaises(NotImplementedError):
                 pronounce_ordinal(number, "fy")
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/796")
     def test_round_numerator_before_a_part_word_is_a_fraction(self):
         self.assertAlmostEqual(extract_number("tweintich tredde", "fy"), 20 / 3, delta=0.0005)
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/797")
     def test_nul_before_a_part_word_is_a_fraction(self):
         self.assertFalse(is_ordinal("nul fyfte", "fy"))

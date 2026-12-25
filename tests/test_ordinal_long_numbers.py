@@ -1,7 +1,7 @@
 """Ordinals of long numbers read in words or decline with a named error."""
 import unittest
 
-from ovos_number_parser import pronounce_number, pronounce_ordinal
+from ovos_number_parser import extract_number, pronounce_number, pronounce_ordinal
 
 LANGS = ("et", "fi", "sv", "nb", "nn", "hu", "da", "de", "nl", "fy")
 
@@ -9,16 +9,17 @@ LANGS = ("et", "fi", "sv", "nb", "nn", "hu", "da", "de", "nl", "fy")
 LIMIT = {
     "et": 10 ** 18,  # numtag stops before «triljon»
     "fi": 10 ** 18,  # numtag stops before «triljoona»
-    "sv": 10 ** 21,  # numtag stops before «triljard» (test_sv_numtag_writer.py)
-    "nb": 10 ** 21,
-    "nn": 10 ** 21,
+    "sv": 10 ** 24,  # «triljard» is the last scale word of numtag
+    "nb": 10 ** 24,  # «trilliard» is the last scale word of numtag
+    "nn": 10 ** 24,  # «trilliard» is the last scale word of numtag
     "hu": 10 ** 18,  # numtag stops before «trillió» (numtag#810)
-    "da": 10 ** 21,  # numtag stops before «trilliard» (test_da_numtag_writer.py)
+    "da": 10 ** 24,  # «trilliard» is the last scale word of numtag
     "de": 10 ** 24,
     "nl": 10 ** 24,
     "fy": 10 ** 18,  # numtag stops at 10**18 - 1
 }
 
+# the ordinals of 10 ** 21 follow «miljardte» and «milliardte»; no dictionary entry prints them
 ROWS = {
     "sv": [
         (10 ** 9, "miljardte"),
@@ -27,6 +28,12 @@ ROWS = {
         (10 ** 18, "triljonte"),
         (10 ** 9 + 7, "en miljard sjunde"),
         (10 ** 12 + 7, "en biljon sjunde"),
+        (2 * 10 ** 21, "två triljardte"),
+        (10 ** 21 + 7, "en triljard sjunde"),
+    ],
+    "da": [
+        (2 * 10 ** 21, "to trilliardte"),
+        (10 ** 21 + 7, "en trilliard og syvende"),
     ],
     "nb": [
         (10 ** 9, "en milliardte"),
@@ -34,6 +41,7 @@ ROWS = {
         (10 ** 12, "en billionte"),
         (10 ** 15, "en billiardte"),
         (10 ** 18, "en trillionte"),
+        (10 ** 21, "en trilliardte"),
         (10 ** 9 + 7, "en milliard sjuende"),
         (10 ** 12 + 3, "en billion tredje"),
         (1010000001, "en milliard ti millioner første"),
@@ -46,6 +54,7 @@ ROWS = {
         (2 * 10 ** 9, "to milliardte"),
         (10 ** 12, "billionte"),
         (10 ** 18, "trillionte"),
+        (10 ** 21, "trilliardte"),
         (10 ** 9 + 7, "ein milliard sjuande"),
         (2100000000, "to milliardar hundre millionte"),
     ],
@@ -94,6 +103,12 @@ class TestOrdinalLongNumbers(unittest.TestCase):
                 with self.subTest(lang=lang, number=number):
                     self.assertEqual(pronounce_ordinal(number, lang), expected)
 
+    def test_a_count_of_one_before_the_last_scale_word_reads_back(self):
+        for lang in ("sv", "da", "nb", "nn"):
+            for number in (3001 * 10 ** 6, 3001 * 10 ** 12, 3001 * 10 ** 18):
+                with self.subTest(lang=lang, number=number):
+                    self.assertEqual(extract_number(pronounce_ordinal(number, lang), lang, ordinals=True), number)
+
     def test_words_below_the_limit_and_named_error_from_it(self):
         for lang in LANGS:
             limit = LIMIT[lang]
@@ -129,7 +144,7 @@ class TestOrdinalLongNumbers(unittest.TestCase):
             with self.subTest(lang=lang):
                 below = pronounce_number(limit - 1, lang)
                 self.assertFalse(any(c.isdigit() for c in below), below)
-                if lang in ("fy", "nb"):  # numtag stops below the limit; unicode-rbnf has no Frisian or nb rule set (numtag#872 for nb)
+                if lang in ("fy", "nb"):  # numtag stops below the limit; unicode-rbnf has no Frisian or nb rule set
                     with self.assertRaises(NotImplementedError):
                         pronounce_number(limit, lang)
                     continue

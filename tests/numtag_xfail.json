@@ -43,8 +43,6 @@
   "text='سبعة وخمسة مئة'": "https://github.com/TigreGotico/numtag/issues/160"
  },
  "tests/test_extraction_misreads.py::TestDecimalBeforeAFraction::test_spoken_decimal_before_a_fraction": {
-  "lang='de', text='drei Komma fünf ein halb'": "https://github.com/TigreGotico/numtag/issues/166",
-  "lang='da', text='tre komma fem en halv'": "https://github.com/TigreGotico/numtag/issues/166",
   "": "https://github.com/TigreGotico/numtag/issues/166"
  },
  "tests/test_extraction_misreads.py::TestDigitGroups::test_commas_that_are_no_group_separate_numbers": {
@@ -59,9 +57,6 @@
  },
  "tests/test_extraction_misreads.py::TestFrenchExponentIsNoOrdinal::test_ordinal_suffixes_still_read": {
   "": "https://github.com/TigreGotico/numtag/issues/168"
- },
- "tests/test_extraction_misreads.py::TestGermanSpacedHundreds::test_a_count_at_the_start_of_a_sentence": {
-  "": "https://github.com/TigreGotico/numtag/issues/166"
  },
  "tests/test_extraction_misreads.py::TestGermanSpacedHundreds::test_capitalised_nouns_without_a_count_stay_text": {
   "text='Er hat es außer Acht gelassen'": "https://github.com/TigreGotico/numtag/issues/168",
@@ -94,9 +89,6 @@
   "lang='oc', spoken='un milion bilions'": "https://github.com/TigreGotico/numtag/issues/161",
   "lang='oc', spoken='dotze milions bilions tres cents quaranta cinc'": "https://github.com/TigreGotico/numtag/issues/161",
   "lang='oc', spoken='mila e un bilions'": "https://github.com/TigreGotico/numtag/issues/161"
- },
- "tests/test_extraction_misreads.py::TestSlavicPluralScaleWords::test_czech": {
-  "text='dvanáct trilionů tři sta čtyřicet pět'": "https://github.com/TigreGotico/numtag/issues/161"
  },
  "tests/test_he_conjunction.py::TestConjunctionBeforeANewNumber::test_a_word_that_stays_a_word_keeps_its_conjunction": {
   "text='והשלושה הלכו'": "https://github.com/TigreGotico/numtag/issues/168",
@@ -486,9 +478,6 @@
  "tests/test_number_parser_es.py::TestSpanishLongScale::test_bare_scale_word_without_multiplier": {
   "": "https://github.com/TigreGotico/numtag/issues/161"
  },
- "tests/test_number_parser_fy.py::TestWestFrisianExtract::test_extract_variant_spellings": {
-  "": "https://github.com/TigreGotico/numtag/issues/168"
- },
  "tests/test_number_parser_hr.py::TestCroatianExtract::test_extract_number": {
   "spoken='šesto'": "https://github.com/TigreGotico/numtag/issues/168"
  },
@@ -576,7 +565,6 @@
   "text='três vírgula dois milhares de dúzias'": "https://github.com/TigreGotico/numtag/issues/166"
  },
  "tests/test_pt_decimal_before_scale.py::TestDecimalBeforeScale::test_a_unit_that_counts_a_hundreds_word_is_a_second_number": {
-  "text='entre un coma vint i dos-cents euros'": "https://github.com/TigreGotico/numtag/issues/166",
   "text='entre unu virgulă douăzeci și două sute euros'": "https://github.com/TigreGotico/numtag/issues/166",
   "": "https://github.com/TigreGotico/numtag/issues/166"
  },
@@ -615,14 +603,10 @@
   "text='dois mil meio', lang='pt-BR'": "https://github.com/TigreGotico/numtag/issues/166"
  },
  "tests/test_scale_constants_exact.py::TestScaleWordsExtractExactly::test_above_float_precision": {
-  "lang='az', text='on iki kvintilyon üç yüz qırx beş'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='cs', text='jeden trilion jedna'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='uk', text=\"дванадцять квінтильйонів триста сорок п'ять\"": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='uk', text=\"один квінтильйон триста сорок п'ять\"": "https://github.com/TigreGotico/numtag/issues/161"
+  "lang='az', text='on iki kvintilyon üç yüz qırx beş'": "https://github.com/TigreGotico/numtag/issues/161"
  },
  "tests/test_scale_constants_exact.py::TestScaleWordsExtractExactly::test_numbers_to_digits_writes_every_digit": {
-  "lang='az', text='on iki kvintilyon üç yüz qırx beş'": "https://github.com/TigreGotico/numtag/issues/161",
-  "lang='cs', text='jeden trilion jedna'": "https://github.com/TigreGotico/numtag/issues/161"
+  "lang='az', text='on iki kvintilyon üç yüz qırx beş'": "https://github.com/TigreGotico/numtag/issues/161"
  },
  "tests/test_scale_words.py::TestCzechLongScale::test_round_trip": {
   "value=1234567890123456789": "https://github.com/TigreGotico/numtag/issues/161",
@@ -633,42 +617,8 @@
   "value=999000000000000000000000000000000000000000": "https://github.com/TigreGotico/numtag/issues/161",
   "value=1000000000000000000000000000000000000": "https://github.com/TigreGotico/numtag/issues/161"
  },
- "tests/test_scale_words.py::TestUkrainianScales::test_long_scale_powers": {
-  "power=21": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=27": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=30": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=33": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=36": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=39": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=42": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=45": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=48": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=51": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=54": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=57": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=60": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=63": "https://github.com/TigreGotico/numtag/issues/161"
- },
  "tests/test_scale_words.py::TestUkrainianScales::test_scale_is_decided_for_the_whole_text": {
   "": "https://github.com/TigreGotico/numtag/issues/161"
- },
- "tests/test_scale_words.py::TestUkrainianScales::test_short_scale_powers": {
-  "power=18": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=21": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=24": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=27": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=30": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=33": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=36": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=39": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=42": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=45": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=48": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=51": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=54": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=57": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=60": "https://github.com/TigreGotico/numtag/issues/161",
-  "power=63": "https://github.com/TigreGotico/numtag/issues/161"
  },
  "tests/test_consumer_calls.py::TestPronouncedThousands::test_a_thousand_and_its_rest": {
   "lang='en-US', text='one thousand, one'": "https://github.com/TigreGotico/numtag/issues/157",
@@ -1746,18 +1696,6 @@
  "tests/test_de_numtag_writer.py::TestGermanNumtagWriter::test_a_count_before_millions_stays_ein": {
   "": "https://github.com/TigreGotico/numtag/issues/720"
  },
- "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_a_trilliard_is_a_word": {
-  "": "https://github.com/TigreGotico/numtag/issues/727"
- },
- "tests/test_da_numtag_writer.py::TestDanishNumtagWriter::test_the_ordinal_of_a_trilliard": {
-  "": "https://github.com/TigreGotico/numtag/issues/727"
- },
- "tests/test_sv_numtag_writer.py::TestSwedishNumtagWriter::test_a_triljard_is_a_word": {
-  "": "https://github.com/TigreGotico/numtag/issues/735"
- },
- "tests/test_sv_numtag_writer.py::TestSwedishNumtagWriter::test_the_ordinal_of_a_triljard": {
-  "": "https://github.com/TigreGotico/numtag/issues/735"
- },
  "tests/test_ordinal_scale_words.py::TestOrdinalScaleWords::test_ordinals_flag": {
   "lang='cs', number=25000": "https://github.com/TigreGotico/numtag/issues/734",
   "lang='cs', number=100000": "https://github.com/TigreGotico/numtag/issues/734"
@@ -1771,5 +1709,13 @@
  },
  "tests/test_cs_numtag_writer.py::TestCzechNumtagWriter::test_a_neuter_compound_ending_in_one_agrees": {
   "": "https://github.com/TigreGotico/numtag/issues/737"
+ },
+ "tests/test_ordinal_long_numbers.py::TestOrdinalLongNumbers::test_a_count_of_one_before_the_last_scale_word_reads_back": {
+  "lang='sv', number=3001000000": "https://github.com/TigreGotico/numtag/issues/1001",
+  "lang='sv', number=3001000000000000": "https://github.com/TigreGotico/numtag/issues/1001",
+  "lang='sv', number=3001000000000000000000": "https://github.com/TigreGotico/numtag/issues/1001",
+  "lang='nn', number=3001000000": "https://github.com/TigreGotico/numtag/issues/1001",
+  "lang='nn', number=3001000000000000": "https://github.com/TigreGotico/numtag/issues/1001",
+  "lang='nn', number=3001000000000000000000": "https://github.com/TigreGotico/numtag/issues/1001"
  }
 }
