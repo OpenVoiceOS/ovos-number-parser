@@ -157,7 +157,8 @@ Return the text with each number that is written in words put in digits.
 - French `demie` and `demi`, Galician `media` and Mirandese `meia` stay as
   words in a half hour.
 - Portuguese keeps the fraction word and writes its count in digits:
-  `"dois e meio"` becomes `"2 e meio"`.
+  `"dois e meio"` becomes `"2 e meio"`. A phrase whose value is a whole number
+  becomes digits only: `"dois milhões e meio"` becomes `"2500000"`.
 - A one-letter Hebrew prefix stays in the text, with a hyphen before the digits.
 - A German clock time with a point gets a colon: `"um 13.30 Uhr"` becomes
   `"um 13:30 Uhr"`.
@@ -207,7 +208,8 @@ Return the spoken form of a number.
 - `number`: an `int`, a `float`, a `Decimal`, a `Fraction`, another real number
   or a `complex`.
 - `places`: the number of decimals to speak. The function rounds half away from
-  zero.
+  zero. When `places` is above 0 and a value other than 0 rounds to zero, the
+  function speaks the decimals up to the first digit that is not zero.
 - `scale`: a `Scale` value. `None` selects the scale of the language.
   `short_scale` is deprecated.
 - `scientific`: read a scientific form, in the languages of the table below.

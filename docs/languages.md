@@ -122,7 +122,8 @@ first subtag.
 
 `numbers_ar.py` speaks the literary forms. A variety with its own table speaks
 its own cardinal words. The tables are for `acw`, `aeb`, `afb`, `apc`, `arq`,
-`ars`, `ary` and `arz`.
+`ars`, `ary` and `arz`. With a feminine `gender`, the words for 1 to 19 stay
+literary in each variety.
 
 ```python
 >>> from ovos_number_parser import pronounce_number
