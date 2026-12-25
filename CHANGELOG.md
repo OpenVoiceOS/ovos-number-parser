@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.7.1a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.1a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.1a1...24.7.1a2)
+
+**Merged pull requests:**
+
+- test: drop the xfails that numtag 4.33.3a1 fixes [\#742](https://github.com/OpenVoiceOS/ovos-number-parser/pull/742) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.7.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.0a2...24.7.1a1)
@@ -391,10 +399,6 @@
 ## [0.32.0a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.0a2) (2026-12-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.0a1...0.32.0a2)
-
-**Merged pull requests:**
-
-- docs: README, docs index, navigation and agent hints [\#629](https://github.com/OpenVoiceOS/ovos-number-parser/pull/629) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.0a1) (2026-12-02)
 
