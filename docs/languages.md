@@ -80,8 +80,8 @@ and no digit, for 21, for the ordinal 21 and for the fraction 1/2.
 `tests/test_lang_parity.py` calls each function that serves all languages,
 except `extract_number_spans`, for the 40 languages of the parity test.
 
-The speaking functions also serve a language that only unicode-rbnf has, such as
-`ko`. `extract_number` does not read it.
+The speaking functions also serve a language outside this table when
+unicode-rbnf has its rules, such as `ko`. `extract_number` does not read it.
 
 ```python
 >>> from ovos_number_parser import extract_number, numbers_to_digits
