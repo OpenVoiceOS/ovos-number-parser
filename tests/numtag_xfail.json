@@ -1709,13 +1709,5 @@
  },
  "tests/test_cs_numtag_writer.py::TestCzechNumtagWriter::test_a_neuter_compound_ending_in_one_agrees": {
   "": "https://github.com/TigreGotico/numtag/issues/737"
- },
- "tests/test_ordinal_long_numbers.py::TestOrdinalLongNumbers::test_a_count_of_one_before_the_last_scale_word_reads_back": {
-  "lang='sv', number=3001000000": "https://github.com/TigreGotico/numtag/issues/1001",
-  "lang='sv', number=3001000000000000": "https://github.com/TigreGotico/numtag/issues/1001",
-  "lang='sv', number=3001000000000000000000": "https://github.com/TigreGotico/numtag/issues/1001",
-  "lang='nn', number=3001000000": "https://github.com/TigreGotico/numtag/issues/1001",
-  "lang='nn', number=3001000000000000": "https://github.com/TigreGotico/numtag/issues/1001",
-  "lang='nn', number=3001000000000000000000": "https://github.com/TigreGotico/numtag/issues/1001"
  }
 }
