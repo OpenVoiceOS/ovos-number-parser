@@ -354,10 +354,6 @@ tracks it. The examples that follow show the real output.
   ordinal 3
   ([numtag#262](https://github.com/TigreGotico/numtag/issues/262)).
 
-- Malay `dua koma lima` reads as 2, because numtag takes `perpuluhan` as the
-  only spoken decimal marker
-  ([numtag#265](https://github.com/TigreGotico/numtag/issues/265)).
-
 - Danish `fire og tyve` reads as 4
   ([numtag#253](https://github.com/TigreGotico/numtag/issues/253)).
 
@@ -421,8 +417,6 @@ The writing gaps are:
 >>> is_fractional("quarter", "en"), is_fractional("third", "en")
 (False, False)
 
->>> extract_number("dua koma lima", "ms"), extract_number("dua perpuluhan lima", "ms")
-(2, 2.5)
 >>> extract_number("fire og tyve", "da")
 4
 
