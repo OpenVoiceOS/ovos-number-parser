@@ -391,6 +391,7 @@ Each row is a value that the library reads or speaks wrong, or does not speak.
 | Slovak: no word for 10**18 | [numtag#800](https://github.com/TigreGotico/numtag/issues/800) |
 | Slovak: no fraction words for denominators past 10 or for improper halves | [numtag#801](https://github.com/TigreGotico/numtag/issues/801) |
 | Slovak: the ordinal of 2000000 is two words | [numtag#802](https://github.com/TigreGotico/numtag/issues/802) |
+| Swedish and Nynorsk: the ordinal of 3001000000 leaves out the count of the last scale word, so it reads back as another number | [numtag#1001](https://github.com/TigreGotico/numtag/issues/1001) |
 
 ## References
 
