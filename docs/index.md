@@ -1,46 +1,41 @@
 # Documentation
 <!-- agent-hint
-covers: the reading order of every page under docs/ and what each page gives the reader
-source: docs/*.md
+covers: the reading order of the pages under docs/ and what each page gives the reader
+source: ovos_number_parser/__init__.py, ovos_number_parser/numtag_readers.py
 generated: no
-verify: diff <(ls docs/*.md | sed 's#docs/##' | grep -v '^index.md$' | sort) <(grep -o '^| \[[^]]*\]([a-z-]*\.md)' docs/index.md | sed 's/.*(\(.*\))/\1/' | sort) && diff <(sed -n '/^\x60\x60\x60python/,/^\x60\x60\x60$/p' docs/index.md | sed -e 1d -e '$d' | .venv/bin/python -I -) <(sed -n '/^\x60\x60\x60text/,/^\x60\x60\x60$/p' docs/index.md | sed -e 1d -e '$d')
+verify: python3 docs/check_examples.py
 see: ../README.md, uses.md, api.md, languages.md, adding-a-language.md
 -->
 
-`ovos-number-parser` reads spoken numbers as digits and speaks digits as
-words, for 51 languages.
+`ovos-number-parser` reads the numbers in a text and speaks numbers as words.
 
-Read 51 languages, speak 5 with a writer module of their own: the
-[support table](languages.md#support-table) lists each language.
+It reads 51 languages. The [support table](languages.md#support-table) lists
+each one.
 
 ## Quickstart
 
-```bash
-uv pip install --prerelease=allow ovos-number-parser
-```
+Install the package as the [README](../README.md#install) tells you. Then call
+a reader and a writer.
 
 ```python
-from ovos_number_parser import extract_number, pronounce_number
-
-print(extract_number("dos mil veintitrés", "es"))
-print(pronounce_number(3.5, "en"))
-```
-
-```text
+>>> from ovos_number_parser import extract_number, pronounce_number
+>>> extract_number("dos mil veintitrés", "es")
 2023
-three point five
+>>> pronounce_number(3.5, "en")
+'three point five'
+
 ```
 
 ## Pages
 
 | Page | What you get there |
 | :--- | :--- |
-| [Use the library](uses.md) | Four uses with real output: speech recognition output, speech synthesis input, number extraction and skills |
-| [API reference](api.md) | Every public function with its parameters, defaults and an example and the engine that answers it |
-| [Language notes](languages.md) | The support table, the languages with no writer module, the rules of single languages and the known gaps |
+| [Use the library](uses.md) | Four tasks with examples: speech recognition output, speech synthesis input, number extraction and skills |
+| [API reference](api.md) | Each public function with its arguments, defaults and errors |
+| [Language notes](languages.md) | The support table, the rules of single languages and the known limits |
 | [Adding a language](adding-a-language.md) | The steps to add reading and speaking for another language |
 
-Runnable scripts are in [`examples/`](../examples/). The differential
-harnesses against ICU and num2words are in
-[`benchmarks/`](../benchmarks/README.md). Rules for agents that change this
+Runnable scripts are in [`examples/`](../examples/). The harnesses that compare
+the writers with ICU and num2words are in
+[`benchmarks/`](../benchmarks/README.md). The rules for agents that change this
 repository are in [AGENTS.md](../AGENTS.md).

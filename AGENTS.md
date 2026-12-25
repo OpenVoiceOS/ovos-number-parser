@@ -1,64 +1,65 @@
 # ovos-number-parser: agent guide
 <!-- agent-hint
-covers: the purpose, repository map, setup, test commands and hard rules for a change to ovos-number-parser
-source: ovos_number_parser/__init__.py, ovos_number_parser/numtag_readers.py:NUMTAG_LANGS, tests/test_lang_parity.py, tests/numtag_xfail.json
+covers: the purpose, repository map, test commands and enforced rules of ovos-number-parser
+source: ovos_number_parser/__init__.py, pyproject.toml, .github/workflows/unit_tests.yml, tests/
 generated: no
-verify: grep -oP '^\| \x60\K[^\x60]*' AGENTS.md | grep -v '<' | xargs ls -d > /dev/null || exit 1
+verify: python3 docs/check_examples.py
 see: docs/index.md, docs/api.md, docs/languages.md, docs/adding-a-language.md
 -->
 
-`ovos-number-parser` reads spoken numbers as digits and speaks digits as
-words. numtag reads 51 languages. The `pronounce_*` writers live here, as 5 writer modules. Read this file before you change anything. The documentation index is
-[docs/index.md](docs/index.md).
+`ovos-number-parser` reads the numbers in a text and speaks numbers as words.
+numtag replaces it for new code. Read
+[docs/index.md](docs/index.md) before a change.
 
 ## Repository map
 
 | Path | Holds |
 |---|---|
-| `ovos_number_parser/__init__.py` | The public functions and their per-language dispatch |
+| `ovos_number_parser/__init__.py` | The public functions and the dispatch by language |
 | `ovos_number_parser/numtag_readers.py` | `NUMTAG_LANGS` and the numtag readers |
-| `ovos_number_parser/numbers_<code>.py` | The writers of one language |
+| `ovos_number_parser/numtag_writers.py` | `NUMTAG_WRITERS` and the call to `numtag.spell` |
+| `ovos_number_parser/numbers_ar.py` | The Arabic writer (also `numbers_an.py`, `numbers_kab.py`, `numbers_mwl.py`, `numbers_nl.py`) |
 | `ovos_number_parser/util.py` | `NumberVocabulary`, `RomanceNumberExtractor` and the enums |
-| `tests/` | The test suite. `tests/numtag_xfail.json` lists strict xfails with issue URLs |
-| `benchmarks/` | The ICU differential harness ([benchmarks/README.md](benchmarks/README.md)) |
+| `tests/` | The test suite |
+| `tests/numtag_xfail.json` | Strict xfails, each with its issue URL |
+| `docs/` | The documentation, `support_table.py` and `check_examples.py` |
 | `examples/` | Runnable scripts |
-| `docs/` | The documentation, and `support_table.py`, which prints the table of [docs/languages.md](docs/languages.md) |
+| `benchmarks/` | The ICU and num2words harnesses |
 
 ## Setup and tests
 
+`.github/workflows/unit_tests.yml` installs the package and runs `pytest` on a
+pull request to `dev`. The same steps with uv:
+
 ```bash
-unset VIRTUAL_ENV
 uv venv .venv
-uv pip install -p .venv/bin/python --prerelease=allow -e . pytest
-.venv/bin/python -m pytest tests
+uv pip install --python .venv/bin/python --prerelease=allow -e . pytest pytest-timeout pytest-cov
+.venv/bin/python -m pytest --cov=ovos_number_parser tests
+python3 docs/check_examples.py
 ```
 
-Build the venv inside the checkout. Language data is Python code in
-`numbers_<code>.py`. The numtag lexicons are in the
-[numtag](https://github.com/TigreGotico/numtag) repository.
+The repository has no lint workflow.
 
-## Hard rules
+## Rules that tests enforce
 
-1. A language reads through numtag when its code is in `NUMTAG_LANGS`. Add
-   reading as a numtag lexicon, not as a reader here
-   ([adding-a-language.md](docs/adding-a-language.md)).
-2. A test where numtag reads differently from the expected value, and numtag
-   is wrong, is a strict xfail in `tests/numtag_xfail.json`, with the URL of
-   its issue ([api.md](docs/api.md#readers-backed-by-numtag)).
-3. Every language with a writer module provides every public function.
-   `tests/test_lang_parity.py` enforces this
-   ([languages.md](docs/languages.md#full-function-parity)).
-4. Take each expected form in a test from reference material or native usage,
-   never from the output of the code under test
-   ([adding-a-language.md](docs/adding-a-language.md#add-speaking)).
-5. Never edit `ovos_number_parser/version.py`. The release workflow bumps it
-   ([release_workflow.yml](.github/workflows/release_workflow.yml)).
-6. Write the pull request title as a Conventional Commits message.
-   [conventional-label.yaml](.github/workflows/conventional-label.yaml) labels
-   the pull request from it.
+1. `tests/test_docs_doctests.py` runs each `>>>` example in the README and in
+   `docs/`, and each `print` line of the README against its comment. A README
+   line that starts with `from ` or `import ` is run as code.
+2. `tests/test_lang_parity.py` calls each public function for the 40 languages
+   of the parity test.
+3. `tests/test_numtag_routed_languages.py` holds the exact set of
+   `NUMTAG_LANGS`.
+4. A row in `tests/numtag_xfail.json` that passes fails the run
+   (`tests/conftest.py`). Remove the row when numtag has the fix.
+5. `tests/test_consumer_calls.py` holds the calls that other packages make.
 
-## Before you push
+## Rules of the repository
 
-Run the full test suite. If you changed a page under `docs/`, check that
-`docs/index.md` lists it and that every relative link resolves. Run the
-`verify` command in the agent hint of each page that you changed.
+- Add language data to numtag, not here
+  ([docs/adding-a-language.md](docs/adding-a-language.md)).
+- Never edit `ovos_number_parser/version.py`. The release workflow changes it
+  (`.github/workflows/release_workflow.yml`).
+- A pull request title is a Conventional Commits message.
+  `.github/workflows/conventional-label.yaml` labels the pull request from it.
+- A merged pull request to `dev` publishes a prerelease
+  (`release_workflow.yml`).
