@@ -42,9 +42,10 @@ A test row that numtag reads wrong is a strict xfail. Add the row to
 
 ## Add speaking
 
-Speaking is `pronounce_number`, `pronounce_ordinal` and `pronounce_fraction`. A
-language that numtag does not write here uses
-[unicode-rbnf](https://github.com/rhasspy/unicode-rbnf).
+Speaking is `pronounce_number`, `pronounce_ordinal` and `pronounce_fraction`.
+Aragonese, Arabic, Kabyle, Mirandese and Dutch have a writer in this package.
+Each other language that is not in `NUMTAG_WRITERS` speaks numbers and ordinals
+with [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf).
 
 1. Add the writer data to the numtag lexicon.
 2. Add the code to `NUMTAG_WRITERS` in `ovos_number_parser/numtag_writers.py`.
@@ -59,13 +60,10 @@ language that numtag does not write here uses
    expected form from a grammar or from native usage, never from the output of
    the code under test.
 
-`ovos_number_parser/numbers_<code>.py` files speak Aragonese, Arabic, Kabyle,
-Mirandese and Dutch.
-
 ## Check the result
 
-The parity test calls each public function for each language in its `LANGS`
-list.
+The parity test calls each function that serves all languages, except
+`extract_number_spans`, for each language in its `LANGS` list.
 
 ```bash
 .venv/bin/python -m pytest tests/test_lang_parity.py tests/test_numtag_routed_languages.py

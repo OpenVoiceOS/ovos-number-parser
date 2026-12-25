@@ -77,8 +77,8 @@ and no digit, for 21, for the ordinal 21 and for the fraction 1/2.
 | `uk` | Ukrainian | yes | numtag | yes | yes | yes |
 | `zh` | Chinese | yes | unicode-rbnf | yes | yes | yes |
 
-`tests/test_lang_parity.py` calls each public function for the 40 languages of
-the parity test.
+`tests/test_lang_parity.py` calls each function that serves all languages,
+except `extract_number_spans`, for the 40 languages of the parity test.
 
 The speaking functions also serve a language that only unicode-rbnf has, such as
 `ko`. `extract_number` does not read it.
@@ -137,8 +137,8 @@ its own cardinal words. The tables are for `acw`, `aeb`, `afb`, `apc`, `arq`,
 - A cardinal from 3 to 10 takes the form opposite to the gender of the noun
   (Ryding 2005, ch. 15).
 
-The reading functions read each variety as `ar`. numtag has no lexicon for a
-single variety
+The reading functions pass `ar` to numtag for each variety. They do not use the
+numtag lexicon of a single variety, so some colloquial words read no number
 ([numtag#266](https://github.com/TigreGotico/numtag/issues/266)).
 
 ## Dutch
@@ -342,7 +342,8 @@ Each row is a value that the library reads or speaks wrong, or does not speak.
 | The Hebrew ordinal `שני` reads as the cardinal 2 | [numtag#782](https://github.com/TigreGotico/numtag/issues/782) |
 | Some Russian decimals do not read back | [numtag#848](https://github.com/TigreGotico/numtag/issues/848), [numtag#849](https://github.com/TigreGotico/numtag/issues/849) |
 | An Arabic homograph such as `ميتين` reads as a number | [#553](https://github.com/OpenVoiceOS/ovos-number-parser/issues/553) |
-| The Arabic variety readers miss some forms | [#534](https://github.com/OpenVoiceOS/ovos-number-parser/issues/534) |
+| The Arabic variety readers miss some forms | [#534](https://github.com/OpenVoiceOS/ovos-number-parser/issues/534), [numtag#266](https://github.com/TigreGotico/numtag/issues/266) |
+| Estonian: a part word of several words, such as `kahekümne kolmandikku`, reads as the wrong fraction | [numtag#815](https://github.com/TigreGotico/numtag/issues/815) |
 | `numbers_to_digits` changes the half hour to a decimal in `es`, `ca`, `it`, `ast`, `an`, `oc` and French `demi-heure` | [#739](https://github.com/OpenVoiceOS/ovos-number-parser/issues/739) |
 | `numbers_to_digits` leaves Devanagari and Bengali digits as written | [#625](https://github.com/OpenVoiceOS/ovos-number-parser/issues/625) |
 
@@ -371,7 +372,6 @@ Each row is a value that the library reads or speaks wrong, or does not speak.
 | A large Hindi cardinal reads as wrong digits | [#654](https://github.com/OpenVoiceOS/ovos-number-parser/issues/654) |
 | Some unicode-rbnf values come back as digits | [#544](https://github.com/OpenVoiceOS/ovos-number-parser/issues/544) |
 | A `Decimal` with more digits than a `float` holds reads with wrong last digits | [#409](https://github.com/OpenVoiceOS/ovos-number-parser/issues/409) |
-| The Czech writer puts a comma that the reader does not read | [#648](https://github.com/OpenVoiceOS/ovos-number-parser/issues/648) |
 | Levantine feminine 12 and 13 read in the literary form | [#600](https://github.com/OpenVoiceOS/ovos-number-parser/issues/600) |
 | Bosnian 1016 reads with the wrong word for 1000 | [#622](https://github.com/OpenVoiceOS/ovos-number-parser/issues/622) |
 | The Dutch ordinal of a negative number or a decimal is not a string | [#699](https://github.com/OpenVoiceOS/ovos-number-parser/issues/699) |
@@ -381,7 +381,7 @@ Each row is a value that the library reads or speaks wrong, or does not speak.
 | Bulgarian: ordinals of thousands and millions are two words | [numtag#758](https://github.com/TigreGotico/numtag/issues/758) |
 | Bulgarian: decimal digits take the gender of the noun | [numtag#759](https://github.com/TigreGotico/numtag/issues/759) |
 | Estonian: no word for 10**18, and no scientific form | [numtag#819](https://github.com/TigreGotico/numtag/issues/819) |
-| Estonian: some fraction part words are wrong | [numtag#815](https://github.com/TigreGotico/numtag/issues/815) |
+| Estonian: no part word of several words, so 1/21 reads as a decimal | [numtag#815](https://github.com/TigreGotico/numtag/issues/815) |
 | Finnish: no word for 10**18, and no scientific form | [numtag#825](https://github.com/TigreGotico/numtag/issues/825) |
 | Finnish: no part word for some denominators | [numtag#823](https://github.com/TigreGotico/numtag/issues/823) |
 | Persian: a very small decimal reads as a run of zero words | [numtag#829](https://github.com/TigreGotico/numtag/issues/829) |

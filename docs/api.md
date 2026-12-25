@@ -225,8 +225,12 @@ raises `OverflowError` above 9999. It raises `ValueError` for a negative number
 and for a decimal. A language that no engine speaks raises
 `NotImplementedError`.
 
-Each writer has a largest value. See the
-[known limits](languages.md#known-limits) for the result above it.
+Each writer has a largest value. Above it, a cardinal in a language other than
+Kabyle reads in scientific form or as digits, or the function raises
+`NotImplementedError`. West Frisian raises it from 10**18. Bengali and Marwari
+also raise it for a value that is too large. See the
+[known limits](languages.md#known-limits) for the open issues about large
+values.
 
 ### Arguments by language
 
@@ -266,11 +270,12 @@ NotImplementedError: 'az' has no spoken ordinal for 1000000000000000000
 
 - A large value can have no ordinal. The function then raises
   `NotImplementedError`.
-- Many languages have no ordinal for a negative number or a decimal, and raise
-  `NotImplementedError`. In a language of `NUMTAG_WRITERS`,
-  `pronounce_number(..., ordinals=True)` also tries unicode-rbnf. When that has
-  no ordinal, it reads a negative whole number as the minus word and the
-  ordinal, and a decimal as a cardinal.
+- Many languages have no ordinal for a negative number or a decimal, and
+  `pronounce_ordinal` raises `NotImplementedError`. Where no engine has such an
+  ordinal in a language of `NUMTAG_WRITERS`,
+  `pronounce_number(..., ordinals=True)` reads a negative whole number as the
+  minus word and the ordinal, and a decimal as a cardinal. In Greek,
+  `pronounce_ordinal` also reads a negative whole number in this way.
 - For `bg`, `id` and `ms`, `pronounce_number(..., ordinals=True)` can return a
   form where `pronounce_ordinal` raises `NotImplementedError`.
 - The Dutch writer returns a negative number or a decimal unchanged, not as a
@@ -300,10 +305,14 @@ The function tries these engines in order.
 
 The generic reading depends on the language:
 
-- English and Bulgarian halves have their own words.
-- A language in `NUMTAG_WRITERS` reads the value as a decimal with up to three
-  decimals. An odd half keeps its whole part. A value from 10**18, or a value
-  too small for three decimals, raises `NotImplementedError`.
+- English reads a cardinal numerator and an ordinal denominator, with its own
+  words for halves and quarters.
+- Bulgarian reads an odd half as the whole part and `и половина`.
+- Persian reads a cardinal numerator and an ordinal denominator from a
+  denominator of 11.
+- In all other cases, a language in `NUMTAG_WRITERS` reads the whole part and up
+  to three decimals. A value from 10**18, or a value too small for three
+  decimals, raises `NotImplementedError`.
 - Arabic and Dutch use the fraction words of `nice_number` for denominators
   from 2 to 20.
 - Each other language reads a cardinal numerator and an ordinal denominator.
