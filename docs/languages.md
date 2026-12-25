@@ -335,7 +335,7 @@ Each row is a value that the library reads or speaks wrong, or does not speak.
 | :--- | :--- |
 | A comma between two number words ends the number (English, Czech) | [numtag#157](https://github.com/TigreGotico/numtag/issues/157) |
 | Kabyle `mraw u yiwen` reads as 10 | [numtag#168](https://github.com/TigreGotico/numtag/issues/168) |
-| A denominator word without a count is no fraction | [numtag#262](https://github.com/TigreGotico/numtag/issues/262) |
+| In many languages, a denominator word without a count, such as English "quarter", is no fraction | [numtag#262](https://github.com/TigreGotico/numtag/issues/262) |
 | Danish `fire og tyve` reads as 4 | [numtag#253](https://github.com/TigreGotico/numtag/issues/253) |
 | Basque `bi hamahiruren` (2/13) reads as 2 | [numtag#864](https://github.com/TigreGotico/numtag/issues/864) |
 | The Hebrew ordinal `שני` reads as the cardinal 2 | [numtag#782](https://github.com/TigreGotico/numtag/issues/782) |

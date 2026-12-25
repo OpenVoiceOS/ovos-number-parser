@@ -1,13 +1,13 @@
 # Use the library
 <!-- agent-hint
-covers: four tasks of ovos-number-parser (speech recognition output, speech synthesis input, number extraction, skills) with examples
+covers: five tasks of ovos-number-parser (speech recognition output, speech synthesis input, number extraction, many languages, skills) with examples
 source: ovos_number_parser/__init__.py, ovos_number_parser/numtag_readers.py, examples/
 generated: no
 verify: python3 docs/check_examples.py
 see: api.md, languages.md, ../README.md
 -->
 
-This page shows four tasks, each with an example. The scripts in
+This page shows five tasks, each with an example. The scripts in
 [`examples/`](../examples/) show more calls.
 
 ## Rewrite speech recognition output

@@ -111,8 +111,10 @@ no number.
 ## `is_fractional(input_str, lang, short_scale=None, scale=None)`
 
 Return the value of the text when the whole text is one fraction, or `False`.
-A denominator word without a count, such as `"quarter"`, is not a fraction. Use
-`extract_number_spans` to find a fraction inside a sentence.
+In many languages, a denominator word without a count, such as English
+`"quarter"`, is not a fraction. English `"half"` is one, and so is Croatian
+`"trećina"` (1/3). Use `extract_number_spans` to find a fraction inside a
+sentence.
 
 ```python
 >>> from ovos_number_parser import is_fractional
@@ -154,7 +156,8 @@ Return the text with each number that is written in words put in digits.
 - A long decimal keeps each digit that numtag gives.
 - French `demie` and `demi`, Galician `media` and Mirandese `meia` stay as
   words in a half hour.
-- Portuguese keeps the words of each fraction.
+- Portuguese keeps the fraction word and writes its count in digits:
+  `"dois e meio"` becomes `"2 e meio"`.
 - A one-letter Hebrew prefix stays in the text, with a hyphen before the digits.
 - A German clock time with a point gets a colon: `"um 13.30 Uhr"` becomes
   `"um 13:30 Uhr"`.

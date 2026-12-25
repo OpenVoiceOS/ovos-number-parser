@@ -30,7 +30,7 @@ a reader and a writer.
 
 | Page | What you get there |
 | :--- | :--- |
-| [Use the library](uses.md) | Four tasks with examples: speech recognition output, speech synthesis input, number extraction and skills |
+| [Use the library](uses.md) | Five tasks with examples: speech recognition output, speech synthesis input, number extraction, many languages and skills |
 | [API reference](api.md) | Each public function with its arguments, defaults and errors |
 | [Language notes](languages.md) | The support table, the rules of single languages and the known limits |
 | [Adding a language](adding-a-language.md) | The steps to add reading and speaking for another language |
