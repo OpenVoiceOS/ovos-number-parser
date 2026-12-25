@@ -1,21 +1,20 @@
 # Use the library
-
 <!-- agent-hint
-covers: four common uses of ovos-number-parser (speech recognition output, speech synthesis input, number extraction, skills) with runnable examples
-source: ovos_number_parser/__init__.py, examples/asr_itn.py, examples/tts_normalization.py, examples/ner.py, examples/multilingual.py
+covers: five tasks of ovos-number-parser (speech recognition output, speech synthesis input, number extraction, many languages, skills) with examples
+source: ovos_number_parser/__init__.py, ovos_number_parser/numtag_readers.py, examples/
 generated: no
-verify: sed '/^\x60\x60\x60/d' docs/uses.md | .venv/bin/python -I -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE /dev/stdin
+verify: python3 docs/check_examples.py
 see: api.md, languages.md, ../README.md
 -->
 
-This page shows four uses of the library, each with real output. Each use has a
-runnable script in [`examples/`](../examples/).
+This page shows five tasks, each with an example. The scripts in
+[`examples/`](../examples/) show more calls.
 
 ## Rewrite speech recognition output
 
-Speech to text writes numbers as words, and most downstream systems want
-digits ([`examples/asr_itn.py`](../examples/asr_itn.py)). `numbers_to_digits`
-rewrites each number in a sentence. `extract_number` returns the value alone.
+Speech to text writes numbers as words, and most programs want digits
+([`examples/asr_itn.py`](../examples/asr_itn.py)). `numbers_to_digits` rewrites
+each number in a sentence. `extract_number` returns one value.
 
 ```python
 >>> from ovos_number_parser import numbers_to_digits, extract_number
@@ -26,11 +25,14 @@ rewrites each number in a sentence. `extract_number` returns the value alone.
 
 ```
 
+In some languages `numbers_to_digits` changes the half hour of a clock time to
+a decimal, or leaves native digits as written. See the
+[known limits](languages.md#known-limits).
+
 ## Prepare text for speech synthesis
 
-Write numbers as words before synthesis, so the voice says "one thousand" and
-not "one two three four dot five six"
-([`examples/tts_normalization.py`](../examples/tts_normalization.py)).
+Write numbers as words before synthesis, so that the voice reads a number as
+one value ([`examples/tts_normalization.py`](../examples/tts_normalization.py)).
 
 ```python
 >>> from ovos_number_parser import pronounce_number, pronounce_ordinal
@@ -44,7 +46,7 @@ not "one two three four dot five six"
 ```
 
 Pass `gender` for a numeral whose form changes with grammatical gender. The
-[API reference](api.md) lists the languages that use it and their default.
+[API reference](api.md#arguments-by-language) gives the default.
 
 ```python
 >>> from ovos_number_parser import pronounce_number
@@ -56,8 +58,8 @@ Pass `gender` for a numeral whose form changes with grammatical gender. The
 
 ## Find numbers in text
 
-Pull cardinal, ordinal and fractional mentions out of free text without a
-trained model ([`examples/ner.py`](../examples/ner.py)).
+Find cardinal, ordinal and fractional numbers in free text without a trained
+model ([`examples/ner.py`](../examples/ner.py)).
 
 ```python
 >>> from ovos_number_parser import extract_number, is_fractional, is_ordinal
@@ -68,8 +70,10 @@ trained model ([`examples/ner.py`](../examples/ner.py)).
 
 ```
 
-With `ordinals=True`, a line that holds several numbers answers with the number
-written first. That number can be an ordinal or a cardinal.
+`extract_number_spans` returns each number with its position in the text.
+
+With `ordinals=True`, `extract_number` returns the number that the text writes
+first. That number can be an ordinal or a cardinal.
 
 ```python
 >>> from ovos_number_parser import extract_number
@@ -80,8 +84,9 @@ written first. That number can be an ordinal or a cardinal.
 
 ## Read and speak many languages
 
-The same calls serve every language. Pass the language code, or a tag with a
-region such as `pt-BR`.
+The same calls serve each language. Pass the language code, or a tag with a
+region such as `pt-BR`
+([`examples/multilingual.py`](../examples/multilingual.py)).
 
 ```python
 >>> from ovos_number_parser import extract_number, pronounce_number
@@ -96,17 +101,14 @@ ru две тысячи двадцать три 2023
 
 ```
 
-[`examples/multilingual.py`](../examples/multilingual.py) runs a longer tour.
-[Language notes](languages.md) lists the languages and their rules.
-
 ## Use it in an OVOS skill
 
-The API is the same in a skill and in a standalone program. Only the source of
-the language code differs. A standalone program passes the code itself. A skill
-passes the session language.
+A skill calls the same functions and passes the session language, `self.lang`.
 
 ```python
 from ovos_number_parser import extract_number
+from ovos_workshop.skills import OVOSSkill
+
 
 class MySkill(OVOSSkill):
     def handle_intent(self, message):
