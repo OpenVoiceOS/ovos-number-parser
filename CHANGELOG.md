@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.7.1a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.1a3) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.1a2...24.7.1a3)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#741](https://github.com/OpenVoiceOS/ovos-number-parser/pull/741) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.7.1a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.1a2) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.1a1...24.7.1a2)
