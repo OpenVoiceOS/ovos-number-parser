@@ -23,7 +23,7 @@ from ovos_number_parser import pronounce_number
 FALLBACK_LANGS = (
     "af", "ak", "am", "be", "bs", "ccp", "chr", "cy", "ee", "eo", "ff", "fo",
     "ga", "hi", "hy", "is", "ja", "ka", "kk", "kl", "km", "ko", "ky", "lb",
-    "lo", "lrc", "lt", "lv", "mk", "mt", "my", "ne", "qu", "se", "sq", "sr",
+    "lo", "lrc", "lv", "mk", "mt", "my", "ne", "qu", "se", "sq", "sr",
     "sr_Latn", "su", "sw", "ta", "th", "vec", "vi", "yue", "yue_Hans", "zh",
     "zh_Hant",
 )
@@ -80,7 +80,7 @@ def test_hu_two_before_a_denominator_is_két():
 ALL_LANGS = (
     "an", "ar", "ast", "az", "bg", "ca", "cs", "da", "de", "el", "en", "es",
     "et", "eu", "fa", "fi", "fr", "fy", "gl", "he", "hr", "hu", "id", "it",
-    "kab", "ms", "mwl", "nb", "nl", "nn", "oc", "pl", "pt-PT", "pt-BR", "ro",
+    "kab", "lt", "ms", "mwl", "nb", "nl", "nn", "oc", "pl", "pt-PT", "pt-BR", "ro",
     "ru", "sk", "sl", "sv", "tr", "uk") + FALLBACK_LANGS
 
 
