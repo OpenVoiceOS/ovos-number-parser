@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.7.2a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.2a1) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.1a4...24.7.2a1)
+
+**Merged pull requests:**
+
+- fix\(lb\): read and speak Luxembourgish with its own numtag lexicon [\#747](https://github.com/OpenVoiceOS/ovos-number-parser/pull/747) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.7.1a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.1a4) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.1a3...24.7.1a4)
@@ -380,10 +388,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a2...0.32.1a3)
 
-**Merged pull requests:**
-
-- refactor\(id\): the writer calls numtag.spell through one adapter [\#635](https://github.com/OpenVoiceOS/ovos-number-parser/pull/635) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.32.1a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a2) (2026-12-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a1...0.32.1a2)
@@ -395,10 +399,6 @@
 ## [0.32.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a1) (2026-12-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.0a4...0.32.1a1)
-
-**Merged pull requests:**
-
-- fix\(he\): the large-number fallback keeps the gender [\#636](https://github.com/OpenVoiceOS/ovos-number-parser/pull/636) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.0a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.0a4) (2026-12-02)
 
@@ -1174,23 +1174,23 @@
 
 ## [0.18.9a27](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a27) (2026-07-18)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a23...0.18.9a27)
-
-## [0.18.9a23](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a23) (2026-07-18)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a25...0.18.9a23)
-
-## [0.18.9a25](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a25) (2026-07-18)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a24...0.18.9a25)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a24...0.18.9a27)
 
 ## [0.18.9a24](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a24) (2026-07-18)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a28...0.18.9a24)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a25...0.18.9a24)
+
+## [0.18.9a25](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a25) (2026-07-18)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a28...0.18.9a25)
 
 ## [0.18.9a28](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a28) (2026-07-18)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a22...0.18.9a28)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a23...0.18.9a28)
+
+## [0.18.9a23](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a23) (2026-07-18)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.18.9a22...0.18.9a23)
 
 ## [0.18.9a22](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.18.9a22) (2026-07-18)
 
