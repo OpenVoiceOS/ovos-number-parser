@@ -58,7 +58,7 @@ and no digit, for 21, for the ordinal 21 and for the fraction 1/2.
 | `id` | Indonesian | yes | numtag | yes | yes | yes |
 | `ja` | Japanese | yes | unicode-rbnf | yes | yes | yes |
 | `lb` | Luxembourgish | yes | numtag | yes | yes | yes |
-| `lt` | Lithuanian | yes | unicode-rbnf | yes | no | no |
+| `lt` | Lithuanian | yes | numtag | yes | no | yes |
 | `ms` | Malay | yes | numtag | yes | yes | yes |
 | `mt` | Maltese | yes | unicode-rbnf | yes | no | no |
 | `mwl` | Mirandese | yes | module | yes | yes | yes |

@@ -22,13 +22,13 @@ F = GrammaticalGender.FEMININE
 FALLBACK_LANGS = (
     "af", "ak", "am", "be", "bs", "ccp", "chr", "cy", "ee", "eo", "ff", "fo",
     "ga", "hi", "hy", "is", "ja", "ka", "kk", "kl", "km", "ko", "ky", "lb",
-    "lrc", "lt", "lv", "mk", "mt", "my", "ne", "qu", "se", "sq", "sr",
+    "lrc", "lv", "mk", "mt", "my", "ne", "qu", "se", "sq", "sr",
     "sr_Latn", "su", "sw", "ta", "th", "vec", "vi", "yue", "yue_Hans", "zh",
     "zh_Hant",
 )
 
 #: languages whose RBNF data has a feminine cardinal rule set
-FEMININE_LANGS = ("be", "is", "lt", "lv", "mk", "sr", "vec")
+FEMININE_LANGS = ("be", "is", "lv", "mk", "sr", "vec")
 
 
 def _rbnf(lang, number, ruleset=None):
