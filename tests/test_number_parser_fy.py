@@ -15,22 +15,22 @@ class TestWestFrisianPronounce(unittest.TestCase):
                     20: 'tweintich', 21: 'ienentweintich', 30: 'tritich',
                     42: 'twaenfjirtich', 50: 'fyftich', 66: 'seisensechstich',
                     70: 'santich', 80: 'tachtich', 90: 'njoggentich',
-                    99: 'njoggenennjoggentich', 100: 'ienhûndert',
+                    99: 'njoggenennjoggentich', 100: 'hûndert',
                     200: 'twahûndert', 500: 'fiifhûndert',
                     999: 'njoggenhûndertnjoggenennjoggentich',
-                    1000: 'ientûzen', 2000: 'twatûzen',
-                    2023: 'twatûzentrijeentweintich',
-                    1000000: 'ien miljoen ', 2000000: 'twa miljoen '}
+                    1000: 'tûzen', 2000: 'twatûzen',
+                    2023: 'twatûzen trijeentweintich',
+                    1000000: 'ien miljoen', 2000000: 'twa miljoen'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="fy"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
         expected = {-7: 'min sân', -42: 'min twaenfjirtich',
-                    2.5: 'twa komma fiif nul nul',
-                    3.14: 'trije komma ien fjouwer nul',
-                    -3.5: 'min trije komma fiif nul nul',
-                    0.5: 'nul komma fiif nul nul'}
+                    2.5: 'twa komma fiif',
+                    3.14: 'trije komma ien fjouwer',
+                    -3.5: 'min trije komma fiif',
+                    0.5: 'nul komma fiif'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="fy"), spoken)
@@ -46,9 +46,7 @@ class TestWestFrisianPronounce(unittest.TestCase):
                 self.assertEqual(pronounce_ordinal(number, lang="fy"), spoken)
 
     def test_pronounce_ordinal_zero(self):
-        # zeroth previously raised KeyError in the compound branch; it now
-        # takes the regular suffix like the sibling Dutch "nulste"
-        self.assertEqual(pronounce_ordinal(0, lang="fy"), "nulste")
+        self.assertEqual(pronounce_ordinal(0, lang="fy"), "nulde")
 
 
 class TestWestFrisianExtract(unittest.TestCase):
@@ -80,10 +78,14 @@ class TestWestFrisianExtract(unittest.TestCase):
             extract_number('ik haw ienentweintich katten', lang="fy"), 21)
 
     def test_is_fractional(self):
-        self.assertEqual(is_fractional("heal", lang="fy"), 0.5)
-        self.assertEqual(is_fractional("kwart", lang="fy"), 0.25)
-        self.assertEqual(is_fractional("tredde", lang="fy"), 1.0 / 3)
-        self.assertFalse(is_fractional("hynder", lang="fy"))
+        with self.subTest(case='is_fractional("heal", lang="fy")'):
+            self.assertEqual(is_fractional("heal", lang="fy"), 0.5)
+        with self.subTest(case='is_fractional("kwart", lang="fy")'):
+            self.assertEqual(is_fractional("kwart", lang="fy"), 0.25)
+        with self.subTest(case='is_fractional("tredde", lang="fy")'):
+            self.assertEqual(is_fractional("tredde", lang="fy"), 1.0 / 3)
+        with self.subTest(case='is_fractional("hynder", lang="fy")'):
+            self.assertFalse(is_fractional("hynder", lang="fy"))
 
     def test_no_number(self):
         self.assertIn(extract_number("hoi hoe giet it", lang="fy"),

@@ -29,7 +29,8 @@ class TestTurkishPronounce(unittest.TestCase):
     def test_fractions(self):
         # Turkish builds fractions with the locative: "üçte iki" = 2/3
         self.assertEqual(pronounce_fraction("1/2", lang="tr"), 'yarım')
-        self.assertEqual(pronounce_fraction("1/4", lang="tr"), 'çeyrek')
+        # TDK, çeyrek: "Dörtte bir"
+        self.assertEqual(pronounce_fraction("1/4", lang="tr"), 'dörtte bir')
         self.assertEqual(pronounce_fraction("2/3", lang="tr"), 'üçte iki')
         self.assertEqual(pronounce_fraction("3/4", lang="tr"), 'dörtte üç')
 

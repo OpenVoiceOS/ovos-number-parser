@@ -1,92 +1,79 @@
 # Adding a language
+<!-- agent-hint
+covers: the steps to add reading (words to digits) and speaking (digits to words) for a language
+source: ovos_number_parser/numtag_readers.py, ovos_number_parser/numtag_writers.py, ovos_number_parser/__init__.py, tests/test_numtag_routed_languages.py, tests/test_lang_parity.py, tests/conftest.py
+generated: no
+verify: python3 docs/check_examples.py
+see: languages.md, api.md, https://github.com/TigreGotico/numtag/blob/dev/docs/adding-a-language.md
+-->
 
-Every language lives in its own module, `ovos_number_parser/numbers_<code>.py`,
-and is wired into the dispatcher functions in `ovos_number_parser/__init__.py`.
+This page gives the steps to add a language. Reading and speaking are two
+separate jobs. In both jobs, the language data goes into
+[numtag](https://github.com/TigreGotico/numtag).
 
-## 1. Pick the implementation style
+## Add reading
 
-**Romance languages** (or any language with unit/ten/hundred/scale structure
-and joiner words) should use the declarative vocabulary engine: describe the
-language, don't reimplement the algorithm:
+Reading is `extract_number`, `extract_number_spans`, `numbers_to_digits`,
+`is_fractional` and `is_ordinal`.
+
+1. Add a numtag lexicon for the language, as
+   [numtag's guide](https://github.com/TigreGotico/numtag/blob/dev/docs/adding-a-language.md)
+   tells you.
+2. When numtag has a release with the lexicon, raise the floor of `numtag` in
+   `pyproject.toml` to that release.
+3. Add the language code to `NUMTAG_LANGS` in
+   `ovos_number_parser/numtag_readers.py`.
+4. Add the code to the set in `test_the_routed_languages` in
+   `tests/test_numtag_routed_languages.py`. Add a case to `CASES` in that file.
+   Take its value from hand arithmetic on the words.
+5. Add the name of the language to `NAMES` in `docs/support_table.py`.
+
+The call below shows the check for a case.
 
 ```python
-from ovos_number_parser.util import NumberVocabulary, RomanceNumberExtractor, Scale
+>>> from ovos_number_parser import extract_number
+>>> extract_number("hogeita bat", "eu")
+21
 
-_XX = NumberVocabulary(
-    LANG="xx-XX",
-    JOIN_WORD=["e"],
-    JOINER_ON_TWENTYS=True,
-    JOINER_ON_HUNDREDS=False,
-    JOINER_ON_THOUSANDS=False,
-    DECIMAL_MARKER=["coma", ".", ","],
-    NEGATIVE_SIGN=["menos"],
-    HUNDRED_PARTICLE="cento",
-    UNITS={0: "...", 1: "...", ...},
-    TENS={...},
-    HUNDREDS={...},
-    SHORT_SCALE={...},
-    LONG_SCALE={...},
-    ORDINAL_UNITS={...},
-    FRACTION={...},
-    ...
-)
-XX = RomanceNumberExtractor(_XX)
 ```
 
-See `numbers_gl.py` or `numbers_ast.py` for complete worked examples, and the
-`NumberVocabulary` docstrings in `util.py` for every knob. Languages with
-articled scale groups ("o mie"), a count-to-scale linker word
-("douăzeci **de** mii"), multiplicative hundreds words ("două sute" = 200)
-or particle-based ordinals ("al doilea"/"a doua") can describe those with
-`SCALE_ONE`, `SCALE_LINKER`, `SCALE_GENDERS`, `MULTIPLY_HUNDREDS`,
-`FRACTION_ONE`, `JOINER_ON_SCALE_REMAINDER` and the `ORDINAL_PREFIX` family.
-See `numbers_ro.py` for a worked example.
+A test row that numtag reads wrong is a strict xfail. Add the row to
+`tests/numtag_xfail.json` with the URL of the issue that tracks it.
 
-**Other language families** implement the functions directly. Use an existing
-module of the same family as a template:
+## Add speaking
 
-- Germanic compound-word languages: `numbers_de.py` (includes the
-  compound-splitting helpers).
-- Slavic languages with declension: `numbers_cs.py` or `numbers_ru.py`.
-- Token-based summing parsers: `numbers_en.py`.
+Speaking is `pronounce_number`, `pronounce_ordinal` and `pronounce_fraction`.
+Aragonese, Arabic, Kabyle, Mirandese and Dutch have a writer in this package.
+Each other language that is not in `NUMTAG_WRITERS` speaks numbers and ordinals
+with [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf).
 
-## 2. Functions to provide
+1. Add the writer data to the numtag lexicon.
+2. Add the code to `NUMTAG_WRITERS` in `ovos_number_parser/numtag_writers.py`.
+3. In the same file, check the gender maps. A bare number must take the counting
+   form.
+4. In `ovos_number_parser/__init__.py`, set the facts of the language: the long
+   scale (`_LONG_SCALE_LANGS`), the decimal reading
+   (`_DEFAULT_DIGIT_PRONUNCIATION`), the scientific form (`_SCIENTIFIC_MODE`
+   and `_SCIENTIFIC_WORDS`) and the default gender (`_DEFAULT_GENDERS`). The
+   decimal reading has an effect only when the code is also in the tuple of the
+   `digits` argument in `_pronounce_number_dispatch`.
+5. Add the code to `LANGS` in `tests/test_lang_parity.py`.
+6. Add a test file with spoken forms for a fixed set of values. Take each
+   expected form from a grammar or from native usage, never from the output of
+   the code under test.
 
-At minimum:
+## Check the result
 
-- `pronounce_number_<code>(number, places=2, ...)`
-- `extract_number_<code>(text, short_scale=True, ordinals=False)`
+The parity test calls each function that serves all languages, except
+`extract_number_spans`, for each language in its `LANGS` list.
 
-Nice to have:
+```bash
+.venv/bin/python -m pytest tests/test_lang_parity.py tests/test_numtag_routed_languages.py
+```
 
-- `is_fractional_<code>`, `is_ordinal_<code>`
-- `pronounce_ordinal_<code>`
-- `numbers_to_digits_<code>`
-
-## 3. Wire the dispatcher
-
-Add the language-prefix branch to each matching top-level function in
-`__init__.py` (`pronounce_number`, `extract_number`, `is_fractional`, ...).
-
-## 4. Tests
-
-Add `tests/test_number_parser_<code>.py` with three parts (see any existing
-language test for the pattern):
-
-1. **Pronounce anchors**: hand-verified spoken forms for a fixed set of
-   values (0-20, tens, 100, 101, 123, 999, 1000, 2023, 1e6, ...).
-2. **Extract anchors**: the same table driven in reverse.
-3. **Round-trip sweep**: `extract_number(pronounce_number(n))` must return
-   `n` over a wide range. This catches vocabulary typos and asymmetries
-   cheaply.
-
-Anchor expectations must come from reference material or native usage.
-Never trust engine output you have not verified. A wrong anchor locks the
-bug in.
-
-## 5. README
-
-Add the language row to the support matrix in `README.md`.
+Run `python docs/support_table.py`. Replace the table in
+[Language notes](languages.md#support-table) with its output. Then run
+`python3 docs/check_examples.py`.
 
 ---
-[← Language notes](languages.md) · [Home](../README.md)
+[← Language notes](languages.md) · [Home](index.md)

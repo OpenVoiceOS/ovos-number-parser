@@ -10,8 +10,16 @@ and ordinals take the particles "al"/"a" ("al doilea"/"a doua").
 """
 import unittest
 
-from ovos_number_parser.numbers_ro import RO
+from functools import partial
+
+from ovos_number_parser import (extract_number, numbers_to_digits, is_fractional, is_ordinal,
+                                pronounce_fraction, pronounce_number, pronounce_ordinal)
 from ovos_number_parser.util import GrammaticalGender
+
+
+ro_number = partial(pronounce_number, lang="ro")
+ro_ordinal = partial(pronounce_ordinal, lang="ro")
+ro_fraction = partial(pronounce_fraction, lang="ro")
 
 
 class TestPronunciationRO(unittest.TestCase):
@@ -21,12 +29,12 @@ class TestPronunciationRO(unittest.TestCase):
                    5: "cinci", 6: "șase", 7: "șapte", 8: "opt", 9: "nouă",
                    10: "zece"}
         for n, expected in anchors.items():
-            self.assertEqual(RO.pronounce_number(n), expected)
+            self.assertEqual(ro_number(n), expected)
 
     def test_gendered_units(self):
-        self.assertEqual(RO.pronounce_number(1, gender=GrammaticalGender.FEMININE), "una")
-        self.assertEqual(RO.pronounce_number(2, gender=GrammaticalGender.FEMININE), "două")
-        self.assertEqual(RO.pronounce_number(12, gender=GrammaticalGender.FEMININE),
+        self.assertEqual(ro_number(1, gender=GrammaticalGender.FEMININE), "una")
+        self.assertEqual(ro_number(2, gender=GrammaticalGender.FEMININE), "două")
+        self.assertEqual(ro_number(12, gender=GrammaticalGender.FEMININE),
                          "douăsprezece")
 
     def test_teens(self):
@@ -34,74 +42,74 @@ class TestPronunciationRO(unittest.TestCase):
                    14: "paisprezece", 15: "cincisprezece", 16: "șaisprezece",
                    17: "șaptesprezece", 18: "optsprezece", 19: "nouăsprezece"}
         for n, expected in anchors.items():
-            self.assertEqual(RO.pronounce_number(n), expected)
+            self.assertEqual(ro_number(n), expected)
 
     def test_tens(self):
         anchors = {20: "douăzeci", 30: "treizeci", 40: "patruzeci",
                    50: "cincizeci", 60: "șaizeci", 70: "șaptezeci",
                    80: "optzeci", 90: "nouăzeci"}
         for n, expected in anchors.items():
-            self.assertEqual(RO.pronounce_number(n), expected)
+            self.assertEqual(ro_number(n), expected)
 
     def test_si_joins(self):
-        self.assertEqual(RO.pronounce_number(21), "douăzeci și unu")
-        self.assertEqual(RO.pronounce_number(22), "douăzeci și doi")
-        self.assertEqual(RO.pronounce_number(22, gender=GrammaticalGender.FEMININE),
+        self.assertEqual(ro_number(21), "douăzeci și unu")
+        self.assertEqual(ro_number(22), "douăzeci și doi")
+        self.assertEqual(ro_number(22, gender=GrammaticalGender.FEMININE),
                          "douăzeci și două")
-        self.assertEqual(RO.pronounce_number(35), "treizeci și cinci")
-        self.assertEqual(RO.pronounce_number(68), "șaizeci și opt")
-        self.assertEqual(RO.pronounce_number(99), "nouăzeci și nouă")
+        self.assertEqual(ro_number(35), "treizeci și cinci")
+        self.assertEqual(ro_number(68), "șaizeci și opt")
+        self.assertEqual(ro_number(99), "nouăzeci și nouă")
 
     def test_hundreds(self):
-        self.assertEqual(RO.pronounce_number(100), "o sută")
-        self.assertEqual(RO.pronounce_number(101), "o sută unu")
-        self.assertEqual(RO.pronounce_number(120), "o sută douăzeci")
-        self.assertEqual(RO.pronounce_number(123), "o sută douăzeci și trei")
-        self.assertEqual(RO.pronounce_number(200), "două sute")
-        self.assertEqual(RO.pronounce_number(245), "două sute patruzeci și cinci")
-        self.assertEqual(RO.pronounce_number(999), "nouă sute nouăzeci și nouă")
+        self.assertEqual(ro_number(100), "o sută")
+        self.assertEqual(ro_number(101), "o sută unu")
+        self.assertEqual(ro_number(120), "o sută douăzeci")
+        self.assertEqual(ro_number(123), "o sută douăzeci și trei")
+        self.assertEqual(ro_number(200), "două sute")
+        self.assertEqual(ro_number(245), "două sute patruzeci și cinci")
+        self.assertEqual(ro_number(999), "nouă sute nouăzeci și nouă")
 
     def test_thousands(self):
-        self.assertEqual(RO.pronounce_number(1000), "o mie")
-        self.assertEqual(RO.pronounce_number(1001), "o mie unu")
-        self.assertEqual(RO.pronounce_number(2000), "două mii")
-        self.assertEqual(RO.pronounce_number(2001), "două mii unu")
-        self.assertEqual(RO.pronounce_number(1234),
+        self.assertEqual(ro_number(1000), "o mie")
+        self.assertEqual(ro_number(1001), "o mie unu")
+        self.assertEqual(ro_number(2000), "două mii")
+        self.assertEqual(ro_number(2001), "două mii unu")
+        self.assertEqual(ro_number(1234),
                          "o mie două sute treizeci și patru")
-        self.assertEqual(RO.pronounce_number(2023), "două mii douăzeci și trei")
+        self.assertEqual(ro_number(2023), "două mii douăzeci și trei")
 
     def test_de_insertion(self):
         # counts of twenty and above link to the scale word with "de"
-        self.assertEqual(RO.pronounce_number(20_000), "douăzeci de mii")
-        self.assertEqual(RO.pronounce_number(21_000), "douăzeci și una de mii")
-        self.assertEqual(RO.pronounce_number(100_000), "o sută de mii")
-        self.assertEqual(RO.pronounce_number(100_000_000), "o sută de milioane")
-        self.assertEqual(RO.pronounce_number(45_000),
+        self.assertEqual(ro_number(20_000), "douăzeci de mii")
+        self.assertEqual(ro_number(21_000), "douăzeci și una de mii")
+        self.assertEqual(ro_number(100_000), "o sută de mii")
+        self.assertEqual(ro_number(100_000_000), "o sută de milioane")
+        self.assertEqual(ro_number(45_000),
                          "patruzeci și cinci de mii")
         # counts below twenty take no "de"
-        self.assertEqual(RO.pronounce_number(15_000), "cincisprezece mii")
+        self.assertEqual(ro_number(15_000), "cincisprezece mii")
 
     def test_millions(self):
-        self.assertEqual(RO.pronounce_number(1_000_000), "un milion")
-        self.assertEqual(RO.pronounce_number(2_000_000), "două milioane")
-        self.assertEqual(RO.pronounce_number(21_000_000),
+        self.assertEqual(ro_number(1_000_000), "un milion")
+        self.assertEqual(ro_number(2_000_000), "două milioane")
+        self.assertEqual(ro_number(21_000_000),
                          "douăzeci și unu de milioane")
-        self.assertEqual(RO.pronounce_number(22_000_000),
+        self.assertEqual(ro_number(22_000_000),
                          "douăzeci și două de milioane")
-        self.assertEqual(RO.pronounce_number(1_000_000_000), "un miliard")
-        self.assertEqual(RO.pronounce_number(2_000_000_000), "două miliarde")
+        self.assertEqual(ro_number(1_000_000_000), "un miliard")
+        self.assertEqual(ro_number(2_000_000_000), "două miliarde")
         self.assertEqual(
-            RO.pronounce_number(1_234_567),
+            ro_number(1_234_567),
             "un milion două sute treizeci și patru de mii cinci sute șaizeci și șapte")
 
     def test_decimals(self):
-        self.assertEqual(RO.pronounce_number(5.2), "cinci virgulă doi")
-        self.assertEqual(RO.pronounce_number(3.14), "trei virgulă paisprezece")
-        self.assertEqual(RO.pronounce_number(10.05), "zece virgulă zero cinci")
+        self.assertEqual(ro_number(5.2), "cinci virgulă doi")
+        self.assertEqual(ro_number(3.14), "trei virgulă paisprezece")
+        self.assertEqual(ro_number(10.05), "zece virgulă zero cinci")
 
     def test_negative(self):
-        self.assertEqual(RO.pronounce_number(-3), "minus trei")
-        self.assertEqual(RO.pronounce_number(-5.2), "minus cinci virgulă doi")
+        self.assertEqual(ro_number(-3), "minus trei")
+        self.assertEqual(ro_number(-5.2), "minus cinci virgulă doi")
 
     def test_ordinals_masculine(self):
         anchors = {1: "primul", 2: "al doilea", 3: "al treilea",
@@ -109,11 +117,12 @@ class TestPronunciationRO(unittest.TestCase):
                    7: "al șaptelea", 8: "al optulea", 9: "al nouălea",
                    10: "al zecelea", 12: "al doisprezecelea",
                    20: "al douăzecilea", 21: "al douăzeci și unulea",
-                   45: "al patruzeci și cincilea", 100: "al sutălea",
-                   1000: "al miilea"}
+                   45: "al patruzeci și cincilea", 100: "al o sutălea", 101: "al o sută unulea",
+                   1000: "al mielea"}
         for n, expected in anchors.items():
-            self.assertEqual(RO.pronounce_ordinal(n), expected)
-            self.assertEqual(RO.pronounce_number(n, ordinals=True), expected)
+            with self.subTest(n=n):
+                self.assertEqual(ro_ordinal(n), expected)
+                self.assertEqual(ro_number(n, ordinals=True), expected)
 
     def test_ordinals_feminine(self):
         anchors = {1: "prima", 2: "a doua", 3: "a treia", 4: "a patra",
@@ -122,126 +131,146 @@ class TestPronunciationRO(unittest.TestCase):
                    1000: "a mia"}
         for n, expected in anchors.items():
             self.assertEqual(
-                RO.pronounce_ordinal(n, gender=GrammaticalGender.FEMININE),
+                ro_ordinal(n, gender=GrammaticalGender.FEMININE),
                 expected)
 
     def test_fractions(self):
-        self.assertEqual(RO.pronounce_fraction("1/2"), "o jumătate")
-        self.assertEqual(RO.pronounce_fraction("1/3"), "o treime")
-        self.assertEqual(RO.pronounce_fraction("1/4"), "un sfert")
-        self.assertEqual(RO.pronounce_fraction("1/5"), "o cincime")
-        self.assertEqual(RO.pronounce_fraction("2/3"), "două treimi")
-        self.assertEqual(RO.pronounce_fraction("3/4"), "trei sferturi")
-        self.assertEqual(RO.pronounce_fraction("3/2"), "trei jumătăți")
-        self.assertEqual(RO.pronounce_fraction("5/8"), "cinci optimi")
-        self.assertEqual(RO.pronounce_fraction("7/10"), "șapte zecimi")
+        self.assertEqual(ro_fraction("1/2"), "o jumătate")
+        self.assertEqual(ro_fraction("1/3"), "o treime")
+        self.assertEqual(ro_fraction("1/4"), "un sfert")
+        self.assertEqual(ro_fraction("1/5"), "o cincime")
+        self.assertEqual(ro_fraction("2/3"), "două treimi")
+        self.assertEqual(ro_fraction("3/4"), "trei sferturi")
+        self.assertEqual(ro_fraction("3/2"), "trei jumătăți")
+        self.assertEqual(ro_fraction("5/8"), "cinci optimi")
+        self.assertEqual(ro_fraction("7/10"), "șapte zecimi")
 
 
 class TestExtractionRO(unittest.TestCase):
 
     def test_units_and_gender_variants(self):
-        self.assertEqual(RO.extract_number("unu"), 1)
-        self.assertEqual(RO.extract_number("una"), 1)
-        self.assertEqual(RO.extract_number("un milion"), 1_000_000)
-        self.assertEqual(RO.extract_number("doi"), 2)
-        self.assertEqual(RO.extract_number("două"), 2)
-        self.assertEqual(RO.extract_number("doisprezece"), 12)
-        self.assertEqual(RO.extract_number("douăsprezece"), 12)
+        self.assertEqual(extract_number("unu", lang="ro"), 1)
+        self.assertEqual(extract_number("una", lang="ro"), 1)
+        self.assertEqual(extract_number("un milion", lang="ro"), 1_000_000)
+        self.assertEqual(extract_number("doi", lang="ro"), 2)
+        self.assertEqual(extract_number("două", lang="ro"), 2)
+        self.assertEqual(extract_number("doisprezece", lang="ro"), 12)
+        self.assertEqual(extract_number("douăsprezece", lang="ro"), 12)
 
     def test_si_joins(self):
-        self.assertEqual(RO.extract_number("douăzeci și unu"), 21)
-        self.assertEqual(RO.extract_number("douăzeci și una"), 21)
-        self.assertEqual(RO.extract_number("treizeci și cinci"), 35)
-        self.assertEqual(RO.extract_number("nouăzeci și nouă"), 99)
+        self.assertEqual(extract_number("douăzeci și unu", lang="ro"), 21)
+        self.assertEqual(extract_number("douăzeci și una", lang="ro"), 21)
+        self.assertEqual(extract_number("treizeci și cinci", lang="ro"), 35)
+        self.assertEqual(extract_number("nouăzeci și nouă", lang="ro"), 99)
 
     def test_hundreds_multiply(self):
-        self.assertEqual(RO.extract_number("o sută"), 100)
-        self.assertEqual(RO.extract_number("două sute"), 200)
-        self.assertEqual(RO.extract_number("două sute treizeci și cinci"), 235)
-        self.assertEqual(RO.extract_number("nouă sute nouăzeci și nouă"), 999)
+        self.assertEqual(extract_number("o sută", lang="ro"), 100)
+        self.assertEqual(extract_number("două sute", lang="ro"), 200)
+        self.assertEqual(extract_number("două sute treizeci și cinci", lang="ro"), 235)
+        self.assertEqual(extract_number("nouă sute nouăzeci și nouă", lang="ro"), 999)
 
     def test_de_insertion(self):
         # "de" is number-internal when it links a count to a scale word
-        self.assertEqual(RO.extract_number("douăzeci de mii"), 20_000)
-        self.assertEqual(RO.extract_number("douăzeci și una de mii"), 21_000)
-        self.assertEqual(RO.extract_number("o sută de milioane"), 100_000_000)
-        self.assertEqual(RO.extract_number("patruzeci și cinci de mii"), 45_000)
+        self.assertEqual(extract_number("douăzeci de mii", lang="ro"), 20_000)
+        self.assertEqual(extract_number("douăzeci și una de mii", lang="ro"), 21_000)
+        self.assertEqual(extract_number("o sută de milioane", lang="ro"), 100_000_000)
+        self.assertEqual(extract_number("patruzeci și cinci de mii", lang="ro"), 45_000)
 
     def test_thousands(self):
-        self.assertEqual(RO.extract_number("o mie"), 1000)
-        self.assertEqual(RO.extract_number("două mii"), 2000)
-        self.assertEqual(RO.extract_number("două mii unu"), 2001)
-        self.assertEqual(RO.extract_number("o mie două sute"), 1200)
+        self.assertEqual(extract_number("o mie", lang="ro"), 1000)
+        self.assertEqual(extract_number("două mii", lang="ro"), 2000)
+        self.assertEqual(extract_number("două mii unu", lang="ro"), 2001)
+        self.assertEqual(extract_number("o mie două sute", lang="ro"), 1200)
         self.assertEqual(
-            RO.extract_number("un milion două sute treizeci și patru de mii "
-                              "cinci sute șaizeci și șapte"),
+            extract_number("un milion două sute treizeci și patru de mii "
+                              "cinci sute șaizeci și șapte", lang="ro"),
             1_234_567)
 
     def test_colloquial_teens(self):
         # short spoken forms are accepted for extraction only
-        self.assertEqual(RO.extract_number("unșpe"), 11)
-        self.assertEqual(RO.extract_number("doișpe"), 12)
-        self.assertEqual(RO.extract_number("paișpe"), 14)
-        self.assertEqual(RO.extract_number("șaișpe"), 16)
-        self.assertEqual(RO.extract_number("nouășpe"), 19)
+        self.assertEqual(extract_number("unșpe", lang="ro"), 11)
+        self.assertEqual(extract_number("doișpe", lang="ro"), 12)
+        self.assertEqual(extract_number("paișpe", lang="ro"), 14)
+        self.assertEqual(extract_number("șaișpe", lang="ro"), 16)
+        self.assertEqual(extract_number("nouășpe", lang="ro"), 19)
 
     def test_decimals(self):
-        self.assertEqual(RO.extract_number("cinci virgulă doi"), 5.2)
-        self.assertEqual(RO.extract_number("trei virgulă paisprezece"), 3.14)
-        self.assertEqual(RO.extract_number("zece virgulă zero cinci"), 10.05)
+        self.assertEqual(extract_number("cinci virgulă doi", lang="ro"), 5.2)
+        self.assertEqual(extract_number("trei virgulă paisprezece", lang="ro"), 3.14)
+        self.assertEqual(extract_number("zece virgulă zero cinci", lang="ro"), 10.05)
 
     def test_negative(self):
-        self.assertEqual(RO.extract_number("minus zece"), -10)
-        self.assertEqual(RO.extract_number("minus cinci virgulă doi"), -5.2)
+        self.assertEqual(extract_number("minus zece", lang="ro"), -10)
+        self.assertEqual(extract_number("minus cinci virgulă doi", lang="ro"), -5.2)
 
     def test_fractions(self):
-        self.assertEqual(RO.extract_number("doi și jumătate"), 2.5)
-        self.assertEqual(RO.extract_number("două treimi"), 2 / 3)
-        self.assertEqual(RO.extract_number("trei sferturi"), 3 / 4)
-        self.assertEqual(RO.is_fractional("jumătate"), 1 / 2)
-        self.assertEqual(RO.is_fractional("treime"), 1 / 3)
-        self.assertEqual(RO.is_fractional("sfert"), 1 / 4)
-        self.assertEqual(RO.is_fractional("pătrime"), 1 / 4)
-        self.assertEqual(RO.is_fractional("cincime"), 1 / 5)
-        self.assertFalse(RO.is_fractional("pisică"))
+        with self.subTest(case='extract_number("doi și jumătate", lang="ro")'):
+            self.assertEqual(extract_number("doi și jumătate", lang="ro"), 2.5)
+        with self.subTest(case='extract_number("două treimi", lang="ro")'):
+            self.assertEqual(extract_number("două treimi", lang="ro"), 2 / 3)
+        with self.subTest(case='extract_number("trei sferturi", lang="ro")'):
+            self.assertEqual(extract_number("trei sferturi", lang="ro"), 3 / 4)
+        with self.subTest(case='is_fractional("jumătate", "ro")'):
+            self.assertEqual(is_fractional("jumătate", "ro"), 1 / 2)
+        with self.subTest(case='is_fractional("treime", "ro")'):
+            self.assertEqual(is_fractional("treime", "ro"), 1 / 3)
+        with self.subTest(case='is_fractional("sfert", "ro")'):
+            self.assertEqual(is_fractional("sfert", "ro"), 1 / 4)
+        with self.subTest(case='is_fractional("pătrime", "ro")'):
+            self.assertEqual(is_fractional("pătrime", "ro"), 1 / 4)
+        with self.subTest(case='is_fractional("cincime", "ro")'):
+            self.assertEqual(is_fractional("cincime", "ro"), 1 / 5)
+        with self.subTest(case='is_fractional("pisică", "ro")'):
+            self.assertFalse(is_fractional("pisică", "ro"))
 
     def test_ordinals(self):
-        self.assertEqual(RO.extract_number("al doilea om", ordinals=True), 2)
-        self.assertEqual(RO.extract_number("a treia oară", ordinals=True), 3)
-        self.assertEqual(RO.extract_number("primul loc", ordinals=True), 1)
-        self.assertEqual(RO.extract_number("prima oară", ordinals=True), 1)
-        self.assertEqual(
-            RO.extract_number("al douăzeci și unulea etaj", ordinals=True), 21)
-        self.assertEqual(RO.is_ordinal("al doilea"), 2)
-        self.assertEqual(RO.is_ordinal("doua"), 2)
-        self.assertEqual(RO.is_ordinal("primul"), 1)
-        self.assertEqual(RO.is_ordinal("prima"), 1)
-        self.assertEqual(RO.is_ordinal("miilea"), 1000)
-        self.assertFalse(RO.is_ordinal("pisică"))
+        with self.subTest(case='extract_number("al doilea om", ordinals=True, lang="ro")'):
+            self.assertEqual(extract_number("al doilea om", ordinals=True, lang="ro"), 2)
+        with self.subTest(case='extract_number("a treia oară", ordinals=True, lang="ro")'):
+            self.assertEqual(extract_number("a treia oară", ordinals=True, lang="ro"), 3)
+        with self.subTest(case='extract_number("primul loc", ordinals=True, lang="ro")'):
+            self.assertEqual(extract_number("primul loc", ordinals=True, lang="ro"), 1)
+        with self.subTest(case='extract_number("prima oară", ordinals=True, lang="ro")'):
+            self.assertEqual(extract_number("prima oară", ordinals=True, lang="ro"), 1)
+        with self.subTest(case='extract_number("al douăzeci și unulea etaj", ordinals=True, lang="ro")'):
+            self.assertEqual(
+                extract_number("al douăzeci și unulea etaj", ordinals=True, lang="ro"), 21)
+        with self.subTest(case='is_ordinal("al doilea", "ro")'):
+            self.assertEqual(is_ordinal("al doilea", "ro"), 2)
+        with self.subTest(case='is_ordinal("doua", "ro")'):
+            self.assertEqual(is_ordinal("doua", "ro"), 2)
+        with self.subTest(case='is_ordinal("primul", "ro")'):
+            self.assertEqual(is_ordinal("primul", "ro"), 1)
+        with self.subTest(case='is_ordinal("prima", "ro")'):
+            self.assertEqual(is_ordinal("prima", "ro"), 1)
+        with self.subTest(case='is_ordinal("miilea", "ro")'):
+            self.assertEqual(is_ordinal("miilea", "ro"), 1000)
+        with self.subTest(case='is_ordinal("pisică", "ro")'):
+            self.assertFalse(is_ordinal("pisică", "ro"))
 
     def test_digits_win(self):
-        self.assertEqual(RO.extract_number("7"), 7)
-        self.assertEqual(RO.extract_number("am 7 mere"), 7)
-        self.assertEqual(RO.extract_number("3,5"), 3.5)
+        self.assertEqual(extract_number("7", lang="ro"), 7)
+        self.assertEqual(extract_number("am 7 mere", lang="ro"), 7)
+        self.assertEqual(extract_number("3,5", lang="ro"), 3.5)
 
     def test_no_number(self):
-        self.assertFalse(RO.extract_number("nicio cifră aici"))
+        self.assertFalse(extract_number("nicio cifră aici", lang="ro"))
 
     def test_in_sentence(self):
-        self.assertEqual(RO.extract_number("am douăzeci și cinci de mere"), 25)
-        self.assertEqual(RO.extract_number("peste trei zile"), 3)
+        self.assertEqual(extract_number("am douăzeci și cinci de mere", lang="ro"), 25)
+        self.assertEqual(extract_number("peste trei zile", lang="ro"), 3)
 
 
 class TestNumbersToDigitsRO(unittest.TestCase):
 
     def test_plain(self):
-        self.assertEqual(RO.numbers_to_digits("douăzeci și cinci"), "25")
-        self.assertEqual(RO.numbers_to_digits("două sute cincizeci"), "250")
-        self.assertEqual(RO.numbers_to_digits("un milion"), "1000000")
+        self.assertEqual(numbers_to_digits("douăzeci și cinci", lang="ro"), "25")
+        self.assertEqual(numbers_to_digits("două sute cincizeci", lang="ro"), "250")
+        self.assertEqual(numbers_to_digits("un milion", lang="ro"), "1000000")
 
     def test_in_sentence(self):
         self.assertEqual(
-            RO.numbers_to_digits("am douăzeci și cinci de mere și trei pere"),
+            numbers_to_digits("am douăzeci și cinci de mere și trei pere", lang="ro"),
             "am 25 de mere și 3 pere")
 
 
@@ -253,26 +282,27 @@ class TestRoundTripRO(unittest.TestCase):
             2_500_123, 21_000_000, 100_000_000, 123_456_789, 1_000_000_000,
             2_000_000_001]
         for n in values:
-            spoken = RO.pronounce_number(n)
-            self.assertEqual(RO.extract_number(spoken), n, spoken)
+            spoken = ro_number(n)
+            self.assertEqual(extract_number(spoken, lang="ro"), n, spoken)
 
     def test_round_trip_feminine(self):
         for n in (1, 2, 12, 22, 42, 101):
-            spoken = RO.pronounce_number(n, gender=GrammaticalGender.FEMININE)
-            self.assertEqual(RO.extract_number(spoken), n, spoken)
+            spoken = ro_number(n, gender=GrammaticalGender.FEMININE)
+            self.assertEqual(extract_number(spoken, lang="ro"), n, spoken)
 
     def test_round_trip_ordinals(self):
         for n in (1, 2, 3, 7, 10, 13, 20, 21, 45, 100, 1000):
-            spoken = RO.pronounce_ordinal(n)
-            self.assertEqual(RO.extract_number(spoken, ordinals=True), n, spoken)
-            # is_ordinal only matches single ordinal words (plus particle)
-            if len(spoken.split()) <= 2:
-                self.assertEqual(RO.is_ordinal(spoken), n, spoken)
+            with self.subTest(n=n):
+                spoken = ro_ordinal(n)
+                self.assertEqual(extract_number(spoken, ordinals=True, lang="ro"), n, spoken)
+                # is_ordinal only matches single ordinal words (plus particle)
+                if len(spoken.split()) <= 2:
+                    self.assertEqual(is_ordinal(spoken, "ro"), n, spoken)
 
     def test_round_trip_decimals(self):
         for n in (0.5, 5.2, 3.14, 12.34, 100.01):
-            spoken = RO.pronounce_number(n)
-            self.assertAlmostEqual(RO.extract_number(spoken), n, places=2,
+            spoken = ro_number(n)
+            self.assertAlmostEqual(extract_number(spoken, lang="ro"), n, places=2,
                                    msg=spoken)
 
 

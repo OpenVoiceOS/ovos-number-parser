@@ -38,12 +38,12 @@ class TestSplitAboveHundred(unittest.TestCase):
     """Groups above 100 are separate words joined by "og" before the rest."""
 
     CASES = [
-        (101, "hundrede og et"),
+        (101, "hundrede og en"),
         (111, "hundrede og elleve"),
         (123, "hundrede og treogtyve"),
         (253, "to hundrede og treoghalvtreds"),
         (999, "ni hundrede og nioghalvfems"),
-        (5953, "fem tusinde ni hundrede og treoghalvtreds"),  # sproget.dk example
+        (5953, "fem tusind ni hundrede og treoghalvtreds"),  # RO: «tusind» is the alternative form of «tusinde»
     ]
 
     def test_split_forms(self):

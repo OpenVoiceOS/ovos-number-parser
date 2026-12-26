@@ -1,9 +1,8 @@
 import unittest
 
-from ovos_number_parser import (extract_number, is_fractional, is_ordinal,
-                                numbers_to_digits, pronounce_number,
-                                pronounce_ordinal)
-from ovos_number_parser.numbers_et import extract_numbers_et, nice_number_et
+from ovos_number_parser import (extract_number, extract_number_spans, is_fractional,
+                                is_ordinal, numbers_to_digits, pronounce_number,
+                                pronounce_fraction, pronounce_ordinal)
 
 
 class TestPronounceNumberEt(unittest.TestCase):
@@ -21,8 +20,8 @@ class TestPronounceNumberEt(unittest.TestCase):
                  (1000, "tuhat"), (1001, "tuhat üks"),
                  (2500, "kaks tuhat viissada"),
                  (12345, "kaksteist tuhat kolmsada nelikümmend viis"),
-                 (1000000, "miljon"), (2000000, "kaks miljonit"),
-                 (1000000000, "miljard")]
+                 (1000000, "üks miljon"), (2000000, "kaks miljonit"),
+                 (1000000000, "üks miljard")]
         for n, expected in cases:
             self.assertEqual(pronounce_number(n, "et"), expected, n)
 
@@ -102,15 +101,17 @@ class TestExtractNumberEt(unittest.TestCase):
 
     def test_ordinal_roundtrip_sweep(self):
         for n in list(range(1, 101)) + [200, 1000, 1000000]:
-            spoken = pronounce_ordinal(n, "et")
-            self.assertEqual(is_ordinal(spoken, "et"), n, spoken)
+            with self.subTest(n=n):
+                spoken = pronounce_ordinal(n, "et")
+                self.assertEqual(is_ordinal(spoken, "et"), n, spoken)
 
 
 class TestLongScaleEt(unittest.TestCase):
     def test_scale_anchors_pronounce(self):
         # long scale: 10^9 = miljard, 10^12 = biljon
-        cases = {10 ** 6: "miljon", 10 ** 9: "miljard",
-                 10 ** 12: "biljon", 3 * 10 ** 12: "kolm biljonit"}
+        # CLDR RBNF et (unicode-rbnf): "üks miljon", "üks miljard", "üks biljon"
+        cases = {10 ** 6: "üks miljon", 10 ** 9: "üks miljard",
+                 10 ** 12: "üks biljon", 3 * 10 ** 12: "kolm biljonit"}
         for n, expected in cases.items():
             self.assertEqual(pronounce_number(n, "et"), expected, n)
 
@@ -128,22 +129,22 @@ class TestLongScaleEt(unittest.TestCase):
             self.assertEqual(extract_number(spoken, "et"), n, spoken)
 
     def test_boundary_beyond_scale(self):
-        # 10^15 exceeds the supported scale words and falls back to digits
-        self.assertEqual(pronounce_number(10 ** 15, "et"), str(10 ** 15))
-        self.assertNotEqual(pronounce_number(10 ** 15 - 1, "et"),
-                            str(10 ** 15 - 1))
+        # numtag writes words to 10^18 - 1 and digit groups from 10^18
+        self.assertEqual(pronounce_number(10 ** 18, "et"), f"{10 ** 18:,}")
+        self.assertNotEqual(pronounce_number(10 ** 18 - 1, "et"), f"{10 ** 18 - 1:,}")
 
     def test_negative_trillion(self):
-        self.assertEqual(pronounce_number(-10 ** 12, "et"), "miinus biljon")
+        self.assertEqual(pronounce_number(-10 ** 12, "et"), "miinus üks biljon")
         self.assertEqual(extract_number("miinus biljon", "et"), -10 ** 12)
 
 
 class TestExtractNumbersEt(unittest.TestCase):
     def test_multiple(self):
-        self.assertEqual(
-            extract_numbers_et("kaks kassi ja kolm koera"), [2, 3])
-        self.assertEqual(
-            extract_numbers_et("miinus viis ja kakskümmend"), [-5, 20])
+        for text, expected in (("kaks kassi ja kolm koera", [2, 3]),
+                               ("miinus viis ja kakskümmend", [-5, 20])):
+            with self.subTest(text=text):
+                self.assertEqual(
+                    [span.value for span in extract_number_spans(text, "et")], expected)
 
 
 class TestMiscEt(unittest.TestCase):
@@ -154,11 +155,10 @@ class TestMiscEt(unittest.TestCase):
         self.assertEqual(is_fractional("veerand", "et"), 0.25)
         self.assertFalse(is_fractional("kass", "et"))
 
-    def test_nice_number(self):
-        self.assertEqual(nice_number_et(4.5), "4 ja pool")
-        self.assertEqual(nice_number_et(2 / 3), "kaks kolmandikku")
-        self.assertEqual(nice_number_et(1 / 3), "kolmandik")
-        self.assertEqual(nice_number_et(4.5, speech=False), "4 1/2")
+    def test_fractions(self):
+        self.assertEqual(pronounce_fraction("9/2", "et"), "neli ja pool")
+        self.assertEqual(pronounce_fraction("2/3", "et"), "kaks kolmandikku")
+        self.assertEqual(pronounce_fraction("1/3", "et"), "üks kolmandik")
 
     def test_numbers_to_digits(self):
         self.assertEqual(
