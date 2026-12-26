@@ -9,8 +9,8 @@ SENTENCES = {
     "lv": [("Uzliec taimeri uz piecām minūtēm", [5]), ("Pamodini mani pēc divdesmit minūtēm", [20]),
            ("Pagaidi divas ar pusi stundas", [2.5])],
     "sw": [("Weka kengele ya dakika kumi", [10]), ("Nina watoto wawili", [2]), ("Nipe robo tatu ya mkate", [0.75]),
-           ("Njoo mara moja", [])],
-    "vi": [("Hẹn giờ mười phút", [10]), ("Đánh thức tôi sau hai mươi phút", [20]), ("Gọi cho ba", []),
+           ("Chukua mara moja kwa siku", [1])],
+    "vi": [("Hẹn giờ mười phút", [10]), ("Đánh thức tôi sau hai mươi phút", [20]), ("Ba nói đúng rồi", []), ("Tháng ba đi làm lại", [3]),
            ("Đặt bàn cho ba người", [3])],
 }
 
@@ -29,6 +29,7 @@ class TestReaders(unittest.TestCase):
 
     def test_ordinals_and_fractions(self):
         self.assertEqual(is_ordinal("ya tatu", "sw"), 3)
+        self.assertFalse(is_ordinal("nyumba ya milioni hamsini", "sw"))
         self.assertEqual(is_ordinal("thứ tư", "vi"), 4)
         self.assertEqual(is_fractional("robo tatu", "sw"), 0.75)
 
