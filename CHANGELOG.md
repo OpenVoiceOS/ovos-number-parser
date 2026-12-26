@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.7.3a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.3a1) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.2a1...24.7.3a1)
+
+**Merged pull requests:**
+
+- fix: speak Lithuanian through numtag, so 100000 is no longer 100 [\#750](https://github.com/OpenVoiceOS/ovos-number-parser/pull/750) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.7.2a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.7.2a1) (2026-12-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.1a4...24.7.2a1)
@@ -391,10 +399,6 @@
 ## [0.32.1a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a2) (2026-12-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a1...0.32.1a2)
-
-**Merged pull requests:**
-
-- docs: pronounce\_number gender default and the languages that use it [\#637](https://github.com/OpenVoiceOS/ovos-number-parser/pull/637) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a1) (2026-12-03)
 
