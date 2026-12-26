@@ -160,7 +160,7 @@ Return the text with each number that is written in words put in digits.
   `"dois e meio"` becomes `"2 e meio"`. A phrase whose value is a whole number
   becomes digits only: `"dois milhões e meio"` becomes `"2500000"`.
 - A one-letter Hebrew prefix stays in the text, with a hyphen before the digits.
-- A German clock time with a point gets a colon: `"um 13.30 Uhr"` becomes
+- A clock time with a point before `Uhr` gets a colon in `de` and `lb`: `"um 13.30 Uhr"` becomes
   `"um 13:30 Uhr"`.
 
 ```python
@@ -242,7 +242,7 @@ values.
 
 | Behaviour | Languages |
 | :--- | :--- |
-| Long scale by default, plus `pt` outside Brazil | `an`, `ast`, `ca`, `cs`, `da`, `de`, `es`, `et`, `eu`, `fi`, `fr`, `fy`, `gl`, `hr`, `hu`, `it`, `mwl`, `nb`, `nl`, `nn`, `oc`, `pl`, `ro`, `sk`, `sl`, `sv` |
+| Long scale by default, plus `pt` outside Brazil | `an`, `ast`, `ca`, `cs`, `da`, `de`, `es`, `et`, `eu`, `fi`, `fr`, `fy`, `gl`, `hr`, `hu`, `it`, `lb`, `mwl`, `nb`, `nl`, `nn`, `oc`, `pl`, `ro`, `sk`, `sl`, `sv` |
 | `digits` has an effect, and `None` reads digit by digit | `bg`, `ca`, `es`, `hr`, `id`, `ms`, `sk`, `sl`, `uk` |
 | `digits` has an effect, and `None` reads the decimal part as one number | `an`, `gl`, `mwl`, `pt`, `ro` |
 | `scientific=True` has a scientific form (also the Arabic varieties) | `cs`, `el`, `en`, `fa`, `hr`, `id`, `it`, `ms`, `pl`, `ru` |

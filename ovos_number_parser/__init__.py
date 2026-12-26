@@ -39,7 +39,7 @@ _ENGINES = {"an": AN, "mwl": MWL}
 _LONG_SCALE_LANGS = {
     "de", "fr", "es", "it", "nl", "pl", "sv", "da", "nb", "nn",
     "gl", "ca", "eu", "cs", "sl", "sk", "hr", "hu", "fi", "et", "ro",
-    "ast", "oc", "an", "mwl", "fy",
+    "ast", "oc", "an", "mwl", "fy", "lb",
 }
 
 
@@ -95,7 +95,7 @@ def _decimal_fraction(n1: int, n2: int, lang: str) -> Optional[str]:
     if tail == 1:
         whole, tail = whole + 1, Decimal(0)
     if not tail:
-        if not whole:
+        if n1 and not whole:
             raise NotImplementedError(f"{n1}/{n2} is below the three decimal places")
         return pronounce_number(whole, lang)
     decimal = pronounce_number(tail, lang, places=3)

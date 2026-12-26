@@ -43,7 +43,7 @@ class TestShippedRoutes(unittest.TestCase):
             "an", "ar", "ast", "az", "bg", "bn", "ca", "cs", "da",
             "de", "el", "en", "eo", "es", "et", "eu", "fa", "fi",
             "fr", "fy", "gl", "he", "hi", "hr", "hu", "id", "it",
-            "ja", "kab", "lt", "ms", "mt", "mwl", "mwr", "nb", "ne",
+            "ja", "kab", "lb", "lt", "ms", "mt", "mwl", "mwr", "nb", "ne",
             "nl", "nn", "oc", "pl", "pt", "ro", "ru", "sk", "sl",
             "sq", "sr", "sv", "tr", "uk", "zh"}))
 

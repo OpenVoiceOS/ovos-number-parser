@@ -12,7 +12,7 @@ the known limits. Read it before you rely on one language.
 
 ## Support table
 
-The library reads 51 languages. The codes are in `NUMTAG_LANGS` in
+The library reads 52 languages. The codes are in `NUMTAG_LANGS` in
 `ovos_number_parser/numtag_readers.py`.
 
 The "Writer" column names the engine that speaks numbers. `module` is a
@@ -57,6 +57,7 @@ and no digit, for 21, for the ordinal 21 and for the fraction 1/2.
 | `hu` | Hungarian | yes | numtag | yes | yes | yes |
 | `id` | Indonesian | yes | numtag | yes | yes | yes |
 | `ja` | Japanese | yes | unicode-rbnf | yes | yes | yes |
+| `lb` | Luxembourgish | yes | numtag | yes | yes | yes |
 | `lt` | Lithuanian | yes | unicode-rbnf | yes | no | no |
 | `ms` | Malay | yes | numtag | yes | yes | yes |
 | `mt` | Maltese | yes | unicode-rbnf | yes | no | no |
@@ -78,7 +79,7 @@ and no digit, for 21, for the ordinal 21 and for the fraction 1/2.
 | `zh` | Chinese | yes | unicode-rbnf | yes | yes | yes |
 
 `tests/test_lang_parity.py` calls each function that serves all languages,
-except `extract_number_spans`, for the 40 languages of the parity test.
+except `extract_number_spans`, for the 41 languages of the parity test.
 
 The speaking functions also serve a language outside this table when
 unicode-rbnf has its rules, such as `ko`. `extract_number` does not read it.
@@ -151,6 +152,22 @@ separates two vowels, as in `tweeëntwintig` (Taaladvies, "Klinkerbotsing").
 
 The writer uses the long scale. It ignores `scale`, `gender`, `ordinals` and
 `scientific`. Use `pronounce_ordinal` for an ordinal.
+
+## Luxembourgish
+
+`lb` reads its own words. A text with no Luxembourgish number reads as German,
+because people in Luxembourg also write German. A text that mixes the two gives
+the Luxembourgish numbers only. The articles `en` and `eng` read as 1, as `ein`
+does in German.
+
+```python
+>>> from ovos_number_parser import extract_number, pronounce_fraction, pronounce_number
+>>> extract_number("Volume op fofzeg", "lb"), extract_number("zwanzig Euro", "lb")
+(50, 20)
+>>> pronounce_number(41, "lb"), pronounce_fraction("3/4", "lb"), pronounce_fraction("4/2", "lb")
+('eenavéierzeg', 'dräi Véierel', 'zwee')
+
+```
 
 ## Germanic compound numbers (de, nl, da, sv, fy)
 
