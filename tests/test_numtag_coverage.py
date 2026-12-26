@@ -12,10 +12,6 @@ LECTS = dict.fromkeys(("acw", "aeb", "afb", "apc", "arq", "ars", "ary", "arz"),
 #: a lexicon that reads and is not in NUMTAG_LANGS: the reason
 NOT_READ = {
     **LECTS,
-    "ko": "TigreGotico/numtag#982: «만 이십 세» (a full 20 years) reads 10020",
-    "lv": "TigreGotico/numtag#979: «divi ar pusi» (two and a half) reads 2",
-    "sw": "TigreGotico/numtag#985: «robo tatu» (three quarters) reads 3",
-    "vi": "TigreGotico/numtag#983: «gọi cho ba» (call dad) reads 3",
 }
 
 #: a lexicon that writes and is not in NUMTAG_WRITERS: the reason
@@ -23,8 +19,8 @@ NOT_WRITTEN = {
     **LECTS,
     "ar": "numbers_ar.py speaks it",
     **dict.fromkeys(("an", "kab", "mwl", "nl"), "a module of this package speaks it"),
-    **dict.fromkeys(("af", "am", "cy", "eo", "fil", "ga", "hy", "ja", "ka", "kk", "km", "ko", "lo", "lv", "mt", "my",
-                     "sq", "sr", "sw", "th", "vi", "zh"), "unicode-rbnf speaks it: OpenVoiceOS/ovos-number-parser#748"),
+    **dict.fromkeys(("af", "am", "cy", "eo", "fil", "ga", "hy", "ja", "ka", "kk", "km", "lo", "mt", "my", "sq",
+                     "sr", "th", "zh"), "unicode-rbnf speaks it: OpenVoiceOS/ovos-number-parser#748"),
 }
 
 

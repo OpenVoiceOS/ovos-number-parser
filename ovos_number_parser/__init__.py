@@ -81,27 +81,28 @@ _CARDINAL_ORDINAL_FRACTION = frozenset({"fa"})
 
 
 def _decimal_fraction(n1: int, n2: int, lang: str) -> Optional[str]:
-    """Reading of a fraction that numtag refuses: never a wrong value.
+    """Reading of a fraction that numtag refuses: its decimal value, never a wrong one.
 
-    The whole part reads as an integer and the remainder as three decimal
-    places, so a large numerator keeps its digits. None where the language
-    composes cardinal and ordinal itself.
+    Three decimal places, or up to the first significant digit below them.
+    None where the language composes cardinal and ordinal itself.
     """
-    if n1 // n2 >= 10 ** 18:
-        raise NotImplementedError(f"{n1}/{n2} is past the numtag maximum")
+    value = Fraction(n1, n2)
+    if value >= 10 ** 18:  # past the numtag maximum the decimals are dropped
+        return pronounce_number(round(value), lang)
     if n2 >= 11 and _base_lang(lang) in _CARDINAL_ORDINAL_FRACTION:
         return None
+    if value < 10 ** 12:
+        return pronounce_number(value, lang, places=3)
+    # a larger value loses its last digits as a float: the whole part reads as an integer
     whole, remainder = divmod(n1, n2)
     tail = (Decimal(remainder) / Decimal(n2)).quantize(Decimal("0.001"), ROUND_HALF_UP)
     if tail == 1:
         whole, tail = whole + 1, Decimal(0)
     if not tail:
-        if n1 and not whole:
-            raise NotImplementedError(f"{n1}/{n2} is below the three decimal places")
         return pronounce_number(whole, lang)
     decimal = pronounce_number(tail, lang, places=3)
-    if not whole:
-        return decimal
+    if " " not in decimal:  # ko writes no space: 영점삼삼삼
+        return pronounce_number(whole, lang) + decimal.removeprefix(pronounce_number(0, lang))
     return f"{pronounce_number(whole, lang)} {decimal.partition(' ')[2]}"
 
 

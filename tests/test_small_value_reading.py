@@ -23,7 +23,7 @@ from ovos_number_parser import pronounce_number
 FALLBACK_LANGS = (
     "af", "ak", "am", "be", "bs", "ccp", "chr", "cy", "ee", "eo", "ff", "fo",
     "ga", "hi", "hy", "is", "ja", "ka", "kk", "kl", "km", "ko", "ky", "lb",
-    "lo", "lrc", "lv", "mk", "mt", "my", "ne", "qu", "se", "sq", "sr",
+    "lo", "lrc", "mk", "mt", "my", "ne", "qu", "se", "sq", "sr",
     "sr_Latn", "su", "sw", "ta", "th", "vec", "vi", "yue", "yue_Hans", "zh",
     "zh_Hant",
 )

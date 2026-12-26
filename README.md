@@ -8,7 +8,7 @@ see: docs/index.md, docs/uses.md, docs/api.md, docs/languages.md, docs/adding-a-
 -->
 
 `ovos-number-parser` reads the numbers in a text and speaks numbers as words.
-It reads 52 languages. It needs no voice assistant.
+It reads 56 languages. It needs no voice assistant.
 
 For new code, call [numtag](https://github.com/TigreGotico/numtag) directly.
 numtag replaces this library. This library keeps the OVOS number functions for
