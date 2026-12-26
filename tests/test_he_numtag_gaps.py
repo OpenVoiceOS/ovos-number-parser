@@ -108,12 +108,13 @@ class TestFractionsNumtagRefuses(unittest.TestCase):
                 with self.subTest(lang=lang, fraction=fraction):
                     self.assertReadsBack(fraction, lang)
 
-    def test_a_fraction_past_the_maximum_or_below_three_decimals_raises(self):
+    def test_a_fraction_past_the_maximum_or_below_three_decimals_reads(self):
         for lang in ("sk", "fi"):
-            for fraction in ("10000000000000000001/2", "1/3000"):
-                with self.subTest(lang=lang, fraction=fraction), \
-                        self.assertRaises(NotImplementedError):
-                    pronounce_fraction(fraction, lang)
+            with self.subTest(lang=lang):
+                # past 10^18 the decimals are dropped; 1/3000 is 0.000333
+                self.assertEqual(pronounce_fraction("10000000000000000001/2", lang),
+                                 pronounce_number(5 * 10 ** 18, lang))
+                self.assertEqual(extract_number(pronounce_fraction("1/3000", lang), lang), 0.0003)
 
 
 class TestFractionWordsThatReadBackWrong(unittest.TestCase):

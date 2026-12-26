@@ -3,8 +3,8 @@ import unittest
 from ovos_number_parser import pronounce_number, pronounce_ordinal
 
 # the ordinal of zero is not the ordinal of a value below 1e-6
-RBNF_ONLY = ("af", "ja", "ko", "vi", "zh", "th")
-NUMTAG_WRITER = ("de", "es", "pt", "tr")
+RBNF_ONLY = ("af", "ja", "zh", "th")
+NUMTAG_WRITER = ("de", "es", "ko", "pt", "tr", "vi")
 TINY = (1e-7, 1e-10, 1e-20, -1e-10)
 
 

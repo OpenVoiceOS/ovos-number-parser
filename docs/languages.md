@@ -12,7 +12,7 @@ the known limits. Read it before you rely on one language.
 
 ## Support table
 
-The library reads 52 languages. The codes are in `NUMTAG_LANGS` in
+The library reads 56 languages. The codes are in `NUMTAG_LANGS` in
 `ovos_number_parser/numtag_readers.py`.
 
 The "Writer" column names the engine that speaks numbers. `module` is a
@@ -57,8 +57,10 @@ and no digit, for 21, for the ordinal 21 and for the fraction 1/2.
 | `hu` | Hungarian | yes | numtag | yes | yes | yes |
 | `id` | Indonesian | yes | numtag | yes | yes | yes |
 | `ja` | Japanese | yes | unicode-rbnf | yes | yes | yes |
+| `ko` | Korean | yes | numtag | yes | yes | yes |
 | `lb` | Luxembourgish | yes | numtag | yes | yes | yes |
 | `lt` | Lithuanian | yes | numtag | yes | no | yes |
+| `lv` | Latvian | yes | numtag | yes | no | yes |
 | `ms` | Malay | yes | numtag | yes | yes | yes |
 | `mt` | Maltese | yes | unicode-rbnf | yes | no | no |
 | `mwl` | Mirandese | yes | module | yes | yes | yes |
@@ -74,15 +76,17 @@ and no digit, for 21, for the ordinal 21 and for the fraction 1/2.
 | `sq` | Albanian | yes | unicode-rbnf | yes | no | no |
 | `sr` | Serbian | yes | unicode-rbnf | yes | yes | yes |
 | `sv` | Swedish | yes | numtag | yes | yes | yes |
+| `sw` | Swahili | yes | numtag | yes | yes | yes |
 | `tr` | Turkish | yes | numtag | yes | yes | yes |
 | `uk` | Ukrainian | yes | numtag | yes | yes | yes |
+| `vi` | Vietnamese | yes | numtag | yes | yes | yes |
 | `zh` | Chinese | yes | unicode-rbnf | yes | yes | yes |
 
 `tests/test_lang_parity.py` calls each function that serves all languages,
 except `extract_number_spans`, for the 41 languages of the parity test.
 
 The speaking functions also serve a language outside this table when
-unicode-rbnf has its rules, such as `ko`. `extract_number` does not read it.
+unicode-rbnf has its rules, such as `th`. `extract_number` does not read it.
 
 ```python
 >>> from ovos_number_parser import extract_number, numbers_to_digits

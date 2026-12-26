@@ -36,16 +36,16 @@ fractions.
 
 ```python
 >>> from ovos_number_parser import pronounce_number, pronounce_ordinal, is_fractional
->>> pronounce_number(5, "ko")
-'오'
+>>> pronounce_number(5, "af")
+'vyf'
 
->>> pronounce_ordinal(5, "ko")
-'다섯째'
+>>> pronounce_ordinal(5, "af")
+'vyfde'
 
->>> is_fractional("half", "ko")
+>>> is_fractional("half", "af")
 Traceback (most recent call last):
     ...
-NotImplementedError: Unsupported language: 'ko'
+NotImplementedError: Unsupported language: 'af'
 
 ```
 

@@ -10,7 +10,6 @@ MULTI_WORD_DENOMINATORS = (21, 22, 24, 25, 27, 56, 99, 101, 231,
 
 
 class TestEtNumtagGaps(unittest.TestCase):
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/815")
     def test_part_word_of_several_words_is_not_an_ordinal(self):
         fallbacks = [pronounce_fraction(f"1/{d}", "et") == "üks " + pronounce_ordinal(d, "et")
                      for d in MULTI_WORD_DENOMINATORS]

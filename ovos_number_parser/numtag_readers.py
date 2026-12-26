@@ -26,9 +26,9 @@ NUMTAG_LANGS = frozenset({
     "an", "ar", "ast", "az", "bg", "bn", "ca", "cs", "da",
     "de", "el", "en", "eo", "es", "et", "eu", "fa", "fi",
     "fr", "fy", "gl", "he", "hi", "hr", "hu", "id", "it",
-    "ja", "kab", "lb", "lt", "ms", "mt", "mwl", "mwr", "nb", "ne",
+    "ja", "kab", "ko", "lb", "lt", "lv", "ms", "mt", "mwl", "mwr", "nb", "ne",
     "nl", "nn", "oc", "pl", "pt", "ro", "ru", "sk", "sl",
-    "sq", "sr", "sv", "tr", "uk", "zh"})
+    "sq", "sr", "sv", "sw", "tr", "uk", "vi", "zh"})
 
 #: languages whose numbers_to_digits writes the cardinal words of a fraction
 #: in digits and keeps the fraction words ("dois e meio" is "2 e meio"); the

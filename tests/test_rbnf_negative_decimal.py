@@ -108,7 +108,7 @@ class TestRbnfNegativeDecimal(unittest.TestCase):
     def test_fractional_ordinal_raises_for_either_sign(self):
         # An ordinal has no reading of a fraction, so 2.5 and -2.5 are both
         # refused. unicode_rbnf 2.4 truncated -2.5 to "minus second".
-        for lang in ("af", "ko", "ta", "eo"):
+        for lang in ("af", "ta", "eo"):
             for number in (2.5, -2.5):
                 with self.subTest(lang=lang, number=number):
                     with self.assertRaises(NotImplementedError):

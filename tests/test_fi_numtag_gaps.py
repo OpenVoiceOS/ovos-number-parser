@@ -9,7 +9,6 @@ REFUSED_PART_WORDS = (21, 22, 101, 231, 999, 10 ** 4, 10 ** 5)
 
 
 class TestFiNumtagGaps(unittest.TestCase):
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/823")
     def test_part_word_is_not_cardinal_and_ordinal(self):
         fallbacks = [pronounce_fraction(f"1/{d}", "fi") == "yksi " + pronounce_ordinal(d, "fi")
                      for d in REFUSED_PART_WORDS]
