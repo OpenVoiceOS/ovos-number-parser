@@ -26,7 +26,7 @@ NUMTAG_LANGS = frozenset({
     "an", "ar", "ast", "az", "bg", "bn", "ca", "cs", "da",
     "de", "el", "en", "eo", "es", "et", "eu", "fa", "fi",
     "fr", "fy", "gl", "he", "hi", "hr", "hu", "id", "it",
-    "ja", "kab", "lt", "ms", "mt", "mwl", "mwr", "nb", "ne",
+    "ja", "kab", "lb", "lt", "ms", "mt", "mwl", "mwr", "nb", "ne",
     "nl", "nn", "oc", "pl", "pt", "ro", "ru", "sk", "sl",
     "sq", "sr", "sv", "tr", "uk", "zh"})
 
@@ -122,6 +122,22 @@ def number(value: str, kind: Kind = Kind.DECIMAL) -> Optional[Union[int, float]]
     return approx
 
 
+def _tag(text: str, lang: str, scale: Optional[NumtagScale]) -> List[NumberMention]:
+    """The numbers of ``text``. Luxembourg also writes German: an lb text reads as German
+    when German finds more of it and holds each number that Luxembourgish finds, because
+    "sechs", "null" and digits are words of both ("zwei Komma sechs" is 2.6)."""
+    text = _prepare(text)
+    found = tag_numbers(text, _numtag_lang(lang), scale=scale)
+    if _base(lang) != "lb":
+        return found
+    german = tag_numbers(text, "de", scale=scale)
+    spans, german_spans = [m.char_span for m in found], [m.char_span for m in german]
+    inside = all(any(a <= start and end <= b for a, b in german_spans) for start, end in spans)
+    larger = (len(german) > len(found)
+              or sum(b - a for a, b in german_spans) > sum(b - a for a, b in spans))
+    return german if inside and larger else found
+
+
 def mentions(text: str, lang: str, short_scale: Optional[bool] = None, ordinals: bool = False,
              scale: Optional[Scale] = None) -> List[Tuple[NumberMention, Union[int, float]]]:
     """Each number in ``text`` that the API reads, with its value: no ordinal
@@ -129,7 +145,7 @@ def mentions(text: str, lang: str, short_scale: Optional[bool] = None, ordinals:
     if not isinstance(text, str):
         return []
     found = []
-    for mention in tag_numbers(_prepare(text), _numtag_lang(lang), scale=_scale(scale, short_scale)):
+    for mention in _tag(text, lang, _scale(scale, short_scale)):
         if ordinals or mention.kind is not Kind.ORDINAL:
             value = number(mention.value, mention.kind)
             if value is not None:
@@ -148,7 +164,7 @@ def extract_number(text: str, lang: str, short_scale: Optional[bool] = None,
 def _one(text: str, lang: str, scale: Optional[Scale], kind: Kind,
          short_scale: Optional[bool] = None) -> Optional[NumberMention]:
     """The number ``text`` is, when all of it is one number of ``kind``."""
-    found = tag_numbers(_prepare(text), _numtag_lang(lang), scale=_scale(scale, short_scale))
+    found = _tag(text, lang, _scale(scale, short_scale))
     if len(found) == 1 and found[0].char_span == (0, len(text)) and found[0].kind is kind:
         return found[0]
     return None
@@ -221,7 +237,7 @@ def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
     """``utterance`` with each number written in words put in digits.
     Digits stay as written ("Version 2.0", "007"), in Western digits ("٠٠٧" -> "007");
     a sign word gives the signed value ("minus 5" -> "-5"); ordinals stay unless
-    ``ordinals`` is true; German "um 13.30 Uhr" becomes "um 13:30 Uhr"."""
+    ``ordinals`` is true; "um 13.30 Uhr" in de and lb becomes "um 13:30 Uhr"."""
     out, at = [], 0
     found = mentions(utterance, lang, ordinals=True, scale=scale)
     base = _base(lang)
@@ -247,6 +263,6 @@ def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
         at = end
     out.append(utterance[at:])
     text = "".join(out)
-    if base == "de":
+    if base in ("de", "lb"):
         text = _DE_CLOCK.sub(lambda m: f"{m[1]}:{m[2].ljust(2, '0')}", text)
     return text

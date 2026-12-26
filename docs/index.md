@@ -9,7 +9,7 @@ see: ../README.md, uses.md, api.md, languages.md, adding-a-language.md
 
 `ovos-number-parser` reads the numbers in a text and speaks numbers as words.
 
-It reads 51 languages. The [support table](languages.md#support-table) lists
+It reads 52 languages. The [support table](languages.md#support-table) lists
 each one.
 
 ## Quickstart

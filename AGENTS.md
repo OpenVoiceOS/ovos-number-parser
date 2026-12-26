@@ -50,7 +50,7 @@ The repository has no lint workflow.
    `docs/`, and each `print` line of the README against its comment. A README
    line that starts with `from ` or `import ` is run as code.
 2. `tests/test_lang_parity.py` calls each function that serves all languages,
-   except `extract_number_spans`, for the 40 languages of the parity test.
+   except `extract_number_spans`, for the 41 languages of the parity test.
 3. `tests/test_numtag_routed_languages.py` holds the exact set of
    `NUMTAG_LANGS`.
 4. A row in `tests/numtag_xfail.json` that passes fails the run

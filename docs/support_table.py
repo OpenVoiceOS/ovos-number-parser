@@ -21,7 +21,7 @@ NAMES = {
     "en": "English", "eo": "Esperanto", "es": "Spanish", "et": "Estonian", "eu": "Basque",
     "fa": "Persian", "fi": "Finnish", "fr": "French", "fy": "West Frisian", "gl": "Galician",
     "he": "Hebrew", "hi": "Hindi", "hr": "Croatian", "hu": "Hungarian", "id": "Indonesian",
-    "it": "Italian", "ja": "Japanese", "kab": "Kabyle", "lt": "Lithuanian", "ms": "Malay",
+    "it": "Italian", "ja": "Japanese", "kab": "Kabyle", "lb": "Luxembourgish", "lt": "Lithuanian", "ms": "Malay",
     "mt": "Maltese", "mwl": "Mirandese", "mwr": "Marwari", "nb": "Norwegian Bokmål", "ne": "Nepali",
     "nl": "Dutch", "nn": "Norwegian Nynorsk", "oc": "Occitan", "pl": "Polish", "pt": "Portuguese",
     "ro": "Romanian", "ru": "Russian", "sk": "Slovak", "sl": "Slovenian", "sq": "Albanian",

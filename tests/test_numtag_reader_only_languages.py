@@ -34,7 +34,7 @@ class TestReaderOnlyLanguages(unittest.TestCase):
 
     def test_numtag_reads_these_languages(self):
         self.assertLessEqual(LANGS, numtag_readers.NUMTAG_LANGS)
-        self.assertEqual(len(numtag_readers.NUMTAG_LANGS), 51)
+        self.assertEqual(len(numtag_readers.NUMTAG_LANGS), 52)
 
     def test_extract_number(self):
         self.assertEqual({row[0] for row in ROWS}, LANGS)

@@ -25,15 +25,17 @@ _LANG_GENDERS = {
 }
 #: sl cardinals: onp's masculine is the bare counting form «ena», «dve», «tri», which numtag
 #: writes as the feminine; the masculine ordinal «prvi» is numtag's masculine.
-#: bg cardinals: the bare counting form is the neuter «едно», «две»
+#: bg cardinals: the bare counting form is the neuter «едно», «две».
+#: lb cardinals: the bare counting form is «eent», the masculine of a noun is «een»; the masculine ordinal is «éischten»
 _LANG_CARDINAL_GENDERS = {
     "bg": {**_GENDERS, GrammaticalGender.MASCULINE: "neuter"},
+    "lb": {**_GENDERS, GrammaticalGender.MASCULINE: None},
     "sl": {**_GENDERS, GrammaticalGender.MASCULINE: "feminine"},
 }
 _DECIMALS = {DigitPronunciation.DIGIT_BY_DIGIT: "digits", DigitPronunciation.FULL_NUMBER: "number"}
 
 #: the languages that onp speaks with numtag alone, ahead of unicode-rbnf
-NUMTAG_WRITERS = frozenset({"ast", "az", "bg", "bn", "ca", "cs", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fr", "fy", "gl", "he", "hi", "hr", "hu", "id", "it", "ms", "mwr", "nb", "ne", "nn", "oc", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk"})
+NUMTAG_WRITERS = frozenset({"ast", "az", "bg", "bn", "ca", "cs", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fr", "fy", "gl", "he", "hi", "hr", "hu", "id", "it", "lb", "ms", "mwr", "nb", "ne", "nn", "oc", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk"})
 
 #: the writers whose ordinal that numtag refuses has no unicode-rbnf reading either: unicode-rbnf
 #: gives id and ms «kenol» and «negatif ketiga» for 0 and -3, against the cardinals «nol» and «minus tiga»,
