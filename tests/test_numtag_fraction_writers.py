@@ -21,6 +21,9 @@ FRACTIONS = [
     # Hindi: आधा one half, पौन three quarters
     ("hi", "1/2", "आधा"),
     ("hi", "3/4", "पौन"),
+    # Võro is served as Estonian («pool», one half) and Dotyali as Nepali («आधा», one half)
+    ("vro", "1/2", "pool"),
+    ("dty", "1/2", "आधा"),
 ]
 
 

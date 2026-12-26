@@ -123,13 +123,19 @@ def number(value: str, kind: Kind = Kind.DECIMAL) -> Optional[Union[int, float]]
 
 
 def _tag(text: str, lang: str, scale: Optional[NumtagScale]) -> List[NumberMention]:
-    """The numbers of ``text``. Luxembourg also writes German, so an lb text with no
-    Luxembourgish number reads its German ones ("zwanzig Euro")."""
+    """The numbers of ``text``. Luxembourg also writes German: an lb text reads as German
+    when German finds more of it and holds each number that Luxembourgish finds, because
+    "sechs", "null" and digits are words of both ("zwei Komma sechs" is 2.6)."""
     text = _prepare(text)
     found = tag_numbers(text, _numtag_lang(lang), scale=scale)
-    if not found and _base(lang) == "lb":
-        return tag_numbers(text, "de", scale=scale)
-    return found
+    if _base(lang) != "lb":
+        return found
+    german = tag_numbers(text, "de", scale=scale)
+    spans, german_spans = [m.char_span for m in found], [m.char_span for m in german]
+    inside = all(any(a <= start and end <= b for a, b in german_spans) for start, end in spans)
+    larger = (len(german) > len(found)
+              or sum(b - a for a, b in german_spans) > sum(b - a for a, b in spans))
+    return german if inside and larger else found
 
 
 def mentions(text: str, lang: str, short_scale: Optional[bool] = None, ordinals: bool = False,

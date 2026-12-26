@@ -12,6 +12,7 @@ from typing import Optional
 from typing import Union
 
 from linguatag import closest_lang, default_region, is_arabic_variety, standardize_lang
+from numtag import capabilities
 from unicode_rbnf import RbnfEngine, FormatPurpose
 from unicode_rbnf.engine import DEFAULT_TOLERANCE
 
@@ -439,6 +440,13 @@ def _writer_tag(lang: str, lang2: str) -> str:
     if lang2 == "fr" and _rbnf_locale(lang) in ("fr_BE", "fr_CH"):
         return _rbnf_locale(lang).replace("_", "-")
     return lang2
+
+
+@lru_cache(maxsize=4096)
+def _fraction_tag(lang: str) -> str:
+    """The tag whose fractions numtag writes: ``lang``, or the code that this module serves it
+    as when numtag has no lexicon for it ("vro" is "et")."""
+    return lang if capabilities(lang)["writer"] else _base_lang(lang)
 
 
 @lru_cache(maxsize=4096)
@@ -987,7 +995,7 @@ def pronounce_fraction(fraction_word: str, lang: str, scale: Optional[Scale] = N
     Raises:
         NotImplementedError: ``lang`` has no reading.
     """
-    spoken = spell_fraction(fraction_word, lang, scale)
+    spoken = spell_fraction(fraction_word, _fraction_tag(lang), scale)
     if spoken is not None:
         return spoken
     lang2 = _base_lang(lang)

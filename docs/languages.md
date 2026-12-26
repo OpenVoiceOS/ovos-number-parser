@@ -155,15 +155,18 @@ The writer uses the long scale. It ignores `scale`, `gender`, `ordinals` and
 
 ## Luxembourgish
 
-`lb` reads its own words. A text with no Luxembourgish number reads as German,
-because people in Luxembourg also write German. A text that mixes the two gives
-the Luxembourgish numbers only. The articles `en` and `eng` read as 1, as `ein`
+`lb` reads its own words. People in Luxembourg also write German, and "sechs",
+"null" and digits are words of both languages. A text reads as German when
+German finds more of it and holds each number that Luxembourgish finds. So
+"zwei Komma sechs" is 2.6. A text with a number word that only Luxembourgish has
+reads as Luxembourgish: "dräi Euro an zwanzig Cent" gives 3, and "zwanzig" gives
+no number. The articles `en` and `eng` read as 1, as `ein`
 does in German.
 
 ```python
 >>> from ovos_number_parser import extract_number, pronounce_fraction, pronounce_number
->>> extract_number("Volume op fofzeg", "lb"), extract_number("zwanzig Euro", "lb")
-(50, 20)
+>>> extract_number("Volume op fofzeg", "lb"), extract_number("zwei Komma sechs", "lb")
+(50, 2.6)
 >>> pronounce_number(41, "lb"), pronounce_fraction("3/4", "lb"), pronounce_fraction("4/2", "lb")
 ('eenavéierzeg', 'dräi Véierel', 'zwee')
 

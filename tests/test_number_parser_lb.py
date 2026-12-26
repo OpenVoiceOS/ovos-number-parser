@@ -30,6 +30,24 @@ class TestReading(unittest.TestCase):
         self.assertEqual(is_fractional("drei Viertel", "lb"), 0.75)
         self.assertEqual(numbers_to_digits("um 13.30 Uhr", "lb"), "um 13:30 Uhr")
 
+    def test_german_text_with_words_of_both_languages(self):
+        """"sechs", "null" and digits are words of both: 2.6 is "zwei Komma sechs", and not 6."""
+        for text, value in (("zwei Komma sechs", 2.6), ("null Komma fünf", 0.5),
+                            ("drei Minuten und sechs Sekunden", 3), ("Volume auf fünfzig in 10 Minuten", 50),
+                            ("Stelle den Timer auf zwanzig Minuten um 7 Uhr", 20),
+                            ("Wecker um fünf Uhr am 3. Oktober", 5), ("zwanzig Uhr sechs", 20),
+                            ("fünf Euro und sechs Cent", 5)):
+            with self.subTest(text=text):
+                self.assertEqual(extract_number(text, "lb"), value)
+        self.assertEqual(numbers_to_digits("drei Minuten und sechs Sekunden", "lb"), "3 Minuten und 6 Sekunden")
+        self.assertEqual(is_fractional("sechs Siebtel", "lb"), 6 / 7)
+
+    def test_a_number_that_only_luxembourgish_has_keeps_the_text_luxembourgish(self):
+        for text, value in (("dräi Euro an zwanzig Cent", 3), ("eng Stonn an zwanzig Minutten", 1),
+                            ("sechs Euro a fofzeg Cent", 6), ("Um 7 Auer an zwanzeg Minutten", 7)):
+            with self.subTest(text=text):
+                self.assertEqual(extract_number(text, "lb"), value)
+
     def test_no_number(self):
         self.assertIs(extract_number("Moien, wéi geet et?", "lb"), False)
 
