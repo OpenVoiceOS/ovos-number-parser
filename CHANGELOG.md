@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.8.1a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.8.1a1) (2026-12-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.8.0a1...24.8.1a1)
+
+**Merged pull requests:**
+
+- fix: take the default number scale of a numtag language from numtag [\#754](https://github.com/OpenVoiceOS/ovos-number-parser/pull/754) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.8.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.8.0a1) (2026-12-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.7.3a1...24.8.0a1)
@@ -388,17 +396,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a4...0.32.2a1)
 
-**Merged pull requests:**
-
-- fix: speak bn, mwr and ne with numtag [\#642](https://github.com/OpenVoiceOS/ovos-number-parser/pull/642) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.32.1a4](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a4) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.1a3...0.32.1a4)
-
-**Merged pull requests:**
-
-- refactor\(pl\): the Polish writer calls numtag.spell [\#643](https://github.com/OpenVoiceOS/ovos-number-parser/pull/643) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.1a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.1a3) (2026-12-03)
 
