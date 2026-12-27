@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.8.2a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.8.2a1) (2026-12-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.8.1a2...24.8.2a1)
+
+**Merged pull requests:**
+
+- fix: numbers\_to\_digits keeps a currency sign inside a negative number [\#758](https://github.com/OpenVoiceOS/ovos-number-parser/pull/758) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.8.1a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.8.1a2) (2026-12-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.8.1a1...24.8.1a2)
@@ -391,10 +399,6 @@
 ## [1.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/1.0.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/0.32.2a2...1.0.0a1)
-
-**Breaking changes:**
-
-- refactor!: delete the deprecated shims, wrappers and dead tables [\#649](https://github.com/OpenVoiceOS/ovos-number-parser/pull/649) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.2a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/0.32.2a2) (2026-12-05)
 
