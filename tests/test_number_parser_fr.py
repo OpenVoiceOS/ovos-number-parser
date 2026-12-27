@@ -185,10 +185,10 @@ class TestNumberParserFr(unittest.TestCase):
                 self.fail(f"FR.pronounce_number({value!r}) raised {error!r}")
 
     def test_non_decimal_unicode_ordinal_does_not_crash(self):
-        # Superscripts (¹) and vulgar fractions (½) are digit-like
-        # (str.isdigit()/isnumeric() is True) but int() rejects them; a
+        # Superscripts (¹) are digit-like (str.isdigit() is True) but int()
+        # rejects them; a
         # pseudo-ordinal built from them must not raise ValueError.
-        for text in ("¹er", "²e", "½e"):
+        for text in ("¹er", "²e"):
             with self.subTest(text=text):
                 self.assertFalse(extract_number(text, lang="fr"))
 

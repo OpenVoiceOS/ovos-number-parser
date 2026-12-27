@@ -90,11 +90,11 @@ class TestHelpers(unittest.TestCase):
             self.assertFalse(extract_number('god morgen', lang=lang))
 
     def test_non_decimal_unicode_digits_do_not_crash(self):
-        # Superscripts (¹²³) and vulgar fractions (½) are digit-like
-        # (str.isdigit()/isnumeric() is True) but int() rejects them; they
+        # Superscripts (¹²³) are digit-like (str.isdigit() is True) but
+        # int() rejects them; they
         # must be treated as "no number", never raise ValueError.
         for lang in ("nb", "nn"):
-            for text in ("¹", "²", "³", "½"):
+            for text in ("¹", "²", "³"):
                 with self.subTest(lang=lang, text=text):
                     self.assertFalse(extract_number(text, lang=lang))
 

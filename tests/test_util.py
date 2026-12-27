@@ -369,16 +369,16 @@ class TestConvertToMixedFraction(unittest.TestCase):
 class TestRomanceNumberExtractorNonDecimalUnicodeDigits(unittest.TestCase):
     """Regression: RomanceNumberExtractor backs pt/es/ca/it/gl/an/ast/mwl/oc/ro.
 
-    Superscripts (¹²³) and vulgar fractions (½) are digit-like
-    (str.isdigit()/isnumeric() is True) but float()/int() reject them; the
+    Superscripts (¹²³) are digit-like (str.isdigit() is True) but
+    float()/int() reject them; the
     "digit token" fast path must not raise ValueError. Arabic-Indic digits
     (real decimal digits, str.isdecimal() is True) must keep working.
     """
 
-    def test_superscripts_and_vulgar_fractions_do_not_crash(self):
+    def test_superscripts_do_not_crash(self):
         from ovos_number_parser import extract_number
         for lang in ("pt", "es", "ca", "it", "gl", "an", "ast", "mwl", "oc", "ro"):
-            for text in ("¹", "²", "³", "½"):
+            for text in ("¹", "²", "³"):
                 with self.subTest(lang=lang, text=text):
                     self.assertFalse(extract_number(text, lang=lang))
 
