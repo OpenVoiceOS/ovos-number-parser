@@ -129,7 +129,7 @@ def argument_table():
     for row, actual in zip(shown, expected):
         cell = row[1]
         if row[0].startswith("Long scale"):
-            check("pt in the long scale row", "plus `pt` outside Brazil" in row[0], True)
+            check("numtag in the long scale row", "numtag" in row[0], True)
         check(row[0], sorted(codes(cell)), sorted(actual))
     print(f"argument rows compared: {len(shown)}")
 

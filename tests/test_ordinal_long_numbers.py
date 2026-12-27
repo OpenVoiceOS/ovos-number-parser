@@ -2,12 +2,13 @@
 import unittest
 
 from ovos_number_parser import extract_number, pronounce_number, pronounce_ordinal
+from ovos_number_parser.util import Scale
 
 LANGS = ("et", "fi", "sv", "nb", "nn", "hu", "da", "de", "nl", "fy")
 
 # (language, first number whose ordinal is not read in words)
 LIMIT = {
-    "et": 10 ** 18,  # numtag stops before «triljon»
+    "et": 10 ** 18,  # numtag has no word from 10^18
     "fi": 10 ** 18,  # numtag stops before «triljoona»
     "sv": 10 ** 24,  # «triljard» is the last scale word of numtag
     "nb": 10 ** 24,  # «trilliard» is the last scale word of numtag
@@ -78,10 +79,8 @@ ROWS = {
         (10 ** 6, "miljones"),
         (2 * 10 ** 6, "kahe miljones"),
         (10 ** 9, "miljardes"),
-        (10 ** 12, "biljones"),
         (10 ** 6 + 7, "miljoni seitsmes"),
         (10 ** 9 + 7, "miljardi seitsmes"),
-        (10 ** 12 + 7, "biljoni seitsmes"),
         (3002003, "kolme miljoni kahe tuhande kolmas"),
         (15 * 10 ** 6, "viieteistkümne miljones"),
         (2003, "kahe tuhande kolmas"),
@@ -91,9 +90,15 @@ ROWS = {
         (10 ** 7, "kümne miljones"),
         (5010000, "viie miljoni kümne tuhandes"),
         (10 ** 10, "kümne miljardes"),
-        (10 ** 13, "kümne biljones"),
     ],
 }
+
+# The word of et for 10^12 depends on the scale: «biljon» is the one of the long scale.
+ET_LONG_SCALE = [
+    (10 ** 12, "biljones"),
+    (10 ** 12 + 7, "biljoni seitsmes"),
+    (10 ** 13, "kümne biljones"),
+]
 
 
 class TestOrdinalLongNumbers(unittest.TestCase):
@@ -102,6 +107,11 @@ class TestOrdinalLongNumbers(unittest.TestCase):
             for number, expected in rows:
                 with self.subTest(lang=lang, number=number):
                     self.assertEqual(pronounce_ordinal(number, lang), expected)
+
+    def test_estonian_rows_of_the_long_scale(self):
+        for number, expected in ET_LONG_SCALE:
+            with self.subTest(number=number):
+                self.assertEqual(pronounce_ordinal(number, "et", scale=Scale.LONG), expected)
 
     def test_a_count_of_one_before_the_last_scale_word_reads_back(self):
         for lang in ("sv", "da", "nb", "nn"):

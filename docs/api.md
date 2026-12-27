@@ -210,7 +210,11 @@ Return the spoken form of a number.
 - `places`: the number of decimals to speak. The function rounds half away from
   zero. When `places` is above 0 and a value other than 0 rounds to zero, the
   function speaks the decimals up to the first digit that is not zero.
-- `scale`: a `Scale` value. `None` selects the scale of the language.
+- `scale`: a `Scale` value. `None` selects the scale of the language. For a
+  language that numtag writes, it is the scale of its lexicon, so the readers
+  and the writers agree. The
+  [language table of numtag](https://github.com/TigreGotico/numtag/blob/dev/docs/languages/index.md)
+  has a "Scale" column.
   `short_scale` is deprecated.
 - `scientific`: read a scientific form, in the languages of the table below.
 - `ordinals`: speak an ordinal. Dutch ignores this argument. Call
@@ -242,7 +246,7 @@ values.
 
 | Behaviour | Languages |
 | :--- | :--- |
-| Long scale by default, plus `pt` outside Brazil | `an`, `ast`, `ca`, `cs`, `da`, `de`, `es`, `et`, `eu`, `fi`, `fr`, `fy`, `gl`, `hr`, `hu`, `it`, `lb`, `mwl`, `nb`, `nl`, `nn`, `oc`, `pl`, `ro`, `sk`, `sl`, `sv` |
+| Long scale by default. numtag decides for each language that it writes | `an`, `mwl`, `nl` |
 | `digits` has an effect, and `None` reads digit by digit | `bg`, `ca`, `es`, `hr`, `id`, `ms`, `sk`, `sl`, `uk` |
 | `digits` has an effect, and `None` reads the decimal part as one number | `an`, `gl`, `mwl`, `pt`, `ro` |
 | `scientific=True` has a scientific form (also the Arabic varieties) | `cs`, `el`, `en`, `fa`, `hr`, `id`, `it`, `ms`, `pl`, `ru` |

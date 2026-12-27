@@ -1,8 +1,11 @@
 import unittest
 
+from numtag import spell
+
 from ovos_number_parser import (extract_number, extract_number_spans, is_fractional,
                                 is_ordinal, numbers_to_digits, pronounce_number,
                                 pronounce_fraction, pronounce_ordinal)
+from ovos_number_parser.util import Scale
 
 
 class TestPronounceNumberEt(unittest.TestCase):
@@ -106,24 +109,34 @@ class TestExtractNumberEt(unittest.TestCase):
                 self.assertEqual(is_ordinal(spoken, "et"), n, spoken)
 
 
-class TestLongScaleEt(unittest.TestCase):
+class TestScaleWordsEt(unittest.TestCase):
+    """"miljon" and "miljard" have one value. The default word for 10^12 is numtag's; the long scale has "biljon"."""
+
     def test_scale_anchors_pronounce(self):
-        # long scale: 10^9 = miljard, 10^12 = biljon
         # CLDR RBNF et (unicode-rbnf): "üks miljon", "üks miljard", "üks biljon"
-        cases = {10 ** 6: "üks miljon", 10 ** 9: "üks miljard",
-                 10 ** 12: "üks biljon", 3 * 10 ** 12: "kolm biljonit"}
+        for scale in (None, Scale.LONG):
+            self.assertEqual(pronounce_number(10 ** 6, "et", scale=scale), "üks miljon")
+            self.assertEqual(pronounce_number(10 ** 9, "et", scale=scale), "üks miljard")
+        cases = {10 ** 12: "üks biljon", 3 * 10 ** 12: "kolm biljonit", -10 ** 12: "miinus üks biljon"}
         for n, expected in cases.items():
-            self.assertEqual(pronounce_number(n, "et"), expected, n)
+            self.assertEqual(pronounce_number(n, "et", scale=Scale.LONG), expected, n)
 
     def test_scale_anchors_extract(self):
-        cases = {"miljon": 10 ** 6, "miljard": 10 ** 9,
-                 "biljon": 10 ** 12, "kolm biljonit": 3 * 10 ** 12}
+        for scale in (None, Scale.LONG):
+            self.assertEqual(extract_number("miljon", "et", scale=scale), 10 ** 6)
+            self.assertEqual(extract_number("miljard", "et", scale=scale), 10 ** 9)
+        cases = {"biljon": 10 ** 12, "kolm biljonit": 3 * 10 ** 12, "miinus biljon": -10 ** 12}
         for spoken, expected in cases.items():
-            self.assertEqual(extract_number(spoken, "et"), expected, spoken)
+            self.assertEqual(extract_number(spoken, "et", scale=Scale.LONG), expected, spoken)
+
+    def test_default_word_is_the_one_of_numtag(self):
+        for n in (10 ** 12, 3 * 10 ** 12, -10 ** 12, 10 ** 15):
+            self.assertEqual(pronounce_number(n, "et"), spell(n, "et")[0].text, n)
+            self.assertEqual(pronounce_ordinal(abs(n), "et"), spell(abs(n), "et", form="ordinal")[0].text, n)
 
     def test_roundtrip_both_directions(self):
         for n in (10 ** 6, 10 ** 9, 10 ** 12, 2 * 10 ** 12,
-                  1500000000000, 1000000000001):
+                  1500000000000, 1000000000001, 10 ** 15, -10 ** 12):
             spoken = pronounce_number(n, "et")
             self.assertNotEqual(spoken, str(n), n)  # must be words, not digits
             self.assertEqual(extract_number(spoken, "et"), n, spoken)
@@ -132,10 +145,6 @@ class TestLongScaleEt(unittest.TestCase):
         # numtag writes words to 10^18 - 1 and digit groups from 10^18
         self.assertEqual(pronounce_number(10 ** 18, "et"), f"{10 ** 18:,}")
         self.assertNotEqual(pronounce_number(10 ** 18 - 1, "et"), f"{10 ** 18 - 1:,}")
-
-    def test_negative_trillion(self):
-        self.assertEqual(pronounce_number(-10 ** 12, "et"), "miinus üks biljon")
-        self.assertEqual(extract_number("miinus biljon", "et"), -10 ** 12)
 
 
 class TestExtractNumbersEt(unittest.TestCase):
