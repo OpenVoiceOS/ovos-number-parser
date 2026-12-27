@@ -9,12 +9,13 @@ number, as ``extract_number`` rules for the other languages.
 import math
 import re
 import sys
+import unicodedata
 from fractions import Fraction
 from functools import lru_cache
 from typing import List, Optional, Tuple, Union
 
 from linguatag import closest_lang, is_arabic_variety, standardize_lang
-from numtag import Form, Kind, NumberMention, tag_numbers
+from numtag import Form, Kind, NumberMention, Role, tag_numbers
 from numtag import Scale as NumtagScale
 
 from ovos_number_parser.util import Scale
@@ -232,6 +233,16 @@ def _prefix(mention: NumberMention, words: str, lang: str, scale: Optional[Scale
     return words[0] if rest and rest.value == mention.value else ""
 
 
+def _with_currency(digits: str, mention: NumberMention, utterance: str) -> str:
+    """``digits``, the value of ``mention``, with the currency sign that stands
+    between its minus and its number: "-$2 million" is "-$2000000"."""
+    if mention.parts and mention.parts[0].role is Role.MINUS:
+        between = utterance[mention.parts[0].char_span[1]:mention.parts[1].char_span[0]].strip()
+        if any(unicodedata.category(char) == "Sc" for char in between):
+            return f"-{between}{digits.lstrip('-')}"
+    return digits
+
+
 def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
                       ordinals: bool = False) -> str:
     """``utterance`` with each number written in words put in digits.
@@ -253,10 +264,8 @@ def numbers_to_digits(utterance: str, lang: str, scale: Optional[Scale] = None,
             words = words[len(prefix):]
             if _keeps_words(mention, words, base):
                 written = _fraction_words(words, lang, scale)
-            elif "/" in mention.value:
-                written = str(value)
             else:
-                written = mention.value
+                written = _with_currency(str(value) if "/" in mention.value else mention.value, mention, utterance)
             # the readers cannot read "ב3", and Hebrew writes "ב-3"
             written = f"{prefix}-{written}" if prefix else written
         out += [utterance[at:start], written]
