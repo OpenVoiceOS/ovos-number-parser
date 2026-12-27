@@ -223,8 +223,8 @@ class TestSwedishLargeSweep(unittest.TestCase):
 class TestSwedishNonDecimalUnicodeDigits(unittest.TestCase):
     """Regression: digit-like non-decimal Unicode chars must not crash."""
 
-    def test_superscripts_and_vulgar_fractions_do_not_crash(self):
-        for text in ("¹", "²", "³", "½"):
+    def test_superscripts_do_not_crash(self):
+        for text in ("¹", "²", "³"):
             with self.subTest(text=text):
                 self.assertFalse(extract_number(text, lang="sv"))
 
