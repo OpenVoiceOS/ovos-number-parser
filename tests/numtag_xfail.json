@@ -64,9 +64,6 @@
   "text='Der Elf Legolas'": "https://github.com/TigreGotico/numtag/issues/168",
   "text='Tausend Dank'": "https://github.com/TigreGotico/numtag/issues/168"
  },
- "tests/test_extraction_misreads.py::TestGermanSpacedHundreds::test_whole_values_are_written_as_integers": {
-  "text='vier Halbe'": "https://github.com/TigreGotico/numtag/issues/166"
- },
  "tests/test_extraction_misreads.py::TestHyphenatedRomanceNumbers::test_a_chain_without_a_joiner_is_no_sum": {
   "lang='ro', text='vreo cinci-șase zile'": "https://github.com/TigreGotico/numtag/issues/168"
  },
