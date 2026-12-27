@@ -51,12 +51,12 @@ with [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf).
 2. Add the code to `NUMTAG_WRITERS` in `ovos_number_parser/numtag_writers.py`.
 3. In the same file, check the gender maps. A bare number must take the counting
    form.
-4. In `ovos_number_parser/__init__.py`, set the facts of the language: the long
-   scale (`_LONG_SCALE_LANGS`), the decimal reading
-   (`_DEFAULT_DIGIT_PRONUNCIATION`), the scientific form (`_SCIENTIFIC_MODE`
+4. In `ovos_number_parser/__init__.py`, set the facts of the language: the decimal
+   reading (`_DEFAULT_DIGIT_PRONUNCIATION`), the scientific form (`_SCIENTIFIC_MODE`
    and `_SCIENTIFIC_WORDS`) and the default gender (`_DEFAULT_GENDERS`). The
    decimal reading has an effect only when the code is also in the tuple of the
    `digits` argument in `_pronounce_number_dispatch`.
+   The number scale comes from the numtag lexicon.
 5. Add the code to `LANGS` in `tests/test_lang_parity.py`.
 6. Add a test file with spoken forms for a fixed set of values. Take each
    expected form from a grammar or from native usage, never from the output of

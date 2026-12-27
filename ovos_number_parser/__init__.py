@@ -33,30 +33,26 @@ from ovos_number_parser.numtag_writers import NUMTAG_MINUS_ORDINALS, NUMTAG_ONLY
 _ENGINES = {"an": AN, "mwl": MWL}
 
 
-# Scale a language uses when the caller names none: 10^9 is "billion" on the
-# short scale and "thousand million" or "milliard" on the long scale. Sources:
-# https://en.wikipedia.org/wiki/Long_and_short_scales and, for Basque,
-# Euskaltzaindia Araua 7. A language not listed here is short scale.
-_LONG_SCALE_LANGS = {
-    "de", "fr", "es", "it", "nl", "pl", "sv", "da", "nb", "nn",
-    "gl", "ca", "eu", "cs", "sl", "sk", "hr", "hu", "fi", "et", "ro",
-    "ast", "oc", "an", "mwl", "fy", "lb",
-}
+# The languages that this package writes itself and that use the long scale
+# when the caller names none: 10^9 is "billion" on the short scale and
+# "thousand million" or "milliard" on the long scale. Source:
+# https://en.wikipedia.org/wiki/Long_and_short_scales
+_LONG_SCALE_LANGS = {"an", "mwl", "nl"}
 
 
 def _resolve_scale(lang: str,
                    scale: Optional[Scale],
-                   short_scale: Optional[bool] = None) -> Scale:
+                   short_scale: Optional[bool] = None) -> Optional[Scale]:
     """An explicit ``scale`` wins, then the deprecated ``short_scale`` flag,
-    then the language's convention. European Portuguese is long scale and
-    Brazilian Portuguese short scale, so ``pt`` is resolved by region."""
+    then the language's convention. None is the scale of the numtag lexicon,
+    so that the writer and the reader of a language use the same one."""
     if scale is not None:
         return scale
     if short_scale is not None:
         return Scale.SHORT if short_scale else Scale.LONG
     lang2 = _base_lang(lang)
-    if lang2 == "pt":
-        return Scale.SHORT if _is_brazilian(lang) else Scale.LONG
+    if lang2 in NUMTAG_WRITERS:
+        return None
     return Scale.LONG if lang2 in _LONG_SCALE_LANGS else Scale.SHORT
 
 
@@ -608,7 +604,7 @@ def pronounce_number(number: Union[int, float], lang: str,
         NotImplementedError: ``lang`` has no reading.
     """
     scale = _resolve_scale(lang, scale, short_scale)
-    short_scale = scale == Scale.SHORT
+    short_scale = None if scale is None else scale == Scale.SHORT
     lang2 = _base_lang(lang)
     if gender is None:
         gender = _default_gender(lang)
@@ -1051,7 +1047,6 @@ def pronounce_ordinal(number: Union[int, float], lang: str,
                 // (2 * number.denominator)
             number = whole if number > 0 else -whole
     scale = _resolve_scale(lang, scale, short_scale)
-    short_scale = scale == Scale.SHORT
     lang2 = _base_lang(lang)
     if lang2 in _ENGINES:
         return _ENGINES[lang2].pronounce_ordinal(number, scale=scale, gender=gender)

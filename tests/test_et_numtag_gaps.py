@@ -4,6 +4,7 @@ import unittest
 import pytest
 
 from ovos_number_parser import pronounce_fraction, pronounce_number, pronounce_ordinal
+from ovos_number_parser.util import Scale
 
 MULTI_WORD_DENOMINATORS = (21, 22, 24, 25, 27, 56, 99, 101, 231,
                            10 ** 4, 10 ** 5, 10 ** 7, 10 ** 8, 10 ** 10)
@@ -80,7 +81,9 @@ class TestEtWritesBelowTenToThe18(unittest.TestCase):
         self.assertEqual(pronounce_ordinal(2 * 10 ** 6, "et"), "kahe miljones")
 
     def test_largest_cardinal_has_no_digit(self):
-        spoken = pronounce_number(10 ** 18 - 1, "et")
+        self.assertIsNone(re.search(r"\d", pronounce_number(10 ** 18 - 1, "et")))
+        # the words in full of the long scale, where 10^12 is «biljon»
+        spoken = pronounce_number(10 ** 18 - 1, "et", scale=Scale.LONG)
         self.assertIsNone(re.search(r"\d", spoken))
         self.assertTrue(spoken.startswith("üheksasada üheksakümmend üheksa tuhat üheksasada üheksakümmend üheksa biljonit"), spoken)
 
