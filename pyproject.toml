@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["numbers", "parsing", "nlp", "multilingual", "ovos"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 7 - Inactive",
     "Intended Audience :: Developers",
     "Topic :: Text Processing :: Linguistic",
     "Programming Language :: Python :: 3.11",

@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PKG = ROOT / "ovos_number_parser"
 PAGES = ["README.md", "AGENTS.md", "docs/index.md", "docs/uses.md", "docs/api.md",
-         "docs/languages.md", "docs/adding-a-language.md"]
+         "docs/languages.md", "docs/adding-a-language.md", "docs/migration.md"]
 FAILURES = []
 
 

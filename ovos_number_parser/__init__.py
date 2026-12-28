@@ -1,6 +1,7 @@
 import math
 import re
 import sys
+import warnings
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from fractions import Fraction
@@ -31,6 +32,10 @@ from ovos_number_parser.numtag_writers import NUMTAG_MINUS_ORDINALS, NUMTAG_ONLY
 #: engines that write numbers, ordinals and fractions from a vocabulary, by
 #: bare language code; Galician has its own fraction and ordinal rules
 _ENGINES = {"an": AN, "mwl": MWL}
+
+warnings.warn("ovos-number-parser is deprecated, use numtag: "
+              "https://github.com/OpenVoiceOS/ovos-number-parser/blob/dev/docs/migration.md",
+              DeprecationWarning, stacklevel=2)
 
 
 # The languages that this package writes itself and that use the long scale
