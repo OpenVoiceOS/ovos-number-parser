@@ -12,7 +12,9 @@ LECTS = dict.fromkeys(("acw", "aeb", "afb", "apc", "arq", "ars", "ary", "arz"),
 #: a lexicon that reads and is not in NUMTAG_LANGS: the reason
 NOT_READ = {
     **LECTS,
+    "be": "this package has no Belarusian reader",
     "bs": "this package has no Bosnian reader",
+    "mk": "this package has no Macedonian reader",
 }
 
 #: a lexicon that writes and is not in NUMTAG_WRITERS: the reason
@@ -22,6 +24,7 @@ NOT_WRITTEN = {
     **dict.fromkeys(("an", "kab", "mwl", "nl"), "a module of this package speaks it"),
     **dict.fromkeys(("af", "am", "bs", "cy", "eo", "fil", "ga", "hy", "ja", "ka", "kk", "km", "lo", "mt", "my",
                      "sq", "sr", "th", "zh"), "unicode-rbnf speaks it: OpenVoiceOS/ovos-number-parser#748"),
+    **dict.fromkeys(("be", "is", "mk", "ta"), "unicode-rbnf speaks it"),
 }
 
 
