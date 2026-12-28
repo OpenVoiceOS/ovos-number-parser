@@ -156,7 +156,6 @@ class TestFractionGapsOfPersianAndUkrainian(unittest.TestCase):
 class TestFractionWordsTheReaderTakesForOrdinals(unittest.TestCase):
     """A count plus an ordinal reads as a compound ordinal, not as a fraction."""
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/843")
     def test_bg_10_over_3(self):
         self.assertAlmostEqual(extract_number(pronounce_fraction("10/3", "bg"), "bg"), 10 / 3, delta=0.0005)
 
