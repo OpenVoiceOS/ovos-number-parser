@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.8.2a3](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.8.2a3) (2026-12-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.8.2a2...24.8.2a3)
+
+**Merged pull requests:**
+
+- test: a reason for the be, is, mk and ta numtag lexicons [\#762](https://github.com/OpenVoiceOS/ovos-number-parser/pull/762) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.8.2a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.8.2a2) (2026-12-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.8.2a1...24.8.2a2)
@@ -391,10 +399,6 @@
 ## [2.1.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/2.1.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/2.0.0a1...2.1.0a1)
-
-**Merged pull requests:**
-
-- feat: pronounce\_fraction asks numtag first; Hindi speaks through numtag [\#653](https://github.com/OpenVoiceOS/ovos-number-parser/pull/653) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/2.0.0a1) (2026-12-06)
 
