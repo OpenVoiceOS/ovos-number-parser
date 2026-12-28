@@ -177,17 +177,25 @@ class TestSpanishFractions(unittest.TestCase):
     """Spanish fraction nouns, including gendered and capitalized forms."""
 
     def test_basic_and_gendered(self):
-        self.assertEqual(is_fractional("medio", lang="es"), 0.5)
-        self.assertEqual(is_fractional("media", lang="es"), 0.5)
-        self.assertEqual(is_fractional("tercio", lang="es"), 1.0 / 3)
-        self.assertEqual(is_fractional("cuarta", lang="es"), 0.25)
-        self.assertEqual(is_fractional("centésima", lang="es"), 0.01)
+        with self.subTest(case='is_fractional("medio", lang="es")'):
+            self.assertEqual(is_fractional("medio", lang="es"), 0.5)
+        with self.subTest(case='is_fractional("media", lang="es")'):
+            self.assertEqual(is_fractional("media", lang="es"), 0.5)
+        with self.subTest(case='is_fractional("tercio", lang="es")'):
+            self.assertEqual(is_fractional("tercio", lang="es"), 1.0 / 3)
+        with self.subTest(case='is_fractional("cuarta", lang="es")'):
+            self.assertEqual(is_fractional("cuarta", lang="es"), 0.25)
+        with self.subTest(case='is_fractional("centésima", lang="es")'):
+            self.assertEqual(is_fractional("centésima", lang="es"), 0.01)
 
     def test_capitalized_input_does_not_crash(self):
         # a sentence-initial or shouted fraction must not raise
-        self.assertEqual(is_fractional("Medio", lang="es"), 0.5)
-        self.assertEqual(is_fractional("MEDIO", lang="es"), 0.5)
-        self.assertEqual(is_fractional("Centésimo", lang="es"), 0.01)
+        with self.subTest(case='is_fractional("Medio", lang="es")'):
+            self.assertEqual(is_fractional("Medio", lang="es"), 0.5)
+        with self.subTest(case='is_fractional("MEDIO", lang="es")'):
+            self.assertEqual(is_fractional("MEDIO", lang="es"), 0.5)
+        with self.subTest(case='is_fractional("Centésimo", lang="es")'):
+            self.assertEqual(is_fractional("Centésimo", lang="es"), 0.01)
 
     def test_non_fraction_returns_false(self):
         for word in ["", "hola", "cinco"]:
@@ -228,11 +236,15 @@ class TestSpanishLongScale(unittest.TestCase):
                     magnitude, spoken)
 
     def test_extract_to_pronounce_roundtrip_long(self):
-        for spoken in ("un millón", "un millardo", "un billón"):
+        # DPD "cardinales" §1: "1 000 000 000 mil millones o un millardo"; the
+        # writer takes the first form
+        for spoken in ("un millón", "mil millones", "un billón"):
             with self.subTest(spoken=spoken):
                 value = extract_number(spoken, lang="es", scale=Scale.LONG)
                 self.assertEqual(
                     pronounce_number(value, lang="es", scale=Scale.LONG), spoken)
+        # the second DPD form still reads, though the writer does not write it
+        self.assertEqual(extract_number("un millardo", lang="es", scale=Scale.LONG), 10**9)
 
     def test_scale_default_short_still_reads_million(self):
         # unrelated smaller magnitudes must not regress on either scale

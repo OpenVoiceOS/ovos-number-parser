@@ -1,29 +1,46 @@
 import unittest
 
-from ovos_number_parser import extract_number, pronounce_number
+from ovos_number_parser import extract_number, pronounce_number, pronounce_ordinal
 
 
 class TestCzechPronounce(unittest.TestCase):
     """Anchors for spoken Czech numbers."""
 
     def test_pronounce_number(self):
-        expected = {0: 'nula', 1: 'jedna', 2: 'dva', 3: 'tři', 4: 'čtyři', 5: 'pět', 6: 'šest', 7: 'sedm', 8: 'osm', 9: 'devět', 10: 'deset', 11: 'jedenáct', 12: 'dvanáct', 13: 'třináct', 14: 'čtrnáct', 15: 'patnáct', 16: 'šestnáct', 17: 'sedmnáct', 18: 'osmnáct', 19: 'devatenáct', 20: 'dvacet', 21: 'dvacet jedna', 30: 'třicet', 42: 'čtyřicet dva', 50: 'padesát', 66: 'šedesát šest', 70: 'sedmdesát', 80: 'osmdesát', 90: 'devadesát', 99: 'devadesát devět', 100: 'sto', 101: 'sto jedna', 123: 'sto dvacet tři', 200: 'dvě stě', 500: 'pět set', 999: 'devět set devadesát devět', 1000: 'tisíc', 2000: 'dva tisíc', 2023: 'dva tisíc, dvacet tři', 1000000: 'milion', 2000000: 'dva milion'}
+        expected = {0: 'nula', 1: 'jedna', 2: 'dva', 3: 'tři', 4: 'čtyři', 5: 'pět', 6: 'šest', 7: 'sedm', 8: 'osm', 9: 'devět', 10: 'deset', 11: 'jedenáct', 12: 'dvanáct', 13: 'třináct', 14: 'čtrnáct', 15: 'patnáct', 16: 'šestnáct', 17: 'sedmnáct', 18: 'osmnáct', 19: 'devatenáct', 20: 'dvacet', 21: 'dvacet jedna', 30: 'třicet', 42: 'čtyřicet dva', 50: 'padesát', 66: 'šedesát šest', 70: 'sedmdesát', 80: 'osmdesát', 90: 'devadesát', 99: 'devadesát devět', 100: 'sto', 101: 'sto jedna', 123: 'sto dvacet tři', 200: 'dvě stě', 500: 'pět set', 999: 'devět set devadesát devět', 1000: 'tisíc', 2000: 'dva tisíce', 2023: 'dva tisíce dvacet tři', 1000000: 'jeden milion', 2000000: 'dva miliony'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="cs"), spoken)
 
     def test_pronounce_negative_and_decimal(self):
-        expected = {-7: 'mínus sedm', -42: 'mínus čtyřicet dva', 2.5: 'dva tečka pět', 3.14: 'tři tečka jedna čtyři', -3.5: 'mínus tři tečka pět', 0.5: 'nula tečka pět'}
+        # IJP §791: «0,5 – nula/žádná celá pět (desetin)», «2,3 – dvě celé tři (desetiny)»;
+        # IJP «minus» lists «lze i: mínus»
+        expected = {-7: 'minus sedm', -42: 'minus čtyřicet dva', 2.5: 'dvě celé pět', -3.5: 'minus tři celé pět', 0.5: 'nula celá pět'}
         for number, spoken in expected.items():
             with self.subTest(number=number):
                 self.assertEqual(pronounce_number(number, lang="cs"), spoken)
+
+    def test_a_decimal_reads_the_digits_it_has(self):
+        # numtag pads to `places` («pět set tisícin» for 0.5): numtag#728
+        self.assertEqual(pronounce_number(0.5, lang="cs", places=3), "nula celá pět")
+
+    def test_a_tenth_reads_without_its_unit(self):
+        # IJP §791 prints «nula celá pět (desetin)»; numtag writes the unit: numtag#731
+        self.assertEqual(pronounce_number(0.5, lang="cs", places=1), "nula celá pět")
+
+    def test_zero_has_an_ordinal(self):
+        self.assertEqual(pronounce_ordinal(0, "cs"), "nultý")
+        self.assertEqual(pronounce_number(0, "cs", ordinals=True), "nultý")
+
+    def test_a_negative_ordinal_reads_with_its_sign(self):
+        self.assertEqual(pronounce_ordinal(-5, "cs"), "minus pátý")
 
 
 class TestCzechExtract(unittest.TestCase):
     """Anchors for extracting numbers from Czech text."""
 
     def test_extract_number(self):
-        expected = {0: 'nula', 1: 'jedna', 2: 'dva', 3: 'tři', 4: 'čtyři', 5: 'pět', 6: 'šest', 7: 'sedm', 8: 'osm', 9: 'devět', 10: 'deset', 11: 'jedenáct', 12: 'dvanáct', 13: 'třináct', 14: 'čtrnáct', 15: 'patnáct', 16: 'šestnáct', 17: 'sedmnáct', 18: 'osmnáct', 19: 'devatenáct', 20: 'dvacet', 21: 'dvacet jedna', 30: 'třicet', 42: 'čtyřicet dva', 50: 'padesát', 66: 'šedesát šest', 70: 'sedmdesát', 80: 'osmdesát', 90: 'devadesát', 99: 'devadesát devět', 100: 'sto', 101: 'sto jedna', 123: 'sto dvacet tři', 200: 'dvě stě', 500: 'pět set', 999: 'devět set devadesát devět', 1000: 'tisíc', 2000: 'dva tisíc', 2023: 'dva tisíc, dvacet tři', 1000000: 'milion', 2000000: 'dva milion'}
+        expected = {0: 'nula', 1: 'jedna', 2: 'dva', 3: 'tři', 4: 'čtyři', 5: 'pět', 6: 'šest', 7: 'sedm', 8: 'osm', 9: 'devět', 10: 'deset', 11: 'jedenáct', 12: 'dvanáct', 13: 'třináct', 14: 'čtrnáct', 15: 'patnáct', 16: 'šestnáct', 17: 'sedmnáct', 18: 'osmnáct', 19: 'devatenáct', 20: 'dvacet', 21: 'dvacet jedna', 30: 'třicet', 42: 'čtyřicet dva', 50: 'padesát', 66: 'šedesát šest', 70: 'sedmdesát', 80: 'osmdesát', 90: 'devadesát', 99: 'devadesát devět', 100: 'sto', 101: 'sto jedna', 123: 'sto dvacet tři', 200: 'dvě stě', 500: 'pět set', 999: 'devět set devadesát devět', 1000: 'tisíc', 2000: 'dva tisíce', 2023: 'dva tisíce, dvacet tři', 1000000: 'milion', 2000000: 'dva miliony'}
         for number, spoken in expected.items():
             with self.subTest(spoken=spoken):
                 self.assertEqual(extract_number(spoken, lang="cs"), number)

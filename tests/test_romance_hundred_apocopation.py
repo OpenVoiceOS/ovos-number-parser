@@ -17,7 +17,7 @@ class TestRomanceHundredApocopation(unittest.TestCase):
         "es": ("cien", "ciento uno", 101),
         "gl": ("cen", "cento e un", 101),
         "pt": ("cem", "cento e um", 101),
-        "ast": ("cien", "ciento un", 101),
+        "ast": ("cien", "cientu un", 101),  # GLLA 3rd ed. pp. 128-129
         "mwl": ("cien", "ciento i un", 101),
     }
 

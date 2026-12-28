@@ -29,7 +29,7 @@ class TestCountingFormIsEtt(unittest.TestCase):
         (91, "nittioett"),
         (101, "etthundraett"),
         (121, "etthundratjugoett"),
-        (1021, "ettusen tjugoett"),
+        (1021, "ettusentjugoett"),  # Myndigheternas skrivregler §12.1.2: one word
     ]
 
     def test_bare_cardinal_uses_ett(self):
