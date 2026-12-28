@@ -31,6 +31,24 @@ class TestClockTimeKeepsItsHalfHour(unittest.TestCase):
                 self.assertEqual(numbers_to_digits(text, lang), expected)
 
 
+class TestVietnameseHalfOfAUnit(unittest.TestCase):
+    def test_the_half_keeps_its_word(self):
+        # "rưỡi" is half of the unit or of the hour before it: "hai rưỡi
+        # chiều" is 2:30 in the afternoon, "2 tháng rưỡi" is 2.5 months
+        for text, expected in (
+                ("hai rưỡi chiều", "2 rưỡi chiều"),
+                ("ba giờ rưỡi", "3 giờ rưỡi"),
+                ("2 tháng rưỡi nữa", "2 tháng rưỡi nữa"),
+                ("hai tháng rưỡi nữa", "2 tháng rưỡi nữa"),
+                ("hẹn giờ hai tiếng rưỡi", "hẹn giờ 2 tiếng rưỡi")):
+            with self.subTest(text=text):
+                self.assertEqual(numbers_to_digits(text, "vi-VN"), expected)
+
+    def test_half_of_a_scale_word_is_a_whole_number(self):
+        # half of a million is 500000
+        self.assertEqual(numbers_to_digits("hai triệu rưỡi", "vi-VN"), "2500000")
+
+
 class TestOtherFractionsAreValues(unittest.TestCase):
     def test_numbers_to_digits(self):
         for text, lang, expected in (

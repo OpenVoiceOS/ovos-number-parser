@@ -37,9 +37,10 @@ NUMTAG_LANGS = frozenset({
 #: "0.3333333333333333")
 _FRACTION_WORDS_KEPT = frozenset({"pt"})
 
-#: the word for half an hour. A fraction that ends in it keeps its words, for
-#: the date reader ("cinq heures et demie" is "5 heures et demie")
-_HALF_HOUR_WORD = {"fr": "demie", "gl": "media", "mwl": "meia"}
+#: the word for half an hour or, in Vietnamese, half of any unit. A fraction
+#: that ends in it keeps its words, for the date reader ("cinq heures et demie"
+#: is "5 heures et demie", "hai rưỡi chiều" is "2 rưỡi chiều")
+_HALF_HOUR_WORD = {"fr": "demie", "gl": "media", "mwl": "meia", "vi": "rưỡi"}
 
 #: one-letter Hebrew prefixes glued to a number word: ב "in", ל "to", מ
 #: "from", כ "about", ה "the", ש "that". numtag keeps the letter in the span
