@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.8.2a2](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.8.2a2) (2026-12-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.8.2a1...24.8.2a2)
+
+**Merged pull requests:**
+
+- test: a reason for the Bosnian numtag lexicon, and no xfail for bg 10/3 [\#760](https://github.com/OpenVoiceOS/ovos-number-parser/pull/760) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [24.8.2a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/24.8.2a1) (2026-12-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/24.8.1a2...24.8.2a1)
@@ -391,10 +399,6 @@
 ## [2.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/2.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-number-parser/compare/1.0.0a1...2.0.0a1)
-
-**Breaking changes:**
-
-- refactor!: speak Italian with numtag and remove the Italian writer [\#651](https://github.com/OpenVoiceOS/ovos-number-parser/pull/651) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.0.0a1](https://github.com/OpenVoiceOS/ovos-number-parser/tree/1.0.0a1) (2026-12-05)
 
