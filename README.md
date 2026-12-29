@@ -7,12 +7,14 @@ verify: python3 docs/check_examples.py
 see: docs/index.md, docs/uses.md, docs/api.md, docs/languages.md, docs/adding-a-language.md, AGENTS.md
 -->
 
+**This package is deprecated.** Use
+[numtag](https://github.com/TigreGotico/numtag) for numbers and
+[chronologia](https://github.com/TigreGotico/chronologia) for dates, times and
+lengths of time. This package gets no new languages and no fixes.
+[Move to numtag](docs/migration.md) gives the replacement of each function.
+
 `ovos-number-parser` reads the numbers in a text and speaks numbers as words.
 It reads 56 languages. It needs no voice assistant.
-
-For new code, call [numtag](https://github.com/TigreGotico/numtag) directly.
-numtag replaces this library. This library keeps the OVOS number functions for
-the code that calls them.
 
 ```text
    "two thousand twenty three"  →  2023  →  "two thousand and twenty-three"
@@ -72,6 +74,7 @@ engine that speaks it.
 
 | Page | What you get there |
 | :--- | :--- |
+| [Move to numtag](docs/migration.md) | The numtag call that replaces each function |
 | [Documentation index](docs/index.md) | The reading order of the pages |
 | [Use the library](docs/uses.md) | Speech recognition output, speech synthesis input, number extraction, skills |
 | [API reference](docs/api.md) | Each public function, its arguments and its errors |

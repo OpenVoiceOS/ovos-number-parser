@@ -4,8 +4,11 @@ covers: the reading order of the pages under docs/ and what each page gives the 
 source: ovos_number_parser/__init__.py, ovos_number_parser/numtag_readers.py
 generated: no
 verify: python3 docs/check_examples.py
-see: ../README.md, uses.md, api.md, languages.md, adding-a-language.md
+see: ../README.md, migration.md, uses.md, api.md, languages.md, adding-a-language.md
 -->
+
+The package is deprecated. [Move to numtag](migration.md) gives the replacement
+of each function.
 
 `ovos-number-parser` reads the numbers in a text and speaks numbers as words.
 
@@ -30,6 +33,7 @@ a reader and a writer.
 
 | Page | What you get there |
 | :--- | :--- |
+| [Move to numtag](migration.md) | The numtag call that replaces each public function, and what differs |
 | [Use the library](uses.md) | Five tasks with examples: speech recognition output, speech synthesis input, number extraction, many languages and skills |
 | [API reference](api.md) | Each public function with its arguments, defaults and errors |
 | [Language notes](languages.md) | The support table, the rules of single languages and the known limits |
