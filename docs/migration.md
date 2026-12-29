@@ -30,8 +30,11 @@ The examples on this page run with numtag 5.8.0a1 and later.
 | `pronounce_ordinal(number, lang)` | [`spell(number, lang, form="ordinal", first=True)[0].text`](#speak-an-ordinal-or-a-fraction) |
 | `pronounce_fraction("3/4", lang)` | [`spell("3/4", lang, first=True)[0].text`](#speak-an-ordinal-or-a-fraction) |
 | `Scale` | `numtag.Scale`, or `"short"` and `"long"` |
-| `GrammaticalGender` | the strings `"masculine"`, `"feminine"` and `"neuter"` |
+| `GrammaticalGender` | [the strings `"feminine"` and `"neuter"`, and in most languages no `gender` for `MASCULINE`](#speak-a-number) |
 | `DigitPronunciation` | the strings `"digits"` and `"number"` of the argument `decimals` |
+| `pronounce_number_ar`, `pronounce_number_kab`, `pronounce_number_nl` | `spell(number, "ar", first=True)[0].text`, and the same with `"kab"` or `"nl"` |
+| `pronounce_ordinal_ar`, `pronounce_ordinal_kab`, `pronounce_ordinal_nl` | the same call with `form="ordinal"` |
+| `nice_number_ar`, `nice_number_hr`, `nice_number_nl` | [no replacement](#no-replacement) |
 
 ## Read the first number
 
@@ -57,7 +60,8 @@ True
 - `m.confidence` is below 1 for a word that is often no number, such as an
   article. A caller can skip these.
 - To read Arabic-Indic digits in every language, pass `native_digits=True`. This
-  package always reads them.
+  package always reads them. numtag then also reads the Arabic decimal sign: "٣٫١٤"
+  is 3.14 in each language. In a language with another script, this package gives 3.
 - `scale="short"` or `scale="long"` replaces `short_scale` and `scale`.
 - In Luxembourgish, this package also reads a text as German. With numtag, call
   `tag_numbers(text, "de")` for a German text.
@@ -88,6 +92,10 @@ The list also holds ordinals. Test `m.kind` to leave them out.
 True
 
 ```
+
+`whole_text` returns `None` where `is_fractional` and `is_ordinal` return
+`False`. These two functions also ignore spaces around the text. To do the same,
+pass `text.strip()`.
 
 numtag writes some languages that it does not read. There, compare the text with
 the ordinals that `spell` writes:
@@ -139,23 +147,52 @@ writes only that one.
 | `places`, 3 by default | `places`, 3 by default |
 | `scale`, `short_scale` | `scale` |
 | `scientific=True` | `scientific=True` |
-| `ordinals=True` | `form="ordinal"` |
+| `ordinals=True` | `form="ordinal"`, with `gender="feminine"` in `he` and `gender="neuter"` in `el` |
 | `digits=DigitPronunciation.DIGIT_BY_DIGIT` | `decimals="digits"` |
 | `digits=DigitPronunciation.FULL_NUMBER` | `decimals="number"` |
+| `gender=GrammaticalGender.MASCULINE`, the default | no `gender`. In `el` and `he`: `gender="masculine"` |
+| `gender=GrammaticalGender.FEMININE` | `gender="feminine"` |
 | `gender=GrammaticalGender.NEUTRAL` | `gender="neuter"` |
 | `case` | `case` |
+
+Leave `gender` out for a bare number. `gender="masculine"` gives the form before a
+noun: Spanish "un", German "ein".
+
+```python
+>>> spell(1, "es", first=True)[0].text, spell(1, "es", gender="masculine", first=True)[0].text
+('uno', 'un')
+
+```
+
+numtag follows the region of the tag, and this package does not. `en-US` leaves
+out "and". Pass `"en"` for the text of this package. `de-CH` and `de-LI` write
+"ss" for "ß".
+
+```python
+>>> spell(2023, "en", first=True)[0].text, spell(2023, "en-US", first=True)[0].text
+('two thousand and twenty-three', 'two thousand twenty-three')
+
+```
+
+`spell` obeys `decimals` and `scientific=True`. This package ignores `digits` and
+`scientific` in many languages: with `DigitPronunciation.FULL_NUMBER`, English
+still gives "two point two five", and `decimals="number"` gives "two point
+twenty-five".
 
 In some languages the first spelling of numtag is not the form of this package.
 numtag has these forms:
 
-- `an`, `ar`, `be`, `bs`, `cy`, `ga`, `is`, `kab`, `mk`, `mwl`, `nl`, `sl`, `sq`,
-  `ta` and `zh` have other words or another spelling for some numbers. For 100,
-  Macedonian gives "сто" and this package gives "еднасто".
+- `an`, `ar`, `be`, `bs`, `cy`, `ga`, `is`, `kab`, `mk`, `mt`, `mwl`, `my`, `nl`,
+  `sl`, `sq`, `sr`, `ta` and `zh` have other words or another spelling for some
+  numbers. For 100, Macedonian gives "сто" and this package gives "еднасто". For
+  3.14, Serbian gives "три кома један четири" and this package gives "три кома
+  једно четири".
+- `zh-TW` has the simplified characters: "一百万", and this package gives "一百萬".
 - `km`, `lo`, `my` and `th` have spaces between the parts of a decimal number.
 - `gl`, `sl` and `uk` read decimals as a fraction of a power of ten. With
   `decimals="digits"`, they use the decimal word.
-- `bg`, `hr` and `sk` read the decimals as one number, and `ro` reads them digit by
-  digit. The argument `decimals` selects the other reading.
+- `bg`, `bs`, `hr` and `sk` read the decimals as one number, and `an` and `ro` read
+  them digit by digit. The argument `decimals` selects the other reading.
 
 ## Speak an ordinal or a fraction
 
@@ -203,6 +240,10 @@ numtag has no replacement for these calls:
   [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf), which has the rules of
   Unicode CLDR. Call that library directly.
 - `is_ordinal` in `ak`, `ccp`, `ee`, `ff`, `ky`, `qu`, `su`, `vec` and `yue`.
+- Numbers above 999 in `cy`, and so each Welsh year. `spell(1000, "cy")` raises
+  `OutOfRangeError`.
+- `nice_number_ar`, `nice_number_hr` and `nice_number_nl`, which give a mixed
+  fraction: `nice_number_nl(5.5)` is "5 en één half".
 - A complex number in `pronounce_number`. Speak its two parts with two calls.
 - Ordinals in `an`, ordinals above the tenth in `mwl`, and the second in `he`
   without `gender="feminine"`.
@@ -212,7 +253,12 @@ numtag has no replacement for these calls:
   and `vi`. In `ko`, `lt`, `lv`, `sw` and `vi` this package speaks the decimal
   number. `spell(0.75, lang)` gives the same words.
 
-The functions of `ovos_number_parser` that call unicode-rbnf make this call:
+The functions of `ovos_number_parser` that call unicode-rbnf make this call. The
+library is not a dependency of numtag, so install it:
+
+```bash
+uv pip install unicode-rbnf
+```
 
 ```python
 >>> from unicode_rbnf import RbnfEngine
