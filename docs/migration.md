@@ -12,10 +12,10 @@ each public function of this package. The package is deprecated: it gets no new
 languages and no fixes.
 
 ```bash
-uv pip install --prerelease=allow "numtag>=5.7.0a1"
+uv pip install --prerelease=allow "numtag>=5.8.0a1"
 ```
 
-The examples on this page run with numtag 5.7.0a1 and later.
+The examples on this page run with numtag 5.8.0a1 and later.
 
 ## Each function and its replacement
 
