@@ -82,9 +82,9 @@ def _scale(scale: Optional[Scale], short_scale: Optional[bool]) -> Optional[Numt
 
 #: digits of other scripts, read as the digits they write ("١" is 1)
 _WESTERN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "0123456789" * 2)
-#: the same digits and the Arabic decimal separator, as numbers_to_digits
-#: writes them ("١٢٫٥" is "12.5")
-_WRITTEN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫", "0123456789" * 2 + ".")
+#: numbers_to_digits also writes Devanagari and Bengali digits in Western
+#: digits and the Arabic decimal separator as a point ("١٢٫٥" is "12.5")
+_WRITTEN_DIGITS = _WESTERN_DIGITS | str.maketrans("०१२३४५६७८९০১২৩৪৫৬৭৮৯٫", "0123456789" * 2 + ".")
 #: a German clock time written with a point, as speech to text writes it
 #: ("13.30 Uhr"); numbers_to_digits writes it with a colon
 _DE_CLOCK = re.compile(r"\b([01]?[0-9]|2[0-4])\.([0-5][0-9]?)(?=\s+(?:uhr|pm|a\.m\.|p\.m\.)(?!\w))",

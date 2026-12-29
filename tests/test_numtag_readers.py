@@ -168,6 +168,21 @@ class TestNumbersToDigits(unittest.TestCase):
             self.assertEqual(numbers_to_digits("Version 2.0 is the third of five", "en"),
                              "Version 2.0 is the third of 5")
 
+    def test_devanagari_digits_keep_leading_zeroes(self):
+        with routed("ne"):
+            self.assertEqual(numbers_to_digits("कोठा नम्बर ०२५ हो।", "ne"),
+                             "कोठा नम्बर 025 हो।")
+
+    def test_bengali_digits_keep_surrounding_text(self):
+        with routed("bn"):
+            self.assertEqual(numbers_to_digits("আমার ১২৩ টাকা আছে।", "bn"),
+                             "আমার 123 টাকা আছে।")
+
+    def test_devanagari_digits_and_number_words(self):
+        with routed("hi"):
+            self.assertEqual(numbers_to_digits("२००८ और पांच लाख", "hi"),
+                             "2008 और 500000")
+
     def test_ordinals_become_digits_when_asked(self):
         text = "the twenty-first of march"
         self.assertEqual(numtag_readers.numbers_to_digits(text, "en", ordinals=True),
