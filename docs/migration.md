@@ -12,10 +12,10 @@ each public function of this package. The package is deprecated: it gets no new
 languages and no fixes.
 
 ```bash
-uv pip install --prerelease=allow "numtag>=5.5.0a1"
+uv pip install --prerelease=allow "numtag>=5.7.0a1"
 ```
 
-The examples on this page run with numtag 5.5.0a1 and later.
+The examples on this page run with numtag 5.7.0a1 and later.
 
 ## Each function and its replacement
 
@@ -148,9 +148,9 @@ writes only that one.
 In some languages the first spelling of numtag is not the form of this package.
 numtag has these forms:
 
-- `an`, `ar`, `bs`, `cy`, `ga`, `kab`, `mwl`, `nl`, `sl`, `sq` and `zh` have
-  other words for some whole numbers or decimals. For 3, Kabyle gives "tlata" and
-  this package gives "kṛaḍ".
+- `an`, `ar`, `be`, `bs`, `cy`, `ga`, `is`, `kab`, `mk`, `mwl`, `nl`, `sl`, `sq`,
+  `ta` and `zh` have other words or another spelling for some numbers. For 100,
+  Macedonian gives "сто" and this package gives "еднасто".
 - `km`, `lo`, `my` and `th` have spaces between the parts of a decimal number.
 - `gl`, `sl` and `uk` read decimals as a fraction of a power of ten. With
   `decimals="digits"`, they use the decimal word.
@@ -198,18 +198,19 @@ A caller that speaks to a person can fall back to digits:
 
 numtag has no replacement for these calls:
 
-- Speech in `ak`, `be`, `ccp`, `chr`, `ee`, `ff`, `fo`, `is`, `kl`, `ky`, `lrc`,
-  `mk`, `qu`, `se`, `su`, `ta`, `vec`, `yue` and `zu`. In these languages this package only calls
+- Speech in `ak`, `ccp`, `chr`, `ee`, `ff`, `fo`, `kl`, `ky`, `lrc`, `qu`, `se`,
+  `su`, `vec`, `yue` and `zu`. In these languages this package only calls
   [unicode-rbnf](https://github.com/rhasspy/unicode-rbnf), which has the rules of
   Unicode CLDR. Call that library directly.
-- `is_ordinal` in `ak`, `be`, `ccp`, `ee`, `ff`, `ky`, `qu`, `su`, `ta`, `vec`
-  and `yue`.
+- `is_ordinal` in `ak`, `ccp`, `ee`, `ff`, `ky`, `qu`, `su`, `vec` and `yue`.
 - A complex number in `pronounce_number`. Speak its two parts with two calls.
 - Ordinals in `an`, ordinals above the tenth in `mwl`, and the second in `he`
   without `gender="feminine"`.
-- Decimals in `ja` and `kk`.
-- `pronounce_fraction` for a fraction such as 3/4 in `af`, `am`, `an`, `eo`,
-  `fil`, `kk`, `km`, `ko`, `lo`, `lt`, `lv`, `my`, `sr`, `sw`, `th` and `vi`.
+- Decimals in `ja`, `kk` and `zh`.
+- `pronounce_fraction` for a fraction such as 3/4 in `af`, `am`, `an`, `be`,
+  `eo`, `fil`, `kk`, `km`, `ko`, `lo`, `lt`, `lv`, `my`, `sr`, `sw`, `ta`, `th`
+  and `vi`. In `ko`, `lt`, `lv`, `sw` and `vi` this package speaks the decimal
+  number. `spell(0.75, lang)` gives the same words.
 
 The functions of `ovos_number_parser` that call unicode-rbnf make this call:
 
